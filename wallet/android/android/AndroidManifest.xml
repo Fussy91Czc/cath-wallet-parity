@@ -6,6 +6,7 @@
     android:versionName="-- %%INSERT_VERSION_NAME%% --">
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
@@ -20,6 +21,11 @@
         android:extractNativeLibs="true"
         android:networkSecurityConfig="@xml/cath_network"
         android:supportsRtl="true">
+        <provider
+            android:name=".CathUpdateProvider"
+            android:authorities="eu.lajkto.cathwallet.update"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <service android:name=".CathMiningService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started RandomX CPU mining with a visible stop control" />
         </service>

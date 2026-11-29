@@ -252,5 +252,33 @@
     "bytes": 28657686,
     "sha256": "04d262b0bc6a078e41cd32df6b932aea5022da586c8bc7468996a3704125cce2",
     "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-CZ-EN-DE.zip"
+  },
+  {
+    "id": "android-1.0.6",
+    "name": "CATH-Wallet-Android-arm64-1.0.6.apk",
+    "bytes": 35958669,
+    "sha256": "e5e8dd1347f4173e76b6b22a88932bdeb443b3de0ba69ed942bf9c910e9f3f0f",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.6.apk"
+  },
+  {
+    "id": "windows-1.0.6",
+    "name": "CATH-Wallet-1.0.6-Windows-x64.zip",
+    "bytes": 119560622,
+    "sha256": "a259365866bcc2db2c595073c31b07b149c86557d7f4e0a219ba2bc1965b643c",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-Windows-x64.zip"
+  },
+  {
+    "id": "wallet-source-1.0.6",
+    "name": "CATH-Wallet-1.0.6-source.zip",
+    "bytes": 2626766,
+    "sha256": "7c10cabd666980cb0d03d389fceb6dd052e391817fda8a2d09cbf9f537dc48b4",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-source.zip"
+  },
+  {
+    "id": "linux-debian13-1.0.6",
+    "name": "CATH-Wallet-1.0.6-Debian13-amd64.deb",
+    "bytes": 18601308,
+    "sha256": "5444debda8d6c3a4f46429c159a3fa908287413453f7282fb0f9ec81f3acba2f",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-Debian13-amd64.deb"
   }
 ]

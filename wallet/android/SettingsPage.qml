@@ -17,14 +17,17 @@ ColumnLayout {
     Switch {
         objectName: "automaticWalletUpdates"
         Layout.fillWidth: true
-        text: qsTr("Automaticky hledat aktualizace")
+        text: walletUpdates.inAppInstallSupported
+            ? qsTr("Automaticky hledat a stahovat aktualizace")
+            : qsTr("Automaticky hledat aktualizace")
+        Layout.maximumWidth: parent.width
         checked: walletUpdates.automatic
         onToggled: walletUpdates.automatic = checked
     }
     BookButton {
         Layout.fillWidth: true
         text: qsTr("Zkontrolovat aktualizace")
-        enabled: !walletUpdates.checking
+        enabled: !walletUpdates.checking && !walletUpdates.downloading
         onClicked: walletUpdates.checkNow()
     }
     Text {
@@ -32,15 +35,28 @@ ColumnLayout {
         visible: text.length > 0
         color: "#564538"
         wrapMode: Text.Wrap
-        text: walletUpdates.availableVersion
-              ? qsTr("Je dostupná verze %1.").arg(walletUpdates.availableVersion)
-              : walletUpdates.status
+        text: walletUpdates.status.length > 0 ? walletUpdates.status
+              : walletUpdates.availableVersion.length > 0
+                ? qsTr("Je dostupná verze %1.").arg(walletUpdates.availableVersion) : ""
     }
     BookButton {
         Layout.fillWidth: true
         visible: walletUpdates.availableVersion.length > 0
         text: qsTr("Otevřít oficiální stažení")
         onClicked: walletUpdates.openDownload()
+    }
+    BookButton {
+        Layout.fillWidth: true
+        visible: walletUpdates.inAppInstallSupported && walletUpdates.availableVersion.length > 0
+        enabled: !walletUpdates.checking && !walletUpdates.downloading
+        text: walletUpdates.updateReady ? qsTr("Nainstalovat ověřenou aktualizaci")
+                                       : qsTr("Stáhnout ověřenou aktualizaci")
+        onClicked: {
+            if (walletUpdates.updateReady)
+                walletUpdates.installUpdate()
+            else
+                walletUpdates.downloadUpdate()
+        }
     }
     Switch {
         objectName: "walletStartAtLogin"

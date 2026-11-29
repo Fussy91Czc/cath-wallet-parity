@@ -29,6 +29,20 @@ ColumnLayout {
         genesisPassword.clear()
         Qt.inputMethod.hide()
     }
+    property bool batchMode: false
+    property string lastSeenTransfer: ""
+    Connections {
+        target: nativeWallet
+        function onChanged() {
+            const id = nativeWallet.transferId
+            if (!nativeWallet.open || (id && id !== sheet.lastSeenTransfer && !nativeWallet.review.id)) {
+                batchInput.clear()
+                if (!nativeWallet.open)
+                    sheet.batchMode = false
+            }
+            sheet.lastSeenTransfer = id
+        }
+    }
     property bool restoring: false
     property bool showBooks: false
     property bool showBookActions: false
@@ -60,6 +74,8 @@ ColumnLayout {
         recipient.clear()
         amount.clear()
         sendSymbol.clear()
+        batchInput.clear()
+        batchMode = false
         receiveSymbol.clear()
         nativeWallet.clearInvoice()
     }
@@ -238,21 +254,71 @@ ColumnLayout {
         visible: sheet.page === 1 && nativeWallet.open && !sheet.stakingReview
         Layout.fillWidth: true
         Paragraph { text: qsTr("K odeslání · %1 CATH").arg(nativeWallet.unlocked || "—") }
-        BookField { id: recipient; Layout.fillWidth: true; visible: !nativeWallet.review.id; placeholderText: qsTr("Nativní adresa příjemce"); Accessible.name: placeholderText }
-        BookField { id: amount; Layout.fillWidth: true; visible: !nativeWallet.review.id; placeholderText: qsTr("Částka v CATH"); Accessible.name: placeholderText; inputMethodHints: Qt.ImhFormattedNumbersOnly }
+        BookButton {
+            Layout.fillWidth: true
+            visible: !nativeWallet.review.id
+            enabled: !nativeWallet.busy
+            text: batchMode ? qsTr("Jedna platba") : qsTr("Hromadná platba")
+            onClicked: batchMode = !batchMode
+        }
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: batchMode && !nativeWallet.review.id
+            Paragraph { text: qsTr("Na každý řádek vlož adresu;částku nebo CSV adresa,částka. Použij 2 až 100 různých adres bez VS.") }
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 132
+                contentWidth: availableWidth
+                clip: true
+                TextArea {
+                    id: batchInput
+                    objectName: "batchRecipients"
+                    placeholderText: qsTr("Adresa1;1,5\nAdresa2;2,75")
+                    Accessible.name: qsTr("Adresy a částky hromadné platby")
+                    textFormat: TextEdit.PlainText
+                    wrapMode: TextEdit.WrapAnywhere
+                    readOnly: nativeWallet.busy
+                    selectByMouse: true
+                    background: Rectangle { color: "#fffaf0"; border.color: "#b6a885"; radius: 4 }
+                }
+            }
+            BookButton {
+                Layout.fillWidth: true
+                primary: true
+                enabled: !nativeWallet.busy && batchInput.text.trim().length > 0
+                text: qsTr("Zkontrolovat hromadnou platbu")
+                onClicked: nativeWallet.prepareBatch(batchInput.text)
+            }
+        }
+        BookField { id: recipient; Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; placeholderText: qsTr("Nativní adresa příjemce"); Accessible.name: placeholderText }
+        BookField { id: amount; Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; placeholderText: qsTr("Částka v CATH"); Accessible.name: placeholderText; inputMethodHints: Qt.ImhFormattedNumbersOnly }
         BookField {
             id: sendSymbol; objectName: "sendVariableSymbol"
-            Layout.fillWidth: true; visible: !nativeWallet.review.id
+            Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id
             placeholderText: qsTr("Variabilní symbol (nepovinný)"); Accessible.name: placeholderText
             inputMethodHints: Qt.ImhDigitsOnly
             validator: RegularExpressionValidator { regularExpression: /[0-9]{0,10}/ }
         }
         BookButton {
-            Layout.fillWidth: true; visible: !nativeWallet.review.id; enabled: !nativeWallet.busy; primary: true
+            Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; enabled: !nativeWallet.busy; primary: true
             text: qsTr("Zkontrolovat platbu"); onClicked: nativeWallet.prepare(recipient.text,amount.text,sendSymbol.text)
         }
         Paragraph {
-            visible: Boolean(nativeWallet.review.id); wrapMode: Text.WrapAnywhere
+            visible: nativeWallet.review.kind === "batch"
+            text: qsTr("%1 příjemců · 1 transakce\nCelkem · %2 CATH\nSíťový poplatek · %3 CATH")
+                .arg((nativeWallet.review.recipients || []).length)
+                .arg(nativeWallet.review.amount || "").arg(nativeWallet.review.fee || "")
+        }
+        Repeater {
+            model: nativeWallet.review.kind === "batch" ? (nativeWallet.review.recipients || []) : []
+            delegate: Paragraph {
+                required property var modelData
+                wrapMode: Text.WrapAnywhere
+                text: qsTr("%1 CATH\n%2").arg(modelData.amount).arg(modelData.address)
+            }
+        }
+        Paragraph {
+            visible: Boolean(nativeWallet.review.id) && nativeWallet.review.kind !== "batch"; wrapMode: Text.WrapAnywhere
             text: nativeWallet.review.id ? qsTr("Příjemce\n%1\n\nČástka · %2 CATH\nSíťový poplatek · %3 CATH")
                 .arg(nativeWallet.review.recipient).arg(nativeWallet.review.amount).arg(nativeWallet.review.fee) : ""
         }
