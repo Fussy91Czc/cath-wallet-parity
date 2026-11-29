@@ -165,5 +165,19 @@
     "bytes": 79389661,
     "sha256": "c90c38f3f3075f02fecae70f00d969754c31c167a5d940be8a783000b2138d85",
     "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-Legacy-Debian11-x86_64.tar.gz"
+  },
+  {
+    "id": "android-1.0.5",
+    "name": "CATH-Wallet-Android-arm64-1.0.5.apk",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.5.apk",
+    "bytes": 35934093,
+    "sha256": "6df154a0f5b33b0b4abdfed3c8deab12c3cea2cffc9fef282eab8b9ead1dbac9"
+  },
+  {
+    "id": "android-source-1.0.5",
+    "name": "CATH-Wallet-Android-1.0.5-source.zip",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.5-source.zip",
+    "bytes": 2619336,
+    "sha256": "88d39e9305362b300a287cc27116b969e522b6eda2ae3246b1fde5e91cae9ac3"
   }
 ]
