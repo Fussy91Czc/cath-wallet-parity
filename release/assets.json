@@ -138,24 +138,24 @@
   {
     "id": "biblia-cs-0.4.1",
     "name": "Biblia-Catholica-0.4.1-cs.pdf",
-    "bytes": 2624218,
-    "sha256": "ea79401a959820cf627778aceee719bc8d293f151e6cdf5c34264d16d00b2215",
+    "bytes": 2623805,
+    "sha256": "a5072178f8ce9f93bc81f969530dcad795760b588ee191c848be0ebb54f501bf",
     "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-cs.pdf",
     "pages": 204
   },
   {
     "id": "biblia-en-0.4.1",
     "name": "Biblia-Catholica-0.4.1-en.pdf",
-    "bytes": 2595349,
-    "sha256": "d99476fe0a282ae9191479e50891ead6a92863db504ae788debbca2bb015d8f0",
+    "bytes": 2594957,
+    "sha256": "df71921766f3fadab2d4088fc44efd80e9a4da2541fd298c0c7f98444b66927a",
     "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-en.pdf",
     "pages": 218
   },
   {
     "id": "biblia-de-0.4.1",
     "name": "Biblia-Catholica-0.4.1-de.pdf",
-    "bytes": 2631675,
-    "sha256": "2d003c6d4e78ac2d6c11fe84229f0a10f25e7d8b106545842f09910c18e90bf5",
+    "bytes": 2631255,
+    "sha256": "e000dfd273b9d9ddece540ee19b505d9737c664e6dae5de81ee8deb2893ca7ef",
     "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-de.pdf",
     "pages": 227
   },
