@@ -200,5 +200,57 @@
     "bytes": 74914296,
     "sha256": "8f7a4d01f678871d7b7d07ddafe5ad5622e826f1a569a5c9ecd65841c98a58df",
     "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-x86_64.AppImage"
+  },
+  {
+    "id": "biblia-cs-0.4.2",
+    "name": "Biblia-Catholica-0.4.2-cs.pdf",
+    "bytes": 3066439,
+    "sha256": "a849e9be785256623538d53c0714150d39b332f3f364584d9162afb58379370c",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-cs.pdf",
+    "pages": 205
+  },
+  {
+    "id": "biblia-cs-epub-0.4.2",
+    "name": "Biblia-Catholica-0.4.2-cs.epub",
+    "bytes": 1859667,
+    "sha256": "f7db55893a7becf09884bb7fa11a8b9a07e0416e18cfe14d54f376dcafe30e07",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-cs.epub"
+  },
+  {
+    "id": "biblia-de-0.4.2",
+    "name": "Biblia-Catholica-0.4.2-de.pdf",
+    "bytes": 3074463,
+    "sha256": "a992768c872c16afeb563933c60b300a4541eb7a9d6c75747c2bf8e538886aae",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-de.pdf",
+    "pages": 228
+  },
+  {
+    "id": "biblia-de-epub-0.4.2",
+    "name": "Biblia-Catholica-0.4.2-de.epub",
+    "bytes": 1864557,
+    "sha256": "bbaa248d5c22caa3f880bb7ac99d643390ff834d65dfe9b189100a67f6b72353",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-de.epub"
+  },
+  {
+    "id": "biblia-en-0.4.2",
+    "name": "Biblia-Catholica-0.4.2-en.pdf",
+    "bytes": 3037877,
+    "sha256": "926d4b8d758693151bee639ac55229520ca5c944c954bcc4f19bfc4696318d6c",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-en.pdf",
+    "pages": 219
+  },
+  {
+    "id": "biblia-en-epub-0.4.2",
+    "name": "Biblia-Catholica-0.4.2-en.epub",
+    "bytes": 1846610,
+    "sha256": "bf721ca2e92566320d18676458d02d6e6ce11a53ecad3a918beaba70058d4c21",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-en.epub"
+  },
+  {
+    "id": "biblia-CZ-EN-DE-0.4.2",
+    "name": "Biblia-Catholica-0.4.2-CZ-EN-DE.zip",
+    "bytes": 28657686,
+    "sha256": "04d262b0bc6a078e41cd32df6b932aea5022da586c8bc7468996a3704125cce2",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-CZ-EN-DE.zip"
   }
 ]
