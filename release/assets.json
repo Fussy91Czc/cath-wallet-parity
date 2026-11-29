@@ -179,5 +179,26 @@
     "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.5-source.zip",
     "bytes": 2619336,
     "sha256": "88d39e9305362b300a287cc27116b969e522b6eda2ae3246b1fde5e91cae9ac3"
+  },
+  {
+    "id": "windows-1.0.5",
+    "name": "CATH-Wallet-1.0.5-Windows-x64.zip",
+    "bytes": 119540178,
+    "sha256": "d2b6e2ad337ecd81695eb29676446c9fa11a4f57d929aa406ccde5b99e85a994",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Windows-x64.zip"
+  },
+  {
+    "id": "linux-deb-1.0.5",
+    "name": "CATH-Wallet-1.0.5-Ubuntu22.04-amd64.deb",
+    "bytes": 55785260,
+    "sha256": "d158f5ef136e4a8a6d1855262194d6c0bb3365cb045af66431c0a3fcf8b6fca2",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Ubuntu22.04-amd64.deb"
+  },
+  {
+    "id": "linux-appimage-1.0.5",
+    "name": "CATH-Wallet-1.0.5-Linux-x86_64.AppImage",
+    "bytes": 74914296,
+    "sha256": "8f7a4d01f678871d7b7d07ddafe5ad5622e826f1a569a5c9ecd65841c98a58df",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-x86_64.AppImage"
   }
 ]

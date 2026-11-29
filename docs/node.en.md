@@ -28,3 +28,7 @@ python3 CATH-Node-1.0.0-rc1/klienti/cath_peer.py --network mainnet --source-port
 ```
 
 To let peers fetch your rounds, serve the two files in `node/https-peer/` using HTTPS and PHP with HTTP stream support (allow_url_fopen). Set endpoint environment variables `CATH_NETWORK=mainnet`, `CATH_NODE_A_PORT=39471` and `CATH_NODE_B_PORT=39474`. Exchange the URL ending in `native-peer.php` with another operator. Their follower uses `--peer YOUR_HTTPS_ENDPOINT`. Receiving official rounds is one-way. Verify that an external node imports a round you produced before advertising your pool. Keep native RPC on loopback.
+
+## Signed updates at startup
+
+For a replica with OpenSSL 3 on `PATH`, use `python3 node/node.py run --auto-update`. Keep your existing `--bundle`, `--data` and port arguments. The launcher reads the [CATH release manifest](https://lajkto.eu/cath/downloads/cath-node-updates-v1.json), verifies its signature and release serial, and checks compatible releases with a temporary database. After the mainnet RPC becomes healthy, it records the verified executable in the `.node-updates` subdirectory. The data directory stays the same across updates. A running replica checks for updates on its next start. An existing systemd service requires separate configuration.

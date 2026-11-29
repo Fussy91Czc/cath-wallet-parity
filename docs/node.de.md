@@ -28,3 +28,7 @@ python3 CATH-Node-1.0.0-rc1/klienti/cath_peer.py --network mainnet --source-port
 ```
 
 Damit andere Knoten deine Runden abrufen können, stelle die zwei Dateien in `node/https-peer/` per HTTPS mit PHP und aktivierten HTTP-Streams (allow_url_fopen) bereit. Setze für den Endpunkt `CATH_NETWORK=mainnet`, `CATH_NODE_A_PORT=39471` und `CATH_NODE_B_PORT=39474`. Übergib die URL mit der Endung `native-peer.php` an einen Partner. Dieser startet seinen Client mit `--peer DEIN_HTTPS_ENDPUNKT`. Der Bezug offizieller Runden allein verteilt deine eigenen Funde noch nicht. Prüfe die Übernahme einer eigenen Runde auf einem externen Knoten, bevor du den Pool für Miner öffnest. Die native RPC-Schnittstelle bleibt lokal.
+
+## Signierte Aktualisierungen beim Start
+
+Für eine Replik mit OpenSSL 3 im `PATH` verwende `python3 node/node.py run --auto-update`. Verwende weiterhin dieselben Optionen für `--bundle`, `--data` und die Ports. Beim Start prüft der Starter die Signatur und Seriennummer des [CATH-Manifests](https://lajkto.eu/cath/downloads/cath-node-updates-v1.json). Kompatible Versionen testet er zuerst mit einer temporären Datenbank. Sobald die Mainnet-RPC bereit ist, speichert er die geprüfte Programmdatei im Unterverzeichnis `.node-updates`. Das Datenverzeichnis bleibt gleich. Eine laufende Replik prüft beim nächsten Start auf neue Versionen. Ein bestehender systemd-Dienst benötigt eine separate Konfiguration.
