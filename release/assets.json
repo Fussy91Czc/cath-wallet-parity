@@ -280,5 +280,19 @@
     "bytes": 18601308,
     "sha256": "5444debda8d6c3a4f46429c159a3fa908287413453f7282fb0f9ec81f3acba2f",
     "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-Debian13-amd64.deb"
+  },
+  {
+    "id": "windows-1.0.7",
+    "name": "CATH-Wallet-1.0.7-Windows-x64.zip",
+    "bytes": 119910534,
+    "sha256": "47044268ac4e177fa55772d6afb14b8db5067b338d169ef431f8eb7d486e6d0b",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.7-Windows-x64.zip"
+  },
+  {
+    "id": "windows-source-changes-1.0.7",
+    "name": "CATH-Wallet-1.0.7-Windows-source-changes.zip",
+    "bytes": 256082,
+    "sha256": "6e94e82029c412deb08333af1823d427499efaf9e11ae92a3c84ba4ac5b8db3a",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.7-Windows-source-changes.zip"
   }
 ]

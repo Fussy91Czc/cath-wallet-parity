@@ -14,6 +14,9 @@
 #include <QDir>
 #include <QFont>
 #include <QGuiApplication>
+#if defined(Q_OS_WIN)
+#include <QIcon>
+#endif
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickItem>
@@ -105,6 +108,9 @@ int main(int argc, char **argv)
     qputenv("ANDROID_OPENSSL_SUFFIX", QByteArrayLiteral("_3"));
 #endif
     QGuiApplication app(argc, argv);
+#if defined(Q_OS_WIN)
+    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/cath-brand/cath-coin-logo.png")));
+#endif
 #if defined(Q_OS_WIN)
     QGuiApplication::setFont(QFont(QStringLiteral("Segoe UI")));
 #elif defined(Q_OS_ANDROID)

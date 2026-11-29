@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.6 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.7 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -19,6 +19,12 @@ target_compile_definitions(cath-wallet PRIVATE SODIUM_STATIC)
 target_link_libraries(cath-wallet PRIVATE Qt6::Network "${SODIUM_LIBRARY}")
 set_target_properties(cath-wallet PROPERTIES WIN32_EXECUTABLE TRUE MACOSX_BUNDLE TRUE)
 target_compile_definitions(cath-wallet PRIVATE CATH_WALLET_VERSION="${PROJECT_VERSION}")
+if(WIN32)
+    enable_language(RC)
+    target_sources(cath-wallet PRIVATE assets/cath-wallet.rc)
+    target_include_directories(cath-wallet PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/assets")
+    qt_add_resources(cath-wallet cath_brand PREFIX "/cath-brand" BASE assets FILES assets/cath-coin-logo.png)
+endif()
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     option(CATH_LINUX_LEGACY "Check the Debian 11 wallet release channel" OFF)
     if(CATH_LINUX_LEGACY)
@@ -55,7 +61,7 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 106
+        QT_ANDROID_VERSION_CODE 107
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )

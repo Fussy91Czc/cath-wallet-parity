@@ -1,0 +1,30 @@
+#include <windows.h>
+101 ICON "cath-coin.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,7,0
+PRODUCTVERSION 1,0,7,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "FussyCraft / LAJKTO\0"
+            VALUE "FileDescription", "CATH Wallet Mainnet\0"
+            VALUE "FileVersion", "1.0.7\0"
+            VALUE "InternalName", "cath-wallet\0"
+            VALUE "OriginalFilename", "cath-wallet.exe\0"
+            VALUE "ProductName", "Catholic Coin Wallet\0"
+            VALUE "ProductVersion", "1.0.7\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

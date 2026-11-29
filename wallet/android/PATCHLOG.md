@@ -1,3 +1,8 @@
+# CATH Wallet 1.0.7 — Windows
+
+- Kulaté logo Catholic Coin jako ikona okna, hlavního panelu, zástupce i souboru EXE.
+- Windows zobrazuje verzi 1.0.7 ve vlastnostech programu.
+
 # CATH Wallet 1.0.6
 
 - Hromadná platba pro 2 až 100 různých příjemců zůstává jednou transakcí. Před odesláním se zobrazují jednotlivé adresy a částky, součet i skutečný síťový poplatek.

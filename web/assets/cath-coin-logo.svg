@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Catholic Coin (CATH)</title>
+  <defs>
+    <radialGradient id="enamel" cx=".33" cy=".20" r=".86">
+      <stop stop-color="#762719"/>
+      <stop offset=".52" stop-color="#531613"/>
+      <stop offset="1" stop-color="#260c0e"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".08" x2=".78" y1="0" y2="1">
+      <stop stop-color="#8d4d20"/>
+      <stop offset=".19" stop-color="#fff0aa"/>
+      <stop offset=".38" stop-color="#df9f48"/>
+      <stop offset=".57" stop-color="#8c481e"/>
+      <stop offset=".82" stop-color="#f5c36b"/>
+      <stop offset="1" stop-color="#783d1a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff3c3"/>
+      <stop offset=".43" stop-color="#efbb5f"/>
+      <stop offset=".7" stop-color="#be732c"/>
+      <stop offset="1" stop-color="#efc775"/>
+    </linearGradient>
+    <path id="terminal" d="M256 75c5 9 6 16 4 22 8-6 15-7 20-4-7 5-11 12-11 20-6-5-10-5-13 2-3-7-7-7-13-2 0-8-4-15-11-20 5-3 12-2 20 4-2-6-1-13 4-22Z"/>
+    <g id="emblem">
+      <path d="M256 101V407M132 213H380" fill="none" stroke-width="18" stroke-linecap="round"/>
+      <use href="#terminal" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#terminal"/>
+      <use href="#terminal" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#terminal" transform="rotate(180 256 254)"/>
+      <use href="#terminal" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#terminal" transform="rotate(-90 256 213) translate(0 14)"/>
+      <use href="#terminal" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#terminal" transform="rotate(90 256 213) translate(0 14)"/>
+    </g>
+  </defs>
+  <circle cx="256" cy="256" r="247" fill="#3f2113"/>
+  <circle cx="256" cy="256" r="244" fill="url(#rim)"/>
+  <circle cx="256" cy="256" r="229" fill="#7b451f"/>
+  <circle cx="256" cy="256" r="224" fill="url(#enamel)" stroke="#e8a958" stroke-width="3"/>
+  <circle cx="256" cy="256" r="209" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+  <use href="#emblem" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#emblem" fill="#281010" stroke="#281010" opacity=".65" transform="translate(1 4)"/>
+  <use href="#emblem" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#emblem" fill="url(#gold)" stroke="url(#gold)"/>
+  <path d="M253 112v92m0 19v173m-116-186h108m20 0h109" fill="none" stroke="#fff3b9" stroke-opacity=".45" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

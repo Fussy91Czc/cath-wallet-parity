@@ -2,6 +2,8 @@
 
 Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje střídání SHA-256d, Scrypt a RandomX ve společném řetězci CATH. Knižní rozhraní peněženky a Biblia Catholica vznikly pro tento projekt. [Autorství a licence](LICENSE) · [Licenční přehled](LICENSES.md)
 
+[Oficiální logo Catholic Coin · PNG, SVG a ICO](https://lajkto.eu/cath/logo/)
+
 ## Stažení pro hlavní síť
 
 | Součást | Stažení | Návod nebo zdroj |
@@ -10,7 +12,7 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 | **Pool Easy Setup RC2** | [ZIP s instalátorem a výplatami 1.1.2](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip) | [Instalace a konfigurace](#pool-easy-setup) · [Zdroje poolu](pool/) |
 | **Uzel 1.0.0-rc1** | [Linux x86_64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz) · [Windows x64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-Windows-x64.zip) | [Spuštění a synchronizace](docs/node.cs.md) · [Nativní zdroje](https://lajkto.eu/cath/downloads/CATH-1.0.0-rc1-source.zip) |
 | **Peněženka Android 1.0.6** | [Podepsané APK pro ARM64](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.6.apk) | [Podpis balíku](release/android-1.0.6.json) · [Zdrojový balík 1.0.6](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-source.zip) |
-| **Peněženka Windows 1.0.6** | [Přenosný ZIP pro x64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-Windows-x64.zip) | [Zdrojový balík 1.0.6](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-source.zip) |
+| **Peněženka Windows 1.0.7** | [Přenosný ZIP pro x64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.7-Windows-x64.zip) | [Změny zdrojů pro Windows](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.7-Windows-source-changes.zip) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.7-Windows-SHA256SUMS.txt) |
 | **Peněženka Debian 13 1.0.6** | [DEB pro amd64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-Debian13-amd64.deb) | [Zdrojový balík 1.0.6](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-source.zip) |
 | **Peněženka Linux 1.0.5** | [Ubuntu 22.04 AMD64 DEB](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Ubuntu22.04-amd64.deb) · [AppImage pro x86_64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-x86_64.AppImage) | [Zdrojový balík](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.5-source.zip) |
 | **Peněženka Linux Legacy 1.0.5** | [Debian 11 x86_64 TAR.GZ](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-Legacy-Debian11-x86_64.tar.gz) | [Spuštění na Debianu 11](wallet/linux/) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-Legacy-Debian11-x86_64-SHA256SUMS.txt) |
