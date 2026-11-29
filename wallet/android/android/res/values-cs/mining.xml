@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mining_channel">Těžba na CPU</string>
+  <string name="mining_title">CATH Wallet · těžba na CPU</string>
+  <string name="mining_body">Na zařízení běží RandomX.</string>
+  <string name="mining_stop">Zastavit těžbu</string>
+</resources>

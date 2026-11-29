@@ -1,0 +1,53 @@
+# Provoz vlastního CATH poolu
+
+Tato startovací sada obsahuje referenční Stratum server pro všechny tři algoritmy, účetnictví 1.1.1, nativní výplaty, veřejný stav a návod pro vlastní uzly. Každý provozovatel vytváří vlastní výplatní peněženku na svém serveru. Vzorová politika účtuje 1 % při společné těžbě a 2 % při SOLO a posílá provizi zakladateli CATH na adresu uvedenou v konfiguraci. Tyto sazby a příjemce jsou v podepsaném dokladu. Při použití této sady dostává provizi zakladatel i z nezávisle hostovaného poolu.
+
+## Příprava
+
+1. Na svém Linuxu spusť dvě repliky včetně vzájemné synchronizace a dohodni odběr svých kol jiným uzlem podle [návodu](../docs/node.cs.md).
+2. Použij Python 3.11+, běhové knihovny libsodium a libnettle a nativní peněženku sestavenou z uvedených zdrojů. Kompilátor, CMake, Ninja, Boost, OpenSSL, libunbound, libzmq a ostatní závislosti uvádí CMake v nativním balíku.
+3. Z kořene sady stáhni ověřené zdroje a sestav lokální podpisovou peněženku a knihovnu RandomX. Příklad názvu výstupu přebíráme z CMake cíle `simplewallet`.
+
+```sh
+python3 release/fetch.py core-source --dest downloads
+unzip -q downloads/CATH-1.0.0-rc1-source.zip 'native/*' -d sources
+cmake -S sources/native -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCATH_NETWORK=mainnet -DMANUAL_SUBMODULES=ON -DUSE_DEVICE_TREZOR=OFF -DBUILD_TESTS=OFF -DUSE_LTO=OFF -DARCH=x86-64
+cmake --build build --target simplewallet --parallel 2
+cp build/bin/lajkto-wallet-cli build/bin/cath-wallet-cli
+cmake -S sources/native/external/randomx -B build-randomx -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON
+cmake --build build-randomx --target randomx --parallel 2
+sha256sum build/bin/cath-wallet-cli
+cp pool/operator.example.json pool/operator.local.json
+```
+
+Zkontroluj původ a síť sestaveného klienta příkazem `build/bin/cath-wallet-cli --version`. Do `wallet_cli_sha256` ve své kopii konfigurace zapiš kontrolní součet ověřené sestavy. Různé překladače a knihovny mohou vytvořit jiný součet. Příklad obsahuje SHA-256 sestavy nasazené na oficiálním poolu. Cesty ke knihovnám i programům se vyhodnocují relativně k souboru konfigurace. Povolené porty a příjemce provize jsou v něm vidět před vytvořením peněženky.
+
+## První spuštění na serveru poolu
+
+```sh
+python3 pool/cath_pool.py provision --config pool/operator.local.json
+python3 pool/cath_pool.py check --config pool/operator.local.json
+python3 pool/cath_pool.py serve --config pool/operator.local.json
+```
+
+První příkaz vytvoří novou peněženku a nativně podepíše účel, adresu pro provizi a sazby. Opakování ověří existující peněženku. `serve` obsluhuje Stratum v popředí. V dalším terminálu na témže serveru spusť výplatní proces.
+
+```sh
+python3 pool/cath_pool.py payouts --config pool/operator.local.json
+```
+
+V adresáři `runtime/mainnet` uchovávej peněženku, heslo a účetní databázi na trvalém svazku. Před přechodem na jiný stroj zálohuj celé soukromé umístění při zastavených vlastních procesech. Veřejně vystav jen adresář webu, statistický soubor a kopii veřejného dokladu `payoutd/owner-proof.json`. Jeho podpis lze ověřit příkazem `python3 pool/engine/owner/verify_pool_owner.py CESTA_K_VEREJNEMU_DOKLADU`. Nepřidávej provozní data do Gitu.
+
+## Těžba a veřejná stránka
+
+Výchozí poslech je místní. Teprve po ověření spojení mezi protějšky nastav ve vlastní konfiguraci `bind` na rozhraní určené těžařům, zpřístupni tři Stratum porty dle tabulky a spusť Stratum s touto konfigurací. Do `web/pool-config.json` zapiš vlastní hostname, veřejnou URL podpisu, vlastní blokový endpoint a cestu k živým statistikám. Všechny tři těžební porty mají stejné rozdělení jako na oficiálním poolu.
+
+| Port | Algoritmus | Protokol |
+|---|---|---|
+| 43433 | SHA-256d | Stratum V1 |
+| 43434 | Scrypt | Stratum V1 |
+| 43435 | RandomX | XMRig rx/0 |
+
+Login je vlastní hlavní adresa CATH, případně s příponou `.worker`. Heslo `x` zvolí společnou těžbu, `solo` připíše čistou odměnu za nalezený blok nálezci. U společného režimu se přijatá práce počítá pro příslušný algoritmus a kolo. Po 60 potvrzeních posledního bloku kontrolují výplatu dva uzly. Adresa těžaře dostane celý čistý nárok od 20 CATH včetně. Nevyplacené podíly se převádějí přes algoritmy i režimy. Provize se vypořádá v každém zralém kole a hradí se z ní poplatek sítě.
+
+Při provozu jako služba nastav pro oba místní procesy odpovídající účet a správce procesů svého serveru. Sdílený pool nepotřebuje veřejné wallet RPC. Stratum lze izolovat tak, aby mělo přístup jen k veřejnému dokladu, konfiguraci, účetnictví a statistikám. Soukromé soubory peněženky potřebuje jen proces výplat.

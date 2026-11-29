@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mining_channel">CPU mining</string>
+  <string name="mining_title">CATH Wallet · CPU mining</string>
+  <string name="mining_body">RandomX is running on this device.</string>
+  <string name="mining_stop">Stop mining</string>
+</resources>

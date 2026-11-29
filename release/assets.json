@@ -1,0 +1,75 @@
+[
+  {
+    "id": "core-source",
+    "name": "CATH-1.0.0-rc1-source.zip",
+    "bytes": 24255367,
+    "sha256": "46715a5c5fe67c91a92430fb64dc9e87909c126101e32b338b4a506ce9f21729",
+    "url": "https://lajkto.eu/cath/downloads/CATH-1.0.0-rc1-source.zip"
+  },
+  {
+    "id": "android",
+    "name": "CATH-Wallet-Android-arm64-1.0.0.apk",
+    "bytes": 35159875,
+    "sha256": "210cbb66640229624c72dce827adfc844efca2d4108af9ab5862bc15e7a51810",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.0.apk"
+  },
+  {
+    "id": "node",
+    "name": "CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz",
+    "bytes": 7308051,
+    "sha256": "197618a03b6f4a8621f0aca8a99b56ab03d996ad2686b6fc5b7f8fb2c32b75a3",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz"
+  },
+  {
+    "id": "linux-deb",
+    "name": "CATH-Wallet-1.0.0-rc2-Ubuntu22.04-amd64.deb",
+    "bytes": 57704524,
+    "sha256": "5c32688c4c8f0a551a8211a032ffd0c69f9106aa122f275f8dbe0c266cb8e1de",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc2-Ubuntu22.04-amd64.deb"
+  },
+  {
+    "id": "linux-appimage",
+    "name": "CATH-Wallet-1.0.0-rc2-Linux-x86_64.AppImage",
+    "bytes": 74254840,
+    "sha256": "9cca65339640b7a93b3b6841010b72dd45233c13b43075e357e2ddac170dff37",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc2-Linux-x86_64.AppImage"
+  },
+  {
+    "id": "wallet-source",
+    "name": "CATH-Wallet-Linux-1.0.0-rc2-source.zip",
+    "bytes": 24176576,
+    "sha256": "27614d4eda2bfcc2a762f5dbc94d496bea2e3d526989ad0c23304ad7f0badfec",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Linux-1.0.0-rc2-source.zip"
+  },
+  {
+    "id": "bible-cs",
+    "name": "Biblia-Catholica-0.4.0-cs.pdf",
+    "bytes": 1751235,
+    "sha256": "209bfa49ce266681ff5b615afc2237761632c501ed4c21a32ada2ef72fdb5139",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-cs.pdf",
+    "pages": 203
+  },
+  {
+    "id": "bible-en",
+    "name": "Biblia-Catholica-0.4.0-en.pdf",
+    "bytes": 1715399,
+    "sha256": "414c493a1d5257da2c80f05f0a55acb46d0dde6feb8fbe22dff63138fa8bc4c3",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-en.pdf",
+    "pages": 217
+  },
+  {
+    "id": "bible-de",
+    "name": "Biblia-Catholica-0.4.0-de.pdf",
+    "bytes": 1752493,
+    "sha256": "2717f7964d30bae1c3f3f0f1e9e95de8ce4e5c9e46e5072c74fead2cf36f1e11",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-de.pdf",
+    "pages": 226
+  },
+  {
+    "id": "windows",
+    "name": "CATH-Wallet-1.0.0-rc1-Windows-x64.zip",
+    "bytes": 121903505,
+    "sha256": "88ecdb4afc419c55fa8ec14de9a76d13c7a41f278045538f863bea4d95ded137",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc1-Windows-x64.zip"
+  }
+]

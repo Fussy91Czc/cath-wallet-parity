@@ -1,0 +1,77 @@
+# CATH Wallet 1.0.3 · kandidát
+
+- Nastavení ukazuje nainstalovanou verzi. Automatické hledání je samostatná trvalá volba. Dostupnost lze ověřit i ručně přes oficiální stránku vydání. Novou verzi uživatel instaluje ze stránky.
+- Přehled ukazuje skutečný počet proskenovaných bloků, zbývající bloky a procenta proti ověřené výšce hlavní sítě. Blok genesis se počítá mezi bloky. Výpadek spojení má vlastní stav.
+- Kapitola Staking ukazuje hranici 10 000 a zbývající bloky. Po aktivaci připravuje vklady a výběry přes nativní jádro. Přehled poplatku a potvrzení předcházejí vysílání.
+- Překlady nových položek jsou v češtině, angličtině a němčině. Kandidát vychází ze zdrojů Androidu 1.0.2 s variabilním symbolem a přepínáním peněženek.
+
+# CATH Wallet 1.0.2 · 29. listopadu 2026
+
+- Přehled a Přijmout nabízejí Moje peněženky už s první knihou. Odtud lze vytvořit nebo obnovit další a vybrat uloženou adresu. Při změně knihy se ukončí těžba pod předchozí adresou.
+- Těžba zobrazuje posledních 50 zpráv s časem, odpovědi poolu na podíly a oznámení o potvrzeném bloku, maně a Třech králích. Oznámení přicházejí při přihlášení, podílech a při pravidelné kontrole spojení.
+- Přijmout umí vytvořit adresu s variabilním symbolem. Odeslat přenáší VS v nativním šifrovaném identifikátoru platby a ukáže ho ke kontrole. Historie přečte VS odesílatele i příjemce. Formát zachovává 1 až 10 číslic včetně počátečních nul.
+- Aktualizace používá dosavadní úložiště knih a zachovává zobrazení vlastního výstupu genesis z verze 1.0.1.
+
+# CATH Wallet 1.0.1 · 29. listopadu 2026
+
+- Historie zakladatelské peněženky načte vlastní výstup genesis z bloku 0. Zobrazí ho i po více než 50 dalších platbách. Čekající platby si ponechají svůj stav.
+
+# 0.2.6-dev · 28. listopadu 2026
+
+- V mobilní peněžence se po otevření knihy zasune horní lišta. Tlačítko ji opakovaně rozbalí a skryje. Zvolená kapitola i rozepsaný obsah zůstávají otevřené.
+- Přijmout po podpisu zobrazí celý veřejný JSON. Doklad lze zkopírovat s kontrolou obsahu schránky nebo uložit přes systémový výběr souboru. Chyba hesla i výsledek exportu jsou přímo u dokladu. Přihlášení těžaře má samostatné ovládání.
+- Kandidát genesis na obrazovce rozlišuje zakladatelskou a jinou aktivní adresu. Podepisuje se přesná zpráva s adresou a hashem kandidáta.
+
+# 0.2.5-dev · 28. listopadu 2026
+
+- Volba CS / EN / DE je na obálce i v každé otevřené kapitole. České počítadlo těžby zobrazuje přijaté a odmítnuté podíly.
+- V Božích slovech lze vytvořit novou adresu s náhodnými 25 slovy, obnovit nativní 25slovnou frázi nebo uložit adresu s vlastními slovy a přenosným šifrovaným souborem .cathkeys. Pro obnovu osobní zálohy potřebuješ vlastní slova i tento soubor. Předchozí adresy a jejich zůstatky jsou dostupné v Přehledu.
+
+# 0.2.4-dev · 28. listopadu 2026
+
+- Androidová peněženka obsahuje čtečku vydání Biblia Catholica 0.4.0 v češtině, angličtině a němčině. Offline zpřístupňuje všech 73 knih a 277 kapitol, včetně 1 367 původních veršů, předmluvy, slovníku, pramenů a ilustrací.
+- Čtečka se otevírá i se zamčenou peněženkou. Pamatuje si rozečtenou kapitolu napříč jazyky.
+
+# 0.2.3-dev · 28. listopadu 2026
+
+- Přibyly čeština, angličtina a němčina. Volba v Nastavení platí také pro původní vývojovou knihu a oznámení o těžbě.
+- Těžba používá jádro LKCT Wallet, RandomX v úsporném paměťovém režimu a veřejný testovací pool CATH na portu 43335. Těžař si zvolí počet vláken a vytížení CPU. Výplatní adresu dodá odemčená nativní peněženka. Na Androidu může těžba pokračovat na pozadí s oznámením a ovládáním pro zastavení.
+- Snímky obrazovky lze povolit v Nastavení. Výchozí volba je vypnuta.
+
+# 0.2.2-dev · 28. listopadu 2026
+
+- Kapitola Přijmout vytváří po kontrole hesla a místním ověření podpisu veřejný doklad pro kandidáta genesis CATH.
+- Vznikl samostatný ověřovač veřejného dokladu, test hesla, vazby na adresu, verze podpisu a zamčení peněženky.
+- Příprava ARM64 doplňuje nastavení Gradlu z údajů sestaveného projektu Qt.
+
+# CATH Wallet 0.2.0 · 27. listopadu 2026
+
+- Nová nativní kniha používá jádro z LKCT Wallet 2.0 pro CATH a veřejnou vývojovou síť. Příjem, dostupný zůstatek, historie, příprava platby s poplatkem a potvrzení odeslání fungují přes místní proces.
+- Kapitola **Boží slova** odhalí původních 25 slov po novém zadání hesla. Skryjí se po 30 sekundách, při odchodu z kapitoly, zavření knihy a přepnutí aplikace na pozadí. Obnova vytvoří stejnou nativní adresu.
+- Při potvrzení odeslání se uloží podepsaná transakce. Případný další pokus používá stejnou transakci.
+- Na Androidu aplikace používá zabezpečené okno a vypnuté systémové zálohy. Balík ARM64 má stejnou identitu a certifikát jako verze 0.1.2.
+- Původní vývojová kniha s adresami `ctd1…`, lokálními koncepty a hlasovou přílohou je přístupná z přehledu.
+
+Ověřený převod 1,25 testovacího CATH viděly v historii obě peněženky. Na Linuxu byl potvrzen v bloku 105, na Windows v bloku 123 a na emulovaném Androidu 15 v bloku 141. Android spustil ARM64 jádro z APK. V kapitole Boží slova distribuovaného APK prošla kontrola chybného i správného hesla a následného automatického skrytí. Automatizovaná zkouška peněženky použila samostatný balíček se stejným řadičem a jádrem.
+
+# CATH Wallet 0.1.2
+
+- Vytvoření příjmové adresy `ctd1…`, šifrovaný klíč v zařízení a odemknutí adresy heslem.
+- Přehled a Historie čtou data transakčního uzlu HTP 0.4.0. Uživatel může sledovat vlastní i zadanou testovací adresu.
+- Offline ukázka z vývojové zkoušky s ověřenými převody. Rozhraní zobrazuje původ údajů a výšku.
+- Opraven chybějící znak v horní liště Androidu.
+
+# CATH Wallet 0.1.1
+
+- Nativní balíček pro Android ARM64 s vlastní ikonou a identitou CATH.
+- Ovládání zpět zavře otevřenou knihu. Formulář se přizpůsobí při zobrazení klávesnice.
+- Nahrávání žádá o mikrofon při použití a zastaví se při odchodu z aplikace.
+- CATH Wallet zůstává ve vývojovém stavu s lokálním konceptem platby.
+
+# CATH Wallet 0.1.0
+
+- Kožená obálka s otevřením knihy, obsah kapitol a pergamenové stránky.
+- Dvě strany na velké obrazovce a jedna čitelná stránka na mobilní šířce.
+- Lokální koncept platby s přesným převodem na osm desetinných míst. Převzat formát částek z LKCT R15.
+- Hlas z mikrofonu lze připojit ke konceptu, přehrát a odstranit v aktuální relaci.
+- Přehled ověřeného snímku CATH devnetu a odkaz do prohlížeče bloků.

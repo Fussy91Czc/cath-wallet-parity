@@ -1,0 +1,60 @@
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+
+ColumnLayout {
+    spacing: 9
+    component LabelText: Text {
+        Layout.fillWidth: true
+        Accessible.role: Accessible.StaticText
+        Accessible.name: text
+        wrapMode: Text.Wrap; color: "#44362c"; font.pixelSize: 15
+    }
+    LabelText { text: qsTr("Duch svatý · RandomX"); font.bold: true }
+    LabelText { text: qsTr("Pool hlavní sítě CATH · %1").arg(mining.endpoint) }
+    LabelText { visible: !nativeWallet.open && !mining.active; text: qsTr("Pro zahájení těžby odemkni peněženku v Přehledu.") }
+    LabelText { visible: nativeWallet.open; text: qsTr("Výplatní adresa") }
+    LabelText { visible: nativeWallet.open; text: nativeWallet.address; wrapMode: Text.WrapAnywhere; font.pixelSize: 13 }
+    RowLayout {
+        Layout.fillWidth: true
+        LabelText { text: qsTr("Vlákna CPU") }
+        SpinBox {
+            objectName: "miningThreads"; from: 1; to: mining.maxThreads
+            value: mining.threads; enabled: !mining.active
+            Accessible.name: qsTr("Vlákna CPU")
+            onValueModified: mining.threads = value
+        }
+    }
+    RowLayout {
+        Layout.fillWidth: true
+        LabelText { text: qsTr("Vytížení na vlákno (%)") }
+        SpinBox {
+            from: 10; to: 100; stepSize: 10
+            value: mining.limit; enabled: !mining.active
+            Accessible.name: qsTr("Vytížení na vlákno (%)")
+            onValueModified: mining.limit = value
+        }
+    }
+    BookButton {
+        objectName: "miningAction"
+        Layout.fillWidth: true; primary: true
+        text: mining.active ? qsTr("Zastavit těžbu") : qsTr("Spustit těžbu")
+        enabled: mining.active || nativeWallet.open
+        onClicked: mining.active ? mining.stop() : mining.start(nativeWallet.address)
+    }
+    LabelText { text: qsTranslate("Runtime",mining.status); visible: mining.status.length > 0 }
+    LabelText { text: qsTr("Výkon · %1 H/s").arg(Number(mining.rate).toLocaleString(Qt.locale(preferences.language), "f", 1)); font.bold: true }
+    LabelText { text: qsTr("Přijaté podíly · %1").arg(mining.accepted) }
+    LabelText { text: qsTr("Odmítnuté podíly · %1").arg(mining.rejected) }
+    LabelText { text: qsTr("Hlášky těžaře"); font.bold: true }
+    LabelText { visible: mining.events.length === 0; text: qsTr("Po spuštění se zde zobrazí odpovědi poolu.") }
+    Repeater {
+        model: mining.events
+        delegate: LabelText {
+            required property var modelData
+            textFormat: Text.PlainText
+            text: modelData.time + "  " + qsTranslate("Runtime",modelData.message)
+                  + (modelData.detail ? " · " + qsTranslate("Runtime",modelData.detail) : "")
+        }
+    }
+}

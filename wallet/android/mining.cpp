@@ -1,0 +1,110 @@
+#include "mining.h"
+#include "cathnetwork.h"
+#include "embedded_miner.h"
+#include <QRegularExpression>
+#include <QDateTime>
+#ifdef Q_OS_ANDROID
+#include <QJniObject>
+#endif
+
+Mining::Mining(QObject *parent) : QObject(parent), context(new QObject)
+{
+    threadCount = qBound(1,settings.value("mining/threads",1).toInt(),maxThreads());
+    loadLimit = qBound(10,settings.value("mining/cpu",50).toInt(),100);
+    context->moveToThread(&thread);
+    connect(&thread,&QThread::finished,context,&QObject::deleteLater);
+    thread.start();
+#ifdef Q_OS_ANDROID
+    serviceTimer.setInterval(500);
+    connect(&serviceTimer,&QTimer::timeout,this,[this]{
+        if (QJniObject::callStaticMethod<jboolean>("eu/lajkto/cathwallet/CathMiningService",
+                                                   "consumeStopRequest","()Z")) stop();
+    });
+#endif
+}
+
+Mining::~Mining()
+{
+    stop();
+    QMetaObject::invokeMethod(context, []{}, Qt::BlockingQueuedConnection);
+    thread.quit();
+    thread.wait();
+}
+
+int Mining::maxThreads() const { return qMax(1,QThread::idealThreadCount()); }
+QString Mining::endpoint() const {
+    return QStringLiteral("%1:%2").arg(QString::fromLatin1(cath_mainnet::pool_host)).arg(cath_mainnet::randomx_port);
+}
+void Mining::setThreads(int n)
+{
+    n=qBound(1,n,maxThreads());
+    if (running || n==threadCount) return;
+    threadCount=n; settings.setValue("mining/threads",n); emit changed();
+}
+void Mining::setLimit(int n)
+{
+    n=qBound(10,n,100);
+    if (running || n==loadLimit) return;
+    loadLimit=n; settings.setValue("mining/cpu",n); emit changed();
+}
+void Mining::record(const QString &message, const QString &detail)
+{
+    if (message.isEmpty()) return;
+    if (!events.isEmpty() && detail.isEmpty() && events.first().toMap().value("message") == message) return;
+    if (events.size() >= 50) events.removeLast();
+    events.prepend(QVariantMap{{"time",QDateTime::currentDateTime().toString("HH:mm:ss")},
+                               {"message",message},{"detail",detail}});
+    emit eventsChanged();
+}
+void Mining::start(const QString &address)
+{
+    static const QRegularExpression addressPattern(QStringLiteral("^C[1-9A-HJ-NP-Za-km-z]{94}$"));
+    if (running || !addressPattern.match(address).hasMatch()) return;
+#ifdef Q_OS_ANDROID
+    if (!QJniObject::callStaticMethod<jboolean>("eu/lajkto/cathwallet/CathActivity","startMiningService","()Z")) {
+        statusText=QStringLiteral("Službu těžby se nepodařilo spustit."); record(statusText); emit changed(); return;
+    }
+    serviceTimer.start();
+#endif
+    events.clear();
+    running=true;
+    const auto id=++session;
+    const int count=threadCount, percent=loadLimit;
+    acceptedShares=rejectedShares=0; hashRate=0;
+    statusText=QStringLiteral("Připojuji se k poolu…");
+    record(statusText);
+    emit changed();
+    QMetaObject::invokeMethod(context,[this,id,count,percent,address] {
+        worker=new EmbeddedMiner(context);
+        auto status=[this,id](const QString &s){
+            if (id==session && running) {if (statusText != s) record(s); statusText=s; emit changed();}
+        };
+        connect(worker,&EmbeddedMiner::status,this,status,Qt::QueuedConnection);
+        connect(worker,&EmbeddedMiner::error,this,status,Qt::QueuedConnection);
+        connect(worker,&EmbeddedMiner::notice,this,[this,id](const QString &message,const QString &detail) {
+            if (id==session && running) record(message,detail);
+        },Qt::QueuedConnection);
+        connect(worker,&EmbeddedMiner::stats,this,[this,id](double rate,int a,int r){
+            if (id!=session || !running) return;
+            hashRate=rate; acceptedShares=a; rejectedShares=r; emit changed();
+        },Qt::QueuedConnection);
+        worker->start(QString::fromLatin1(cath_mainnet::pool_host),cath_mainnet::randomx_port,address+QStringLiteral(".mobile"),
+                      QStringLiteral("x"),count,percent);
+    },Qt::QueuedConnection);
+}
+
+void Mining::stop()
+{
+    if (!running) return;
+    running=false; ++session; hashRate=0;
+    statusText=QStringLiteral("Těžba zastavena.");
+    record(statusText);
+    serviceTimer.stop();
+#ifdef Q_OS_ANDROID
+    QJniObject::callStaticMethod<void>("eu/lajkto/cathwallet/CathActivity","stopMiningService","()V");
+#endif
+    QMetaObject::invokeMethod(context,[this]{
+        if (worker) { worker->stop(); delete worker; worker=nullptr; }
+    },Qt::QueuedConnection);
+    emit changed();
+}
