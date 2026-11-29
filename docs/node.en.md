@@ -32,3 +32,5 @@ To let peers fetch your rounds, serve the two files in `node/https-peer/` using 
 ## Signed updates at startup
 
 For a replica with OpenSSL 3 on `PATH`, use `python3 node/node.py run --auto-update`. Keep your existing `--bundle`, `--data` and port arguments. The launcher reads the [CATH release manifest](https://lajkto.eu/cath/downloads/cath-node-updates-v1.json), verifies its signature and release serial, and checks compatible releases with a temporary database. After the mainnet RPC becomes healthy, it records the verified executable in the `.node-updates` subdirectory. The data directory stays the same across updates. A running replica checks for updates on its next start. An existing systemd service requires separate configuration.
+
+The two-replica production service can use the [rolling updater](../node/two_node_updates.py) and [systemd timer](../node/systemd/). It checks the release signature, executable digest and a common confirmed block. The first replica must recover before the second restarts. A failed rollout restores the previous release and waits for a newer serial. Incompatible database changes require a separate deployment.

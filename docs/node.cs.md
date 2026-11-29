@@ -56,3 +56,5 @@ Pro příchozí čtení vystav u svého poskytovatele pouze soubory `node/https-
 ## Podepsané aktualizace při spuštění
 
 Pro vlastní repliku s OpenSSL 3 v `PATH` spusť `python3 node/node.py run --auto-update`. Přidej stejné volby `--bundle`, `--data` a porty jako obvykle. Spouštěč při startu načte [manifest CATH](https://lajkto.eu/cath/downloads/cath-node-updates-v1.json) a ověří jeho podpis a pořadové číslo. Kompatibilní vydání nejprve otestuje v dočasné databázi. Po úspěšném otevření hlavní sítě uloží ověřený spustitelný soubor do podadresáře `.node-updates`. Původní datový adresář zůstává stejný. Běžící replika zkontroluje aktualizace při svém příštím spuštění. Nasazení do existující služby systemd vyžaduje samostatnou konfiguraci.
+
+Pro produkční službu se dvěma replikami je připraven [spouštěč výměny uzlů](../node/two_node_updates.py) a [časovač systemd](../node/systemd/). Před výměnou ověřuje podpis, kontrolní součet a shodu obou uzlů v potvrzeném bloku. Druhý uzel přepne po ověření prvního. Při chybě obnoví poslední ověřené vydání a další pokus čeká na novější pořadové číslo manifestu. Aktualizace s nekompatibilní databází vyžadují samostatné nasazení.
