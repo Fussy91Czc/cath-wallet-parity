@@ -2,35 +2,40 @@
 
 Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje střídání SHA-256d, Scrypt a RandomX ve společném řetězci CATH. Knižní rozhraní peněženky a Biblia Catholica vznikly pro tento projekt. [Autorství a licence](LICENSE) · [Licenční přehled](LICENSES.md)
 
-## Kandidát peněženky 1.0.3
+## Stažení pro hlavní síť
 
-Zdrojový kandidát pro zobrazení verze peněženky, kontrolu aktualizací, průběh synchronizace a kapitolu Staking. [Přehled změn](wallet/android/PATCHLOG.md)
+| Součást | Stažení | Návod nebo zdroj |
+|---|---|---|
+| **Biblia Catholica 0.4.0** | [Česky · 203 stran](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-cs.pdf) · [English · 217 pages](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-en.pdf) · [Deutsch · 226 Seiten](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-de.pdf) | [Číst online](https://lajkto.eu/cath/biblia/) · [Text v Android peněžence](wallet/android/android/assets/biblia) |
+| **Pool Easy Setup RC2** | [ZIP s instalátorem a výplatami 1.1.2](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip) | [Instalace a konfigurace](#pool-easy-setup) · [Zdroje poolu](pool/) |
+| **Uzel 1.0.0-rc1** | [Linux x86_64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz) · [Windows x64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-Windows-x64.zip) | [Spuštění a synchronizace](docs/node.cs.md) · [Nativní zdroje](https://lajkto.eu/cath/downloads/CATH-1.0.0-rc1-source.zip) |
+| **Peněženka Android 1.0.2** | [Podepsané APK pro ARM64](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.2.apk) | [Výsledky zkoušek](release/android-1.0.2.json) · [Zdrojový balík 1.0.2](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.2-source.zip) |
+| **Peněženka Windows 1.0.1** | [Přenosný ZIP pro x64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Windows-x64.zip) | [Zdrojový balík](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-source.zip) |
+| **Peněženka Linux 1.0.1** | [Ubuntu 22.04 AMD64 DEB](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Ubuntu22.04-amd64.deb) · [AppImage pro x86_64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Linux-x86_64.AppImage) | [Zdrojový balík](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-source.zip) |
 
-## Android peněženka 1.0.2
+Velikosti a SHA-256 obsahuje [manifest vydání](release/assets.json). [Nástroj pro stažení](release/fetch.py) zkontroluje obě hodnoty. [Ověřené součty desktopových peněženek](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-SHA256SUMS.txt)
 
-Pokud máš v telefonu CATH Wallet pro hlavní síť, otevři APK a zvol **Aktualizovat**. **Přehled → Moje peněženky** zpřístupní výběr i přidání knihy od první uložené adresy. V části **Těžba → Hlášky těžaře** najdeš zprávy poolu s časem. V **Odeslat** zadáš variabilní symbol. V **Přijmout** vytvoříš adresu s VS pro plátce. Historie zachová i úvodní nuly.
+## Pool Easy Setup
 
-[Stáhnout Android ARM64](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.2.apk) · [Aktuální zdroje](wallet/android) · [Zdrojový balík 1.0.2](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.2-source.zip) · [Kontrolní součty a výsledky zkoušek](release/android-1.0.2.json)
+Sada pro Ubuntu 24.04 x86_64 obsahuje Stratum pro všechny tři algoritmy, konfigurační vzor, web poolu a návody pro dvě repliky hlavní sítě. Po instalaci závislostí spusť z kořene sady nebo tohoto repozitáře `python3 scripts/install-operator.py`. Instalátor ověří archiv uzlu i zdrojů, sestaví podpisovou peněženku a RandomX a vytvoří konfiguraci. Výplatní program 1.1.2 ověřuje před podpisem i odesláním vstupy na obou uzlech.
 
-**Hlavní síť CATH.** Těží se na SHA‑256d, Scrypt a RandomX. Oba uzly potvrdily první výplaty v bloku 132. Tato větev obsahuje údržbovou verzi výplatního programu 1.1.2. Zabalené vydání vychází z instalační sady RC2. [Samostatné zdroje a historie Gitu](https://lajkto.eu/cath/downloads/Catholic-Coin-CATH-1.0.0-rc2-payout-1.1.2.bundle) [Živý pool a vyhledání těžaře](https://lajkto.eu/pool/cath.php?lang=cs) · [Blok 468](https://lajkto.eu/pool/cath-explorer.php?lang=cs&view=mainnet&q=468)
+[Návod v češtině](pool/README.md) · [English](pool/OPERATORS.en.md) · [Deutsch](pool/BETREIBER.de.md) · [Instalátor](scripts/install-operator.py) · [Změny ve výplatách](pool/PAYOUT-1.1.2.md)
 
-**Výplatní program 1.1.2** kontroluje vstupy na obou uzlech a počká na potvrzení předchozí platby. [Kompletní aktualizovaná sada pro provozovatele](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip) · [Změny a testy](pool/PAYOUT-1.1.2.md)
+## Uzly hlavní sítě
+
+[Stav uzlu A](https://lajkto.eu/cath/mainnet/native-peer.php?node=a&action=tip) · [Stav uzlu B](https://lajkto.eu/cath/mainnet/native-peer.php?node=b&action=tip) · [Spouštěč a synchronizace](node/node.py) · [HTTPS protějšek](node/https-peer/) · [Prohlížeč bloků](https://lajkto.eu/pool/cath-explorer.php?lang=cs&view=mainnet)
 
 | Dokument | Česky | English | Deutsch |
 |---|---|---|---|
 | Technický whitepaper | [Číst](docs/whitepaper.cs.md) | [Read](docs/whitepaper.en.md) | [Lesen](docs/whitepaper.de.md) |
-| Biblia Catholica 0.4.0 | [PDF · 203 stran](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-cs.pdf) | [PDF · 217 pages](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-en.pdf) | [PDF · 226 Seiten](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-de.pdf) |
 | Vlastní uzel | [Návod](docs/node.cs.md) | [Node guide](docs/node.en.md) | [Knotenanleitung](docs/node.de.md) |
-| Vlastní pool | [Návod](pool/README.md) | [Pool guide](pool/OPERATORS.en.md) | [Pool-Anleitung](pool/BETREIBER.de.md) |
 
-Pro vlastní uzel a pool rozbal [úplný balík pro provozovatele](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip) a příkazy z návodu spusť v jeho kořenové složce. Obsahuje mj. zdroje, konfigurační vzor, web poolu, všechny tři whitepapery v PDF a tři úplné knihy. [Uzel Linux x86_64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz) · [Nativní zdroje](https://lajkto.eu/cath/downloads/CATH-1.0.0-rc1-source.zip) · [Číst Bibli na webu](https://lajkto.eu/cath/biblia/)
+## Peněženky
 
-| Peněženka | Stažení |
-|---|---|
-| Android ARM64 1.0.0 | [Podepsané APK](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.0.apk) |
-| Linux x86_64 RC2 | [Ubuntu DEB](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc2-Ubuntu22.04-amd64.deb) · [AppImage](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc2-Linux-x86_64.AppImage) |
-| Windows x64 RC1 | [Přenosný ZIP](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc1-Windows-x64.zip) |
+Pokud máš v telefonu CATH Wallet pro hlavní síť, otevři APK a zvol **Aktualizovat**. **Přehled → Moje peněženky** zpřístupní výběr i přidání knihy od první uložené adresy. V části **Těžba → Hlášky těžaře** najdeš zprávy poolu s časem. V **Odeslat** zadáš variabilní symbol. V **Přijmout** vytvoříš adresu s VS pro plátce. Historie zachová i úvodní nuly.
 
-Velikosti a SHA-256 peněženek jsou v [manifestu](release/assets.json). Windows RC1 nemá podpis Authenticode. SHA-256 kompletního balíku pro provozovatele je `f43e7937b6a935c2c0b01586b71d5b4cc88fc7d1505ae1950d6955f3c80725dd`.
+Peněženka 1.0.3 je zdrojový kandidát se zobrazením verze, kontrolou aktualizací, průběhem synchronizace a kapitolou Staking. [Aktuální zdroje](wallet/android/) · [Přehled změn](wallet/android/PATCHLOG.md)
 
-Na mobilu otevři Android peněženku pro hlavní síť a klepni na **Těžba → Spustit těžbu**. Mainnet používá `46.36.37.246:43433` pro SHA-256d, `43434` pro Scrypt a `43435` pro RandomX. Testnet používá porty `43333–43335`. Fyzický Android na testnetu ukázal 12,3 H/s, 402 přijatých a 0 odmítnutých podílů. Sdílená těžba má provizi 1 %, SOLO 2 %. Minimum pro výplatu těžaři je 20 CATH.
+## Těžba na oficiálním poolu
+
+Na mobilu otevři Android peněženku pro hlavní síť a klepni na **Těžba → Spustit těžbu**. Mainnet používá `46.36.37.246:43433` pro SHA-256d, `43434` pro Scrypt a `43435` pro RandomX. Testnet používá porty `43333–43335`. Sdílená těžba má provizi 1 %, SOLO 2 %. Minimum pro výplatu těžaři je 20 CATH. [Veřejný pool](https://lajkto.eu/pool/cath.php?lang=cs) · [Hlavní síť CATH](https://lajkto.eu/cath/mainnet/?lang=cs)

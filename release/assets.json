@@ -71,5 +71,54 @@
     "bytes": 121903505,
     "sha256": "88ecdb4afc419c55fa8ec14de9a76d13c7a41f278045538f863bea4d95ded137",
     "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc1-Windows-x64.zip"
+  },
+  {
+    "id": "pool-easy-setup",
+    "name": "CATH-Operator-1.0.0-rc2-payout-1.1.2.zip",
+    "sha256": "f43e7937b6a935c2c0b01586b71d5b4cc88fc7d1505ae1950d6955f3c80725dd",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip",
+    "bytes": 4270919
+  },
+  {
+    "id": "node-windows",
+    "name": "CATH-Node-1.0.0-rc1-Windows-x64.zip",
+    "sha256": "01ca35122db9d7aa9f83ee71f8199b45784e16ea958b7cbeea897d5ac717a9ef",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-Windows-x64.zip",
+    "bytes": 10275599
+  },
+  {
+    "id": "android-1.0.2",
+    "name": "CATH-Wallet-Android-arm64-1.0.2.apk",
+    "sha256": "c4bd278135df49e5b6f62c606897de05c85325eab57572a821f7f9859f67ab54",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.2.apk",
+    "bytes": 35184451
+  },
+  {
+    "id": "windows-1.0.1",
+    "name": "CATH-Wallet-1.0.1-Windows-x64.zip",
+    "sha256": "a13ff4af733509ce9af51ef616fe4419f3ec9468e56f4c83c1f7301e179d7647",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Windows-x64.zip",
+    "bytes": 118673964
+  },
+  {
+    "id": "linux-deb-1.0.1",
+    "name": "CATH-Wallet-1.0.1-Ubuntu22.04-amd64.deb",
+    "sha256": "eea1fed447b89437fc38dc5d1f7a34dd4ac57745c36b616d8df20e4fb39bc773",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Ubuntu22.04-amd64.deb",
+    "bytes": 57699040
+  },
+  {
+    "id": "linux-appimage-1.0.1",
+    "name": "CATH-Wallet-1.0.1-Linux-x86_64.AppImage",
+    "sha256": "dcbad41deea0dd86493050b335e9b83a84411a0d8060560733ab2de398c01b12",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Linux-x86_64.AppImage",
+    "bytes": 74258936
+  },
+  {
+    "id": "desktop-source-1.0.1",
+    "name": "CATH-Wallet-1.0.1-source.zip",
+    "sha256": "76e4b3d1783b675339159389f41652c2f4243e20b9db976b1d3acf7ad6fa62f7",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-source.zip",
+    "bytes": 25859123
   }
 ]

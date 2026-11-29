@@ -1,5 +1,23 @@
 # Independent pool operator
 
+## Quick install on Ubuntu 24.04 x86_64
+
+Install the build dependencies from the root of the extracted kit. Run the second command as the operator. It verifies the source and node downloads, builds the local signer and RandomX, and creates the initial configuration. Repeating it preserves existing settings.
+
+```sh
+sudo apt-get install python3 ca-certificates unzip build-essential cmake ninja-build git pkg-config libboost-system-dev libboost-filesystem-dev libboost-thread-dev libboost-chrono-dev libboost-regex-dev libboost-serialization-dev libboost-program-options-dev libboost-date-time-dev libboost-locale-dev libssl-dev libsodium-dev libzmq3-dev libunbound-dev libusb-1.0-0-dev libhidapi-dev libreadline-dev libunwind-dev libexpat1-dev nettle-dev
+python3 scripts/install-operator.py
+```
+
+Run both nodes in separate terminals. For the two node commands and the reciprocal followers in the node guide, use the bundle path below. Then provision the operator wallet and start Stratum and payouts.
+
+```sh
+BUNDLE=operator-tools-1.0.0-rc2/CATH-Node-1.0.0-rc1
+python3 node/node.py run --bundle "$BUNDLE"
+```
+
+[API, RPC & Stratum (EN)](../docs/pool-integration.en.md)
+
 Start two CATH mainnet ledgers, run the local reciprocal followers and arrange an external peer that will fetch your rounds. The [node guide](../docs/node.en.md) gives the commands. Use your own persistent Linux host, Python 3.11+, libsodium and libnettle. Our reference fee policy pays 1% for shared blocks and 2% for SOLO blocks to the published CATH founder fee address. The operator’s dedicated payout wallet is created on the operator’s own server.
 
 Build the `simplewallet` CMake target from the pinned `core-source` archive with `CATH_NETWORK=mainnet`. The executable is named `build/bin/lajkto-wallet-cli`. Copy it to `build/bin/cath-wallet-cli` and verify its version and digest. Build the `randomx` target with `BUILD_SHARED_LIBS=ON`. The [complete build commands](README.md) work in every language. Copy `pool/operator.example.json` to `pool/operator.local.json`. Set the reviewed CLI digest, library paths, local node ports and public statistics file. Paths are relative to the configuration file.

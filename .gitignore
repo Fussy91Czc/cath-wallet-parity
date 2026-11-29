@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+downloads/
+release-assets/
+CATH-Node-1.0.0-rc1/
+build/
+build-randomx/
+pool/operator.local.json
+web/pool-data/
+*.keys
+*.cathkeys
+*.sqlite3*
+wallet.pass
+operator-tools-*/
+.operator-install.lock
+.operator-build-*/

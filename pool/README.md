@@ -1,5 +1,23 @@
 # Provoz vlastního CATH poolu
 
+## Rychlá instalace farnosti na Ubuntu 24.04 x86_64
+
+Z kořene rozbalené sady doinstaluj sestavovací závislosti. Druhý příkaz spusť pod účtem provozovatele. Stáhne zdroje a uzel s ověřeným SHA-256, sestaví podpisovou peněženku a RandomX a připraví místní konfiguraci. Opakované spuštění zachová nastavení.
+
+```sh
+sudo apt-get install python3 ca-certificates unzip build-essential cmake ninja-build git pkg-config libboost-system-dev libboost-filesystem-dev libboost-thread-dev libboost-chrono-dev libboost-regex-dev libboost-serialization-dev libboost-program-options-dev libboost-date-time-dev libboost-locale-dev libssl-dev libsodium-dev libzmq3-dev libunbound-dev libusb-1.0-0-dev libhidapi-dev libreadline-dev libunwind-dev libexpat1-dev nettle-dev
+python3 scripts/install-operator.py
+```
+
+Uzly spusť v samostatných terminálech. V povelu pro každý uzel a oba vzájemné followery z návodu použij níže uvedenou cestu k balíku. Pak pokračuj zřízením výplatní peněženky a spuštěním poolu a výplat.
+
+```sh
+BUNDLE=operator-tools-1.0.0-rc2/CATH-Node-1.0.0-rc1
+python3 node/node.py run --bundle "$BUNDLE"
+```
+
+[API, RPC & Stratum (EN)](../docs/pool-integration.en.md)
+
 Tato startovací sada obsahuje referenční Stratum server pro všechny tři algoritmy, účetnictví 1.1.1, nativní výplaty, veřejný stav a návod pro vlastní uzly. Každý provozovatel vytváří vlastní výplatní peněženku na svém serveru. Vzorová politika účtuje 1 % při společné těžbě a 2 % při SOLO a posílá provizi zakladateli CATH na adresu uvedenou v konfiguraci. Tyto sazby a příjemce jsou v podepsaném dokladu. Při použití této sady dostává provizi zakladatel i z nezávisle hostovaného poolu.
 
 ## Příprava
