@@ -6,13 +6,13 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 
 | Součást | Stažení | Návod nebo zdroj |
 |---|---|---|
-| **Biblia Catholica 0.4.0** | [Česky · 203 stran](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-cs.pdf) · [English · 217 pages](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-en.pdf) · [Deutsch · 226 Seiten](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-de.pdf) | [Číst online](https://lajkto.eu/cath/biblia/) · [Text v Android peněžence](wallet/android/android/assets/biblia) |
+| **Biblia Catholica 0.4.1** | [Česky · 204 stran](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-cs.pdf) · [English · 218 pages](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-en.pdf) · [Deutsch · 227 Seiten](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-de.pdf) | [Číst Druhý břeh online](https://lajkto.eu/cath/biblia/#chapter-067-8) · [Kompletní vydání CZ/EN/DE](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-CZ-EN-DE.zip) |
 | **Pool Easy Setup RC2** | [ZIP s instalátorem a výplatami 1.1.2](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip) | [Instalace a konfigurace](#pool-easy-setup) · [Zdroje poolu](pool/) |
 | **Uzel 1.0.0-rc1** | [Linux x86_64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz) · [Windows x64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-Windows-x64.zip) | [Spuštění a synchronizace](docs/node.cs.md) · [Nativní zdroje](https://lajkto.eu/cath/downloads/CATH-1.0.0-rc1-source.zip) |
 | **Peněženka Android 1.0.2** | [Podepsané APK pro ARM64](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.2.apk) | [Výsledky zkoušek](release/android-1.0.2.json) · [Zdrojový balík 1.0.2](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.2-source.zip) |
 | **Peněženka Windows 1.0.1** | [Přenosný ZIP pro x64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Windows-x64.zip) | [Zdrojový balík](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-source.zip) |
 | **Peněženka Linux 1.0.1** | [Ubuntu 22.04 AMD64 DEB](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Ubuntu22.04-amd64.deb) · [AppImage pro x86_64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Linux-x86_64.AppImage) | [Zdrojový balík](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-source.zip) |
-| **Peněženka Linux Legacy 1.0.4** | [Debian 11 x86_64 TAR.GZ](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.4-Linux-Legacy-Debian11-x86_64.tar.gz) | [Spuštění na Debianu 11](wallet/linux/) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.4-Linux-Legacy-Debian11-x86_64-SHA256SUMS.txt) |
+| **Peněženka Linux Legacy 1.0.5** | [Debian 11 x86_64 TAR.GZ](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-Legacy-Debian11-x86_64.tar.gz) | [Spuštění na Debianu 11](wallet/linux/) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-Legacy-Debian11-x86_64-SHA256SUMS.txt) |
 
 Velikosti a SHA-256 obsahuje [manifest vydání](release/assets.json). [Nástroj pro stažení](release/fetch.py) zkontroluje obě hodnoty. [Ověřené součty desktopových peněženek](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-SHA256SUMS.txt)
 
@@ -35,7 +35,7 @@ Sada pro Ubuntu 24.04 x86_64 obsahuje Stratum pro všechny tři algoritmy, konfi
 
 Pokud máš v telefonu CATH Wallet pro hlavní síť, otevři APK a zvol **Aktualizovat**. **Přehled → Moje peněženky** zpřístupní výběr i přidání knihy od první uložené adresy. V části **Těžba → Hlášky těžaře** najdeš zprávy poolu s časem. V **Odeslat** zadáš variabilní symbol. V **Přijmout** vytvoříš adresu s VS pro plátce. Historie zachová i úvodní nuly.
 
-Peněženka 1.0.4 pro Debian 11 přidává Zpovědnici, spuštění po přihlášení a samostatnou volbu automatického startu těžby se zamčenou peněženkou. Nabízí společnou těžbu i SOLO. Pro další platformy jsou změny zatím ve zdrojích. [Aktuální zdroje](wallet/android/) · [Přehled změn](wallet/android/PATCHLOG.md)
+Peněženka 1.0.5 pro Debian 11 obsahuje Oltář s dobrovolnými satirickými příspěvky a Bibli s ilustrovaným Druhým břehem. Předchozí vydání přidalo Zpovědnici, spuštění po přihlášení a samostatnou volbu automatického startu těžby se zamčenou peněženkou. Nabízí společnou těžbu i SOLO. Pro další platformy jsou změny zatím ve zdrojích. [Aktuální zdroje](wallet/android/) · [Přehled změn](wallet/android/PATCHLOG.md)
 
 ## Těžba na oficiálním poolu
 

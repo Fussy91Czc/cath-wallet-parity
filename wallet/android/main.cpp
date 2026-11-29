@@ -30,6 +30,17 @@ bool require(bool accepted, const char *what)
     return accepted;
 }
 
+QQuickItem *findVisualItem(QQuickItem *item, const QString &name)
+{
+    if (item->objectName() == name)
+        return item;
+    for (auto *child : item->childItems()) {
+        if (auto *found = findVisualItem(child, name))
+            return found;
+    }
+    return nullptr;
+}
+
 void checkPages(QQuickWindow *window, int width, const QString &capture)
 {
     auto *frame = window->findChild<QQuickItem *>("openBookFrame");
@@ -74,6 +85,14 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
         ok &= require(window->findChild<QQuickItem *>("walletStartAtLogin")->isVisible(), "desktop startup switch visible");
     QMetaObject::invokeMethod(window, "turnTo", Q_ARG(QVariant, 9));
     ok &= require(window->findChild<QQuickItem *>("confessionalRooms"), "Zpovednice loads its room picker");
+    const auto *chat = findVisualItem(window->contentItem(), QStringLiteral("chapter9"));
+    auto *altar = findVisualItem(window->contentItem(), QStringLiteral("chapter10"));
+    ok &= require(chat && altar, "chat and altar are reachable from chapter navigation");
+    if (altar)
+        QMetaObject::invokeMethod(altar, "clicked");
+    for (const auto *item : {"blessing", "sermon", "cleansing", "redemption", "candle"})
+        ok &= require(findVisualItem(window->contentItem(), QStringLiteral("altar-") + QLatin1String(item)),
+                      "altar offering is visible to a locked wallet");
     QMetaObject::invokeMethod(window, "closeBook");
     ok &= require(!window->property("bookOpened").toBool(), "close restores the cover");
     QCoreApplication::exit(ok ? 0 : 1);

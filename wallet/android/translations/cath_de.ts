@@ -74,6 +74,10 @@
   <context>
     <name>NativePage</name>
     <message>
+      <source>Zpět k Oltáři</source>
+      <translation>Zurück zum Altar</translation>
+    </message>
+    <message>
       <source>Nativní CATH · veřejná testovací síť</source>
       <translation>Natives CATH · öffentliches Testnetz</translation>
     </message>
@@ -473,6 +477,14 @@ Netzwerkgebühr · %3 CATH</translation>
 </context>
   <context>
     <name>Main</name>
+    <message>
+      <source>Oltář</source>
+      <translation>Altar</translation>
+    </message>
+    <message>
+      <source>Satirické příspěvky v CATH</source>
+      <translation>Satirische Gaben in CATH</translation>
+    </message>
     <message>
       <source>Zpovědnice</source>
       <translation>Zpovědnice</translation>
@@ -1466,6 +1478,10 @@ des Apostels</translation>
   <context>
     <name>NativeWallet</name>
     <message>
+      <source>Oltář potřebuje hlavní příjmovou adresu CATH.</source>
+      <translation>Der Altar benötigt eine CATH-Hauptadresse.</translation>
+    </message>
+    <message>
       <source>Variabilní symbol musí obsahovat 1 až 10 číslic.</source>
       <translation>Das variable Symbol muss aus 1 bis 10 Ziffern bestehen.</translation>
     </message>
@@ -1719,6 +1735,85 @@ des Apostels</translation>
     <message>
       <source>Odeslat zprávu</source>
       <translation>Nachricht senden</translation>
+    </message>
+  </context>
+  <context>
+    <name>AltarPage</name>
+    <message>
+      <source>Požehnání</source>
+      <translation>Segen</translation>
+    </message>
+    <message>
+      <source>Kázání</source>
+      <translation>Predigt</translation>
+    </message>
+    <message>
+      <source>Očista</source>
+      <translation>Reinigung</translation>
+    </message>
+    <message>
+      <source>Vykoupení</source>
+      <translation>Erlösung</translation>
+    </message>
+    <message>
+      <source>Digitální svíčka</source>
+      <translation>Digitale Kerze</translation>
+    </message>
+    <message>
+      <source>Ať ti pool odpoví dřív než modlitba vyprchá.</source>
+      <translation>Möge dein Pool antworten, bevor dein Gebet verhallt.</translation>
+    </message>
+    <message>
+      <source>Požehnání odesláno. Ať jsou tvé podíly platné.</source>
+      <translation>Segen gesendet. Mögen deine Shares gültig sein.</translation>
+    </message>
+    <message>
+      <source>Krátké slovo z digitální kazatelny.</source>
+      <translation>Ein kurzes Wort von der digitalen Kanzel.</translation>
+    </message>
+    <message>
+      <source>Kázání dne: Kdo slíbil jistý výnos, ať jako první ukáže účet.</source>
+      <translation>Predigt des Tages: Wer sichere Rendite versprach, zeige zuerst die Rechnung.</translation>
+    </message>
+    <message>
+      <source>Smýt prach z neplatných podílů.</source>
+      <translation>Den Staub ungültiger Shares abwaschen.</translation>
+    </message>
+    <message>
+      <source>Očista dokončena. Historie těžaře si své hříchy pamatuje.</source>
+      <translation>Reinigung abgeschlossen. Das Mining-Protokoll erinnert sich an seine Sünden.</translation>
+    </message>
+    <message>
+      <source>Slavnostní návrat z říše odmítnutých podílů.</source>
+      <translation>Eine feierliche Rückkehr aus dem Reich der abgelehnten Shares.</translation>
+    </message>
+    <message>
+      <source>Vykoupení přijato. Síťový poplatek zůstává smrtelný.</source>
+      <translation>Erlösung empfangen. Die Netzgebühr bleibt sterblich.</translation>
+    </message>
+    <message>
+      <source>Zapálit malý plamen v knize.</source>
+      <translation>Eine kleine Flamme im Buch entzünden.</translation>
+    </message>
+    <message>
+      <source>Digitální svíčka hoří. Ať se data cestou neztratí.</source>
+      <translation>Die digitale Kerze brennt. Mögen die Daten ihren Weg finden.</translation>
+    </message>
+    <message>
+      <source>Dobrovolné satirické příspěvky autorovi CATH. Síťový poplatek uvidíš před potvrzením.</source>
+      <translation>Freiwillige satirische Gaben an den Autor von CATH. Die Netzgebühr siehst du vor der Bestätigung.</translation>
+    </message>
+    <message>
+      <source>Odemknout peněženku</source>
+      <translation>Wallet entsperren</translation>
+    </message>
+    <message>
+      <source>Zobrazit připravenou platbu</source>
+      <translation>Vorbereitete Zahlung ansehen</translation>
+    </message>
+    <message>
+      <source>Přispět %1 CATH</source>
+      <translation>%1 CATH beitragen</translation>
     </message>
   </context>
 </TS>

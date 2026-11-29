@@ -74,6 +74,10 @@
   <context>
     <name>NativePage</name>
     <message>
+      <source>Zpět k Oltáři</source>
+      <translation>Back to the Altar</translation>
+    </message>
+    <message>
       <source>Nativní CATH · veřejná testovací síť</source>
       <translation>Native CATH · public test network</translation>
     </message>
@@ -473,6 +477,14 @@ Network fee · %3 CATH</translation>
 </context>
   <context>
     <name>Main</name>
+    <message>
+      <source>Oltář</source>
+      <translation>Altar</translation>
+    </message>
+    <message>
+      <source>Satirické příspěvky v CATH</source>
+      <translation>Satirical offerings in CATH</translation>
+    </message>
     <message>
       <source>Zpovědnice</source>
       <translation>Zpovědnice</translation>
@@ -1466,6 +1478,10 @@ Book</translation>
   <context>
     <name>NativeWallet</name>
     <message>
+      <source>Oltář potřebuje hlavní příjmovou adresu CATH.</source>
+      <translation>The Altar needs a primary CATH receiving address.</translation>
+    </message>
+    <message>
       <source>Variabilní symbol musí obsahovat 1 až 10 číslic.</source>
       <translation>The variable symbol must contain 1 to 10 digits.</translation>
     </message>
@@ -1719,6 +1735,85 @@ Book</translation>
     <message>
       <source>Odeslat zprávu</source>
       <translation>Send message</translation>
+    </message>
+  </context>
+  <context>
+    <name>AltarPage</name>
+    <message>
+      <source>Požehnání</source>
+      <translation>Blessing</translation>
+    </message>
+    <message>
+      <source>Kázání</source>
+      <translation>Sermon</translation>
+    </message>
+    <message>
+      <source>Očista</source>
+      <translation>Cleansing</translation>
+    </message>
+    <message>
+      <source>Vykoupení</source>
+      <translation>Redemption</translation>
+    </message>
+    <message>
+      <source>Digitální svíčka</source>
+      <translation>Digital Candle</translation>
+    </message>
+    <message>
+      <source>Ať ti pool odpoví dřív než modlitba vyprchá.</source>
+      <translation>May your pool answer before your prayer has faded.</translation>
+    </message>
+    <message>
+      <source>Požehnání odesláno. Ať jsou tvé podíly platné.</source>
+      <translation>Blessing dispatched. May your shares be valid.</translation>
+    </message>
+    <message>
+      <source>Krátké slovo z digitální kazatelny.</source>
+      <translation>A few words from the digital pulpit.</translation>
+    </message>
+    <message>
+      <source>Kázání dne: Kdo slíbil jistý výnos, ať jako první ukáže účet.</source>
+      <translation>Sermon of the day: Let whoever promised guaranteed returns show the bill first.</translation>
+    </message>
+    <message>
+      <source>Smýt prach z neplatných podílů.</source>
+      <translation>Wash away the dust of invalid shares.</translation>
+    </message>
+    <message>
+      <source>Očista dokončena. Historie těžaře si své hříchy pamatuje.</source>
+      <translation>Cleansing complete. The miner log remembers its sins.</translation>
+    </message>
+    <message>
+      <source>Slavnostní návrat z říše odmítnutých podílů.</source>
+      <translation>A ceremonial return from the realm of rejected shares.</translation>
+    </message>
+    <message>
+      <source>Vykoupení přijato. Síťový poplatek zůstává smrtelný.</source>
+      <translation>Redemption received. The network fee remains mortal.</translation>
+    </message>
+    <message>
+      <source>Zapálit malý plamen v knize.</source>
+      <translation>Light a little flame in the book.</translation>
+    </message>
+    <message>
+      <source>Digitální svíčka hoří. Ať se data cestou neztratí.</source>
+      <translation>The digital candle is lit. May the data find its way.</translation>
+    </message>
+    <message>
+      <source>Dobrovolné satirické příspěvky autorovi CATH. Síťový poplatek uvidíš před potvrzením.</source>
+      <translation>Voluntary satirical offerings to the creator of CATH. The network fee is shown before confirmation.</translation>
+    </message>
+    <message>
+      <source>Odemknout peněženku</source>
+      <translation>Unlock wallet</translation>
+    </message>
+    <message>
+      <source>Zobrazit připravenou platbu</source>
+      <translation>Review prepared payment</translation>
+    </message>
+    <message>
+      <source>Přispět %1 CATH</source>
+      <translation>Contribute %1 CATH</translation>
     </message>
   </context>
 </TS>

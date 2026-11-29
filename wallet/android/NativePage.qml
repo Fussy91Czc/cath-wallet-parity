@@ -7,6 +7,7 @@ ColumnLayout {
     id: sheet
     required property int page
     signal requestedTop()
+    signal returnToAltar()
     readonly property bool stakingReview: nativeWallet.review.kind === "stake" || nativeWallet.review.kind === "unstake"
     property bool showGenesis: false
     property bool showPool: false
@@ -264,6 +265,12 @@ ColumnLayout {
         BookButton {
             Layout.fillWidth: true; visible: Boolean(nativeWallet.review.id) && !nativeWallet.review.committed
             enabled: !nativeWallet.busy; text: qsTr("Upravit platbu"); onClicked: nativeWallet.cancelReview()
+        }
+        BookButton {
+            Layout.fillWidth: true
+            visible: Boolean(nativeWallet.altarReceipt) && !nativeWallet.review.id
+            text: qsTr("Zpět k Oltáři")
+            onClicked: sheet.returnToAltar()
         }
         Paragraph { visible: Boolean(nativeWallet.transferId); text: qsTr("ID transakce\n%1").arg(nativeWallet.transferId); wrapMode: Text.WrapAnywhere }
     }

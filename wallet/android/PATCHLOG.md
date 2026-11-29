@@ -1,3 +1,9 @@
+# CATH Wallet 1.0.5
+
+- Oltář nabízí pět satirických příspěvků a zobrazuje částku, příjemce a síťový poplatek před odesláním. Přijetí uzlem se zobrazí ve stavu transakce. Každá položka má vlastní variabilní symbol.
+- Biblia Catholica 0.4.1 přidává ilustrovaný Druhý břeh jako kapitolu 067.008 v češtině, angličtině a němčině.
+- Obsah knihy zpřístupňuje Zpovědnici i Oltář na mobilu a počítači.
+
 # CATH Wallet 1.0.4
 
 - Zpovědnice je veřejný globální chat CATH s jazykovými místnostmi, automatickými satirickými přezdívkami, počtem přítomných a hlášením zpráv.

@@ -30,6 +30,8 @@ class NativeWallet final : public QObject {
     Q_PROPERTY(QString words READ words NOTIFY wordsChanged)
     Q_PROPERTY(QString transferId MEMBER m_lastTx NOTIFY changed)
     Q_PROPERTY(QVariantMap review READ review NOTIFY changed)
+    Q_PROPERTY(bool altarAvailable READ altarAvailable CONSTANT)
+    Q_PROPERTY(QString altarReceipt MEMBER m_altarReceipt NOTIFY changed)
     Q_PROPERTY(QVariantMap parishStatus MEMBER m_parishStatus NOTIFY changed)
     Q_PROPERTY(QString manaAvailable MEMBER m_manaAvailable NOTIFY changed)
     Q_PROPERTY(QString manaConfirmed MEMBER m_manaConfirmed NOTIFY changed)
@@ -51,6 +53,9 @@ public:
     int stakingHeight() const;
     QString words() const { return m_words; }
     QVariantMap review() const;
+    bool altarAvailable() const;
+    Q_INVOKABLE int altarPrice(const QString &offering) const;
+    Q_INVOKABLE void prepareAltar(const QString &offering);
     static QVariantList transferHistory(const QJsonObject &transfers, const QJsonArray &outputs);
     Q_INVOKABLE void access(const QString &password, const QString &restoreWords = {});
     Q_INVOKABLE void refresh();
@@ -95,7 +100,9 @@ private:
     void prepareStakingTransaction(const QString &method, const QJsonObject &params, QJsonObject details);
     void balances();
     void finishSync(bool loaded);
-    void prepareTransfer(const QString &target, const QString &displayAddress, qint64 amount, const QString &symbol);
+    void preparePayment(const QString &recipient, qint64 amount, const QString &symbol, const QString &offering);
+    void prepareTransfer(const QString &target, const QString &displayAddress, qint64 amount, const QString &symbol,
+                         const QString &offering);
     QString m_invoiceAddress;
     quint64 invoiceRevision = 0;
     void manaBalances(const QJsonObject &transfers);
@@ -117,6 +124,7 @@ private:
     QString loginUser, loginPassword;
     QByteArray sessionKey, verifier;
     QString m_address, m_balance, m_unlocked, m_status, m_words, m_lastTx;
+    QString m_altarReceipt;
     QString m_genesisProof, m_genesisError;
     bool m_genesisSigning = false;
     QString m_manaAvailable, m_manaConfirmed, m_manaSignature;

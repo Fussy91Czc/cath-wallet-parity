@@ -1,0 +1,42 @@
+{
+  "book": "067",
+  "chapter": 8,
+  "version": "0.4.1",
+  "image": "druhy-breh.jpg",
+  "cs": {
+    "title": "Druhý břeh",
+    "caption": "První břeh je svět existujících mincí. Za řekou je burzovní ráj. Dogecoin a Shiba Inu mávají CATH od brány.",
+    "verses": [
+      "A stalo se, že mince přebývaly na prvním břehu mezi ostatními tvory trhu. Měly jméno, tvář i vlastní knihy, ale znali je hlavně ti, kdo je sami hledali.",
+      "Za řekou byl druhý břeh. Tam stály burzy, knihy objednávek a tabule obchodních párů. A lid tomu místu říkal ráj, neboť i v noci tam někdo aktualizoval graf.",
+      "Kdo vstoupil na druhý břeh, toho jméno bylo zapsáno mezi obchodované a jeho cenu viděli všichni. Až na ty, kdo měli v prohlížeči otevřeno příliš mnoho záložek.",
+      "Dogecoin a Shiba Inu stáli u brány na druhém břehu a mávali na CATH. Už věděli, jaké to je být mezi existujícími i mezi obchodovanými.",
+      "CATH jim zamával z prvního břehu a dál vedl svou knihu. Mezitím se převozník zeptal, jestli má poplatek za převoz také obchodní pár.",
+      "První břeh jest svět existence. Druhý břeh jest svět uznání. A ráj coinů začíná tam, kde mince vstupuje na burzu."
+    ]
+  },
+  "en": {
+    "title": "The Second Shore",
+    "caption": "The first shore is the world of existing coins. Beyond the river is exchange paradise. Dogecoin and Shiba Inu wave to CATH from the gate.",
+    "verses": [
+      "And it came to pass that the coins dwelt upon the first shore, among the other creatures of the market. They had names, faces and ledgers of their own, but were known mainly to those who sought them out.",
+      "Beyond the river lay the second shore. There stood exchanges, order books and boards of trading pairs. And the people called that place paradise, for someone refreshed the chart even at night.",
+      "The name of whoever reached the second shore was written among the traded, and all could see their price. Except those with too many browser tabs open.",
+      "Dogecoin and Shiba Inu stood at the gate on the second shore and waved to CATH. They already knew what it meant to exist and what it meant to be traded.",
+      "CATH waved back from the first shore and kept its ledger. Meanwhile, the ferryman asked whether the crossing fee had a trading pair of its own.",
+      "The first shore is the world of existence. The second shore is the world of recognition. And the paradise of coins begins where a coin enters an exchange."
+    ]
+  },
+  "de": {
+    "title": "Das zweite Ufer",
+    "caption": "Am ersten Ufer leben die bestehenden Coins. Auf der anderen Seite liegt das Börsenparadies. Dogecoin und Shiba Inu winken CATH vom Tor aus zu.",
+    "verses": [
+      "Und es geschah, dass die Münzen am ersten Ufer wohnten, unter den anderen Wesen des Marktes. Sie hatten Namen, Gesichter und eigene Bücher, doch vor allem jene kannten sie, die sie selbst suchten.",
+      "Jenseits des Flusses lag das zweite Ufer. Dort standen die Börsen mit ihren Orderbüchern und Tafeln für Handelspaare. Und das Volk nannte den Ort Paradies, denn sogar nachts aktualisierte jemand den Chart.",
+      "Wer das zweite Ufer erreichte, dessen Name wurde unter die gehandelten Münzen geschrieben, und alle sahen seinen Preis. Außer denen, die zu viele Browser-Tabs offen hatten.",
+      "Dogecoin und Shiba Inu standen am Tor des zweiten Ufers und winkten CATH zu. Sie wussten schon, wie es war, zu existieren und gehandelt zu werden.",
+      "CATH winkte vom ersten Ufer zurück und führte sein Buch weiter. Unterdessen fragte der Fährmann, ob auch die Gebühr für die Überfahrt ein eigenes Handelspaar habe.",
+      "Das erste Ufer ist die Welt der Existenz. Das zweite Ufer ist die Welt der Anerkennung. Und das Paradies der Coins beginnt dort, wo eine Münze an einer Börse notiert wird."
+    ]
+  }
+}

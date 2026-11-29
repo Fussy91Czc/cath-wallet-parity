@@ -23,9 +23,9 @@ ApplicationWindow {
     readonly property color subdued: "#655444"
     readonly property color wine: "#68291f"
     readonly property string displaySerif: "Georgia"
-    readonly property var chapters: [qsTr("Přehled"), qsTr("Odeslat"), qsTr("Přijmout"), qsTr("Historie"), qsTr("Boží slova"), qsTr("Těžba"), qsTr("Bible"), qsTr("Nastavení"), qsTr("Staking"), qsTr("Zpovědnice")]
+    readonly property var chapters: [qsTr("Přehled"), qsTr("Odeslat"), qsTr("Přijmout"), qsTr("Historie"), qsTr("Boží slova"), qsTr("Těžba"), qsTr("Bible"), qsTr("Nastavení"), qsTr("Staking"), qsTr("Zpovědnice"), qsTr("Oltář")]
     readonly property var hints: [
-        qsTr("Zůstatek a síť"), qsTr("Platby CATH"), qsTr("Příjem plateb"), qsTr("Pohyb mincí"), qsTr("Obnovovací fráze peněženky"), qsTr("Těžba na CPU"), qsTr("Biblia Catholica"), qsTr("Jazyk a aktualizace"), qsTr("Vklady a výběry CATH"), qsTr("Globální chat CATH")
+        qsTr("Zůstatek a síť"), qsTr("Platby CATH"), qsTr("Příjem plateb"), qsTr("Pohyb mincí"), qsTr("Obnovovací fráze peněženky"), qsTr("Těžba na CPU"), qsTr("Biblia Catholica"), qsTr("Jazyk a aktualizace"), qsTr("Vklady a výběry CATH"), qsTr("Globální chat CATH"), qsTr("Satirické příspěvky v CATH")
     ]
 
     function turnTo(index) {
@@ -303,7 +303,7 @@ ApplicationWindow {
                 Layout.fillWidth: window.compact
                 Layout.fillHeight: !window.compact
                 Layout.preferredWidth: window.compact ? -1 : 235
-                implicitHeight: window.compact ? (window.width < 350 ? 157 : 106) : 320
+                implicitHeight: window.compact ? (window.width < 350 ? 208 : 157) : 320
                 gradient: Gradient {
                     GradientStop { position: 0; color: "#f1e6cc" }
                     GradientStop { position: 1; color: "#dfcda8" }
@@ -326,7 +326,7 @@ ApplicationWindow {
                     }
                     Repeater {
                         id: chapterRail
-                        model: [0, 1, 2, 3, 4, 5, 6, 8]
+                        model: [0, 1, 2, 3, 4, 5, 6, 8, 9, 10]
                         BookButton {
                             required property int modelData
                             objectName: "chapter" + modelData
@@ -430,7 +430,7 @@ ApplicationWindow {
                             Layout.fillWidth: true
                             active: window.bookOpened
                             sourceComponent: window.page === 7 ? settingsChapter : window.page === 6 ? bibleChapter
-                                : window.page === 5 ? miningChapter : window.page === 9 ? confessionalChapter : nativeChapter
+                                : window.page === 5 ? miningChapter : window.page === 9 ? confessionalChapter : window.page === 10 ? altarChapter : nativeChapter
                         }
                     }
                 }
@@ -446,8 +446,15 @@ ApplicationWindow {
     Component { id: settingsChapter; SettingsPage {} }
     Component { id: confessionalChapter; ConfessionalPage {} }
     Component {
+        id: altarChapter
+        AltarPage {
+            onUnlockRequested: window.turnTo(0)
+            onReviewRequested: Qt.callLater(function() { if (window.page === 10) window.turnTo(1) })
+        }
+    }
+    Component {
         id: nativeChapter
-        NativePage { page: window.page; onRequestedTop: { pageScroll.cancelFlick(); pageScroll.contentY = 0 } }
+        NativePage { page: window.page; onReturnToAltar: window.turnTo(10); onRequestedTop: { pageScroll.cancelFlick(); pageScroll.contentY = 0 } }
     }
 
     function closeBook() {

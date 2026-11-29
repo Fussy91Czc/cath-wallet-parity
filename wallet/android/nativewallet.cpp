@@ -1,4 +1,5 @@
 #include "nativewallet.h"
+#include "altarcatalog.h"
 #include "variablesymbol.h"
 #include "cathnetwork.h"
 #include "vendor/amount_format.h"
@@ -578,7 +579,8 @@ QVariantMap NativeWallet::review() const {
     if (pending.isEmpty() || !isOpen()) return {};
     return {{"recipient",pending.value("recipient").toString()},{"amount",pending.value("amount").toString()},
             {"fee",pending.value("fee").toString()},{"id",pending.value("id").toString()},{"committed",committed},{"variableSymbol",pending.value("variableSymbol").toString()},
-            {"kind",pending.value("kind").toString()}, {"days",pending.value("days").toInt()}};
+            {"kind",pending.value("kind").toString()}, {"days",pending.value("days").toInt()},
+            {"altarOffering",pending.value("altarOffering").toString()}};
 }
 void NativeWallet::clearInvoice() {
     ++invoiceRevision;
@@ -614,44 +616,67 @@ void NativeWallet::prepare(const QString &recipient,const QString &amount,const 
     const auto value=parseAmount(amount);
     const auto dest=recipient.trimmed();
     if (value<=0 || dest.isEmpty()) {fail(tr("Zadej nativní adresu příjemce a kladnou částku s nejvýše osmi desetinnými místy."));return;}
+    preparePayment(dest, value, symbol, {});
+}
+bool NativeWallet::altarAvailable() const {
+    return cath_altar::recipient[0] != '\0';
+}
+int NativeWallet::altarPrice(const QString &offering) const {
+    const auto *item = cath_altar::find(offering.toStdString());
+    return item ? item->price : 0;
+}
+void NativeWallet::prepareAltar(const QString &offering) {
+    if (!altarAvailable() || !isOpen() || busy() || !pending.isEmpty()) return;
+    const auto *item = cath_altar::find(offering.toStdString());
+    if (!item) return;
+    m_altarReceipt.clear();
+    preparePayment(QString::fromLatin1(cath_altar::recipient), qint64(item->price) * 100000000,
+                   QString::fromLatin1(item->symbol), offering);
+}
+void NativeWallet::preparePayment(const QString &dest, qint64 value, const QString &symbol, const QString &offering) {
     const QString vs = symbol.trimmed();
     const QString pid = cath_vs::encode(vs);
     if (!vs.isEmpty() && pid.isEmpty()) { fail(tr("Variabilní symbol musí obsahovat 1 až 10 číslic.")); return; }
     m_busy=true;m_status=tr("Připravuji platbu a počítám síťový poplatek…");emit changed();
     if (vs.isEmpty() && dest.size() == 95) {
-        prepareTransfer(dest,dest,value,{}); return;
+        prepareTransfer(dest,dest,value,{},offering); return;
     }
     call("validate_address", {{"address",dest},{"any_net_type",false},{"allow_openalias",false}},
-         [this,dest,value,vs,pid](QJsonObject valid) {
+         [this,dest,value,vs,pid,offering](QJsonObject valid) {
         if (!valid.value("valid").toBool()) { fail(tr("Neplatná adresa CATH.")); return; }
+        if (!offering.isEmpty() && (valid.value("integrated").toBool() || valid.value("subaddress").toBool())) {
+            fail(tr("Oltář potřebuje hlavní příjmovou adresu CATH."));
+            return;
+        }
         if (valid.value("integrated").toBool()) {
-            call("split_integrated_address",{{"integrated_address",dest}},[this,dest,value,vs](QJsonObject info) {
+            call("split_integrated_address",{{"integrated_address",dest}},[this,dest,value,vs,offering](QJsonObject info) {
                 const QString embedded = cath_vs::decode(info.value("payment_id").toString());
                 if (!vs.isEmpty() && vs != embedded) { fail(tr("Variabilní symbol nesouhlasí s adresou příjemce.")); return; }
-                prepareTransfer(dest,dest,value,embedded);
+                prepareTransfer(dest,dest,value,embedded,offering);
             });
         } else if (vs.isEmpty()) {
-            prepareTransfer(dest,dest,value,{});
+            prepareTransfer(dest,dest,value,{},offering);
         } else if (valid.value("subaddress").toBool()) {
             fail(tr("Pro platbu s variabilním symbolem použij hlavní adresu příjemce."));
         } else {
-            call("make_integrated_address",{{"standard_address",dest},{"payment_id",pid}},[this,dest,value,vs,pid](QJsonObject info) {
+            call("make_integrated_address",{{"standard_address",dest},{"payment_id",pid}},[this,dest,value,vs,pid,offering](QJsonObject info) {
                 const QString integrated = info.value("integrated_address").toString();
                 if (integrated.isEmpty() || info.value("payment_id").toString() != pid) {
                     fail(tr("Adresu s variabilním symbolem se nepodařilo vytvořit.")); return;
                 }
-                prepareTransfer(integrated,dest,value,vs);
+                prepareTransfer(integrated,dest,value,vs,offering);
             });
         }
     });
 }
-void NativeWallet::prepareTransfer(const QString &target,const QString &dest,qint64 value,const QString &vs) {
+void NativeWallet::prepareTransfer(const QString &target,const QString &dest,qint64 value,const QString &vs,const QString &offering) {
     call("transfer",{{"destinations",QJsonArray{QJsonObject{{"amount",value},{"address",target}}}},{"account_index",0},
-        {"do_not_relay",true},{"get_tx_metadata",true}},[this,dest,value,vs](QJsonObject r){
+        {"do_not_relay",true},{"get_tx_metadata",true}},[this,dest,value,vs,offering](QJsonObject r){
         const auto id=r.value("tx_hash").toString(),metadata=r.value("tx_metadata").toString();
         if (id.size()!=64 || metadata.isEmpty() || r.value("amount").toInteger()!=value) {fail(tr("Údaje připravené platby se neshodují."));return;}
         pending={{"id",id},{"metadata",metadata},{"owner",m_address},{"recipient",dest},{"variableSymbol",vs},{"amount",amountText(value)},
                  {"fee",amountText(r.value("fee").toInteger(-1))}};
+        if (!offering.isEmpty()) pending.insert("altarOffering",offering);
         finish(tr("Před odesláním ověř příjemce, částku a poplatek."));
     },[this]{fail(tr("Platbu se nepodařilo připravit. Ověř adresu, spojení a dostupný zůstatek včetně poplatku."));});
 }
@@ -681,6 +706,7 @@ void NativeWallet::recoverRelay() {
 void NativeWallet::accepted() {
     m_lastTx=pending.value("id").toString();
     if (!QFile::remove(dir.filePath("relay.json"))) { fail(tr("Platba byla předána. Záznam o předání se nepodařilo uzavřít."));return; }
+    m_altarReceipt=pending.value("altarOffering").toString();
     pending={};committed=false;
     finish(tr("Transakce předána uzlu. Čeká na potvrzení v bloku."));
     refresh();
@@ -698,7 +724,7 @@ void NativeWallet::lock() {
     m_genesisProof.clear(); m_genesisError.clear(); m_genesisSigning = false;
     ++invoiceRevision; m_invoiceAddress.clear();
     m_parishStatus.clear();m_manaSignature.clear();m_manaAvailable.clear();m_manaConfirmed.clear();m_address.clear();m_balance.clear();m_unlocked.clear();m_history.clear();pending={};committed=false;
-    wipe(verifier);wipe(sessionKey);m_lastTx.clear();m_busy=false;m_status.clear();
+    wipe(verifier);wipe(sessionKey);m_lastTx.clear();m_altarReceipt.clear();m_busy=false;m_status.clear();
     auto old=std::move(session);
     if (process.state()!=QProcess::NotRunning) {
         process.terminate();

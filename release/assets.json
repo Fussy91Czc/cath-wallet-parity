@@ -134,5 +134,36 @@
     "bytes": 78693381,
     "sha256": "c01cbeb9eca63d748a2d67039c3dab8c7b39143bd0e3d5fe3f3d69a87da0e8d9",
     "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.4-Linux-Legacy-Debian11-x86_64.tar.gz"
+  },
+  {
+    "id": "biblia-cs-0.4.1",
+    "name": "Biblia-Catholica-0.4.1-cs.pdf",
+    "bytes": 2624218,
+    "sha256": "ea79401a959820cf627778aceee719bc8d293f151e6cdf5c34264d16d00b2215",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-cs.pdf",
+    "pages": 204
+  },
+  {
+    "id": "biblia-en-0.4.1",
+    "name": "Biblia-Catholica-0.4.1-en.pdf",
+    "bytes": 2595349,
+    "sha256": "d99476fe0a282ae9191479e50891ead6a92863db504ae788debbca2bb015d8f0",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-en.pdf",
+    "pages": 218
+  },
+  {
+    "id": "biblia-de-0.4.1",
+    "name": "Biblia-Catholica-0.4.1-de.pdf",
+    "bytes": 2631675,
+    "sha256": "2d003c6d4e78ac2d6c11fe84229f0a10f25e7d8b106545842f09910c18e90bf5",
+    "url": "https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.1-de.pdf",
+    "pages": 227
+  },
+  {
+    "id": "linux-legacy-1.0.5",
+    "name": "CATH-Wallet-1.0.5-Linux-Legacy-Debian11-x86_64.tar.gz",
+    "bytes": 79389661,
+    "sha256": "c90c38f3f3075f02fecae70f00d969754c31c167a5d940be8a783000b2138d85",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.5-Linux-Legacy-Debian11-x86_64.tar.gz"
   }
 ]
