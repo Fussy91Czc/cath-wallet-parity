@@ -13,8 +13,9 @@ ColumnLayout {
     LabelText { text: qsTr("Duch svatý · RandomX"); font.bold: true }
     LabelText { text: qsTr("Pool hlavní sítě CATH · %1").arg(mining.endpoint) }
     LabelText { visible: !nativeWallet.open && !mining.active; text: qsTr("Pro zahájení těžby odemkni peněženku v Přehledu.") }
-    LabelText { visible: nativeWallet.open; text: qsTr("Výplatní adresa") }
-    LabelText { visible: nativeWallet.open; text: nativeWallet.address; wrapMode: Text.WrapAnywhere; font.pixelSize: 13 }
+    LabelText { visible: mining.active && !nativeWallet.open; text: qsTr("Těžba běží se zamčenou peněženkou.") }
+    LabelText { visible: nativeWallet.open || mining.active; text: qsTr("Výplatní adresa") }
+    LabelText { visible: nativeWallet.open || mining.active; text: mining.active ? mining.payoutAddress : nativeWallet.address; wrapMode: Text.WrapAnywhere; font.pixelSize: 13 }
     RowLayout {
         Layout.fillWidth: true
         LabelText { text: qsTr("Režim těžby") }

@@ -127,5 +127,12 @@
     "bytes": 78652928,
     "sha256": "dd31ed21ab4f9f4c82d9b2e6f532a3fde4a5567d7025ff3ce659cbe8074c69f0",
     "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.3-Linux-Legacy-Debian11-x86_64.tar.gz"
+  },
+  {
+    "id": "linux-legacy-1.0.4",
+    "name": "CATH-Wallet-1.0.4-Linux-Legacy-Debian11-x86_64.tar.gz",
+    "bytes": 78693381,
+    "sha256": "c01cbeb9eca63d748a2d67039c3dab8c7b39143bd0e3d5fe3f3d69a87da0e8d9",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.4-Linux-Legacy-Debian11-x86_64.tar.gz"
   }
 ]

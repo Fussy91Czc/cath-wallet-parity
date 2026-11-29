@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.3 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.4 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,7 +9,7 @@ qt_standard_project_setup(REQUIRES 6.5)
 find_path(SODIUM_INCLUDE_DIR sodium.h REQUIRED)
 find_library(SODIUM_LIBRARY NAMES sodium libsodium REQUIRED)
 
-qt_add_executable(cath-wallet main.cpp wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h embedded_miner.cpp embedded_miner.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
+qt_add_executable(cath-wallet main.cpp wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h desktopstartup.cpp desktopstartup.h confessional.cpp confessional.h embedded_miner.cpp embedded_miner.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
 add_subdirectory(vendor/randomx EXCLUDE_FROM_ALL)
 target_include_directories(cath-wallet PRIVATE vendor/randomx/src)
 target_link_libraries(cath-wallet PRIVATE randomx)
@@ -30,7 +30,7 @@ qt_add_qml_module(cath-wallet
     URI CathWallet
     VERSION 1.0
     RESOURCE_PREFIX /qt/qml
-    QML_FILES Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml SettingsPage.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml
+    QML_FILES Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml SettingsPage.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml
     RESOURCES assets/bible-cover.jpg assets/devnet-summary.json assets/payment-demo.json
 )
 if(NOT ANDROID)
@@ -55,7 +55,7 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 103
+        QT_ANDROID_VERSION_CODE 104
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )
@@ -64,6 +64,11 @@ endif()
 include(CTest)
 if(BUILD_TESTING AND NOT ANDROID)
     find_package(Qt6 REQUIRED COMPONENTS Test)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        qt_add_executable(test-startup tests/test_desktopstartup.cpp desktopstartup.cpp desktopstartup.h)
+        target_link_libraries(test-startup PRIVATE Qt6::Test)
+        add_test(NAME desktop-startup COMMAND test-startup)
+    endif()
     qt_add_executable(test-miner tests/test_miner.cpp embedded_miner.cpp embedded_miner.h)
     target_include_directories(test-miner PRIVATE vendor/randomx/src)
     target_compile_definitions(test-miner PRIVATE CATH_WALLET_VERSION="${PROJECT_VERSION}")

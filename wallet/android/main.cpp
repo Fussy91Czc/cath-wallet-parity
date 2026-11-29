@@ -1,4 +1,6 @@
 #include "wallet.h"
+#include "desktopstartup.h"
+#include "confessional.h"
 #include "walletupdates.h"
 #include "biblereader.h"
 #include "walletbooks.h"
@@ -17,6 +19,7 @@
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QStandardPaths>
+#include <QSysInfo>
 #include <QTimer>
 
 namespace {
@@ -66,6 +69,11 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
                   "settings shows the installed version");
     ok &= require(window->findChild<QQuickItem *>("automaticWalletUpdates"),
                   "settings includes automatic wallet update checks");
+    ok &= require(window->findChild<QQuickItem *>("mineAtWalletStart"), "settings offers starting mining at launch");
+    if (window->findChild<QQuickItem *>("walletStartAtLogin") && QSysInfo::productType() == QStringLiteral("debian"))
+        ok &= require(window->findChild<QQuickItem *>("walletStartAtLogin")->isVisible(), "desktop startup switch visible");
+    QMetaObject::invokeMethod(window, "turnTo", Q_ARG(QVariant, 9));
+    ok &= require(window->findChild<QQuickItem *>("confessionalRooms"), "Zpovednice loads its room picker");
     QMetaObject::invokeMethod(window, "closeBook");
     ok &= require(!window->property("bookOpened").toBool(), "close restores the cover");
     QCoreApplication::exit(ok ? 0 : 1);
@@ -106,7 +114,14 @@ int main(int argc, char **argv)
     WalletBooks walletBooks(walletHome, native);
     QQmlApplicationEngine engine;
     Mining mining;
-    QObject::connect(&walletBooks,&WalletBooks::switching,&mining,&Mining::stop);
+    DesktopStartup desktopStartup;
+    Confessional confessional;
+    engine.rootContext()->setContextProperty(QStringLiteral("confessional"), &confessional);
+    QObject::connect(&walletBooks, &WalletBooks::switching, &mining, &Mining::switchWallet);
+    QObject::connect(&native, &NativeWallet::changed, &mining, [&] {
+        mining.rememberAddress(native.property("address").toString());
+    });
+    engine.rootContext()->setContextProperty(QStringLiteral("desktopStartup"), &desktopStartup);
     engine.rootContext()->setContextProperty(QStringLiteral("walletBooks"), &walletBooks);
     BibleReader bibleReader;
     Preferences preferences(engine);
@@ -121,6 +136,9 @@ int main(int argc, char **argv)
     engine.loadFromModule("CathWallet", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
+
+    if (!args.isSet(layout))
+        QTimer::singleShot(0, &mining, &Mining::startIfEnabled);
 
     if (args.isSet(layout)) {
         bool valid = false;

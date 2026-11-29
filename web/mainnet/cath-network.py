@@ -160,6 +160,10 @@ def replay(state, headers):
 
 def compact(state):
     end = state["time"]
+    timestamps = sorted(state["times"])
+    holiday = reduction(timestamps[len(timestamps) // 2])
+    targets = [mining_target(lane[0], holiday, i != 2) for i, lane in enumerate(state["lanes"])]
+    next_difficulty = [SPACE / (target + 1) for target in targets]
     windows = {}
     history = state["history"]
     for period in PERIODS:
@@ -177,7 +181,8 @@ def compact(state):
         }
     return {"genesis": GENESIS, "height": state["height"], "end": end,
             "observed": int(time.time()), "current": history[-1] if history else None,
-            "windows": windows}
+            "next_difficulty": next_difficulty,
+            "next_targets": [f"{target:064x}" for target in targets], "windows": windows}
 
 
 def rpc(port, method, **params):

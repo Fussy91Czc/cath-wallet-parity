@@ -1,10 +1,12 @@
-# CATH Wallet 1.0.3 pro Debian 11
+# CATH Wallet 1.0.4 pro Debian 11
 
 Přenosná peněženka pro Debian 11 amd64 s glibc 2.31 a grafickým prostředím X11. Rozbal celý archiv do vlastní složky a spusť `./run-cath-wallet.sh`. Balík nevyžaduje práva správce. K připojení k hlavní síti musí mít systém aktuální certifikáty (`ca-certificates`). Pro lokální nahrávání a přehrávání potřebuje systém zvukové zařízení a balíčky `gstreamer1.0-plugins-base`, `gstreamer1.0-plugins-good` a `gstreamer1.0-pulseaudio`.
 
 V kapitole **Těžba** vyber společnou těžbu nebo SOLO, počet vláken a procento vytížení CPU. Odemkni peněženku, jejíž hlavní adresu chceš použít pro výplatu. Na Debianu vyhledej aktualizaci přes **Nastavení**. Peněženka hlídá vydání pro Debian 11 a nabídne stránku s balíkem ke stažení.
 
 Záloha 25 slov obnovuje adresu CATH na hlavní síti. Při přechodu z jiné peněženky původní data nemaž. Do nové peněženky na důvěryhodném počítači obnov existující adresu pomocí vlastní zálohy.
+
+V Nastavení můžeš zapnout spuštění peněženky při přihlášení do systému a automatický start těžby. Po odemčení si peněženka zapamatuje veřejnou adresu pro těžbu. Zpovědnice je veřejný globální chat pro CATH.
 
 ## Debian 11 x86_64 in English
 

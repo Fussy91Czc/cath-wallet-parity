@@ -20,6 +20,9 @@ class Mining final : public QObject {
     Q_PROPERTY(bool solo READ solo WRITE setSolo NOTIFY changed)
     Q_PROPERTY(int maxThreads READ maxThreads CONSTANT)
     Q_PROPERTY(QString endpoint READ endpoint CONSTANT)
+    Q_PROPERTY(bool mineOnStartup READ mineOnStartup WRITE setMineOnStartup NOTIFY changed)
+    Q_PROPERTY(QString startupAddress READ startupAddress NOTIFY changed)
+    Q_PROPERTY(QString payoutAddress READ payoutAddress NOTIFY changed)
 public:
     explicit Mining(QObject *parent = nullptr);
     ~Mining();
@@ -29,9 +32,16 @@ public:
     bool solo() const { return soloMode; }
     int maxThreads() const;
     QString endpoint() const;
+    bool mineOnStartup() const { return startAutomatically; }
+    QString startupAddress() const { return savedAddress; }
+    QString payoutAddress() const { return activeAddress; }
     void setThreads(int n);
     void setLimit(int percent);
     void setSolo(bool enabled);
+    void setMineOnStartup(bool enabled);
+    void rememberAddress(const QString &address);
+    void switchWallet();
+    void startIfEnabled();
     Q_INVOKABLE void start(const QString &address);
     Q_INVOKABLE void stop();
 signals:
@@ -47,6 +57,8 @@ private:
     QTimer serviceTimer;
     bool running = false;
     bool soloMode = false;
+    bool startAutomatically = false;
+    QString savedAddress, activeAddress;
     quint64 session = 0;
     int threadCount = 1, loadLimit = 50;
     int acceptedShares = 0, rejectedShares = 0;

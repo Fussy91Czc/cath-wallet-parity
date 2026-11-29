@@ -23,9 +23,9 @@ ApplicationWindow {
     readonly property color subdued: "#655444"
     readonly property color wine: "#68291f"
     readonly property string displaySerif: "Georgia"
-    readonly property var chapters: [qsTr("Přehled"), qsTr("Odeslat"), qsTr("Přijmout"), qsTr("Historie"), qsTr("Boží slova"), qsTr("Těžba"), qsTr("Bible"), qsTr("Nastavení"), qsTr("Staking")]
+    readonly property var chapters: [qsTr("Přehled"), qsTr("Odeslat"), qsTr("Přijmout"), qsTr("Historie"), qsTr("Boží slova"), qsTr("Těžba"), qsTr("Bible"), qsTr("Nastavení"), qsTr("Staking"), qsTr("Zpovědnice")]
     readonly property var hints: [
-        qsTr("Zůstatek a síť"), qsTr("Platby CATH"), qsTr("Příjem plateb"), qsTr("Pohyb mincí"), qsTr("Obnovovací fráze peněženky"), qsTr("Těžba na CPU"), qsTr("Biblia Catholica"), qsTr("Jazyk a aktualizace"), qsTr("Vklady a výběry CATH")
+        qsTr("Zůstatek a síť"), qsTr("Platby CATH"), qsTr("Příjem plateb"), qsTr("Pohyb mincí"), qsTr("Obnovovací fráze peněženky"), qsTr("Těžba na CPU"), qsTr("Biblia Catholica"), qsTr("Jazyk a aktualizace"), qsTr("Vklady a výběry CATH"), qsTr("Globální chat CATH")
     ]
 
     function turnTo(index) {
@@ -430,7 +430,7 @@ ApplicationWindow {
                             Layout.fillWidth: true
                             active: window.bookOpened
                             sourceComponent: window.page === 7 ? settingsChapter : window.page === 6 ? bibleChapter
-                                : window.page === 5 ? miningChapter : nativeChapter
+                                : window.page === 5 ? miningChapter : window.page === 9 ? confessionalChapter : nativeChapter
                         }
                     }
                 }
@@ -444,6 +444,7 @@ ApplicationWindow {
     }
     Component { id: miningChapter; MiningPage {} }
     Component { id: settingsChapter; SettingsPage {} }
+    Component { id: confessionalChapter; ConfessionalPage {} }
     Component {
         id: nativeChapter
         NativePage { page: window.page; onRequestedTop: { pageScroll.cancelFlick(); pageScroll.contentY = 0 } }

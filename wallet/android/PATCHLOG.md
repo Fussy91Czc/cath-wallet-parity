@@ -1,3 +1,8 @@
+# CATH Wallet 1.0.4
+
+- Zpovědnice je veřejný globální chat CATH s jazykovými místnostmi, automatickými satirickými přezdívkami, počtem přítomných a hlášením zpráv.
+- Nastavení nabízí spuštění peněženky po přihlášení do Windows nebo Linuxu a samostatně automatický start těžby. K těžbě při zamčení se používá uložená veřejná adresa. Přepnutí na jinou peněženku ukončí těžbu pod předchozí adresou.
+
 # CATH Wallet 1.0.3 · kandidát
 
 - Nastavení ukazuje nainstalovanou verzi. Automatické hledání je samostatná trvalá volba. Dostupnost lze ověřit i ručně přes oficiální stránku vydání. Novou verzi uživatel instaluje ze stránky.

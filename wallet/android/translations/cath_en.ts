@@ -3,6 +3,10 @@
   <context>
     <name>MiningPage</name>
     <message>
+      <source>Těžba běží se zamčenou peněženkou.</source>
+      <translation>Mining continues while the wallet is locked.</translation>
+    </message>
+    <message>
       <source>Režim těžby</source>
       <translation>Mining mode</translation>
     </message>
@@ -419,6 +423,22 @@ Network fee · %3 CATH</translation>
   <context>
     <name>SettingsPage</name>
     <message>
+      <source>Spustit peněženku se systémem</source>
+      <translation>Start wallet at sign-in</translation>
+    </message>
+    <message>
+      <source>Spustit těžbu po startu peněženky</source>
+      <translation>Start mining when the wallet opens</translation>
+    </message>
+    <message>
+      <source>Těžba se spustí i se zamčenou peněženkou. Použije uloženou veřejnou adresu.</source>
+      <translation>Mining starts while the wallet stays locked. It uses the saved public address.</translation>
+    </message>
+    <message>
+      <source>Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.</source>
+      <translation>Unlock the wallet once to save its public mining address.</translation>
+    </message>
+    <message>
       <source>Jazyk</source>
       <translation>Language</translation>
     </message>
@@ -453,6 +473,14 @@ Network fee · %3 CATH</translation>
 </context>
   <context>
     <name>Main</name>
+    <message>
+      <source>Zpovědnice</source>
+      <translation>Zpovědnice</translation>
+    </message>
+    <message>
+      <source>Globální chat CATH</source>
+      <translation>CATH global chat</translation>
+    </message>
     <message>
       <source>CATH Wallet · Kniha apoštola</source>
       <translation>CATH Wallet · The Apostle’s Book</translation>
@@ -1628,4 +1656,69 @@ Book</translation>
         <translation>Could not open the release page.</translation>
     </message>
 </context>
+  <context>
+    <name>DesktopStartup</name>
+    <message>
+      <source>Nastavení spuštění se systémem se nepodařilo uložit.</source>
+      <translation>The sign-in startup setting could not be saved.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Confessional</name>
+    <message>
+      <source>Zpráva byla nahlášena.</source>
+      <translation>Message reported.</translation>
+    </message>
+    <message>
+      <source>Vstup do místnosti znovu.</source>
+      <translation>Join the room again.</translation>
+    </message>
+    <message>
+      <source>Počkej chvíli před dalším pokusem.</source>
+      <translation>Wait a moment and try again.</translation>
+    </message>
+    <message>
+      <source>Zpráva obsahuje odkaz nebo telefonní číslo.</source>
+      <translation>The message contains a link or phone number.</translation>
+    </message>
+    <message>
+      <source>Zpráva musí mít 1 až 500 znaků.</source>
+      <translation>The message must contain 1 to 500 characters.</translation>
+    </message>
+    <message>
+      <source>Se Zpovědnicí se nepodařilo spojit.</source>
+      <translation>Could not connect to Zpovědnice.</translation>
+    </message>
+  </context>
+  <context>
+    <name>ConfessionalPage</name>
+    <message>
+      <source>Místnost</source>
+      <translation>Room</translation>
+    </message>
+    <message>
+      <source>Vstoupit</source>
+      <translation>Join</translation>
+    </message>
+    <message>
+      <source>Odejít</source>
+      <translation>Leave</translation>
+    </message>
+    <message>
+      <source>%1 · Online %2</source>
+      <translation>%1 · Online %2</translation>
+    </message>
+    <message>
+      <source>Nahlásit</source>
+      <translation>Report</translation>
+    </message>
+    <message>
+      <source>Veřejná zpráva</source>
+      <translation>Public message</translation>
+    </message>
+    <message>
+      <source>Odeslat zprávu</source>
+      <translation>Send message</translation>
+    </message>
+  </context>
 </TS>

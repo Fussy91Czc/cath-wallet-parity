@@ -8,6 +8,6 @@ Režim se přepíná pomocí `?mode=pool` nebo `?mode=solo`, jazyk pomocí `lang
 
 ## Grafy CATH na lajkto.eu
 
-V [grafu hlavní sítě](https://lajkto.eu/pool/cath.php?lang=cs) lze pro SHA-256d, Scrypt a RandomX zobrazit výkon poolu, odhad výkonu hlavní sítě a obtížnost. Síťový výkon se odhaduje z potvrzené práce za posledních 15 minut. Započítává dobu celého kola, včetně čekání algoritmu na ostatní. Obtížnost vyjadřuje očekávaný počet hashů ke splnění těžebního cíle. Jednotlivé algoritmy mají vlastní stupnice.
+V [grafu hlavní sítě](https://lajkto.eu/pool/cath.php?lang=cs) lze pro SHA-256d, Scrypt a RandomX zobrazit výkon poolu, potvrzenou práci za sekundu a obtížnost. Práce za sekundu se počítá za posledních 15 minut přes celé kolo včetně čekání na ostatní algoritmy. Celkový hashrate potřebuje nezávislé měření času těžby jednotlivých algoritmů. Obtížnost vyjadřuje očekávaný počet hashů ke splnění těžebního cíle. Jednotlivé algoritmy mají vlastní stupnice.
 
 Sběrač `mainnet/cath-network.py` ověřuje hlavičky proti genesis a práci uložené v bloku a obnovuje cíle podle pravidel HTP. Oficiální PHP brána `/cath/mainnet/cath-network.php` čte pouze ověřenou síť a poskytuje agregované řady pro graf.

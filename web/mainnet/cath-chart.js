@@ -14,17 +14,17 @@
   const line = '#56d9f2';
   const hour = 3600;
   const copy = {
-    cs: {group:'Metrika grafu', pool:'Pool H/s', network:'Síť H/s', difficulty:'Obtížnost',
-         netLabel:'Výkon celé sítě · 15 min', diffLabel:'Obtížnost sítě',
-         netNote:'Odhad z uzavřených kol hlavní sítě za 15 minut.',
+    cs: {group:'Metrika grafu', pool:'Pool H/s', network:'Práce v blocích/s', difficulty:'Obtížnost',
+         netLabel:'Práce v blocích/s · 15 min', diffLabel:'Obtížnost sítě',
+         netNote:'Potvrzená práce za 15 minut, dělená dobou celých kol. Pro celkový hashrate chybí nezávislé měření jednotlivých algoritmů.',
          diffNote:'Skutečný těžební cíl přepočtený na očekávaný počet hashů.'},
-    en: {group:'Chart metric', pool:'Pool H/s', network:'Network H/s', difficulty:'Difficulty',
-         netLabel:'Network hashrate · 15 min', diffLabel:'Network difficulty',
-         netNote:'15-minute estimate from confirmed mainnet rounds.',
+    en: {group:'Chart metric', pool:'Pool H/s', network:'Confirmed work/s', difficulty:'Difficulty',
+         netLabel:'Confirmed work/s · 15 min', diffLabel:'Network difficulty',
+         netNote:'Confirmed work over 15 minutes, divided by complete round time. Total hashrate needs independent measurements for each algorithm.',
          diffNote:'The actual mining target expressed as expected hashes.'},
-    de: {group:'Diagrammmetrik', pool:'Pool H/s', network:'Netz H/s', difficulty:'Schwierigkeit',
-         netLabel:'Netzwerk-Hashrate · 15 Min.', diffLabel:'Netzwerkschwierigkeit',
-         netNote:'15-Minuten-Schätzung aus bestätigten Hauptnetzrunden.',
+    de: {group:'Diagrammmetrik', pool:'Pool H/s', network:'Bestätigte Arbeit/s', difficulty:'Schwierigkeit',
+         netLabel:'Bestätigte Arbeit/s · 15 Min.', diffLabel:'Netzwerkschwierigkeit',
+         netNote:'Bestätigte Arbeit in 15 Minuten geteilt durch die gesamte Rundenzeit. Die gesamte Hashrate braucht unabhängige Messungen für jeden Algorithmus.',
          diffNote:'Das tatsächliche Mining-Ziel als erwartete Anzahl von Hashes.'},
   }[document.documentElement.lang];
   const showNetwork = network === 'mainnet' && !config.snapshot && Boolean(copy);
@@ -138,7 +138,7 @@
     const end = metric === 'pool' ? config.end : networkData?.end ?? config.end;
     const cutoff = end - period;
     const samples = config.windows?.[String(period)]?.[chart.lane];
-    const format = metric === 'difficulty' ? value => compactNumber.format(value) : formatRate;
+    const format = metric === 'pool' ? formatRate : value => compactNumber.format(value);
     const networkPoints = networkData?.windows?.[String(period)]?.[chart.lane] ?? [];
     const column = metric === 'difficulty' ? 1 : 2;
     const source = metric !== 'pool'
@@ -289,12 +289,12 @@
       const lanes = ['sha256d','scrypt','randomx'];
       for (const chart of charts) {
         const index = lanes.indexOf(chart.lane);
-        const values = {network:networkData?.current[2]?.[index], difficulty:networkData?.current[1]?.[index]};
+        const values = {network:networkData?.current[2]?.[index], difficulty:networkData?.next_difficulty?.[index] ?? networkData?.current[1]?.[index]};
         for (const element of chart.panel.querySelectorAll('[data-cath-network-stat]')) {
           const kind = element.dataset.cathNetworkStat;
           const value = values[kind];
           element.textContent = Number.isFinite(value)
-            ? (kind === 'difficulty' ? number.format(value) : formatRate(value)) : '—';
+            ? number.format(value) : '—';
           element.title = kind === 'difficulty' ? copy.diffNote : copy.netNote;
         }
       }

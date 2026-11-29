@@ -12,6 +12,8 @@ Mining::Mining(QObject *parent) : QObject(parent), context(new QObject)
     threadCount = qBound(1,settings.value("mining/threads",1).toInt(),maxThreads());
     loadLimit = qBound(10,settings.value("mining/cpu",50).toInt(),100);
     soloMode = settings.value("mining/solo", false).toBool();
+    startAutomatically = settings.value("mining/autoStart", false).toBool();
+    savedAddress = settings.value("mining/publicAddress").toString();
     context->moveToThread(&thread);
     connect(&thread,&QThread::finished,context,&QObject::deleteLater);
     thread.start();
@@ -64,6 +66,33 @@ void Mining::record(const QString &message, const QString &detail)
                                {"message",message},{"detail",detail}});
     emit eventsChanged();
 }
+void Mining::setMineOnStartup(bool enabled)
+{
+    if (enabled == startAutomatically) return;
+    startAutomatically = enabled;
+    settings.setValue("mining/autoStart", enabled);
+    emit changed();
+}
+void Mining::rememberAddress(const QString &address)
+{
+    static const QRegularExpression pattern(QStringLiteral("^C[1-9A-HJ-NP-Za-km-z]{94}$"));
+    if (address == savedAddress || !pattern.match(address).hasMatch()) return;
+    savedAddress = address;
+    settings.setValue("mining/publicAddress", address);
+    emit changed();
+}
+void Mining::switchWallet()
+{
+    stop();
+    savedAddress.clear();
+    settings.remove("mining/publicAddress");
+    settings.sync();
+    emit changed();
+}
+void Mining::startIfEnabled()
+{
+    if (startAutomatically) start(savedAddress);
+}
 void Mining::start(const QString &address)
 {
     static const QRegularExpression addressPattern(QStringLiteral("^C[1-9A-HJ-NP-Za-km-z]{94}$"));
@@ -75,6 +104,7 @@ void Mining::start(const QString &address)
     serviceTimer.start();
 #endif
     events.clear();
+    activeAddress = address;
     running=true;
     const auto id=++session;
     const int count=threadCount, percent=loadLimit;
@@ -112,6 +142,7 @@ void Mining::stop()
 {
     if (!running) return;
     running=false; ++session; hashRate=0;
+    activeAddress.clear();
     statusText=QStringLiteral("Těžba zastavena.");
     record(statusText);
     serviceTimer.stop();

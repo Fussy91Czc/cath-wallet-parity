@@ -3,6 +3,10 @@
   <context>
     <name>MiningPage</name>
     <message>
+      <source>Těžba běží se zamčenou peněženkou.</source>
+      <translation>Mining läuft bei gesperrter Wallet.</translation>
+    </message>
+    <message>
       <source>Režim těžby</source>
       <translation>Mining-Modus</translation>
     </message>
@@ -419,6 +423,22 @@ Netzwerkgebühr · %3 CATH</translation>
   <context>
     <name>SettingsPage</name>
     <message>
+      <source>Spustit peněženku se systémem</source>
+      <translation>Wallet bei Anmeldung starten</translation>
+    </message>
+    <message>
+      <source>Spustit těžbu po startu peněženky</source>
+      <translation>Mining beim Wallet-Start einschalten</translation>
+    </message>
+    <message>
+      <source>Těžba se spustí i se zamčenou peněženkou. Použije uloženou veřejnou adresu.</source>
+      <translation>Mining startet bei gesperrter Wallet mit der gespeicherten öffentlichen Adresse.</translation>
+    </message>
+    <message>
+      <source>Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.</source>
+      <translation>Wallet einmal entsperren, um die öffentliche Mining-Adresse zu speichern.</translation>
+    </message>
+    <message>
       <source>Jazyk</source>
       <translation>Sprache</translation>
     </message>
@@ -453,6 +473,14 @@ Netzwerkgebühr · %3 CATH</translation>
 </context>
   <context>
     <name>Main</name>
+    <message>
+      <source>Zpovědnice</source>
+      <translation>Zpovědnice</translation>
+    </message>
+    <message>
+      <source>Globální chat CATH</source>
+      <translation>Globaler CATH-Chat</translation>
+    </message>
     <message>
       <source>CATH Wallet · Kniha apoštola</source>
       <translation>CATH Wallet · Das Buch des Apostels</translation>
@@ -1628,4 +1656,69 @@ des Apostels</translation>
         <translation>Die Downloadseite konnte nicht geöffnet werden.</translation>
     </message>
 </context>
+  <context>
+    <name>DesktopStartup</name>
+    <message>
+      <source>Nastavení spuštění se systémem se nepodařilo uložit.</source>
+      <translation>Die Einstellung zum Start bei Anmeldung konnte nicht gespeichert werden.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Confessional</name>
+    <message>
+      <source>Zpráva byla nahlášena.</source>
+      <translation>Nachricht gemeldet.</translation>
+    </message>
+    <message>
+      <source>Vstup do místnosti znovu.</source>
+      <translation>Raum erneut betreten.</translation>
+    </message>
+    <message>
+      <source>Počkej chvíli před dalším pokusem.</source>
+      <translation>Warte einen Moment und versuche es erneut.</translation>
+    </message>
+    <message>
+      <source>Zpráva obsahuje odkaz nebo telefonní číslo.</source>
+      <translation>Die Nachricht enthält einen Link oder eine Telefonnummer.</translation>
+    </message>
+    <message>
+      <source>Zpráva musí mít 1 až 500 znaků.</source>
+      <translation>Die Nachricht muss 1 bis 500 Zeichen enthalten.</translation>
+    </message>
+    <message>
+      <source>Se Zpovědnicí se nepodařilo spojit.</source>
+      <translation>Keine Verbindung zur Zpovědnice.</translation>
+    </message>
+  </context>
+  <context>
+    <name>ConfessionalPage</name>
+    <message>
+      <source>Místnost</source>
+      <translation>Raum</translation>
+    </message>
+    <message>
+      <source>Vstoupit</source>
+      <translation>Betreten</translation>
+    </message>
+    <message>
+      <source>Odejít</source>
+      <translation>Verlassen</translation>
+    </message>
+    <message>
+      <source>%1 · Online %2</source>
+      <translation>%1 · Online %2</translation>
+    </message>
+    <message>
+      <source>Nahlásit</source>
+      <translation>Melden</translation>
+    </message>
+    <message>
+      <source>Veřejná zpráva</source>
+      <translation>Öffentliche Nachricht</translation>
+    </message>
+    <message>
+      <source>Odeslat zprávu</source>
+      <translation>Nachricht senden</translation>
+    </message>
+  </context>
 </TS>
