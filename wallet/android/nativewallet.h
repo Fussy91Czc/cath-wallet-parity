@@ -70,6 +70,7 @@ public:
     Q_INVOKABLE bool saveGenesisProof(const QUrl &destination) const;
     Q_INVOKABLE void signManaLogin(const QString &challenge);
     Q_INVOKABLE void prepare(const QString &recipient, const QString &amount, const QString &symbol = QString());
+    Q_INVOKABLE void prepareBatch(const QString &input);
     Q_INVOKABLE void makeInvoice(const QString &symbol);
     Q_INVOKABLE void clearInvoice();
     Q_INVOKABLE void copyInvoice();
@@ -86,6 +87,7 @@ signals:
     void wordsChanged();
 private:
     friend class WalletBooks;
+    friend class NativeProof;
     void changeDirectory(const QString &home);
     bool matchesPassword(const QString &password) const;
     void showWords(const QString &password, bool personal);
@@ -100,6 +102,8 @@ private:
     void prepareStakingTransaction(const QString &method, const QJsonObject &params, QJsonObject details);
     void balances();
     void finishSync(bool loaded);
+    void validateBatch(const QJsonArray &destinations, const QJsonArray &recipients, qint64 total, qsizetype index);
+    void prepareTransfer(const QJsonArray &destinations, qint64 total, QJsonObject details);
     void preparePayment(const QString &recipient, qint64 amount, const QString &symbol, const QString &offering);
     void prepareTransfer(const QString &target, const QString &displayAddress, qint64 amount, const QString &symbol,
                          const QString &offering);

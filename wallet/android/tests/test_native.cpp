@@ -4,6 +4,8 @@
 #include <QJsonDocument>
 #include <QRandomGenerator>
 #include <QTemporaryDir>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QtTest>
 
 class NativeProof : public QObject {
@@ -23,6 +25,92 @@ class NativeProof : public QObject {
         QFile f(path);return f.open(QIODevice::ReadOnly)?f.readAll():QByteArray{};
     }
 private slots:
+    void batchPayment() {
+        QTemporaryDir scratch;
+        QVERIFY(scratch.isValid());
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        NativeWallet wallet(scratch.path());
+        const QString first = QStringLiteral("C") + QString(94, QLatin1Char('A'));
+        const QString second = QStringLiteral("C") + QString(94, QLatin1Char('B'));
+        const QString transaction(64, QLatin1Char('a'));
+        wallet.m_address = QStringLiteral("test wallet");
+        wallet.rpcPort = server.serverPort();
+        QList<QString> methods;
+        QJsonObject requested;
+        bool wrongAmounts = false;
+        connect(&server, &QTcpServer::newConnection, &server, [&] {
+            auto *socket = server.nextPendingConnection();
+            connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+            connect(socket, &QTcpSocket::readyRead, socket, [&, socket] {
+                QByteArray data = socket->property("request").toByteArray() + socket->readAll();
+                socket->setProperty("request", data);
+                const auto headerEnd = data.indexOf("\r\n\r\n");
+                if (headerEnd < 0) return;
+                static const QRegularExpression length(QStringLiteral("Content-Length:\\s*(\\d+)"),
+                                                       QRegularExpression::CaseInsensitiveOption);
+                const auto match = length.match(QString::fromLatin1(data.left(headerEnd)));
+                if (!match.hasMatch() || data.size() < headerEnd + 4 + match.captured(1).toInt()) return;
+
+                const auto request = QJsonDocument::fromJson(data.mid(headerEnd + 4)).object();
+                const auto method = request.value("method").toString();
+                methods.append(method);
+                QJsonObject response;
+                if (method == "validate_address") response.insert("valid", true);
+                if (method == "transfer") {
+                    requested = request.value("params").toObject();
+                    response = {{"tx_hash", transaction}, {"tx_metadata", "test-only"},
+                                {"amount", 425000000}, {"fee", 12345},
+                                {"amounts_by_dest", QJsonObject{{"amounts", wrongAmounts
+                                    ? QJsonArray{275000001, 149999999} : QJsonArray{275000000, 150000000}}}}};
+                }
+                if (method == "relay_tx") response.insert("tx_hash", transaction);
+                const auto body = QJsonDocument(QJsonObject{{"result", response}}).toJson(QJsonDocument::Compact);
+                socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "
+                              + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                socket->disconnectFromHost();
+            });
+        });
+
+        wallet.prepareBatch(first + ";1,5\n" + first + ";2.75");
+        QVERIFY(wallet.review().isEmpty());
+        QVERIFY(methods.isEmpty());
+        wallet.prepareBatch(first + ";0.123456789\n" + second + ";2.75");
+        QVERIFY(wallet.review().isEmpty());
+        QVERIFY(methods.isEmpty());
+
+        const QString valid = first + ";1,5\r\n" + second + ",2.75\n";
+        wrongAmounts = true;
+        wallet.prepareBatch(valid);
+        QTRY_VERIFY(!wallet.busy());
+        QVERIFY(wallet.review().isEmpty());
+        QCOMPARE(methods.count(QStringLiteral("transfer")), 1);
+        QCOMPARE(methods.count(QStringLiteral("relay_tx")), 0);
+
+        wrongAmounts = false;
+        wallet.prepareBatch(valid);
+        QTRY_VERIFY(!wallet.busy());
+        const auto review = wallet.review();
+        QCOMPARE(review.value("kind").toString(), QStringLiteral("batch"));
+        QCOMPARE(review.value("recipients").toList().size(), 2);
+        QCOMPARE(review.value("id").toString(), transaction);
+        QVERIFY(requested.value("do_not_relay").toBool());
+        QVERIFY(requested.value("get_tx_metadata").toBool());
+        const auto destinations = requested.value("destinations").toArray();
+        QCOMPARE(destinations.size(), 2);
+        QCOMPARE(destinations.at(0).toObject().value("address").toString(), first);
+        QCOMPARE(destinations.at(0).toObject().value("amount").toInteger(), 150000000);
+        QCOMPARE(destinations.at(1).toObject().value("address").toString(), second);
+        QCOMPARE(destinations.at(1).toObject().value("amount").toInteger(), 275000000);
+        QCOMPARE(methods.count(QStringLiteral("relay_tx")), 0);
+        QVERIFY(!QFile::exists(scratch.filePath("relay.json")));
+
+        wallet.send();
+        QTRY_VERIFY(wallet.review().isEmpty());
+        QCOMPARE(methods.count(QStringLiteral("relay_tx")), 1);
+        QCOMPARE(methods.count(QStringLiteral("transfer_split")), 0);
+        QVERIFY(!QFile::exists(scratch.filePath("relay.json")));
+    }
     void mainnetHistory() {
         const QString id = QStringLiteral("bad7645db19a3ca35b1ee2bef4fdca4dc341a78d73585fbaa96ebc332433a435");
         const qint64 amount = 15000000000000000LL;

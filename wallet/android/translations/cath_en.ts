@@ -423,6 +423,46 @@ Network fee · %3 CATH</translation>
         <source>Rozpracovanou stakingovou transakci najdeš v kapitole Staking.</source>
         <translation>The staking transaction in progress is in the Staking chapter.</translation>
     </message>
+    <message>
+      <source>Jedna platba</source>
+      <translation>Single payment</translation>
+    </message>
+    <message>
+      <source>Hromadná platba</source>
+      <translation>Batch payment</translation>
+    </message>
+    <message>
+      <source>Na každý řádek vlož adresu;částku nebo CSV adresa,částka. Použij 2 až 100 různých adres bez VS.</source>
+      <translation>Paste address;amount or CSV address,amount on each line. Use 2 to 100 distinct addresses without variable symbols.</translation>
+    </message>
+    <message>
+      <source>Adresa1;1,5
+Adresa2;2,75</source>
+      <translation>Address1;1.5
+Address2;2.75</translation>
+    </message>
+    <message>
+      <source>Adresy a částky hromadné platby</source>
+      <translation>Batch payment addresses and amounts</translation>
+    </message>
+    <message>
+      <source>Zkontrolovat hromadnou platbu</source>
+      <translation>Review batch payment</translation>
+    </message>
+    <message>
+      <source>%1 příjemců · 1 transakce
+Celkem · %2 CATH
+Síťový poplatek · %3 CATH</source>
+      <translation>%1 recipients · 1 transaction
+Total · %2 CATH
+Network fee · %3 CATH</translation>
+    </message>
+    <message>
+      <source>%1 CATH
+%2</source>
+      <translation>%1 CATH
+%2</translation>
+    </message>
 </context>
   <context>
     <name>SettingsPage</name>
@@ -1544,6 +1584,50 @@ Book</translation>
     <message>
         <source>Transakce předána uzlu. Čeká na potvrzení v bloku.</source>
         <translation>The transaction was submitted to the node and is waiting for block confirmation.</translation>
+    </message>
+    <message>
+      <source>Seznam hromadné platby je příliš dlouhý.</source>
+      <translation>The batch payment list is too long.</translation>
+    </message>
+    <message>
+      <source>Řádek %1: zadej adresu CATH bez VS a kladnou částku s nejvýše osmi desetinnými místy.</source>
+      <translation>Line %1: enter a CATH address without a variable symbol and a positive amount with up to eight decimal places.</translation>
+    </message>
+    <message>
+      <source>Řádek %1: příjemce už je v seznamu.</source>
+      <translation>Line %1: the recipient is already on the list.</translation>
+    </message>
+    <message>
+      <source>Celková částka je příliš vysoká.</source>
+      <translation>The total amount is too high.</translation>
+    </message>
+    <message>
+      <source>Hromadná platba potřebuje 2 až 100 příjemců.</source>
+      <translation>A batch payment requires 2 to 100 recipients.</translation>
+    </message>
+    <message>
+      <source>Ověřuji příjemce a počítám síťový poplatek…</source>
+      <translation>Checking recipients and calculating the network fee…</translation>
+    </message>
+    <message>
+      <source>Příjemce %1 nemá platnou adresu CATH bez VS.</source>
+      <translation>Recipient %1 needs a valid CATH address without a variable symbol.</translation>
+    </message>
+    <message>
+      <source>Adresy příjemců se nepodařilo ověřit.</source>
+      <translation>Could not verify the recipient addresses.</translation>
+    </message>
+    <message>
+      <source>Částky jednotlivých plateb vrácené jádrem se neshodují.</source>
+      <translation>The individual amounts returned by the wallet core do not match.</translation>
+    </message>
+    <message>
+      <source>Zkontroluj všechny příjemce, částky a poplatek jedné transakce.</source>
+      <translation>Review all recipients, amounts and the fee for one transaction.</translation>
+    </message>
+    <message>
+      <source>Hromadnou platbu nelze sestavit jako jednu transakci. Zkontroluj dostupný zůstatek nebo zkrať seznam.</source>
+      <translation>Could not build the batch payment as one transaction. Check the available balance or shorten the list.</translation>
     </message>
 </context>
 <context>

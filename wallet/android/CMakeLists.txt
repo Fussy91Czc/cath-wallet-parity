@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.5 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.6 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -55,7 +55,7 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 105
+        QT_ANDROID_VERSION_CODE 106
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )
@@ -104,6 +104,7 @@ if(BUILD_TESTING AND NOT ANDROID)
     target_include_directories(test-native PRIVATE "${SODIUM_INCLUDE_DIR}")
     target_compile_definitions(test-native PRIVATE SODIUM_STATIC)
     target_link_libraries(test-native PRIVATE Qt6::Gui Qt6::Network Qt6::Test "${SODIUM_LIBRARY}")
+    add_test(NAME native-batch-payment COMMAND test-native batchPayment)
     add_test(NAME mainnet-transfer-history COMMAND test-native mainnetHistory)
     add_test(NAME native-genesis-address COMMAND test-native genesisAddressProof)
     set_tests_properties(native-genesis-address PROPERTIES TIMEOUT 160)

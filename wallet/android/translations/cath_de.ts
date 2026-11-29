@@ -423,6 +423,46 @@ Netzwerkgebühr · %3 CATH</translation>
         <source>Rozpracovanou stakingovou transakci najdeš v kapitole Staking.</source>
         <translation>Die vorbereitete Staking-Transaktion findest du im Kapitel Staking.</translation>
     </message>
+    <message>
+      <source>Jedna platba</source>
+      <translation>Einzelzahlung</translation>
+    </message>
+    <message>
+      <source>Hromadná platba</source>
+      <translation>Sammelzahlung</translation>
+    </message>
+    <message>
+      <source>Na každý řádek vlož adresu;částku nebo CSV adresa,částka. Použij 2 až 100 různých adres bez VS.</source>
+      <translation>Füge je Zeile Adresse;Betrag oder CSV Adresse,Betrag ein. Verwende 2 bis 100 verschiedene Adressen ohne Verwendungszweck.</translation>
+    </message>
+    <message>
+      <source>Adresa1;1,5
+Adresa2;2,75</source>
+      <translation>Adresse1;1,5
+Adresse2;2,75</translation>
+    </message>
+    <message>
+      <source>Adresy a částky hromadné platby</source>
+      <translation>Adressen und Beträge der Sammelzahlung</translation>
+    </message>
+    <message>
+      <source>Zkontrolovat hromadnou platbu</source>
+      <translation>Sammelzahlung prüfen</translation>
+    </message>
+    <message>
+      <source>%1 příjemců · 1 transakce
+Celkem · %2 CATH
+Síťový poplatek · %3 CATH</source>
+      <translation>%1 Empfänger · 1 Transaktion
+Gesamt · %2 CATH
+Netzwerkgebühr · %3 CATH</translation>
+    </message>
+    <message>
+      <source>%1 CATH
+%2</source>
+      <translation>%1 CATH
+%2</translation>
+    </message>
 </context>
   <context>
     <name>SettingsPage</name>
@@ -1544,6 +1584,50 @@ des Apostels</translation>
     <message>
         <source>Transakce předána uzlu. Čeká na potvrzení v bloku.</source>
         <translation>Die Transaktion wurde an den Knoten übermittelt und wartet auf eine Blockbestätigung.</translation>
+    </message>
+    <message>
+      <source>Seznam hromadné platby je příliš dlouhý.</source>
+      <translation>Die Liste für die Sammelzahlung ist zu lang.</translation>
+    </message>
+    <message>
+      <source>Řádek %1: zadej adresu CATH bez VS a kladnou částku s nejvýše osmi desetinnými místy.</source>
+      <translation>Zeile %1: Gib eine CATH-Adresse ohne Verwendungszweck und einen positiven Betrag mit bis zu acht Nachkommastellen ein.</translation>
+    </message>
+    <message>
+      <source>Řádek %1: příjemce už je v seznamu.</source>
+      <translation>Zeile %1: Der Empfänger ist bereits in der Liste.</translation>
+    </message>
+    <message>
+      <source>Celková částka je příliš vysoká.</source>
+      <translation>Der Gesamtbetrag ist zu hoch.</translation>
+    </message>
+    <message>
+      <source>Hromadná platba potřebuje 2 až 100 příjemců.</source>
+      <translation>Eine Sammelzahlung erfordert 2 bis 100 Empfänger.</translation>
+    </message>
+    <message>
+      <source>Ověřuji příjemce a počítám síťový poplatek…</source>
+      <translation>Empfänger werden geprüft und die Netzwerkgebühr berechnet…</translation>
+    </message>
+    <message>
+      <source>Příjemce %1 nemá platnou adresu CATH bez VS.</source>
+      <translation>Empfänger %1 benötigt eine gültige CATH-Adresse ohne Verwendungszweck.</translation>
+    </message>
+    <message>
+      <source>Adresy příjemců se nepodařilo ověřit.</source>
+      <translation>Die Empfängeradressen konnten nicht geprüft werden.</translation>
+    </message>
+    <message>
+      <source>Částky jednotlivých plateb vrácené jádrem se neshodují.</source>
+      <translation>Die vom Wallet-Kern zurückgegebenen Einzelbeträge stimmen nicht überein.</translation>
+    </message>
+    <message>
+      <source>Zkontroluj všechny příjemce, částky a poplatek jedné transakce.</source>
+      <translation>Prüfe alle Empfänger, Beträge und die Gebühr für eine Transaktion.</translation>
+    </message>
+    <message>
+      <source>Hromadnou platbu nelze sestavit jako jednu transakci. Zkontroluj dostupný zůstatek nebo zkrať seznam.</source>
+      <translation>Die Sammelzahlung konnte nicht als eine Transaktion erstellt werden. Prüfe das verfügbare Guthaben oder kürze die Liste.</translation>
     </message>
 </context>
 <context>

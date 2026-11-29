@@ -16,6 +16,8 @@
 #include <QRegularExpression>
 #include <QDateTime>
 #include <algorithm>
+#include <limits>
+#include <QSet>
 #include <QTcpServer>
 #include <sodium.h>
 #ifdef Q_OS_WIN
@@ -580,6 +582,7 @@ QVariantMap NativeWallet::review() const {
     return {{"recipient",pending.value("recipient").toString()},{"amount",pending.value("amount").toString()},
             {"fee",pending.value("fee").toString()},{"id",pending.value("id").toString()},{"committed",committed},{"variableSymbol",pending.value("variableSymbol").toString()},
             {"kind",pending.value("kind").toString()}, {"days",pending.value("days").toInt()},
+            {"recipients",pending.value("recipients").toArray().toVariantList()},
             {"altarOffering",pending.value("altarOffering").toString()}};
 }
 void NativeWallet::clearInvoice() {
@@ -618,6 +621,72 @@ void NativeWallet::prepare(const QString &recipient,const QString &amount,const 
     if (value<=0 || dest.isEmpty()) {fail(tr("Zadej nativní adresu příjemce a kladnou částku s nejvýše osmi desetinnými místy."));return;}
     preparePayment(dest, value, symbol, {});
 }
+void NativeWallet::prepareBatch(const QString &input) {
+    if (!isOpen() || m_busy || !pending.isEmpty()) return;
+    constexpr qsizetype maximumRecipients = 100;
+    if (input.size() > maximumRecipients * 160) {
+        fail(tr("Seznam hromadné platby je příliš dlouhý."));
+        return;
+    }
+
+    static const QRegularExpression row(QStringLiteral(R"(^([1-9A-HJ-NP-Za-km-z]{95})\s*[;,]\s*(.+)$)"));
+    QJsonArray destinations, recipients;
+    QSet<QString> addresses;
+    qint64 total = 0;
+    const auto lines = input.split('\n');
+    for (qsizetype i = 0; i < lines.size(); ++i) {
+        const QString text = lines.at(i).trimmed();
+        if (text.isEmpty()) continue;
+        const auto match = row.match(text);
+        const QString address = match.captured(1);
+        const qint64 amount = parseAmount(match.captured(2));
+        if (!match.hasMatch() || amount <= 0) {
+            fail(tr("Řádek %1: zadej adresu CATH bez VS a kladnou částku s nejvýše osmi desetinnými místy.").arg(i + 1));
+            return;
+        }
+        if (addresses.contains(address)) {
+            fail(tr("Řádek %1: příjemce už je v seznamu.").arg(i + 1));
+            return;
+        }
+        if (amount > std::numeric_limits<qint64>::max() - total) {
+            fail(tr("Celková částka je příliš vysoká."));
+            return;
+        }
+        if (destinations.size() == maximumRecipients) {
+            fail(tr("Hromadná platba potřebuje 2 až 100 příjemců."));
+            return;
+        }
+        total += amount;
+        addresses.insert(address);
+        destinations.append(QJsonObject{{"address", address}, {"amount", amount}});
+        recipients.append(QJsonObject{{"address", address}, {"amount", amountText(amount)}});
+    }
+    if (destinations.size() < 2) {
+        fail(tr("Hromadná platba potřebuje 2 až 100 příjemců."));
+        return;
+    }
+    m_busy = true;
+    m_status = tr("Ověřuji příjemce a počítám síťový poplatek…");
+    emit changed();
+    validateBatch(destinations, recipients, total, 0);
+}
+
+void NativeWallet::validateBatch(const QJsonArray &destinations, const QJsonArray &recipients, qint64 total, qsizetype index) {
+    if (index == destinations.size()) {
+        prepareTransfer(destinations, total, {{"kind", "batch"}, {"recipients", recipients}});
+        return;
+    }
+    const QString address = destinations.at(index).toObject().value("address").toString();
+    call("validate_address", {{"address", address}, {"any_net_type", false}, {"allow_openalias", false}},
+         [this, destinations, recipients, total, index](QJsonObject result) {
+             if (!result.value("valid").toBool() || result.value("integrated").toBool()) {
+                 fail(tr("Příjemce %1 nemá platnou adresu CATH bez VS.").arg(index + 1));
+                 return;
+             }
+             validateBatch(destinations, recipients, total, index + 1);
+         }, [this] { fail(tr("Adresy příjemců se nepodařilo ověřit.")); });
+}
+
 bool NativeWallet::altarAvailable() const {
     return cath_altar::recipient[0] != '\0';
 }
@@ -669,16 +738,47 @@ void NativeWallet::preparePayment(const QString &dest, qint64 value, const QStri
         }
     });
 }
-void NativeWallet::prepareTransfer(const QString &target,const QString &dest,qint64 value,const QString &vs,const QString &offering) {
-    call("transfer",{{"destinations",QJsonArray{QJsonObject{{"amount",value},{"address",target}}}},{"account_index",0},
-        {"do_not_relay",true},{"get_tx_metadata",true}},[this,dest,value,vs,offering](QJsonObject r){
-        const auto id=r.value("tx_hash").toString(),metadata=r.value("tx_metadata").toString();
-        if (id.size()!=64 || metadata.isEmpty() || r.value("amount").toInteger()!=value) {fail(tr("Údaje připravené platby se neshodují."));return;}
-        pending={{"id",id},{"metadata",metadata},{"owner",m_address},{"recipient",dest},{"variableSymbol",vs},{"amount",amountText(value)},
-                 {"fee",amountText(r.value("fee").toInteger(-1))}};
-        if (!offering.isEmpty()) pending.insert("altarOffering",offering);
-        finish(tr("Před odesláním ověř příjemce, částku a poplatek."));
-    },[this]{fail(tr("Platbu se nepodařilo připravit. Ověř adresu, spojení a dostupný zůstatek včetně poplatku."));});
+void NativeWallet::prepareTransfer(const QString &target, const QString &dest, qint64 value, const QString &vs, const QString &offering) {
+    QJsonObject details{{"recipient", dest}, {"variableSymbol", vs}};
+    if (!offering.isEmpty()) details.insert("altarOffering", offering);
+    prepareTransfer(QJsonArray{QJsonObject{{"address", target}, {"amount", value}}}, value, details);
+}
+
+void NativeWallet::prepareTransfer(const QJsonArray &destinations, qint64 total, QJsonObject details) {
+    const bool batch = details.value("kind").toString() == QStringLiteral("batch");
+    call("transfer", {{"destinations", destinations}, {"account_index", 0}, {"do_not_relay", true}, {"get_tx_metadata", true}},
+         [this, destinations, total, details, batch](QJsonObject result) mutable {
+             const QString id = result.value("tx_hash").toString();
+             const QString metadata = result.value("tx_metadata").toString();
+             const qint64 fee = result.value("fee").toInteger(-1);
+             if (id.size() != 64 || metadata.isEmpty() || result.value("amount").toInteger(-1) != total || fee < 0) {
+                 fail(tr("Údaje připravené platby se neshodují."));
+                 return;
+             }
+             if (batch) {
+                 QList<qint64> expected, actual;
+                 for (const auto &entry : destinations) expected.append(entry.toObject().value("amount").toInteger());
+                 const auto amounts = result.value("amounts_by_dest").toObject().value("amounts").toArray();
+                 for (const auto &entry : amounts) actual.append(entry.toInteger(-1));
+                 std::sort(expected.begin(), expected.end());
+                 std::sort(actual.begin(), actual.end());
+                 if (expected != actual) {
+                     fail(tr("Částky jednotlivých plateb vrácené jádrem se neshodují."));
+                     return;
+                 }
+             }
+             details.insert("id", id);
+             details.insert("metadata", metadata);
+             details.insert("owner", m_address);
+             details.insert("amount", amountText(total));
+             details.insert("fee", amountText(fee));
+             pending = details;
+             finish(batch ? tr("Zkontroluj všechny příjemce, částky a poplatek jedné transakce.")
+                          : tr("Před odesláním ověř příjemce, částku a poplatek."));
+         }, [this, batch] {
+             fail(batch ? tr("Hromadnou platbu nelze sestavit jako jednu transakci. Zkontroluj dostupný zůstatek nebo zkrať seznam.")
+                        : tr("Platbu se nepodařilo připravit. Ověř adresu, spojení a dostupný zůstatek včetně poplatku."));
+         });
 }
 void NativeWallet::cancelReview() { if (!m_busy && !committed) {pending={};m_status.clear();emit changed();} }
 void NativeWallet::send() {
