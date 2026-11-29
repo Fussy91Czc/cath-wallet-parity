@@ -12,7 +12,7 @@ RowLayout {
             required property var modelData
             objectName: (selector.inHeader ? "headerLanguage_" : "settingsLanguage_") + modelData.code
             text: selector.inHeader ? modelData.code.toUpperCase() : modelData.name
-            selected: preferences.language === modelData.code
+            selected: preferences !== null && preferences.language === modelData.code
             coverAction: selector.inHeader && !selected
             Layout.fillWidth: !selector.inHeader
             Layout.preferredWidth: selector.inHeader ? 47 : 1

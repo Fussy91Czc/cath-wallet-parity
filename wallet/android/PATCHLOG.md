@@ -4,6 +4,8 @@
 - Přehled ukazuje skutečný počet proskenovaných bloků, zbývající bloky a procenta proti ověřené výšce hlavní sítě. Blok genesis se počítá mezi bloky. Výpadek spojení má vlastní stav.
 - Kapitola Staking ukazuje hranici 10 000 a zbývající bloky. Po aktivaci připravuje vklady a výběry přes nativní jádro. Přehled poplatku a potvrzení předcházejí vysílání.
 - Překlady nových položek jsou v češtině, angličtině a němčině. Kandidát vychází ze zdrojů Androidu 1.0.2 s variabilním symbolem a přepínáním peněženek.
+- Vestavěný RandomX nabízí společnou těžbu a SOLO. Režim, počet vláken a limit CPU si peněženka pamatuje. Při zavírání knihy se bezpečně ukončí probíhající požadavky na uzel.
+- Linux Legacy pro Debian 11 amd64 používá vlastní kanál aktualizací a nativní jádro CATH mainnet sestavené pro glibc 2.31.
 
 # CATH Wallet 1.0.2 · 29. listopadu 2026
 

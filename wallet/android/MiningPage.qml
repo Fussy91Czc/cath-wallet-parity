@@ -17,6 +17,18 @@ ColumnLayout {
     LabelText { visible: nativeWallet.open; text: nativeWallet.address; wrapMode: Text.WrapAnywhere; font.pixelSize: 13 }
     RowLayout {
         Layout.fillWidth: true
+        LabelText { text: qsTr("Režim těžby") }
+        ComboBox {
+            objectName: "miningMode"
+            model: [qsTr("Společná těžba"), "SOLO"]
+            currentIndex: mining.solo ? 1 : 0
+            enabled: !mining.active
+            Accessible.name: qsTr("Režim těžby")
+            onActivated: index => mining.solo = index === 1
+        }
+    }
+    RowLayout {
+        Layout.fillWidth: true
         LabelText { text: qsTr("Vlákna CPU") }
         SpinBox {
             objectName: "miningThreads"; from: 1; to: mining.maxThreads

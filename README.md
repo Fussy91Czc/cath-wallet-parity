@@ -12,6 +12,7 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 | **Peněženka Android 1.0.2** | [Podepsané APK pro ARM64](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.2.apk) | [Výsledky zkoušek](release/android-1.0.2.json) · [Zdrojový balík 1.0.2](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.2-source.zip) |
 | **Peněženka Windows 1.0.1** | [Přenosný ZIP pro x64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Windows-x64.zip) | [Zdrojový balík](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-source.zip) |
 | **Peněženka Linux 1.0.1** | [Ubuntu 22.04 AMD64 DEB](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Ubuntu22.04-amd64.deb) · [AppImage pro x86_64](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-Linux-x86_64.AppImage) | [Zdrojový balík](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-source.zip) |
+| **Peněženka Linux Legacy 1.0.3** | [Debian 11 x86_64 TAR.GZ](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.3-Linux-Legacy-Debian11-x86_64.tar.gz) | [Spuštění na Debianu 11](wallet/linux/) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.3-Linux-Legacy-Debian11-x86_64-SHA256SUMS.txt) |
 
 Velikosti a SHA-256 obsahuje [manifest vydání](release/assets.json). [Nástroj pro stažení](release/fetch.py) zkontroluje obě hodnoty. [Ověřené součty desktopových peněženek](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.1-SHA256SUMS.txt)
 
@@ -34,7 +35,7 @@ Sada pro Ubuntu 24.04 x86_64 obsahuje Stratum pro všechny tři algoritmy, konfi
 
 Pokud máš v telefonu CATH Wallet pro hlavní síť, otevři APK a zvol **Aktualizovat**. **Přehled → Moje peněženky** zpřístupní výběr i přidání knihy od první uložené adresy. V části **Těžba → Hlášky těžaře** najdeš zprávy poolu s časem. V **Odeslat** zadáš variabilní symbol. V **Přijmout** vytvoříš adresu s VS pro plátce. Historie zachová i úvodní nuly.
 
-Peněženka 1.0.3 je zdrojový kandidát se zobrazením verze, kontrolou aktualizací, průběhem synchronizace a kapitolou Staking. [Aktuální zdroje](wallet/android/) · [Přehled změn](wallet/android/PATCHLOG.md)
+Peněženka 1.0.3 pro Debian 11 zobrazuje verzi, průběh synchronizace a kapitolu Staking. Nabízí kontrolu aktualizací, společnou těžbu i SOLO. Pro další platformy jsou změny zatím ve zdrojích. [Aktuální zdroje](wallet/android/) · [Přehled změn](wallet/android/PATCHLOG.md)
 
 ## Těžba na oficiálním poolu
 

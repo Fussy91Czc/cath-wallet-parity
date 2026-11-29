@@ -48,6 +48,8 @@ bool allowed(const QByteArray &path, const QByteArray &body)
 }
 void respond(QTcpSocket *s, int code, const QByteArray &content = {}, const QByteArray &type = "application/json")
 {
+    if (s->state() != QAbstractSocket::ConnectedState)
+        return;
     s->write("HTTP/1.1 " + QByteArray::number(code) + (code == 200 ? " OK\r\n" : " Error\r\n") +
              "Content-Type: " + type + "\r\nContent-Length: " + QByteArray::number(content.size()) +
              "\r\nConnection: close\r\n\r\n");
@@ -126,7 +128,10 @@ void NodeBridge::attach(QTcpSocket *s)
         const QByteArray type = route.endsWith(".bin") ? "application/octet-stream" : "application/json";
         req.setRawHeader("Content-Type", type);
         auto *reply = network.post(req, body);
-        connect(s, &QObject::destroyed, reply, [reply]{ if (!reply->isFinished()) reply->abort(); });
+        connect(s, &QTcpSocket::disconnected, reply, [reply] {
+            if (!reply->isFinished())
+                reply->abort();
+        });
         connect(reply, &QNetworkReply::finished, s, [s,reply,type] {
             const auto len = reply->bytesAvailable();
             if (!validPeer(reply) || len > 16*1024*1024)

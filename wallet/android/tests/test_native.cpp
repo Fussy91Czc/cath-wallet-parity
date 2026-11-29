@@ -84,7 +84,7 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(!book.busy(),80000);
         QVERIFY2(book.isOpen(),qPrintable(book.property("status").toString()));
         const auto address = book.property("address").toString();
-        const auto message = QStringLiteral("CATH-GENESIS-ADDRESS-CONTROL/1|8345aff4136f4b46d990952d79f8d0ba7467c0eb03ec019d3bc80b2a88f89272|") + address;
+        const auto message = QStringLiteral("CATH-GENESIS-ADDRESS-CONTROL/1|699935a24cc576ea28fce38dfe5bd2ad3dc3ca6454d75be6d0dacb7d55326ddb|") + address;
         QCOMPARE(book.genesisMessage(),message);
         book.signGenesisAddress("incorrect");
         QVERIFY(book.property("genesisProof").toString().isEmpty());

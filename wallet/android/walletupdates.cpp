@@ -18,6 +18,8 @@ QRegularExpression platformPackage()
     name = QStringLiteral(R"(CATH-Wallet-Android-arm64-%1\.apk)").arg(version);
 #elif defined(Q_OS_WIN) && defined(Q_PROCESSOR_X86_64)
     name = QStringLiteral(R"(CATH-Wallet-%1-Windows-x64\.zip)").arg(version);
+#elif defined(CATH_LINUX_LEGACY) && defined(Q_PROCESSOR_X86_64)
+    name = QStringLiteral(R"(CATH-Wallet-%1-Linux-Legacy-Debian11-x86_64\.tar\.gz)").arg(version);
 #elif defined(Q_OS_LINUX) && defined(Q_PROCESSOR_X86_64)
     name = QStringLiteral(R"(CATH-Wallet-%1-Linux-x86_64\.AppImage)").arg(version);
 #endif

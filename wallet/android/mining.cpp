@@ -11,6 +11,7 @@ Mining::Mining(QObject *parent) : QObject(parent), context(new QObject)
 {
     threadCount = qBound(1,settings.value("mining/threads",1).toInt(),maxThreads());
     loadLimit = qBound(10,settings.value("mining/cpu",50).toInt(),100);
+    soloMode = settings.value("mining/solo", false).toBool();
     context->moveToThread(&thread);
     connect(&thread,&QThread::finished,context,&QObject::deleteLater);
     thread.start();
@@ -47,6 +48,13 @@ void Mining::setLimit(int n)
     if (running || n==loadLimit) return;
     loadLimit=n; settings.setValue("mining/cpu",n); emit changed();
 }
+void Mining::setSolo(bool enabled)
+{
+    if (running || enabled == soloMode) return;
+    soloMode = enabled;
+    settings.setValue("mining/solo", enabled);
+    emit changed();
+}
 void Mining::record(const QString &message, const QString &detail)
 {
     if (message.isEmpty()) return;
@@ -70,11 +78,18 @@ void Mining::start(const QString &address)
     running=true;
     const auto id=++session;
     const int count=threadCount, percent=loadLimit;
+    const QString poolMode = soloMode ? QStringLiteral("solo") : QStringLiteral("x");
+    const QString workerName = address +
+#ifdef Q_OS_ANDROID
+                               QStringLiteral(".mobile");
+#else
+                               QStringLiteral(".desktop");
+#endif
     acceptedShares=rejectedShares=0; hashRate=0;
     statusText=QStringLiteral("Připojuji se k poolu…");
     record(statusText);
     emit changed();
-    QMetaObject::invokeMethod(context,[this,id,count,percent,address] {
+    QMetaObject::invokeMethod(context,[this,id,count,percent,workerName,poolMode] {
         worker=new EmbeddedMiner(context);
         auto status=[this,id](const QString &s){
             if (id==session && running) {if (statusText != s) record(s); statusText=s; emit changed();}
@@ -88,8 +103,8 @@ void Mining::start(const QString &address)
             if (id!=session || !running) return;
             hashRate=rate; acceptedShares=a; rejectedShares=r; emit changed();
         },Qt::QueuedConnection);
-        worker->start(QString::fromLatin1(cath_mainnet::pool_host),cath_mainnet::randomx_port,address+QStringLiteral(".mobile"),
-                      QStringLiteral("x"),count,percent);
+        worker->start(QString::fromLatin1(cath_mainnet::pool_host),cath_mainnet::randomx_port,
+                      workerName,poolMode,count,percent);
     },Qt::QueuedConnection);
 }
 

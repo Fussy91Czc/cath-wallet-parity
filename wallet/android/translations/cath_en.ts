@@ -3,6 +3,14 @@
   <context>
     <name>MiningPage</name>
     <message>
+      <source>Režim těžby</source>
+      <translation>Mining mode</translation>
+    </message>
+    <message>
+      <source>Společná těžba</source>
+      <translation>Shared mining</translation>
+    </message>
+    <message>
       <source>Duch svatý · RandomX</source>
       <translation>Holy Spirit · RandomX</translation>
     </message>

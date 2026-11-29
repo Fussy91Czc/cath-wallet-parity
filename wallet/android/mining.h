@@ -17,6 +17,7 @@ class Mining final : public QObject {
     Q_PROPERTY(QString status MEMBER statusText NOTIFY changed)
     Q_PROPERTY(int threads READ threads WRITE setThreads NOTIFY changed)
     Q_PROPERTY(int limit READ limit WRITE setLimit NOTIFY changed)
+    Q_PROPERTY(bool solo READ solo WRITE setSolo NOTIFY changed)
     Q_PROPERTY(int maxThreads READ maxThreads CONSTANT)
     Q_PROPERTY(QString endpoint READ endpoint CONSTANT)
 public:
@@ -25,10 +26,12 @@ public:
     bool active() const { return running; }
     int threads() const { return threadCount; }
     int limit() const { return loadLimit; }
+    bool solo() const { return soloMode; }
     int maxThreads() const;
     QString endpoint() const;
     void setThreads(int n);
     void setLimit(int percent);
+    void setSolo(bool enabled);
     Q_INVOKABLE void start(const QString &address);
     Q_INVOKABLE void stop();
 signals:
@@ -43,6 +46,7 @@ private:
     EmbeddedMiner *worker = nullptr; // accessed only in the worker thread
     QTimer serviceTimer;
     bool running = false;
+    bool soloMode = false;
     quint64 session = 0;
     int threadCount = 1, loadLimit = 50;
     int acceptedShares = 0, rejectedShares = 0;
