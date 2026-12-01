@@ -1,0 +1,67 @@
+name: Verify and mirror signed CATH node
+on:
+  push:
+    branches: [main]
+    paths:
+      - node-updates/cath-node-updates-v1.json
+      - scripts/mirror-cath-node.py
+      - .github/workflows/cath-node-release.yml
+  pull_request:
+    paths:
+      - node-updates/cath-node-updates-v1.json
+      - scripts/mirror-cath-node.py
+      - .github/workflows/cath-node-release.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cath-node-mirror-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify signature and every archive and daemon hash
+        run: python3 scripts/mirror-cath-node.py --output verified > release.json
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reverify exact release bytes
+        run: python3 scripts/mirror-cath-node.py --output verified > release.json
+      - name: Publish immutable verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(python3 -c 'import json; print(json.load(open("release.json"))["tag"])')
+          version=$(python3 -c 'import json; print(json.load(open("release.json"))["version"])')
+          if gh release view "$tag" --json tagName >/dev/null 2>&1; then
+            mkdir existing
+            gh release download "$tag" --dir existing
+            python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          for p in Path("verified").iterdir():
+              other = Path("existing") / p.name
+              if not other.is_file() or hashlib.sha256(p.read_bytes()).digest() != hashlib.sha256(other.read_bytes()).digest():
+                  raise SystemExit("Existing release differs; refusing to overwrite " + p.name)
+          print("Existing release is identical; no changes made.")
+          PY
+          else
+            gh release create "$tag" verified/* --target "$RELEASE_COMMIT" --title "CATH Node $version" --notes-file node-updates/RELEASE-NOTES.md --latest=false
+          fi
