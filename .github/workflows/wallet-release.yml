@@ -1,0 +1,48 @@
+name: Verify and publish wallet release
+on:
+  push:
+    branches: [main]
+    paths:
+      - wallet-releases/current.json
+      - wallet-releases/RELEASE-NOTES.md
+      - scripts/mirror-wallet-release.py
+      - .github/workflows/wallet-release.yml
+  pull_request:
+    paths:
+      - wallet-releases/current.json
+      - wallet-releases/RELEASE-NOTES.md
+      - scripts/mirror-wallet-release.py
+      - .github/workflows/wallet-release.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wallet-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify every reviewed artifact
+        run: python3 scripts/mirror-wallet-release.py
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Publish identical verified artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: python3 scripts/mirror-wallet-release.py --publish --commit "$RELEASE_COMMIT"

@@ -1,6 +1,18 @@
-# CATH Wallet 1.0.2 pro Android
+# CATH Wallet 1.0.15
 
-Mobilní peněženka pro hlavní síť Catholic Coin. Balíček pro ARM64 má název `eu.lajkto.cathwallet` a kód verze 102. Otevřením podepsaného APK aktualizuješ stávající aplikaci se všemi místními knihami.
+Peněženka pro hlavní síť Catholic Coin. Zdroj vychází z veřejné verze 1.0.14. Android balíček pro ARM64 má název `eu.lajkto.cathwallet` a kód verze 115. Aktualizace Androidu musí být podepsaná původním vydavatelským klíčem; nepodepsané sestavení není instalační aktualizace.
+
+## Změny ve verzi 1.0.15
+
+- Adresář příjemců v právě otevřené knize: uložení názvu a adresy, hledání, výběr, úprava a odstranění. Zápis se potvrzuje po uložení nativní peněženky.
+- Šifrovaná textová zpráva příjemci, samostatně nebo společně s hlasovou zprávou. Příjemce potřebuje kompatibilní aktualizovanou peněženku. Text má nejvýše 4 096 bajtů UTF-8. Zpráva se váže na TXID a příjemce ověřuje důkaz platby.
+- Trvalá fronta zpráv se opakuje nezávisle na platbě. Opakování zprávy neposílá znovu mince. Server uchovává šifrované přílohy 30 dní; již přijaté zprávy zůstávají v místní šifrované schránce.
+- Historie ukazuje datum, směr, částku, počet potvrzení a kopírovatelné TXID. Při neaktuálních datech se počet potvrzení nezobrazuje jako ověřený.
+- Obnova nejistého výsledku odeslání kontroluje síť a místní peněženku. Případný opakovaný pokus používá stejnou původní podepsanou transakci; nevytváří druhou platbu.
+
+Testy GUI a změněných funkcí prošly na Windows a Linuxu. Oprava a pravidla výplat těžebního poolu jsou samostatná serverová změna; aktualizace peněženky sama nevyplácí dluh poolu.
+
+## Stávající funkce
 
 - **Přehled nebo Přijmout → Moje peněženky** ukazuje uložené knihy už od první adresy. Klepnutím na **Přidat nebo obnovit peněženku** vytvoříš další knihu nebo obnovíš vlastní zálohu. Po přepnutí odemkneš vybranou knihu jejím heslem.
 - **Těžba → Hlášky těžaře** uchovává v otevřené aplikaci posledních 50 zpráv s časem. Miner přebírá z poolu oznámení o potvrzených blocích, maně i svátcích. Přijatý podíl a potvrzený blok mají samostatné hlášky.

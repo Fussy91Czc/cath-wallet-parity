@@ -1,10 +1,13 @@
 #include "walletupdates.h"
+#include "walletrelease.h"
 
 #include <QCoreApplication>
 #include <QDesktopServices>
 #include <QNetworkReply>
 #include <QRegularExpression>
 #include <QVersionNumber>
+#include <QSysInfo>
+#include <QFileInfo>
 #if defined(Q_OS_ANDROID) && defined(Q_PROCESSOR_ARM_64)
 #include <QFile>
 #include <QJniObject>
@@ -18,20 +21,27 @@ constexpr char releasePage[] = "https://lajkto.eu/cath/mainnet/";
 
 QRegularExpression platformPackage()
 {
-    const QString version = QStringLiteral(R"(([0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}))");
-    QString name;
+    using cath_release::Channel;
+    Channel channel = Channel::Unsupported;
 #if defined(Q_OS_ANDROID) && defined(Q_PROCESSOR_ARM_64)
-    name = QStringLiteral(R"(CATH-Wallet-Android-arm64-%1\.apk)").arg(version);
+    channel = Channel::Android;
 #elif defined(Q_OS_WIN) && defined(Q_PROCESSOR_X86_64)
-    name = QStringLiteral(R"(CATH-Wallet-%1-Windows-x64\.zip)").arg(version);
+    channel = Channel::Windows;
 #elif defined(CATH_LINUX_LEGACY) && defined(Q_PROCESSOR_X86_64)
-    name = QStringLiteral(R"(CATH-Wallet-%1-Linux-Legacy-Debian11-x86_64\.tar\.gz)").arg(version);
+    channel = Channel::Debian11;
 #elif defined(Q_OS_LINUX) && defined(Q_PROCESSOR_X86_64)
-    name = QStringLiteral(R"(CATH-Wallet-%1-Linux-x86_64\.AppImage)").arg(version);
+    channel = Channel::AppImage;
+    const auto installed = QFileInfo(QCoreApplication::applicationFilePath()).canonicalFilePath();
+    if (installed == QStringLiteral("/opt/cath-wallet/bin/cath-wallet")) {
+        const auto os = QSysInfo::productType();
+        const auto release = QSysInfo::productVersion();
+        if (os == QStringLiteral("debian") && release.section('.',0,0) == QStringLiteral("13"))
+            channel = Channel::Debian13;
+        else if (os == QStringLiteral("ubuntu") && release == QStringLiteral("22.04"))
+            channel = Channel::Ubuntu22;
+    }
 #endif
-    if (name.isEmpty())
-        return {};
-    return QRegularExpression(QStringLiteral(R"(href\s*=\s*["'](?:https://lajkto\.eu)?/cath/downloads/%1["'])").arg(name));
+    return cath_release::pattern(channel);
 }
 }
 
@@ -72,6 +82,7 @@ void WalletUpdates::checkNow()
         return;
     }
     m_availableVersion.clear();
+    m_downloadUrl.clear();
     m_status = tr("Kontroluji aktualizace…");
     m_checking = true;
     emit changed();
@@ -91,16 +102,12 @@ void WalletUpdates::checkNow()
         m_status = tr("Vydání se nepodařilo ověřit. Zkus to znovu.");
         if (!reply->error() && reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200 &&
             reply->bytesAvailable() <= maxReleasePageBytes) {
-            QVersionNumber latest;
-            auto matches = package.globalMatch(QString::fromUtf8(reply->readAll()));
-            while (matches.hasNext()) {
-                const auto version = QVersionNumber::fromString(matches.next().captured(1));
-                if (latest < version)
-                    latest = version;
-            }
+            const auto release = cath_release::latest(package, QString::fromUtf8(reply->readAll()));
+            const auto latest = release.version;
             if (!latest.isNull()) {
                 if (latest > QVersionNumber::fromString(QCoreApplication::applicationVersion())) {
                     m_availableVersion = latest.toString();
+                    m_downloadUrl = QStringLiteral("https://lajkto.eu") + release.path;
                     m_status.clear();
                 } else {
                     m_status = tr("Novější verze peněženky není dostupná.");
@@ -115,7 +122,9 @@ void WalletUpdates::checkNow()
 
 void WalletUpdates::openDownload()
 {
-    if (!m_availableVersion.isEmpty() && !QDesktopServices::openUrl(QUrl(QString::fromLatin1(releasePage)))) {
+    // Only the exact package discovered on the official HTTPS release page.
+    if (!m_availableVersion.isEmpty() && !m_downloadUrl.isEmpty() &&
+        !QDesktopServices::openUrl(QUrl(m_downloadUrl))) {
         m_status = tr("Stránku vydání se nepodařilo otevřít.");
         emit changed();
     }

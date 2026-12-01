@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.7 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.15 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,8 +9,9 @@ qt_standard_project_setup(REQUIRES 6.5)
 find_path(SODIUM_INCLUDE_DIR sodium.h REQUIRED)
 find_library(SODIUM_LIBRARY NAMES sodium libsodium REQUIRED)
 
-qt_add_executable(cath-wallet main.cpp wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h altarcatalog.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h desktopstartup.cpp desktopstartup.h confessional.cpp confessional.h embedded_miner.cpp embedded_miner.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
+qt_add_executable(cath-wallet main.cpp wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp walletads.cpp walletads.h altarcatalog.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h desktopstartup.cpp desktopstartup.h confessional.cpp confessional.h embedded_miner.cpp embedded_miner.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
 add_subdirectory(vendor/randomx EXCLUDE_FROM_ALL)
+target_sources(cath-wallet PRIVATE cathnode.cpp cathnode.h cathnodemanifest.h cathpeer.cpp cathpeer.h)
 target_include_directories(cath-wallet PRIVATE vendor/randomx/src)
 target_link_libraries(cath-wallet PRIVATE randomx)
 qt_add_resources(cath-wallet cath_languages PREFIX "/i18n" BASE translations FILES translations/cath_en.qm translations/cath_de.qm)
@@ -36,7 +37,7 @@ qt_add_qml_module(cath-wallet
     URI CathWallet
     VERSION 1.0
     RESOURCE_PREFIX /qt/qml
-    QML_FILES Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml SettingsPage.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
+    QML_FILES AdsPage.qml Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml NodePage.qml SettingsPage.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
     RESOURCES assets/bible-cover.jpg assets/devnet-summary.json assets/payment-demo.json
 )
 if(NOT ANDROID)
@@ -61,7 +62,7 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 107
+        QT_ANDROID_VERSION_CODE 115
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )
@@ -70,6 +71,28 @@ endif()
 include(CTest)
 if(BUILD_TESTING AND NOT ANDROID)
     find_package(Qt6 REQUIRED COMPONENTS Test)
+    qt_add_executable(test-cathnode tests/test_cathnode.cpp cathnode.cpp cathnode.h cathnodemanifest.h)
+    target_include_directories(test-cathnode PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${SODIUM_INCLUDE_DIR}")
+    target_compile_definitions(test-cathnode PRIVATE SODIUM_STATIC CATH_NODE_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/cath-node-updates-v1.json")
+    target_link_libraries(test-cathnode PRIVATE Qt6::Network Qt6::Test "${SODIUM_LIBRARY}")
+    add_test(NAME signed-node-installer-and-lifecycle COMMAND test-cathnode)
+    qt_add_executable(test-nodebridge tests/test_nodebridge.cpp nodebridge.cpp nodebridge.h)
+    target_include_directories(test-nodebridge PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(test-nodebridge PRIVATE Qt6::Network Qt6::Test)
+    add_test(NAME node-bridge-identity-and-fallback COMMAND test-nodebridge)
+    qt_add_executable(test-cathpeer tests/test_cathpeer.cpp cathpeer.cpp cathpeer.h)
+    target_include_directories(test-cathpeer PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(test-cathpeer PRIVATE Qt6::Network Qt6::Test)
+    add_test(NAME native-htp-peer-synchronization COMMAND test-cathpeer)
+    set_tests_properties(native-htp-peer-synchronization PROPERTIES TIMEOUT 100)
+    add_executable(test-walletrelease tests/test_walletrelease.cpp walletrelease.h)
+    set_target_properties(test-walletrelease PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+    target_link_libraries(test-walletrelease PRIVATE Qt6::Core)
+    add_test(NAME wallet-release-channels COMMAND test-walletrelease)
+    add_executable(test-voicelimits tests/test_voicelimits.cpp voicelimits.h)
+    set_target_properties(test-voicelimits PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+    target_link_libraries(test-voicelimits PRIVATE Qt6::Core)
+    add_test(NAME voice-duration-and-size COMMAND test-voicelimits)
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         qt_add_executable(test-startup tests/test_desktopstartup.cpp desktopstartup.cpp desktopstartup.h)
         target_link_libraries(test-startup PRIVATE Qt6::Test)
@@ -95,25 +118,44 @@ if(BUILD_TESTING AND NOT ANDROID)
         add_test(NAME layout-${width} COMMAND cath-wallet --layout-test ${width})
         set_tests_properties(layout-${width} PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software"
-            TIMEOUT 12)
+            TIMEOUT 30)
     endforeach()
 endif()
 
 if(BUILD_TESTING AND NOT ANDROID)
-    qt_add_executable(test-books tests/test_books.cpp walletbooks.cpp walletbooks.h nativewallet.cpp nativewallet.h nodebridge.cpp nodebridge.h)
+    qt_add_executable(test-books tests/test_books.cpp walletbooks.cpp walletbooks.h nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp nodebridge.cpp nodebridge.h)
     target_include_directories(test-books PRIVATE "${SODIUM_INCLUDE_DIR}")
     target_compile_definitions(test-books PRIVATE SODIUM_STATIC)
     target_link_libraries(test-books PRIVATE Qt6::Gui Qt6::Network Qt6::Test "${SODIUM_LIBRARY}")
     add_test(NAME wallet-books-and-portable-recovery COMMAND test-books)
     set_tests_properties(wallet-books-and-portable-recovery PROPERTIES TIMEOUT 420)
-    qt_add_executable(test-native tests/test_native.cpp nativewallet.cpp nativewallet.h nodebridge.cpp nodebridge.h)
+    qt_add_executable(test-native tests/test_native.cpp nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp nodebridge.cpp nodebridge.h)
     target_include_directories(test-native PRIVATE "${SODIUM_INCLUDE_DIR}")
     target_compile_definitions(test-native PRIVATE SODIUM_STATIC)
     target_link_libraries(test-native PRIVATE Qt6::Gui Qt6::Network Qt6::Test "${SODIUM_LIBRARY}")
     add_test(NAME native-batch-payment COMMAND test-native batchPayment)
+    add_test(NAME native-wallet-synchronization COMMAND test-native nativeSynchronization)
+    add_test(NAME native-genesis-migration-preview COMMAND test-native genesisMigrationPreview)
+    add_test(NAME native-genesis-recovery COMMAND test-native genesisRecovery)
     add_test(NAME mainnet-transfer-history COMMAND test-native mainnetHistory)
     add_test(NAME native-genesis-address COMMAND test-native genesisAddressProof)
     set_tests_properties(native-genesis-address PROPERTIES TIMEOUT 160)
     add_test(NAME native-recovery COMMAND test-native recovery)
     set_tests_properties(native-recovery PROPERTIES TIMEOUT 200)
+endif()
+
+if(BUILD_TESTING AND NOT ANDROID)
+    add_executable(test-paymentattachment tests/test_paymentattachment.cpp paymentattachment.h voicelimits.h)
+    set_target_properties(test-paymentattachment PROPERTIES AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
+    target_include_directories(test-paymentattachment PRIVATE ${SODIUM_INCLUDE_DIR})
+    target_link_libraries(test-paymentattachment PRIVATE Qt6::Core ${SODIUM_LIBRARY})
+    add_test(NAME payment-text-and-audio COMMAND test-paymentattachment)
+
+    qt_add_executable(test-paymentjournal tests/test_paymentjournal.cpp nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp nodebridge.cpp nodebridge.h)
+    target_include_directories(test-paymentjournal PRIVATE "${SODIUM_INCLUDE_DIR}")
+    target_compile_definitions(test-paymentjournal PRIVATE SODIUM_STATIC)
+    target_link_libraries(test-paymentjournal PRIVATE Qt6::Gui Qt6::Network "${SODIUM_LIBRARY}")
+    add_test(NAME payment-attachment-journal COMMAND test-paymentjournal)
+    add_test(NAME native-payment-recovery COMMAND test-native paymentRecovery)
+    add_test(NAME native-address-book COMMAND test-native addressBook)
 endif()

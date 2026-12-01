@@ -1,3 +1,52 @@
+# CATH Wallet 1.0.14 candidate
+
+- Show actual confirmation count on every displayed history entry, including zero for pending/failed; normal maturity is 10 blocks for payments and 60 for mined rewards. Mark stale history.
+- MP3 attachments: up to 512000 bytes and 30 seconds; microphone recordings remain limited to 256000 bytes and 30 seconds.
+- Pair with corrected native output-selection engine r1. Do not publish a GUI-only update as the full fix.
+
+# CATH Wallet 1.0.13 candidate
+
+- Normalize the native getblocks_by_height.bin alias to the existing public gateway route.
+- Recover confirmed founder migration by native scan_tx of the verified mainnet transaction; compare the input key image and exact locally owned atomic amount.
+- Store and preserve an encrypted wallet cache backup before targeted scan. No new transaction, no key changes, no consensus changes.
+
+# CATH Wallet 1.0.12 candidate
+
+- Recover a confirmed or superseded Genesis relay journal without rebroadcasting; archive the journal and rebuild history using native soft rescan.
+- Verify original founder output against the blockchain and store synchronized wallet state.
+- Attach MP3 or microphone audio, max 30 seconds and 256000 bytes.
+- Encrypted local incoming/outgoing replay cache, per-transaction Play, authenticated attachment index, one-time automatic playback for new confirmed incoming payments while unlocked and active.
+- No consensus or key changes.
+
+# CATH Wallet 1.0.11 candidate
+
+- Manual synchronization invokes native refresh; periodic synchronization refreshes when local and verified network heights differ.
+- Do not display 100% or permit new payments against a stale/unverified balance.
+- Expose exact local/network block counts, refresh errors and an explicit synchronization action. No chain reset, key changes or forced rescan.
+
+# CATH Wallet 1.0.10 candidate
+
+- Fix missing advertising chapter button; scrollable chapter rail, settings shortcut.
+- Add persistent labels for address, amount and optional variable symbol; keep voice recording and reception controls.
+- Regression checks click the actual advertising navigation buttons and locate payment controls.
+- Advertising catalog remains empty and paid ad rewards are not active.
+
+# CATH Wallet 1.0.9 candidate · 2026-11-29
+
+- Preserve 1.0.8 voice attachments and ads.
+- Updates: keep Android certificate verification, separate installed Debian 13 / Ubuntu 22.04 DEB channels, legacy Debian 11 and AppImage channels. Download opens the exact matching official package, not a generic web page.
+- Show native RPC error codes for failed payments.
+- Explicit genesis self-conversion preview via existing native sweep_dust with do_not_relay. Validate original unlocked genesis input, its key image, one transaction and exact amount plus fee. No automatic transfer or consensus change.
+- New UI and runtime strings in CS/EN/DE.
+- This is a candidate: production founder spend still requires validation and explicit confirmation.
+
+# CATH Wallet 1.0.8
+
+- Jedna platba umožňuje nahrát a poslat zvuk z mikrofonu společně s variabilním symbolem. Příjemce si jednou zapne příjem zvuku pro svou hlavní adresu a přílohu přehraje v Historii. Přenos ověřuje nativní CATH doklad o transakci. Zvuk je šifrovaný, na službě zůstává nejvýše 30 dní.
+- Pokud zvuk po odeslání platby čeká ve frontě, Historie nabízí opakované doručení samotné přílohy.
+- Po odeslání se vyčistí příjemce, částka i VS. Úvodní nuly se zachovávají.
+- Záložka Reklamy obsahuje dobrovolný příjem, volbu zobrazení při zamknutí, denní limit, minimální odměnu a ručně zadanou zemi a region. Katalog zobrazuje schválené nabídky. Výplaty CATH zatím nejsou aktivní.
+
 # CATH Wallet 1.0.7 — Windows
 
 - Kulaté logo Catholic Coin jako ikona okna, hlavního panelu, zástupce i souboru EXE.

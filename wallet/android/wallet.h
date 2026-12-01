@@ -33,7 +33,12 @@ public:
     Q_INVOKABLE void startVoice();
     Q_INVOKABLE void stopVoice();
     Q_INVOKABLE void playVoice();
+    Q_INVOKABLE void importMp3(const QUrl &source);
     Q_INVOKABLE void clearVoice();
+    Q_INVOKABLE QByteArray voiceData() const;
+    Q_INVOKABLE QString voiceFormat() const;
+    void playReceivedVoice(const QByteArray &data, const QString &format);
+    void clearReceivedVoice();
 
 signals:
     void draftChanged();
@@ -51,8 +56,10 @@ private:
     QMediaRecorder m_recorder;
     QMediaPlayer m_player;
     QTimer m_limit;
+    QTimer m_playLimit;
     QVariantMap m_draft;
     QString m_file;
+    QString m_receivedFile;
     QString m_error;
     bool m_recording = false;
     bool m_ready = false;

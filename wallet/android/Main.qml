@@ -23,9 +23,9 @@ ApplicationWindow {
     readonly property color subdued: "#655444"
     readonly property color wine: "#68291f"
     readonly property string displaySerif: "Georgia"
-    readonly property var chapters: [qsTr("Přehled"), qsTr("Odeslat"), qsTr("Přijmout"), qsTr("Historie"), qsTr("Boží slova"), qsTr("Těžba"), qsTr("Bible"), qsTr("Nastavení"), qsTr("Staking"), qsTr("Zpovědnice"), qsTr("Oltář")]
+    readonly property var chapters: [qsTr("Přehled"), qsTr("Odeslat"), qsTr("Přijmout"), qsTr("Historie"), qsTr("Boží slova"), qsTr("Těžba"), qsTr("Bible"), qsTr("Nastavení"), qsTr("Staking"), qsTr("Zpovědnice"), qsTr("Oltář"), qsTr("Reklamy"), qsTr("Vlastní uzel")]
     readonly property var hints: [
-        qsTr("Zůstatek a síť"), qsTr("Platby CATH"), qsTr("Příjem plateb"), qsTr("Pohyb mincí"), qsTr("Obnovovací fráze peněženky"), qsTr("Těžba na CPU"), qsTr("Biblia Catholica"), qsTr("Jazyk a aktualizace"), qsTr("Vklady a výběry CATH"), qsTr("Globální chat CATH"), qsTr("Satirické příspěvky v CATH")
+        qsTr("Zůstatek a síť"), qsTr("Platby CATH"), qsTr("Příjem plateb"), qsTr("Pohyb mincí"), qsTr("Obnovovací fráze peněženky"), qsTr("Těžba na CPU"), qsTr("Biblia Catholica"), qsTr("Jazyk a aktualizace"), qsTr("Vklady a výběry CATH"), qsTr("Globální chat CATH"), qsTr("Satirické příspěvky v CATH"), qsTr("Nastavení příjmu reklam"), qsTr("Vlastní synchronizovaný blockchain")
     ]
 
     function turnTo(index) {
@@ -45,7 +45,7 @@ ApplicationWindow {
         }
     }
 
-    Component.onCompleted: coverButton.forceActiveFocus()
+    Component.onCompleted: { coverButton.forceActiveFocus(); walletAds.refresh() }
 
     onClosing: function(event) {
         if (Qt.platform.os === "android" && bookOpened) {
@@ -166,8 +166,42 @@ ApplicationWindow {
     }
 
     footer: Item {
-        height: window.compact ? 34 : 40
+        height: adCard.visible ? adCard.height : window.compact ? 34 : 40
+        Rectangle {
+            id: adCard
+            width: parent.width
+            visible: !!walletAds.current.title
+            height: visible ? adBody.implicitHeight + 16 : 0
+            color: "#2f231c"
+            ColumnLayout {
+                id: adBody
+                x: 10
+                y: 8
+                width: parent.width - 20
+                Text {
+                    Layout.fillWidth: true
+                    text: qsTr("Reklama") + " · " + (walletAds.current.title || "")
+                    textFormat: Text.PlainText
+                    color: "#f8efd9"
+                    wrapMode: Text.Wrap
+                    font.bold: true
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: walletAds.current.text || ""
+                    textFormat: Text.PlainText
+                    color: "#f8efd9"
+                    wrapMode: Text.Wrap
+                }
+                RowLayout {
+                    BookButton { coverAction: true; text: qsTr("Otevřít"); onClicked: walletAds.openAd() }
+                    BookButton { coverAction: true; text: qsTr("Skrýt"); onClicked: walletAds.dismissAd() }
+                }
+            }
+        }
+
         Text {
+            visible: !adCard.visible
             anchors.centerIn: parent
             color: "#ba9c7a"
             text: qsTr("Hashrate s tebou.")
@@ -303,47 +337,62 @@ ApplicationWindow {
                 Layout.fillWidth: window.compact
                 Layout.fillHeight: !window.compact
                 Layout.preferredWidth: window.compact ? -1 : 235
-                implicitHeight: window.compact ? (window.width < 350 ? 208 : 157) : 320
+                implicitHeight: window.compact ? (window.width < 350 ? 220 : 170) : 320
+                clip: true
                 gradient: Gradient {
                     GradientStop { position: 0; color: "#f1e6cc" }
                     GradientStop { position: 1; color: "#dfcda8" }
                 }
 
-                GridLayout {
+                ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: window.compact ? 5 : 19
-                    rowSpacing: 8
-                    columnSpacing: 4
-                    columns: window.compact ? (window.width >= 350 ? 4 : 3) : 1
+                    anchors.margins: window.compact ? 5 : 12
+                    spacing: 5
                     Text {
                         visible: !window.compact
                         text: qsTr("Obsah")
                         font.family: window.displaySerif
-                        font.pixelSize: 34
+                        font.pixelSize: 30
                         color: window.wine
-                        Layout.topMargin: 10
-                        Layout.bottomMargin: 9
                     }
-                    Repeater {
-                        id: chapterRail
-                        model: [0, 1, 2, 3, 4, 5, 6, 8, 9, 10]
-                        BookButton {
-                            required property int modelData
-                            objectName: "chapter" + modelData
-                            Layout.fillWidth: true
-                            Layout.minimumWidth: 0
-                            Layout.preferredWidth: window.compact ? 1 : -1
-                            leftPadding: window.compact ? 2 : 12
-                            rightPadding: leftPadding
-                            font.pixelSize: window.compact ? 13 : 15
-                            text: window.chapters[modelData]
-                            selected: window.page === modelData
-                            leftAligned: !window.compact
-                            Accessible.description: window.hints[modelData]
-                            onClicked: window.turnTo(modelData)
+                    Flickable {
+                        id: chapterScroll
+                        objectName: "chapterScroll"
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        clip: true
+                        contentWidth: width
+                        contentHeight: chapterGrid.implicitHeight
+                        flickableDirection: Flickable.VerticalFlick
+                        boundsBehavior: Flickable.StopAtBounds
+                        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                        GridLayout {
+                            id: chapterGrid
+                            width: chapterScroll.width - 8
+                            rowSpacing: window.compact ? 5 : 4
+                            columnSpacing: 4
+                            columns: window.compact ? (window.width >= 350 ? 4 : 3) : 1
+                            Repeater {
+                                id: chapterRail
+                                model: [0, 1, 2, 3, 11, 4, 5, 12, 6, 8, 9, 10]
+                                BookButton {
+                                    required property int modelData
+                                    objectName: "chapter" + modelData
+                                    Layout.fillWidth: true
+                                    Layout.minimumWidth: 0
+                                    Layout.preferredWidth: window.compact ? 1 : -1
+                                    leftPadding: window.compact ? 2 : 12
+                                    rightPadding: leftPadding
+                                    font.pixelSize: window.compact ? 13 : 15
+                                    text: window.chapters[modelData]
+                                    selected: window.page === modelData
+                                    leftAligned: !window.compact
+                                    Accessible.description: window.hints[modelData]
+                                    onClicked: window.turnTo(modelData)
+                                }
+                            }
                         }
                     }
-                    Item { visible: !window.compact; Layout.fillHeight: true }
                     BookButton {
                         visible: !window.compact
                         text: qsTr("Zavřít knihu")
@@ -429,7 +478,7 @@ ApplicationWindow {
                             objectName: "pageLoader"
                             Layout.fillWidth: true
                             active: window.bookOpened
-                            sourceComponent: window.page === 7 ? settingsChapter : window.page === 6 ? bibleChapter
+                            sourceComponent: window.page === 12 ? nodeChapter : window.page === 11 ? adsChapter : window.page === 7 ? settingsChapter : window.page === 6 ? bibleChapter
                                 : window.page === 5 ? miningChapter : window.page === 9 ? confessionalChapter : window.page === 10 ? altarChapter : nativeChapter
                         }
                     }
@@ -443,7 +492,9 @@ ApplicationWindow {
         BiblePage { onRequestedTop: { pageScroll.cancelFlick(); pageScroll.contentY = 0 } }
     }
     Component { id: miningChapter; MiningPage {} }
-    Component { id: settingsChapter; SettingsPage {} }
+    Component { id: settingsChapter; SettingsPage { onAdsRequested: window.turnTo(11); onNodeRequested: window.turnTo(12) } }
+    Component { id: nodeChapter; NodePage {} }
+    Component { id: adsChapter; AdsPage {} }
     Component { id: confessionalChapter; ConfessionalPage {} }
     Component {
         id: altarChapter

@@ -30,17 +30,41 @@ ColumnLayout {
         Qt.inputMethod.hide()
     }
     property bool batchMode: false
+    property bool showContacts: false
+    property bool editContact: false
+    property int contactIndex: -1
+    property string messageTxId: ""
+    property string receivedMessage: ""
     property string lastSeenTransfer: ""
     Connections {
         target: nativeWallet
         function onChanged() {
             const id = nativeWallet.transferId
             if (!nativeWallet.open || (id && id !== sheet.lastSeenTransfer && !nativeWallet.review.id)) {
+                recipient.clear()
+                amount.clear()
+                sendSymbol.clear()
+                sendMessage.clear()
+                wallet.clearVoice()
                 batchInput.clear()
                 if (!nativeWallet.open)
                     sheet.batchMode = false
             }
             sheet.lastSeenTransfer = id
+        }
+        function onContactSaved() {
+            contactName.clear(); contactAddress.clear()
+            sheet.contactIndex = -1; sheet.editContact = false
+        }
+        function onPaymentMessageReceived(id, text) {
+            sheet.messageTxId = id; sheet.receivedMessage = text
+            paymentMessageDialog.open()
+        }
+        function onClosed() {
+            paymentMessageDialog.close(); sheet.messageTxId = ""; sheet.receivedMessage = ""
+            removeContact.close(); repairDialog.close()
+            contactName.clear(); contactAddress.clear(); contactSearch.clear()
+            sheet.showContacts = false; sheet.editContact = false; sheet.contactIndex = -1
         }
     }
     property bool restoring: false
@@ -74,10 +98,41 @@ ColumnLayout {
         recipient.clear()
         amount.clear()
         sendSymbol.clear()
+        sendMessage.clear()
         batchInput.clear()
         batchMode = false
         receiveSymbol.clear()
         nativeWallet.clearInvoice()
+        wallet.clearVoice()
+    }
+    Dialog {
+        id: paymentMessageDialog
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        title: qsTr("Zpráva k platbě")
+        modal: true; focus: true; margins: 12
+        width: Math.min(600, parent ? parent.width - 24 : 320)
+        height: Math.min(implicitHeight, parent ? parent.height - 24 : 500)
+        standardButtons: Dialog.Close
+        onClosed: { sheet.receivedMessage = ""; sheet.messageTxId = "" }
+        contentItem: ColumnLayout {
+            Paragraph { text: sheet.messageTxId; wrapMode: Text.WrapAnywhere; font.pixelSize: 12 }
+            ScrollView {
+                Layout.fillWidth: true; Layout.fillHeight: true
+                Layout.minimumHeight: 40
+                Layout.preferredHeight: Math.min(300, messageBody.implicitHeight + 20)
+                TextArea {
+                    id: messageBody
+                    text: sheet.receivedMessage
+                    textFormat: TextEdit.PlainText
+                    readOnly: true
+                    wrapMode: TextEdit.Wrap
+                    selectByMouse: true
+                    color: "#30221b"
+                    Accessible.name: qsTr("Zpráva příjemci")
+                }
+            }
+        }
     }
     Connections {
         target: walletBooks
@@ -207,9 +262,9 @@ ColumnLayout {
     ColumnLayout {
         visible: sheet.page === 0 && nativeWallet.open
         Layout.fillWidth: true
-        Paragraph { text: qsTr("Zůstatek"); font.bold: true }
+        Paragraph { text: nativeWallet.syncReady ? qsTr("Zůstatek") : qsTr("Neověřený zůstatek"); font.bold: true }
         Paragraph { text: (nativeWallet.balance || "—") + " CATH"; color: "#68291f"; font.pixelSize: 28 }
-        Paragraph { text: qsTr("K odeslání · %1 CATH").arg(nativeWallet.unlocked || "—") }
+        Paragraph { text: qsTr("K odeslání · %1 CATH").arg(nativeWallet.syncReady ? (nativeWallet.unlocked || "—") : "—") }
         Paragraph {
             objectName: "syncProgress"
             text: {
@@ -219,14 +274,20 @@ ColumnLayout {
                 const total = nativeWallet.networkBlocks
                 if (scanned < 0 || total < 1)
                     return qsTr("Zjišťuji stav synchronizace…")
+                if (!nativeWallet.syncReady) return qsTr("Ověřuji zůstatek peněženky…")
                 const pending = Math.max(0, total - scanned)
                 const percent = pending === 0 ? 100 : Math.floor(scanned * 10000 / total) / 100
                 return qsTr("Synchronizace · %1 % · Zbývá bloků %2").arg(percent.toLocaleString(Qt.locale(), "f", 2)).arg(pending)
             }
         }
+        Paragraph {
+            visible: nativeWallet.scannedBlocks >= 0 && nativeWallet.networkBlocks > 0
+            text: qsTr("Bloky peněženky / sítě: %1 / %2").arg(nativeWallet.scannedBlocks).arg(nativeWallet.networkBlocks)
+        }
         ProgressBar {
             Layout.fillWidth: true
             visible: nativeWallet.scannedBlocks >= 0 && nativeWallet.networkBlocks > 0
+            indeterminate: !nativeWallet.syncReady && nativeWallet.scannedBlocks >= nativeWallet.networkBlocks
             value: visible ? Math.min(1, nativeWallet.scannedBlocks / nativeWallet.networkBlocks) : 0
         }
         Paragraph { visible: nativeWallet.manaConfirmed.length > 0; text: qsTr("Mana · potvrzená, čeká na dozrání · %1 CATH").arg(nativeWallet.manaConfirmed) }
@@ -239,7 +300,28 @@ ColumnLayout {
         BookButton { Layout.fillWidth: true; enabled: !nativeWallet.busy; text: qsTr("Načíst záznam farnosti"); onClicked: parishFile.open() }
         FileDialog { id: parishFile; title: qsTr("Záznam farnosti CATH"); nameFilters: ["JSON (*.json)"]
             onAccepted: nativeWallet.importParish(selectedFile) }
-        BookButton { Layout.fillWidth: true; enabled: !nativeWallet.busy; text: qsTr("Obnovit zůstatek"); onClicked: nativeWallet.refresh() }
+        BookButton { Layout.fillWidth: true; enabled: !nativeWallet.busy; text: qsTr("Synchronizovat peněženku"); onClicked: nativeWallet.refresh() }
+        BookButton {
+            Layout.fillWidth: true
+            enabled: !nativeWallet.busy
+            text: qsTr("Opravit historii peněženky")
+            onClicked: repairDialog.open()
+        }
+        Dialog {
+            id: repairDialog
+            parent: Overlay.overlay
+            anchors.centerIn: parent
+            width: Math.min(550, parent ? parent.width - 24 : 320)
+            margins: 12; focus: true
+            title: qsTr("Opravit historii peněženky")
+            standardButtons: Dialog.Ok | Dialog.Cancel
+            modal: true
+            contentItem: Text {
+                wrapMode: Text.Wrap
+                text: qsTr("Znovu načte historii blockchainu bez změny adresy a klíčů. Neodešle žádné mince.")
+            }
+            onAccepted: nativeWallet.repairHistory()
+        }
     }
     StakingPage {
         Layout.fillWidth: true
@@ -253,13 +335,13 @@ ColumnLayout {
     ColumnLayout {
         visible: sheet.page === 1 && nativeWallet.open && !sheet.stakingReview
         Layout.fillWidth: true
-        Paragraph { text: qsTr("K odeslání · %1 CATH").arg(nativeWallet.unlocked || "—") }
+        Paragraph { text: qsTr("K odeslání · %1 CATH").arg(nativeWallet.syncReady ? (nativeWallet.unlocked || "—") : "—") }
         BookButton {
             Layout.fillWidth: true
             visible: !nativeWallet.review.id
             enabled: !nativeWallet.busy
             text: batchMode ? qsTr("Jedna platba") : qsTr("Hromadná platba")
-            onClicked: batchMode = !batchMode
+            onClicked: { batchMode = !batchMode; wallet.clearVoice() }
         }
         ColumnLayout {
             Layout.fillWidth: true
@@ -285,13 +367,103 @@ ColumnLayout {
             BookButton {
                 Layout.fillWidth: true
                 primary: true
-                enabled: !nativeWallet.busy && batchInput.text.trim().length > 0
+                enabled: !nativeWallet.busy && nativeWallet.syncReady && batchInput.text.trim().length > 0
                 text: qsTr("Zkontrolovat hromadnou platbu")
                 onClicked: nativeWallet.prepareBatch(batchInput.text)
             }
         }
-        BookField { id: recipient; Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; placeholderText: qsTr("Nativní adresa příjemce"); Accessible.name: placeholderText }
-        BookField { id: amount; Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; placeholderText: qsTr("Částka v CATH"); Accessible.name: placeholderText; inputMethodHints: Qt.ImhFormattedNumbersOnly }
+        Paragraph { visible: !batchMode && !nativeWallet.review.id; text: qsTr("Nativní adresa příjemce") }
+        BookField { id: recipient; objectName: "sendRecipient"; Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; placeholderText: qsTr("Nativní adresa příjemce"); Accessible.name: placeholderText }
+        BookButton {
+            objectName: "openRecipientContacts"
+            Layout.fillWidth: true
+            visible: !batchMode && !nativeWallet.review.id
+            enabled: !nativeWallet.busy
+            text: qsTr("Adresář příjemců")
+            onClicked: { sheet.showContacts = !sheet.showContacts; if (sheet.showContacts) nativeWallet.loadContacts() }
+        }
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: sheet.showContacts && !batchMode && !nativeWallet.review.id
+            BookField {
+                id: contactSearch; Layout.fillWidth: true
+                placeholderText: qsTr("Najít jméno nebo adresu")
+                Accessible.name: placeholderText
+            }
+            Paragraph { text: qsTr("Kontakty jsou uložené v této peněžence.") }
+            Paragraph { visible: !!nativeWallet.contactsStatus; text: nativeWallet.contactsStatus }
+            BookButton {
+                objectName: "retryRecipientContactsStore"
+                Layout.fillWidth: true
+                visible: nativeWallet.contactsSavePending
+                enabled: !nativeWallet.busy
+                text: qsTr("Zopakovat uložení adresáře")
+                onClicked: nativeWallet.retryContactsStore()
+            }
+            Repeater {
+                model: nativeWallet.contacts.filter(function(entry) {
+                    const term = contactSearch.text.toLocaleLowerCase()
+                    return entry.name.toLocaleLowerCase().indexOf(term) >= 0 || entry.address.toLocaleLowerCase().indexOf(term) >= 0
+                })
+                delegate: ColumnLayout {
+                    required property var modelData
+                    Layout.fillWidth: true
+                    Paragraph { text: modelData.name; font.bold: true }
+                    Paragraph { text: modelData.address; wrapMode: Text.WrapAnywhere; font.pixelSize: 12 }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        BookButton {
+                            Layout.fillWidth: true; enabled: !nativeWallet.busy
+                            text: qsTr("Použít")
+                            onClicked: { recipient.text = modelData.address; sheet.showContacts = false }
+                        }
+                        BookButton {
+                            enabled: !nativeWallet.busy && !nativeWallet.contactsSavePending; text: qsTr("Upravit")
+                            onClicked: {
+                                sheet.contactIndex = modelData.index; contactName.text = modelData.name
+                                contactAddress.text = modelData.address; sheet.editContact = true
+                            }
+                        }
+                        BookButton {
+                            enabled: !nativeWallet.busy && !nativeWallet.contactsSavePending; text: qsTr("Smazat")
+                            onClicked: { removeContact.index = modelData.index; removeContact.address = modelData.address; removeContact.open() }
+                        }
+                    }
+                }
+            }
+            Dialog {
+                id: removeContact
+                parent: Overlay.overlay
+                anchors.centerIn: parent
+                property int index: -1
+                property string address: ""
+                title: qsTr("Odstranit kontakt z adresáře?")
+                modal: true; focus: true; margins: 12
+                width: Math.min(550, parent ? parent.width - 24 : 320)
+                standardButtons: Dialog.Yes | Dialog.No
+                contentItem: Paragraph { text: removeContact.address; wrapMode: Text.WrapAnywhere }
+                onAccepted: nativeWallet.deleteContact(index, address)
+            }
+            BookButton {
+                Layout.fillWidth: true; enabled: !nativeWallet.busy && !nativeWallet.contactsSavePending
+                text: qsTr("Přidat známou adresu")
+                onClicked: { sheet.contactIndex = -1; contactName.clear(); contactAddress.text = recipient.text; sheet.editContact = true }
+            }
+            ColumnLayout {
+                Layout.fillWidth: true; visible: sheet.editContact
+                BookField { id: contactName; Layout.fillWidth: true; enabled: !nativeWallet.contactsSavePending; maximumLength: 80; placeholderText: qsTr("Jméno příjemce"); Accessible.name: placeholderText }
+                BookField { id: contactAddress; Layout.fillWidth: true; enabled: !nativeWallet.contactsSavePending; maximumLength: 106; placeholderText: qsTr("Celá adresa CATH"); Accessible.name: placeholderText }
+                BookButton {
+                    Layout.fillWidth: true; enabled: !nativeWallet.busy && !nativeWallet.contactsSavePending; primary: true
+                    text: qsTr("Uložit kontakt")
+                    onClicked: nativeWallet.saveContact(contactName.text, contactAddress.text, sheet.contactIndex)
+                }
+                BookButton { Layout.fillWidth: true; text: qsTr("Zavřít úpravu kontaktu"); onClicked: sheet.editContact = false }
+            }
+        }
+        Paragraph { visible: !batchMode && !nativeWallet.review.id; text: qsTr("Částka v CATH") }
+        BookField { id: amount; objectName: "sendAmount"; Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; placeholderText: qsTr("Částka v CATH"); Accessible.name: placeholderText; inputMethodHints: Qt.ImhFormattedNumbersOnly }
+        Paragraph { visible: !batchMode && !nativeWallet.review.id; text: qsTr("Variabilní symbol (nepovinný)") }
         BookField {
             id: sendSymbol; objectName: "sendVariableSymbol"
             Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id
@@ -299,9 +471,82 @@ ColumnLayout {
             inputMethodHints: Qt.ImhDigitsOnly
             validator: RegularExpressionValidator { regularExpression: /[0-9]{0,10}/ }
         }
+        Paragraph { visible: !batchMode && !nativeWallet.review.id; text: qsTr("Zpráva pro příjemce (nepovinná)") }
+        TextArea {
+            id: sendMessage; objectName: "sendPaymentMessage"
+            Layout.fillWidth: true; Layout.preferredHeight: 96
+            visible: !batchMode && !nativeWallet.review.id
+            placeholderText: qsTr("Zpráva se příjemci doručí šifrovaně k této platbě.")
+            Accessible.name: qsTr("Zpráva pro příjemce")
+            wrapMode: TextEdit.Wrap; textFormat: TextEdit.PlainText
+            color: "#30221b"; selectByMouse: true
+            inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhSensitiveData
+            background: Rectangle { color: "#fffaee"; radius: 4; border.color: "#cabb9d" }
+        }
+        Paragraph { visible: !batchMode && !nativeWallet.review.id; text: qsTr("Nejvýše 4096 bajtů v UTF-8. Příjemce potřebuje peněženku s podporou zpráv."); font.pixelSize: 12 }
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: !batchMode && !nativeWallet.review.id
+            BookButton {
+                Layout.fillWidth: true
+                objectName: "recordPaymentVoice"
+                enabled: !nativeWallet.busy
+                text: wallet.recording ? qsTr("Ukončit nahrávání") : qsTr("Nahrát zvuk k platbě")
+                onClicked: wallet.recording ? wallet.stopVoice() : wallet.startVoice()
+            }
+            Paragraph { text: qsTr("Zvuk: nejvýše 30 sekund. Mikrofon 256 kB, MP3 512 kB.") }
+            BookButton {
+                objectName: "attachPaymentMp3"
+                Layout.fillWidth: true
+                enabled: !nativeWallet.busy && !wallet.recording
+                text: qsTr("Přiložit MP3")
+                onClicked: paymentMp3.open()
+            }
+            FileDialog {
+                id: paymentMp3
+                title: qsTr("Vyber MP3 k platbě")
+                nameFilters: ["MP3 (*.mp3 *.MP3)"]
+                onAccepted: wallet.importMp3(selectedFile)
+            }
+            RowLayout {
+                visible: wallet.audioReady
+                BookButton {
+                    Layout.fillWidth: true
+                    text: qsTr("Přehrát nahrávku")
+                    onClicked: wallet.playVoice()
+                }
+                BookButton {
+                    text: qsTr("Odebrat")
+                    onClicked: wallet.clearVoice()
+                }
+            }
+            Paragraph { visible: !!wallet.audioError; text: wallet.audioError }
+        }
         BookButton {
-            Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; enabled: !nativeWallet.busy; primary: true
-            text: qsTr("Zkontrolovat platbu"); onClicked: nativeWallet.prepare(recipient.text,amount.text,sendSymbol.text)
+            Layout.fillWidth: true
+            visible: !batchMode && !nativeWallet.review.id
+            enabled: !nativeWallet.busy && !wallet.recording && nativeWallet.syncReady
+            primary: true
+            text: qsTr("Zkontrolovat platbu")
+            onClicked: {
+                if (wallet.audioReady)
+                    nativeWallet.prepareWithVoice(recipient.text, amount.text, sendSymbol.text,
+                                                  wallet.voiceData(), wallet.voiceFormat(), sendMessage.text)
+                else
+                    nativeWallet.prepare(recipient.text, amount.text, sendSymbol.text, sendMessage.text)
+            }
+        }
+
+        BookButton {
+            Layout.fillWidth: true
+            visible: nativeWallet.genesisFounder && !nativeWallet.review.id
+            enabled: !nativeWallet.busy && !wallet.recording && nativeWallet.syncReady
+            text: qsTr("Připravit převod Genesis")
+            onClicked: nativeWallet.prepareGenesisMigration()
+        }
+        Paragraph {
+            visible: nativeWallet.review.kind === "genesis-migration"
+            text: qsTr("Genesis: převod na vlastní adresu, nikoliv příjemci původní platby. Po potvrzení a odemčení nových výstupů znovu připrav původní platbu.")
         }
         Paragraph {
             visible: nativeWallet.review.kind === "batch"
@@ -323,9 +568,30 @@ ColumnLayout {
                 .arg(nativeWallet.review.recipient).arg(nativeWallet.review.amount).arg(nativeWallet.review.fee) : ""
         }
         Paragraph { visible: !!nativeWallet.review.variableSymbol; text: qsTr("Variabilní symbol · %1").arg(nativeWallet.review.variableSymbol || "") }
+        Paragraph { visible: nativeWallet.review.hasVoice === true; text: qsTr("Součástí platby je šifrovaná zvuková příloha.") }
+        Paragraph { visible: nativeWallet.review.hasMessage === true; text: qsTr("Součástí platby je šifrovaná zpráva pro příjemce.") }
+        Paragraph {
+            visible: Boolean(nativeWallet.review.id)
+            text: qsTr("ID rozpracované transakce\n%1").arg(nativeWallet.review.id || "")
+            wrapMode: Text.WrapAnywhere; font.pixelSize: 12
+        }
+        BookButton {
+            Layout.fillWidth: true; visible: Boolean(nativeWallet.review.id)
+            text: qsTr("Zkopírovat ID transakce")
+            onClicked: nativeWallet.copyTransactionId(nativeWallet.review.id)
+        }
+        BookButton {
+            Layout.fillWidth: true; visible: Boolean(nativeWallet.review.id) && nativeWallet.review.committed
+            enabled: !nativeWallet.busy
+            text: qsTr("Ověřit stav platby")
+            onClicked: nativeWallet.checkPendingPayment()
+        }
         BookButton {
             Layout.fillWidth: true; visible: Boolean(nativeWallet.review.id); enabled: !nativeWallet.busy; primary: true
-            text: nativeWallet.review.committed ? qsTr("Zopakovat předání této platby") : qsTr("Potvrdit a odeslat")
+            text: nativeWallet.review.committed && nativeWallet.review.kind === "genesis-migration" ? qsTr("Ověřit převod Genesis v síti")
+                : nativeWallet.review.committed ? qsTr("Zopakovat předání této platby")
+                : nativeWallet.review.kind === "genesis-migration" ? qsTr("Potvrdit převod Genesis na vlastní adresu")
+                : qsTr("Potvrdit a odeslat")
             onClicked: nativeWallet.send()
         }
         BookButton {
@@ -348,6 +614,14 @@ ColumnLayout {
             Paragraph { text: qsTr("Tuto adresu můžeš dát plátci nebo zadat mineru pro výplatu z poolu.") }
             Paragraph { text: nativeWallet.address; wrapMode: Text.WrapAnywhere; color: "#68291f"; font.pixelSize: 17 }
             BookButton { Layout.fillWidth: true; text: qsTr("Zkopírovat příjmovou adresu"); onClicked: nativeWallet.copyAddress() }
+            BookButton {
+                Layout.fillWidth: true
+                enabled: !nativeWallet.busy
+                objectName: "registerPaymentVoice"
+                text: qsTr("Ověřit příjem zpráv a zvuku k platbám")
+                onClicked: nativeWallet.registerVoice()
+            }
+            Paragraph { text: qsTr("Variabilní symbol (nepovinný)") }
             BookField {
                 id: receiveSymbol; objectName: "receiveVariableSymbol"; Layout.fillWidth: true
                 placeholderText: qsTr("Variabilní symbol (nepovinný)"); Accessible.name: placeholderText
@@ -488,6 +762,12 @@ ColumnLayout {
     }
     ColumnLayout {
         Layout.fillWidth: true; visible: sheet.page === 3 && nativeWallet.open
+        BookButton {
+            Layout.fillWidth: true
+            enabled: !nativeWallet.busy
+            text: qsTr("Zopakovat doručení zpráv a zvuku")
+            onClicked: nativeWallet.retryVoice()
+        }
         BookButton { Layout.fillWidth: true; text: qsTr("Aktualizovat historii"); enabled: !nativeWallet.busy; onClicked: nativeWallet.refresh() }
         Paragraph { visible: nativeWallet.history.length === 0 && !nativeWallet.busy; text: qsTr("Kniha zatím neobsahuje žádnou platbu.") }
         Repeater {
@@ -496,9 +776,36 @@ ColumnLayout {
                 required property var modelData
                 Layout.fillWidth: true
                 Paragraph { text: qsTranslate("Runtime", modelData.kind) + " · " + modelData.amount + " CATH"; font.bold: true }
-                Paragraph { text: modelData.height >= 0 ? qsTr("Blok %1").arg(modelData.height) : qsTr("Čeká v síti") }
+                Paragraph { text: modelData.timestamp > 0 ? new Date(modelData.timestamp * 1000).toLocaleString(Qt.locale(), "dd.MM.yyyy HH:mm") : qsTr("Datum: neověřeno") }
+                Paragraph {
+                    text: modelData.failed ? qsTr("Platba selhala") : modelData.height >= 0 ? qsTr("Blok %1").arg(modelData.height) : qsTr("Čeká v síti")
+                }
+                Paragraph {
+                    objectName: "transactionConfirmations"
+                    text: modelData.confirmations < 0 ? qsTr("Potvrzení: neověřeno")
+                        : !nativeWallet.syncReady ? qsTr("Potvrzení: neověřeno (poslední načtený stav: %1)").arg(modelData.confirmations)
+                        : qsTr("Potvrzení: %1").arg(modelData.confirmations)
+                    font.bold: true
+                }
+                Paragraph {
+                    visible: modelData.maturityRemaining > 0 && !modelData.failed
+                    text: qsTr("Do běžného odemčení zbývá %1 bloků").arg(modelData.maturityRemaining)
+                }
+                Paragraph {
+                    visible: !!modelData.additionalLock
+                    text: qsTr("Platba má další omezení odemčení.")
+                }
                 Paragraph { visible: !!modelData.variableSymbol; text: qsTr("Variabilní symbol · %1").arg(modelData.variableSymbol || "") }
                 Paragraph { text: modelData.id; wrapMode: Text.WrapAnywhere; font.pixelSize: 12 }
+                BookButton { text: qsTr("Zkopírovat TXID"); onClicked: nativeWallet.copyTransactionId(modelData.id) }
+                BookButton {
+                    Layout.fillWidth: true
+                    objectName: "playTransactionVoice"
+                    visible: nativeWallet.voiceIds.indexOf(modelData.id) >= 0
+                    enabled: !nativeWallet.busy && !wallet.recording && !wallet.playing
+                    text: qsTr("Otevřít zprávu / zvuk")
+                    onClicked: nativeWallet.receiveVoice(modelData.id)
+                }
             }
         }
     }

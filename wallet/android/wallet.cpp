@@ -1,4 +1,5 @@
 #include "wallet.h"
+#include "voicelimits.h"
 #include "vendor/amount_format.h"
 
 #include <QAudioDevice>
@@ -6,6 +7,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QSaveFile>
 #include <limits>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -15,8 +17,8 @@
 
 namespace {
 constexpr quint64 AtomsPerCath = 100000000;
-constexpr int VoiceLimitMs = 30000;
-constexpr qint64 VoiceLimitBytes = 4 * 1024 * 1024;
+constexpr int VoiceLimitMs = cath_voice::MaxMilliseconds;
+constexpr qint64 VoiceLimitBytes = cath_voice::MaxRecordingBytes;
 }
 
 Wallet::Wallet(QObject *parent)
@@ -29,6 +31,19 @@ Wallet::Wallet(QObject *parent)
     m_limit.setInterval(VoiceLimitMs);
 
     connect(&m_limit, &QTimer::timeout, this, &Wallet::stopVoice);
+    m_playLimit.setSingleShot(true);
+    m_playLimit.setInterval(VoiceLimitMs);
+    connect(&m_playLimit,&QTimer::timeout,&m_player,&QMediaPlayer::stop);
+    connect(&m_player,&QMediaPlayer::playbackStateChanged,this,[this](auto state) {
+        if (state==QMediaPlayer::PlayingState) m_playLimit.start();
+        else m_playLimit.stop();
+    });
+    connect(&m_player,&QMediaPlayer::durationChanged,this,[this](qint64 duration) {
+        if (duration>VoiceLimitMs) {
+            m_player.stop();
+            failAudio(tr("Zvuk může trvat nejvýše 30 sekund."));
+        }
+    });
     connect(&m_recorder, &QMediaRecorder::durationChanged, this, [this](qint64 ms) {
         if (ms >= VoiceLimitMs && m_recording)
             stopVoice();
@@ -155,7 +170,7 @@ void Wallet::beginRecording()
     m_input.setDevice(device);
     m_recorder.setMediaFormat(format);
     m_recorder.setAudioChannelCount(1);
-    m_recorder.setAudioBitRate(64000);
+    m_recorder.setAudioBitRate(48000);
     m_recorder.setOutputLocation(QUrl::fromLocalFile(m_file));
     m_recording = true;
     m_limit.start();
@@ -176,12 +191,36 @@ void Wallet::finishRecording()
     m_recording = false;
     const QFileInfo file(m_file);
     m_ready = m_recorder.error() == QMediaRecorder::NoError
+              && m_recorder.duration()>0 && m_recorder.duration()<=VoiceLimitMs
               && file.isFile() && file.size() > 128 && file.size() <= VoiceLimitBytes;
     if (!m_ready) {
         QFile::remove(m_file);
         failAudio(tr("Nahrávka je prázdná nebo překročila velikostní limit."));
         return;
     }
+    emit audioChanged();
+}
+
+void Wallet::importMp3(const QUrl &source)
+{
+    if (m_recording || m_permissionPending || !m_session.isValid()) return;
+    if (!source.isLocalFile() && source.scheme()!=QStringLiteral("content")) {
+        failAudio(tr("Vyber místní MP3 soubor.")); return;
+    }
+    QFile file(source.isLocalFile()?source.toLocalFile():source.toString(QUrl::FullyEncoded));
+    if (!file.open(QIODevice::ReadOnly)) {failAudio(tr("MP3 soubor nelze otevřít."));return;}
+    const QByteArray data=file.read(cath_voice::MaxMp3Bytes+1);
+    qint64 duration=0;
+    if (!file.atEnd() || !cath_voice::mp3Duration(data,&duration)) {
+        failAudio(tr("MP3 musí být platná nahrávka do 30 sekund a 512 kB."));return;
+    }
+    clearVoice();
+    m_file=m_session.filePath(QStringLiteral("voice.mp3"));
+    QSaveFile out(m_file);
+    if (!out.open(QIODevice::WriteOnly) || out.write(data)!=data.size() || !out.commit()) {
+        failAudio(tr("MP3 soubor se nepodařilo přiložit."));return;
+    }
+    m_ready=true;
     emit audioChanged();
 }
 
@@ -193,6 +232,7 @@ void Wallet::playVoice()
         m_player.stop();
         return;
     }
+    clearReceivedVoice();
     m_error.clear();
     m_player.setSource(QUrl::fromLocalFile(m_file));
     m_player.play();
@@ -201,6 +241,7 @@ void Wallet::playVoice()
 
 void Wallet::clearVoice()
 {
+    clearReceivedVoice();
     m_permissionPending = false;
     m_limit.stop();
     if (m_recording) {
@@ -216,6 +257,47 @@ void Wallet::clearVoice()
     emit audioChanged();
 }
 
+QByteArray Wallet::voiceData() const
+{
+    QFile file(m_file);
+    const auto format=voiceFormat();
+    const auto maximum=cath_voice::maxBytes(format);
+    if (!m_ready || !file.open(QIODevice::ReadOnly) || file.size() > maximum)
+        return {};
+    const auto data=file.read(maximum+1);
+    return file.atEnd() && cath_voice::validMedia(data,format) ? data : QByteArray{};
+}
+
+QString Wallet::voiceFormat() const
+{
+    return m_ready ? QFileInfo(m_file).suffix() : QString();
+}
+
+void Wallet::clearReceivedVoice()
+{
+    if (m_receivedFile.isEmpty()) return;
+    m_player.stop();
+    m_player.setSource({});
+    QFile::remove(m_receivedFile);
+    m_receivedFile.clear();
+}
+
+void Wallet::playReceivedVoice(const QByteArray &data, const QString &format)
+{
+    clearReceivedVoice();
+    if (!m_session.isValid() || m_recording || !cath_voice::validMedia(data,format)) return;
+    QFile file(m_session.filePath("received." + format));
+    if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size()) {
+        file.remove();
+        failAudio(tr("Nahrávku se nepodařilo uložit k přehrání."));
+        return;
+    }
+    file.close();
+    m_receivedFile = file.fileName();
+    m_player.setSource(QUrl::fromLocalFile(m_receivedFile));
+    m_player.play();
+}
+ 
 void Wallet::failAudio(const QString &message)
 {
     m_error = message;
