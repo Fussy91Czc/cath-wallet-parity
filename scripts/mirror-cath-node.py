@@ -10,6 +10,7 @@ import tarfile
 import tempfile
 import time
 import urllib.request
+from urllib.parse import urlsplit
 import zipfile
 from pathlib import Path
 
@@ -26,6 +27,16 @@ def require(condition, message):
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+class SameOriginRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, message, headers, newurl):
+        target = urlsplit(newurl)
+        require(target.scheme == "https" and target.hostname == "lajkto.eu" and
+                target.port in (None, 443) and not target.username and not target.password and
+                target.path.startswith("/cath/downloads/") and not target.query and not target.fragment,
+                "Refusing unexpected download redirect")
+        return super().redirect_request(request, fp, code, message, headers, newurl)
 
 
 def verified_manifest(path):
@@ -67,7 +78,7 @@ def fetch_asset(asset, destination, cached):
     if cached:
         source = (cached / filename).open("rb")
     else:
-        source = urllib.request.urlopen(SOURCE + filename, timeout=90)
+        source = urllib.request.build_opener(SameOriginRedirect()).open(SOURCE + filename, timeout=90)
         require(source.status == 200 and source.url.startswith(SOURCE), "Unexpected download destination")
     total = 0
     with source, target.open("xb") as output:
@@ -112,7 +123,8 @@ def main():
     (args.output / "cath-node-updates-v1.json").write_bytes(raw)
     sums = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(args.output.iterdir()))
     (args.output / "SHA256SUMS.txt").write_text(sums)
-    print(json.dumps({"version": version, "tag": "cath-node-v" + version,
+    immutable = [entry["filename"] for entry in manifest["assets"].values()] + ["cathd-linux-x86_64", "cathd-windows-x64.exe"]
+    print(json.dumps({"version": version, "tag": "cath-node-v" + version, "immutable_files": immutable,
                       "serial": manifest["serial"], "files": [p.name for p in sorted(args.output.iterdir())]}))
 
 

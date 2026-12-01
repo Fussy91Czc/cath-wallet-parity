@@ -54,13 +54,14 @@ jobs:
             mkdir existing
             gh release download "$tag" --dir existing
             python3 - <<'PY'
-          import hashlib
+          import hashlib, json
           from pathlib import Path
-          for p in Path("verified").iterdir():
+          for name in json.loads(Path("release.json").read_text())["immutable_files"]:
+              p = Path("verified") / name
               other = Path("existing") / p.name
               if not other.is_file() or hashlib.sha256(p.read_bytes()).digest() != hashlib.sha256(other.read_bytes()).digest():
                   raise SystemExit("Existing release differs; refusing to overwrite " + p.name)
-          print("Existing release is identical; no changes made.")
+          print("Existing binaries are identical; original release metadata is preserved.")
           PY
           else
             gh release create "$tag" verified/* --target "$RELEASE_COMMIT" --title "CATH Node $version" --notes-file node-updates/RELEASE-NOTES.md --latest=false
