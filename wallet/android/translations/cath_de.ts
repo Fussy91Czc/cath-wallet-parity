@@ -1,1903 +1,3446 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
 <TS version="2.1" language="de" sourcelanguage="cs">
-  <context>
-    <name>MiningPage</name>
-    <message>
-      <source>Těžba běží se zamčenou peněženkou.</source>
-      <translation>Mining läuft bei gesperrter Wallet.</translation>
-    </message>
-    <message>
-      <source>Režim těžby</source>
-      <translation>Mining-Modus</translation>
-    </message>
-    <message>
-      <source>Společná těžba</source>
-      <translation>Gemeinsames Mining</translation>
-    </message>
-    <message>
-      <source>Duch svatý · RandomX</source>
-      <translation>Heiliger Geist · RandomX</translation>
-    </message>
-    <message>
-      <source>Veřejný testovací pool CATH · %1</source>
-      <translation>Öffentlicher CATH-Testpool · %1</translation>
-    </message>
-    <message>
-      <source>Pro zahájení těžby odemkni peněženku v Přehledu.</source>
-      <translation>Entsperre deine Wallet in der Übersicht, um das Mining zu starten.</translation>
-    </message>
-    <message>
-      <source>Výplatní adresa</source>
-      <translation>Auszahlungsadresse</translation>
-    </message>
-    <message>
-      <source>Vlákna CPU</source>
-      <translation>CPU-Threads</translation>
-    </message>
-    <message>
-      <source>Vytížení na vlákno (%)</source>
-      <translation>CPU-Auslastung pro Thread (%)</translation>
-    </message>
-    <message>
-      <source>Zastavit těžbu</source>
-      <translation>Mining beenden</translation>
-    </message>
-    <message>
-      <source>Spustit těžbu</source>
-      <translation>Mining starten</translation>
-    </message>
-    <message>
-      <source>Výkon · %1 H/s</source>
-      <translation>Hashrate · %1 H/s</translation>
-    </message>
-    <message>
-      <source>Přijaté podíly · %1</source>
-      <translation>Angenommene Shares · %1</translation>
-    </message>
-    <message>
-      <source>Odmítnuté podíly · %1</source>
-      <translation>Abgelehnte Shares · %1</translation>
-    </message>
-    <message>
-      <source>Pool hlavní sítě CATH · %1</source>
-      <translation>CATH-Mainnet-Pool · %1</translation>
-    </message>
-    <message>
-      <source>Hlášky těžaře</source>
-      <translation>Miner-Meldungen</translation>
-    </message>
-    <message>
-      <source>Po spuštění se zde zobrazí odpovědi poolu.</source>
-      <translation>Nach dem Start erscheinen hier die Antworten des Pools.</translation>
-    </message>
-  </context>
-  <context>
-    <name>NativePage</name>
-    <message>
-      <source>Zpět k Oltáři</source>
-      <translation>Zurück zum Altar</translation>
-    </message>
-    <message>
-      <source>Nativní CATH · veřejná testovací síť</source>
-      <translation>Natives CATH · öffentliches Testnetz</translation>
-    </message>
-    <message>
-      <source>Odemkni svou peněženku heslem.</source>
-      <translation>Entsperre deine Wallet mit deinem Passwort.</translation>
-    </message>
-    <message>
-      <source>Opiš Boží slova ve stejném pořadí a zvol heslo pro toto zařízení.</source>
-      <translation>Gib Gottes Worte in der ursprünglichen Reihenfolge ein und wähle ein Passwort für dieses Gerät.</translation>
-    </message>
-    <message>
-      <source>Založ si peněženku nebo ji obnov ze svých Božích slov.</source>
-      <translation>Erstelle eine Wallet oder stelle sie mit Gottes Worten wieder her.</translation>
-    </message>
-    <message>
-      <source>Obnovovací fráze v původním pořadí</source>
-      <translation>Wiederherstellungsphrase in ursprünglicher Reihenfolge</translation>
-    </message>
-    <message>
-      <source>Heslo peněženky</source>
-      <translation>Wallet-Passwort</translation>
-    </message>
-    <message>
-      <source>Zopakuj heslo</source>
-      <translation>Passwort wiederholen</translation>
-    </message>
-    <message>
-      <source>Odemknout peněženku</source>
-      <translation>Wallet entsperren</translation>
-    </message>
-    <message>
-      <source>Obnovit peněženku</source>
-      <translation>Wallet wiederherstellen</translation>
-    </message>
-    <message>
-      <source>Vytvořit peněženku</source>
-      <translation>Wallet erstellen</translation>
-    </message>
-    <message>
-      <source>Založit novou peněženku</source>
-      <translation>Neue Wallet erstellen</translation>
-    </message>
-    <message>
-      <source>Obnovit z Božích slov</source>
-      <translation>Mit Gottes Worten wiederherstellen</translation>
-    </message>
-    <message>
-      <source>Zůstatek</source>
-      <translation>Guthaben</translation>
-    </message>
-    <message>
-      <source>K odeslání · %1 CATH</source>
-      <translation>Zum Senden verfügbar · %1 CATH</translation>
-    </message>
-    <message>
-      <source>Mana · potvrzená, čeká na dozrání · %1 CATH</source>
-      <translation>Mana · bestätigt, noch gesperrt · %1 CATH</translation>
-    </message>
-    <message>
-      <source>Mana · dostupná · %1 CATH</source>
-      <translation>Verfügbares Mana · %1 CATH</translation>
-    </message>
-    <message>
-      <source>Farnost · %1
+    <context>
+        <name>AdsPage</name>
+        <message>
+            <source>Přijímat reklamy</source>
+            <translation>Werbung empfangen</translation>
+        </message>
+        <message>
+            <source>Zobrazovat i při zamčené peněžence</source>
+            <translation>Auch bei gesperrter Wallet anzeigen</translation>
+        </message>
+        <message>
+            <source>Minimální nabízená odměna za reklamu v CATH</source>
+            <translation>Angebotene Mindestvergütung je Anzeige in CATH</translation>
+        </message>
+        <message>
+            <source>Minimální odměna v CATH</source>
+            <translation>Mindestvergütung in CATH</translation>
+        </message>
+        <message>
+            <source>Maximum reklam za 24 hodin</source>
+            <translation>Höchstzahl der Anzeigen pro 24 Stunden</translation>
+        </message>
+        <message>
+            <source>Dobrovolné cílení podle země a regionu</source>
+            <translation>Optionale Ausrichtung nach Land und Region</translation>
+        </message>
+        <message>
+            <source>Kód země, např. CZ</source>
+            <translation>Ländercode, z. B. CZ</translation>
+        </message>
+        <message>
+            <source>Region</source>
+            <translation>Region</translation>
+        </message>
+        <message>
+            <source>Uložit nabídku</source>
+            <translation>Angebot speichern</translation>
+        </message>
+        <message>
+            <source>Hledám kampaně…</source>
+            <translation>Kampagnen werden gesucht…</translation>
+        </message>
+        <message>
+            <source>Vyhledat schválenou kampaň</source>
+            <translation>Genehmigte Kampagne suchen</translation>
+        </message>
+        <message>
+            <source>Katalog ukazuje nabídky kampaní. Výplaty odměn CATH zatím nejsou aktivní.</source>
+            <translation>Der Katalog zeigt Kampagnenangebote. CATH-Vergütungen werden derzeit noch nicht ausgezahlt.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AltarPage</name>
+        <message>
+            <source>Požehnání</source>
+            <translation>Segen</translation>
+        </message>
+        <message>
+            <source>Kázání</source>
+            <translation>Predigt</translation>
+        </message>
+        <message>
+            <source>Očista</source>
+            <translation>Reinigung</translation>
+        </message>
+        <message>
+            <source>Vykoupení</source>
+            <translation>Erlösung</translation>
+        </message>
+        <message>
+            <source>Digitální svíčka</source>
+            <translation>Digitale Kerze</translation>
+        </message>
+        <message>
+            <source>Ať ti pool odpoví dřív než modlitba vyprchá.</source>
+            <translation>Möge dein Pool antworten, bevor dein Gebet verhallt.</translation>
+        </message>
+        <message>
+            <source>Požehnání odesláno. Ať jsou tvé podíly platné.</source>
+            <translation>Segen gesendet. Mögen deine Shares gültig sein.</translation>
+        </message>
+        <message>
+            <source>Krátké slovo z digitální kazatelny.</source>
+            <translation>Ein kurzes Wort von der digitalen Kanzel.</translation>
+        </message>
+        <message>
+            <source>Kázání dne: Kdo slíbil jistý výnos, ať jako první ukáže účet.</source>
+            <translation>Predigt des Tages: Wer sichere Rendite versprach, zeige zuerst die Rechnung.</translation>
+        </message>
+        <message>
+            <source>Smýt prach z neplatných podílů.</source>
+            <translation>Den Staub ungültiger Shares abwaschen.</translation>
+        </message>
+        <message>
+            <source>Očista dokončena. Historie těžaře si své hříchy pamatuje.</source>
+            <translation>Reinigung abgeschlossen. Das Mining-Protokoll erinnert sich an seine Sünden.</translation>
+        </message>
+        <message>
+            <source>Slavnostní návrat z říše odmítnutých podílů.</source>
+            <translation>Eine feierliche Rückkehr aus dem Reich der abgelehnten Shares.</translation>
+        </message>
+        <message>
+            <source>Vykoupení přijato. Síťový poplatek zůstává smrtelný.</source>
+            <translation>Erlösung empfangen. Die Netzgebühr bleibt sterblich.</translation>
+        </message>
+        <message>
+            <source>Zapálit malý plamen v knize.</source>
+            <translation>Eine kleine Flamme im Buch entzünden.</translation>
+        </message>
+        <message>
+            <source>Digitální svíčka hoří. Ať se data cestou neztratí.</source>
+            <translation>Die digitale Kerze brennt. Mögen die Daten ihren Weg finden.</translation>
+        </message>
+        <message>
+            <source>Dobrovolné satirické příspěvky autorovi CATH. Síťový poplatek uvidíš před potvrzením.</source>
+            <translation>Freiwillige satirische Gaben an den Autor von CATH. Die Netzgebühr siehst du vor der Bestätigung.</translation>
+        </message>
+        <message>
+            <source>Odemknout peněženku</source>
+            <translation>Wallet entsperren</translation>
+        </message>
+        <message>
+            <source>Zobrazit připravenou platbu</source>
+            <translation>Vorbereitete Zahlung ansehen</translation>
+        </message>
+        <message>
+            <source>Přispět %1 CATH</source>
+            <translation>%1 CATH beitragen</translation>
+        </message>
+    </context>
+    <context>
+        <name>BiblePage</name>
+        <message>
+            <source>Text knihy se nepodařilo načíst.</source>
+            <translation>Das Buch konnte nicht geladen werden.</translation>
+        </message>
+        <message>
+            <source>Kniha · %1</source>
+            <translation>Buch · %1</translation>
+        </message>
+        <message>
+            <source>Předchozí kapitola</source>
+            <translation>Vorheriges Kapitel</translation>
+        </message>
+        <message>
+            <source>Kapitola %1 · %2</source>
+            <translation>Kapitel %1 · %2</translation>
+        </message>
+        <message>
+            <source>Další kapitola</source>
+            <translation>Nächstes Kapitel</translation>
+        </message>
+        <message>
+            <source>Pokračovat ve čtení</source>
+            <translation>Weiterlesen</translation>
+        </message>
+        <message>
+            <source>Vyber knihu</source>
+            <translation>Buch auswählen</translation>
+        </message>
+        <message>
+            <source>Vyber kapitolu</source>
+            <translation>Kapitel auswählen</translation>
+        </message>
+        <message>
+            <source>Hledat v seznamu</source>
+            <translation>Liste durchsuchen</translation>
+        </message>
+        <message>
+            <source>Žádné výsledky</source>
+            <translation>Keine Ergebnisse</translation>
+        </message>
+        <message>
+            <source>Zavřít seznam</source>
+            <translation>Liste schließen</translation>
+        </message>
+    </context>
+    <context>
+        <name>BooksPage</name>
+        <message>
+            <source>Vygenerovat nová Boží slova</source>
+            <translation>Neue Wiederherstellungswörter erzeugen</translation>
+        </message>
+        <message>
+            <source>Použít vlastní slova</source>
+            <translation>Eigene Wörter verwenden</translation>
+        </message>
+        <message>
+            <source>Obnovit z vlastních slov a souboru</source>
+            <translation>Mit eigenen Wörtern und Datei wiederherstellen</translation>
+        </message>
+        <message>
+            <source>Použít jinou 25slovnou frázi</source>
+            <translation>Andere 25-Wort-Phrase verwenden</translation>
+        </message>
+        <message>
+            <source>Vznikne nová adresa s náhodnými 25 slovy. Předchozí adresu a její mince najdeš v Přehledu.</source>
+            <translation>Es entsteht eine neue Adresse mit 25 zufälligen Wörtern. Deine bisherige Adresse und ihr Guthaben findest du in der Übersicht.</translation>
+        </message>
+        <message>
+            <source>Zvol vlastní slova v libovolném jazyce. Vznikne nová adresa. Pro obnovu si uschovej svá slova a šifrovaný soubor .cathkeys.</source>
+            <translation>Wähle eigene Wörter in einer beliebigen Sprache. Es entsteht eine neue Adresse. Bewahre für die Wiederherstellung sowohl die Wörter als auch die verschlüsselte .cathkeys-Datei auf.</translation>
+        </message>
+        <message>
+            <source>Vyber šifrovaný soubor .cathkeys a zadej vlastní slova, která jsi při jeho uložení použil.</source>
+            <translation>Wähle die verschlüsselte .cathkeys-Datei und gib die eigenen Wörter ein, die du beim Speichern gewählt hast.</translation>
+        </message>
+        <message>
+            <source>Zadej původních 25 slov ve stejném pořadí. Obnovená adresa se přidá do Přehledu.</source>
+            <translation>Gib die ursprünglichen 25 Wörter in der richtigen Reihenfolge ein. Die wiederhergestellte Adresse erscheint in der Übersicht.</translation>
+        </message>
+        <message>
+            <source>Vybrat šifrovanou zálohu</source>
+            <translation>Verschlüsselte Sicherung auswählen</translation>
+        </message>
+        <message>
+            <source>Zvolit místo pro šifrovanou zálohu</source>
+            <translation>Speicherort für die verschlüsselte Sicherung wählen</translation>
+        </message>
+        <message>
+            <source>Záloha peněženky (*.cathkeys)</source>
+            <translation>Wallet-Sicherung (*.cathkeys)</translation>
+        </message>
+        <message>
+            <source>Záložní soubor je vybraný.</source>
+            <translation>Sicherungsdatei ausgewählt.</translation>
+        </message>
+        <message>
+            <source>Původních 25 slov</source>
+            <translation>Ursprüngliche 25 Wörter</translation>
+        </message>
+        <message>
+            <source>Moje vlastní slova</source>
+            <translation>Meine eigenen Wörter</translation>
+        </message>
+        <message>
+            <source>Zopakuj vlastní slova</source>
+            <translation>Eigene Wörter wiederholen</translation>
+        </message>
+        <message>
+            <source>Potvrď heslo peněženky</source>
+            <translation>Wallet-Passwort bestätigen</translation>
+        </message>
+        <message>
+            <source>Nové heslo peněženky</source>
+            <translation>Neues Wallet-Passwort</translation>
+        </message>
+        <message>
+            <source>Zopakuj nové heslo</source>
+            <translation>Neues Passwort wiederholen</translation>
+        </message>
+        <message>
+            <source>Obnovit a vybrat peněženku</source>
+            <translation>Wallet wiederherstellen und auswählen</translation>
+        </message>
+        <message>
+            <source>Vytvořit a vybrat novou peněženku</source>
+            <translation>Neue Wallet erstellen und auswählen</translation>
+        </message>
+        <message>
+            <source>Zadané údaje se při opakování neshodují.</source>
+            <translation>Die wiederholten Eingaben stimmen nicht überein.</translation>
+        </message>
+        <message>
+            <source>Zpět</source>
+            <translation>Zurück</translation>
+        </message>
+    </context>
+    <context>
+        <name>CathNodeHost</name>
+        <message>
+            <source>Ověřený uzel je připravený ke spuštění.</source>
+            <translation>Der verifizierte Knoten ist startbereit.</translation>
+        </message>
+        <message>
+            <source>Vlastní CATH uzel ještě není nainstalovaný.</source>
+            <translation>Dein eigener CATH-Knoten ist noch nicht installiert.</translation>
+        </message>
+        <message>
+            <source>Uzel běží. Ověřuji CATH síť a místní spojení…</source>
+            <translation>Der Knoten läuft. CATH-Netzwerk und lokale Verbindung werden geprüft…</translation>
+        </message>
+        <message>
+            <source>Nové vydání uzlu se nepodařilo ověřit při spuštění.</source>
+            <translation>Die neue Knotenversion konnte beim Start nicht verifiziert werden.</translation>
+        </message>
+        <message>
+            <source>Vlastní uzel je vypnutý.</source>
+            <translation>Dein eigener Knoten ist ausgeschaltet.</translation>
+        </message>
+        <message>
+            <source>Uzel se nepodařilo spustit: %1</source>
+            <translation>Der Knoten konnte nicht gestartet werden: %1</translation>
+        </message>
+        <message>
+            <source>Automatické spuštění uzlu se nepodařilo uložit.</source>
+            <translation>Der automatische Start des Knotens konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Zadej port 1024–65535 a nejvýše 16 adres uzlů.</source>
+            <translation>Gib einen Port von 1024 bis 65535 und höchstens 16 Knotenadressen ein.</translation>
+        </message>
+        <message>
+            <source>Každý uzel musí mít úplnou HTTP nebo HTTPS adresu bez hesla a fragmentu.</source>
+            <translation>Jeder Knoten benötigt eine vollständige HTTP- oder HTTPS-Adresse ohne Passwort oder Fragment.</translation>
+        </message>
+        <message>
+            <source>Ulož 1 až 16 známých CATH peer adres.</source>
+            <translation>Speichere 1 bis 16 bekannte CATH-Peer-Adressen.</translation>
+        </message>
+        <message>
+            <source>Nastavení ostatních uzlů se nepodařilo uložit.</source>
+            <translation>Die Einstellungen der anderen Knoten konnten nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Adresář pro uzel nelze vytvořit.</source>
+            <translation>Das Knotenverzeichnis konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Uzel právě instaluje jiná spuštěná peněženka.</source>
+            <translation>Eine andere geöffnete Wallet installiert gerade den Knoten.</translation>
+        </message>
+        <message>
+            <source>Hledám podepsané vydání CATH uzlu na GitHubu…</source>
+            <translation>Ein signiertes CATH-Knotenrelease wird auf GitHub gesucht…</translation>
+        </message>
+        <message>
+            <source>Seznam uzlů z GitHubu se nepodařilo načíst. Stávající uzel zůstává zachován.</source>
+            <translation>Die Knotenliste konnte nicht von GitHub geladen werden. Der vorhandene Knoten bleibt erhalten.</translation>
+        </message>
+        <message>
+            <source>Dočasný adresář pro stažení nelze vytvořit.</source>
+            <translation>Ein temporäres Downloadverzeichnis konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Stahuji ověřený CATH uzel…</source>
+            <translation>Der verifizierte CATH-Knoten wird heruntergeladen…</translation>
+        </message>
+        <message>
+            <source>Stažení uzlu není úplné nebo nesouhlasí podepsaný kontrolní součet.</source>
+            <translation>Der Knotendownload ist unvollständig oder stimmt nicht mit der signierten Prüfsumme überein.</translation>
+        </message>
+        <message>
+            <source>Ověřený balík uzlu nelze uložit.</source>
+            <translation>Das verifizierte Knotenpaket konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Poškozený balík uzlu se nepodařilo bezpečně nahradit ověřenou kopií.</source>
+            <translation>Das beschädigte Knotenpaket konnte nicht sicher durch eine verifizierte Kopie ersetzt werden.</translation>
+        </message>
+        <message>
+            <source>Balík uzlu nelze zkopírovat do instalačního adresáře.</source>
+            <translation>Das Knotenpaket konnte nicht in das Installationsverzeichnis kopiert werden.</translation>
+        </message>
+        <message>
+            <source>Ověřenou instalaci uzlu se nepodařilo dokončit.</source>
+            <translation>Die Installation des verifizierten Knotens konnte nicht abgeschlossen werden.</translation>
+        </message>
+        <message>
+            <source>Podpis a kontrolní součet uzlu byly ověřeny.</source>
+            <translation>Signatur und Prüfsumme des Knotens wurden verifiziert.</translation>
+        </message>
+        <message>
+            <source> Předchozí ověřená verze zůstává zachována.</source>
+            <translation> Die vorherige verifizierte Version bleibt erhalten.</translation>
+        </message>
+        <message>
+            <source>Pro tento systém zatím není ověřený CATH uzel.</source>
+            <translation>Für dieses System ist noch kein verifizierter CATH-Knoten verfügbar.</translation>
+        </message>
+        <message>
+            <source>Uložený balík uzlu neprošel kontrolou. Stahuji ověřenou náhradu…</source>
+            <translation>Das gespeicherte Knotenpaket hat die Prüfung nicht bestanden. Ein verifizierter Ersatz wird heruntergeladen…</translation>
+        </message>
+        <message>
+            <source>V systému chybí nástroj tar potřebný pro rozbalení ověřeného uzlu.</source>
+            <translation>Auf dem System fehlt tar, das zum Entpacken des verifizierten Knotens benötigt wird.</translation>
+        </message>
+        <message>
+            <source>Kontroluji soubory uzlu a kompatibilitu systému…</source>
+            <translation>Knotendateien und Systemkompatibilität werden geprüft…</translation>
+        </message>
+        <message>
+            <source>Pracovní adresář uzlu nelze vytvořit.</source>
+            <translation>Das Arbeitsverzeichnis des Knotens konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Ověřený archiv uzlu nelze přečíst.</source>
+            <translation>Das verifizierte Knotenarchiv konnte nicht gelesen werden.</translation>
+        </message>
+        <message>
+            <source>Archiv uzlu obsahuje nepovolené cesty nebo odkazy.</source>
+            <translation>Das Knotenarchiv enthält unzulässige Pfade oder Verknüpfungen.</translation>
+        </message>
+        <message>
+            <source>Ověřený archiv uzlu se nepodařilo rozbalit.</source>
+            <translation>Das verifizierte Knotenarchiv konnte nicht entpackt werden.</translation>
+        </message>
+        <message>
+            <source>Rozbalený uzel obsahuje nepovolené soubory.</source>
+            <translation>Der entpackte Knoten enthält unzulässige Dateien.</translation>
+        </message>
+        <message>
+            <source>Spustitelný soubor uzlu neodpovídá podepsanému vydání.</source>
+            <translation>Die ausführbare Knotendatei stimmt nicht mit dem signierten Release überein.</translation>
+        </message>
+        <message>
+            <source>Uzel nelze připravit ke spuštění.</source>
+            <translation>Der Knoten konnte nicht für den Start vorbereitet werden.</translation>
+        </message>
+        <message>
+            <source>Stažený uzel tento systém nepodporuje. Peněženka zůstává dostupná.</source>
+            <translation>Der heruntergeladene Knoten unterstützt dieses System nicht. Die Wallet bleibt verfügbar.</translation>
+        </message>
+        <message>
+            <source> Aktuální linuxový balík vyžaduje glibc 2.38 a Boost 1.83.</source>
+            <translation> Das aktuelle Linux-Paket benötigt glibc 2.38 und Boost 1.83.</translation>
+        </message>
+        <message>
+            <source>Datový adresář uzlu nelze vytvořit.</source>
+            <translation>Das Datenverzeichnis des Knotens konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Datový adresář není prázdný nebo jej nelze označit jako CATH mainnet.</source>
+            <translation>Das Datenverzeichnis ist nicht leer oder konnte nicht als CATH-Mainnet gekennzeichnet werden.</translation>
+        </message>
+        <message>
+            <source>Datový adresář patří jiné síti. Nebyl změněn.</source>
+            <translation>Das Datenverzeichnis gehört zu einem anderen Netzwerk. Es wurde nicht verändert.</translation>
+        </message>
+        <message>
+            <source>Volné místní porty uzlu nelze rezervovat.</source>
+            <translation>Freie lokale Ports für den Knoten konnten nicht reserviert werden.</translation>
+        </message>
+        <message>
+            <source>Spouštím vlastní CATH uzel…</source>
+            <translation>Dein eigener CATH-Knoten wird gestartet…</translation>
+        </message>
+        <message>
+            <source>Místní uzel hlásí jinou síť nebo pravidla. Platby přes něj jsou blokované.</source>
+            <translation>Der lokale Knoten meldet ein anderes Netzwerk oder andere Regeln. Zahlungen über diesen Knoten sind gesperrt.</translation>
+        </message>
+        <message>
+            <source>Čekám na místní CATH uzel…</source>
+            <translation>Warten auf den lokalen CATH-Knoten…</translation>
+        </message>
+        <message>
+            <source>Genesis místního uzlu nesouhlasí s CATH mainnet. Uzel nebude použit.</source>
+            <translation>Der Genesis-Block des lokalen Knotens stimmt nicht mit dem CATH-Mainnet überein. Der Knoten wird nicht verwendet.</translation>
+        </message>
+        <message>
+            <source>Ověřenou aktivní verzi uzlu nelze uložit.</source>
+            <translation>Die verifizierte aktive Knotenversion konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>CATH síť ověřena. Synchronizuji úplná kola s ostatními uzly…</source>
+            <translation>CATH-Netzwerk verifiziert. Vollständige Runden werden mit anderen Knoten synchronisiert…</translation>
+        </message>
+        <message>
+            <source>Vlastní uzel je ověřený a synchronizovaný. Peněženka používá místní spojení.</source>
+            <translation>Dein eigener Knoten ist verifiziert und synchronisiert. Die Wallet verwendet die lokale Verbindung.</translation>
+        </message>
+        <message>
+            <source>Uzel se synchronizuje s ostatními CATH uzly…</source>
+            <translation>Der Knoten wird mit anderen CATH-Knoten synchronisiert…</translation>
+        </message>
+        <message>
+            <source>Uzel se přerušil. Za %1 s jej automaticky spustím znovu.</source>
+            <translation>Der Knoten wurde unerwartet beendet. Er wird in %1 s automatisch neu gestartet.</translation>
+        </message>
+        <message>
+            <source>Instalace uzlu byla zastavena před aktivací.</source>
+            <translation>Die Knoteninstallation wurde vor der Aktivierung gestoppt.</translation>
+        </message>
+        <message>
+            <source>Vlastní uzel je vypnutý. Automatické spuštění uzlu je vypnuté.</source>
+            <translation>Dein eigener Knoten ist ausgeschaltet. Der automatische Knotenstart ist deaktiviert.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CathPeer</name>
+        <message>
+            <source>Místní uzel není spuštěn.</source>
+            <translation>Der lokale Knoten läuft nicht.</translation>
+        </message>
+        <message>
+            <source>Ověřuji místní uzel a spojení s peery…</source>
+            <translation>Der lokale Knoten und die Peer-Verbindungen werden geprüft…</translation>
+        </message>
+        <message>
+            <source>Odpověď překročila bezpečný limit.</source>
+            <translation>Die Antwort hat das Sicherheitslimit überschritten.</translation>
+        </message>
+        <message>
+            <source>Uzel neodpověděl včas nebo požadavek odmítl.</source>
+            <translation>Der Knoten hat nicht rechtzeitig geantwortet oder die Anfrage abgelehnt.</translation>
+        </message>
+        <message>
+            <source>Nesouhlasí identita záložního uzlu.</source>
+            <translation>Die Identität des Ersatzknotens stimmt nicht überein.</translation>
+        </message>
+        <message>
+            <source>Neplatná odpověď uzlu.</source>
+            <translation>Ungültige Antwort des Knotens.</translation>
+        </message>
+        <message>
+            <source>Místní uzel není připojen.</source>
+            <translation>Der lokale Knoten ist nicht verbunden.</translation>
+        </message>
+        <message>
+            <source>Peer má jinou síť, genesis nebo pravidla.</source>
+            <translation>Der Peer verwendet ein anderes Netzwerk, einen anderen Genesis-Block oder andere Regeln.</translation>
+        </message>
+        <message>
+            <source>Místní uzel má jinou síť nebo pravidla.</source>
+            <translation>Der lokale Knoten verwendet ein anderes Netzwerk oder andere Regeln.</translation>
+        </message>
+        <message>
+            <source>Nesouhlasí genesis místního uzlu.</source>
+            <translation>Der Genesis-Block des lokalen Knotens stimmt nicht überein.</translation>
+        </message>
+        <message>
+            <source>Místní hlavička není platná.</source>
+            <translation>Der lokale Block-Header ist ungültig.</translation>
+        </message>
+        <message>
+            <source>Čekám na ověřitelného CATH peera. Zkontrolujte adresy a připojení.</source>
+            <translation>Warten auf einen verifizierbaren CATH-Peer. Prüfe die Adressen und die Verbindung.</translation>
+        </message>
+        <message>
+            <source>Místní řetězec je ověřený a aktuální.</source>
+            <translation>Die lokale Blockchain ist verifiziert und aktuell.</translation>
+        </message>
+        <message>
+            <source>Ověřuji a stahuji celá HTP kola…</source>
+            <translation>Vollständige HTP-Runden werden verifiziert und heruntergeladen…</translation>
+        </message>
+        <message>
+            <source>Společný předek není na hranici úplného HTP kola.</source>
+            <translation>Der gemeinsame Vorgänger liegt nicht an der Grenze einer vollständigen HTP-Runde.</translation>
+        </message>
+        <message>
+            <source>Nezávisle ověřená práce nebo vrchol řetězce nesouhlasí.</source>
+            <translation>Die unabhängig verifizierte Arbeit oder die Blockchain-Spitze stimmt nicht überein.</translation>
+        </message>
+        <message>
+            <source>Peer vrátil neúplné HTP kolo nebo změnil větev.</source>
+            <translation>Der Peer hat eine unvollständige HTP-Runde zurückgegeben oder den Zweig gewechselt.</translation>
+        </message>
+        <message>
+            <source>Větev překročila bezpečné okno 512 kol / 64 MiB.</source>
+            <translation>Der Zweig hat das Sicherheitsfenster von 512 Runden / 64 MiB überschritten.</translation>
+        </message>
+        <message>
+            <source>Peer změnil rozpracovanou větev.</source>
+            <translation>Der Peer hat den gerade verarbeiteten Zweig geändert.</translation>
+        </message>
+        <message>
+            <source>Nesouhlasí potvrzení místního zápisu HTP kola.</source>
+            <translation>Die Bestätigung des lokalen Schreibvorgangs der HTP-Runde stimmt nicht überein.</translation>
+        </message>
+        <message>
+            <source>Ověřuji HTP kola: %1 / %2 bloků.</source>
+            <translation>HTP-Runden werden verifiziert: %1 / %2 Blöcke.</translation>
+        </message>
+        <message>
+            <source>Sdílení uzlu je vypnuté.</source>
+            <translation>Die Knotenfreigabe ist deaktiviert.</translation>
+        </message>
+        <message>
+            <source>Port komunitního uzlu nelze otevřít.</source>
+            <translation>Der Port des Community-Knotens konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>Komunitní CATH peer naslouchá na portu %1.</source>
+            <translation>Der CATH-Community-Peer lauscht auf Port %1.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Confessional</name>
+        <message>
+            <source>Zpráva byla nahlášena.</source>
+            <translation>Nachricht gemeldet.</translation>
+        </message>
+        <message>
+            <source>Vstup do místnosti znovu.</source>
+            <translation>Raum erneut betreten.</translation>
+        </message>
+        <message>
+            <source>Počkej chvíli před dalším pokusem.</source>
+            <translation>Warte einen Moment und versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Zpráva obsahuje odkaz nebo telefonní číslo.</source>
+            <translation>Die Nachricht enthält einen Link oder eine Telefonnummer.</translation>
+        </message>
+        <message>
+            <source>Zpráva musí mít 1 až 500 znaků.</source>
+            <translation>Die Nachricht muss 1 bis 500 Zeichen enthalten.</translation>
+        </message>
+        <message>
+            <source>Se Zpovědnicí se nepodařilo spojit.</source>
+            <translation>Keine Verbindung zur Zpovědnice.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ConfessionalPage</name>
+        <message>
+            <source>Místnost</source>
+            <translation>Raum</translation>
+        </message>
+        <message>
+            <source>Vstoupit</source>
+            <translation>Betreten</translation>
+        </message>
+        <message>
+            <source>Odejít</source>
+            <translation>Verlassen</translation>
+        </message>
+        <message>
+            <source>%1 · Online %2</source>
+            <translation>%1 · Online %2</translation>
+        </message>
+        <message>
+            <source>Nahlásit</source>
+            <translation>Melden</translation>
+        </message>
+        <message>
+            <source>Veřejná zpráva</source>
+            <translation>Öffentliche Nachricht</translation>
+        </message>
+        <message>
+            <source>Odeslat zprávu</source>
+            <translation>Nachricht senden</translation>
+        </message>
+    </context>
+    <context>
+        <name>DesktopStartup</name>
+        <message>
+            <source>Nastavení spuštění se systémem se nepodařilo uložit.</source>
+            <translation>Die Einstellung zum Start bei Anmeldung konnte nicht gespeichert werden.</translation>
+        </message>
+    </context>
+    <context>
+        <name>DevWallet</name>
+        <message>
+            <source>Zvol heslo dlouhé 12 až 256 znaků.</source>
+            <translation>Wähle ein Passwort mit 12 bis 256 Zeichen.</translation>
+        </message>
+        <message>
+            <source>Úložiště klíče není dostupné.</source>
+            <translation>Der Schlüsselspeicher ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Klíč už existuje nebo se právě vytváří.</source>
+            <translation>Der Schlüssel ist bereits vorhanden oder wird gerade erstellt.</translation>
+        </message>
+        <message>
+            <source>Vytvoření klíče selhalo.</source>
+            <translation>Der Schlüssel konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Šifrování klíče selhalo.</source>
+            <translation>Der Schlüssel konnte nicht verschlüsselt werden.</translation>
+        </message>
+        <message>
+            <source>Zašifrovaný klíč se nepodařilo uložit.</source>
+            <translation>Der verschlüsselte Schlüssel konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Soubor klíče není dostupný.</source>
+            <translation>Die Schlüsseldatei ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Soubor klíče je poškozený nebo patří jiné síti.</source>
+            <translation>Die Schlüsseldatei ist beschädigt oder gehört zu einem anderen Netzwerk.</translation>
+        </message>
+        <message>
+            <source>Nesprávné heslo nebo poškozený klíč.</source>
+            <translation>Falsches Passwort oder beschädigter Schlüssel.</translation>
+        </message>
+        <message>
+            <source>Odměna za těžbu</source>
+            <translation>Mining-Belohnung</translation>
+        </message>
+        <message>
+            <source>Příchozí převod</source>
+            <translation>Eingehende Überweisung</translation>
+        </message>
+        <message>
+            <source>Odchozí převod</source>
+            <translation>Ausgehende Überweisung</translation>
+        </message>
+        <message>
+            <source>Snímek testovacího účtu je nedostupný.</source>
+            <translation>Der Testkontostand ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Vytvoř, odemkni nebo zadej platnou testovací adresu CATH.</source>
+            <translation>Erstelle oder entsperre eine gültige CATH-Testadresse oder gib sie ein.</translation>
+        </message>
+        <message>
+            <source>Použij adresu HTTPS nebo místní HTTP na 127.0.0.1 bez další cesty.</source>
+            <translation>Verwende eine HTTPS-Adresse oder lokales HTTP unter 127.0.0.1 ohne zusätzlichen Pfad.</translation>
+        </message>
+        <message>
+            <source>Odpověď uzlu je příliš velká.</source>
+            <translation>Die Antwort des Knotens ist zu groß.</translation>
+        </message>
+        <message>
+            <source>Uzel neodpověděl platně. Zkontroluj připojení a adresu uzlu.</source>
+            <translation>Der Knoten hat ungültig geantwortet. Prüfe die Verbindung und die Knotenadresse.</translation>
+        </message>
+        <message>
+            <source>Odpověď neodpovídá testovací síti nebo sledované adrese.</source>
+            <translation>Die Antwort passt nicht zum Testnetz oder zur beobachteten Adresse.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Main</name>
+        <message>
+            <source>Oltář</source>
+            <translation>Altar</translation>
+        </message>
+        <message>
+            <source>Satirické příspěvky v CATH</source>
+            <translation>Satirische Gaben in CATH</translation>
+        </message>
+        <message>
+            <source>Zpovědnice</source>
+            <translation>Zpovědnice</translation>
+        </message>
+        <message>
+            <source>Globální chat CATH</source>
+            <translation>Globaler CATH-Chat</translation>
+        </message>
+        <message>
+            <source>CATH Wallet · Kniha apoštola</source>
+            <translation>CATH Wallet · Das Buch des Apostels</translation>
+        </message>
+        <message>
+            <source>Přehled</source>
+            <translation>Übersicht</translation>
+        </message>
+        <message>
+            <source>Odeslat</source>
+            <translation>Senden</translation>
+        </message>
+        <message>
+            <source>Přijmout</source>
+            <translation>Empfangen</translation>
+        </message>
+        <message>
+            <source>Historie</source>
+            <translation>Verlauf</translation>
+        </message>
+        <message>
+            <source>Boží slova</source>
+            <translation>Gottes Worte</translation>
+        </message>
+        <message>
+            <source>Těžba</source>
+            <translation>Mining</translation>
+        </message>
+        <message>
+            <source>Nastavení</source>
+            <translation>Einstellungen</translation>
+        </message>
+        <message>
+            <source>Zůstatek a síť</source>
+            <translation>Guthaben und Netzwerk</translation>
+        </message>
+        <message>
+            <source>Koncept platby a hlas</source>
+            <translation>Zahlungsentwurf und Sprachaufnahme</translation>
+        </message>
+        <message>
+            <source>Příjem plateb</source>
+            <translation>Zahlungen empfangen</translation>
+        </message>
+        <message>
+            <source>Pohyb mincí</source>
+            <translation>Coin-Bewegungen</translation>
+        </message>
+        <message>
+            <source>Obnovovací fráze peněženky</source>
+            <translation>Wiederherstellungsphrase der Wallet</translation>
+        </message>
+        <message>
+            <source>Těžba na CPU</source>
+            <translation>CPU-Mining</translation>
+        </message>
+        <message>
+            <source>Jazyk a obrazovka</source>
+            <translation>Sprache und Bildschirm</translation>
+        </message>
+        <message>
+            <source>Peněženka</source>
+            <translation>Wallet</translation>
+        </message>
+        <message>
+            <source>Vývojová verze</source>
+            <translation>Entwicklungsversion</translation>
+        </message>
+        <message>
+            <source>Zavřít knihu</source>
+            <translation>Buch schließen</translation>
+        </message>
+        <message>
+            <source>Hashrate s tebou.</source>
+            <translation>Die Hashrate sei mit dir.</translation>
+        </message>
+        <message>
+            <source>Kniha
+apoštola</source>
+            <translation>Das Buch
+des Apostels</translation>
+        </message>
+        <message>
+            <source>Otevřít peněženku</source>
+            <translation>Wallet öffnen</translation>
+        </message>
+        <message>
+            <source>Obsah</source>
+            <translation>Inhalt</translation>
+        </message>
+        <message>
+            <source>Zpět do nativní peněženky</source>
+            <translation>Zurück zur nativen Wallet</translation>
+        </message>
+        <message>
+            <source>Dostupný zůstatek · devnet</source>
+            <translation>Verfügbares Guthaben · Devnet</translation>
+        </message>
+        <message>
+            <source>Načítám data uzlu…</source>
+            <translation>Knotendaten werden geladen…</translation>
+        </message>
+        <message>
+            <source>Ověřený snímek zkoušky</source>
+            <translation>Geprüfter Teststand</translation>
+        </message>
+        <message>
+            <source>Stav podle uzlu</source>
+            <translation>Stand laut Knoten</translation>
+        </message>
+        <message>
+            <source> · blok %1</source>
+            <translation> · Block %1</translation>
+        </message>
+        <message>
+            <source>Načti testovací účet z ukázky nebo připoj uzel.</source>
+            <translation>Lade das Beispielkonto oder verbinde dich mit einem Knoten.</translation>
+        </message>
+        <message>
+            <source>Potvrzeno %1 CATH</source>
+            <translation>Bestätigt · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Ukázat účet ze zkoušky</source>
+            <translation>Testkonto anzeigen</translation>
+        </message>
+        <message>
+            <source>Skrýt nastavení uzlu</source>
+            <translation>Knoteneinstellungen ausblenden</translation>
+        </message>
+        <message>
+            <source>Připojit testovací uzel</source>
+            <translation>Mit Testknoten verbinden</translation>
+        </message>
+        <message>
+            <source>Adresa uzlu</source>
+            <translation>Knotenadresse</translation>
+        </message>
+        <message>
+            <source>Sledovaná adresa</source>
+            <translation>Beobachtete Adresse</translation>
+        </message>
+        <message>
+            <source>Prázdné pole použije vlastní adresu</source>
+            <translation>Für die eigene Adresse leer lassen</translation>
+        </message>
+        <message>
+            <source>Načíst zůstatek a historii</source>
+            <translation>Guthaben und Verlauf laden</translation>
+        </message>
+        <message>
+            <source>Prohlížeč původního devnetu</source>
+            <translation>Explorer des ursprünglichen Devnets</translation>
+        </message>
+        <message>
+            <source>Připrav si koncept platby. Odesílání z této verze čeká na zpracování podepsaných převodů v uzlu.</source>
+            <translation>Erstelle einen Zahlungsentwurf. Zum Senden aus dieser Version muss der Knoten signierte Überweisungen verarbeiten können.</translation>
+        </message>
+        <message>
+            <source>Adresa příjemce</source>
+            <translation>Empfangsadresse</translation>
+        </message>
+        <message>
+            <source>Částka v CATH</source>
+            <translation>Betrag in CATH</translation>
+        </message>
+        <message>
+            <source>Poznámka k platbě</source>
+            <translation>Zahlungsnotiz</translation>
+        </message>
+        <message>
+            <source>Nepovinná</source>
+            <translation>Optional</translation>
+        </message>
+        <message>
+            <source>Hlasová příloha</source>
+            <translation>Sprachanhang</translation>
+        </message>
+        <message>
+            <source>Zastavit nahrávání</source>
+            <translation>Aufnahme beenden</translation>
+        </message>
+        <message>
+            <source>Nahrát hlas</source>
+            <translation>Sprache aufnehmen</translation>
+        </message>
+        <message>
+            <source>Zastavit přehrávání</source>
+            <translation>Wiedergabe beenden</translation>
+        </message>
+        <message>
+            <source>Přehrát</source>
+            <translation>Abspielen</translation>
+        </message>
+        <message>
+            <source>Odebrat nahrávku</source>
+            <translation>Aufnahme entfernen</translation>
+        </message>
+        <message>
+            <source>Nahrávám…</source>
+            <translation>Aufnahme läuft…</translation>
+        </message>
+        <message>
+            <source>Hlas je připravený v této relaci.</source>
+            <translation>Die Sprachaufnahme ist in dieser Sitzung verfügbar.</translation>
+        </message>
+        <message>
+            <source>Až 30 sekund. Nahrávka zůstává v zařízení.</source>
+            <translation>Bis zu 30 Sekunden. Die Aufnahme bleibt auf diesem Gerät.</translation>
+        </message>
+        <message>
+            <source>Připravit koncept</source>
+            <translation>Entwurf vorbereiten</translation>
+        </message>
+        <message>
+            <source>Vymazat koncept</source>
+            <translation>Entwurf löschen</translation>
+        </message>
+        <message>
+            <source>Připravený koncept · %1 CATH
+%2</source>
+            <translation>Vorbereiteter Entwurf · %1 CATH
+%2</translation>
+        </message>
+        <message>
+            <source>Tvoje příjmová adresa na testovací síti CATH.</source>
+            <translation>Deine Empfangsadresse im CATH-Testnetz.</translation>
+        </message>
+        <message>
+            <source>Odemkni uložený klíč, aby peněženka ověřila a zobrazila tvoji adresu.</source>
+            <translation>Entsperre den gespeicherten Schlüssel, damit die Wallet deine Adresse prüfen und anzeigen kann.</translation>
+        </message>
+        <message>
+            <source>Vytvoř testovací adresu. Soukromý klíč zůstane šifrovaný v zařízení.</source>
+            <translation>Erstelle eine Testadresse. Dein privater Schlüssel bleibt verschlüsselt auf diesem Gerät.</translation>
+        </message>
+        <message>
+            <source>Adresa zkopírována</source>
+            <translation>Adresse kopiert</translation>
+        </message>
+        <message>
+            <source>Zkopírovat adresu</source>
+            <translation>Adresse kopieren</translation>
+        </message>
+        <message>
+            <source>Heslo ke klíči</source>
+            <translation>Schlüsselpasswort</translation>
+        </message>
+        <message>
+            <source>Zopakuj heslo</source>
+            <translation>Passwort wiederholen</translation>
+        </message>
+        <message>
+            <source>Odemknout adresu</source>
+            <translation>Adresse entsperren</translation>
+        </message>
+        <message>
+            <source>Vytvořit testovací adresu</source>
+            <translation>Testadresse erstellen</translation>
+        </message>
+        <message>
+            <source>Ověřený snímek zkoušky · blok %1</source>
+            <translation>Geprüfter Teststand · Block %1</translation>
+        </message>
+        <message>
+            <source>Potvrzeno podle uzlu · blok %1</source>
+            <translation>Vom Knoten bestätigt · Block %1</translation>
+        </message>
+        <message>
+            <source>Načti ukázku nebo účet z testovacího uzlu v přehledu.</source>
+            <translation>Lade in der Übersicht das Beispiel oder ein Konto von deinem Testknoten.</translation>
+        </message>
+        <message>
+            <source>Tato adresa zatím nemá potvrzené převody ani odměny.</source>
+            <translation>Für diese Adresse gibt es noch keine bestätigten Überweisungen oder Belohnungen.</translation>
+        </message>
+        <message>
+            <source>Blok %1</source>
+            <translation>Block %1</translation>
+        </message>
+        <message>
+            <source>Zobrazeno 60 z %1 záznamů.</source>
+            <translation>60 von %1 Einträgen werden angezeigt.</translation>
+        </message>
+        <message>
+            <source>Bible</source>
+            <translation>Bibel</translation>
+        </message>
+        <message>
+            <source>Biblia Catholica</source>
+            <translation>Biblia Catholica</translation>
+        </message>
+        <message>
+            <source>Jazyk</source>
+            <translation>Sprache</translation>
+        </message>
+        <message>
+            <source>Skrýt lištu</source>
+            <translation>Leiste ausblenden</translation>
+        </message>
+        <message>
+            <source>Zobrazit lištu</source>
+            <translation>Leiste einblenden</translation>
+        </message>
+        <message>
+            <source>Kapitoly, nastavení a jazyk</source>
+            <translation>Kapitel, Einstellungen und Sprache</translation>
+        </message>
+        <message>
+            <source>Staking</source>
+            <translation>Staking</translation>
+        </message>
+        <message>
+            <source>Platby CATH</source>
+            <translation>CATH-Zahlungen</translation>
+        </message>
+        <message>
+            <source>Jazyk a aktualizace</source>
+            <translation>Sprache und Updates</translation>
+        </message>
+        <message>
+            <source>Vklady a výběry CATH</source>
+            <translation>CATH-Einlagen und -Auszahlungen</translation>
+        </message>
+        <message>
+            <source>Reklamy</source>
+            <translation>Werbung</translation>
+        </message>
+        <message>
+            <source>Nastavení příjmu reklam</source>
+            <translation>Werbeeinstellungen</translation>
+        </message>
+        <message>
+            <source>Reklama</source>
+            <translation>Anzeige</translation>
+        </message>
+        <message>
+            <source>Skrýt</source>
+            <translation>Ausblenden</translation>
+        </message>
+        <message>
+            <source>Vlastní uzel</source>
+            <translation>Eigener Knoten</translation>
+        </message>
+        <message>
+            <source>Vlastní synchronizovaný blockchain</source>
+            <translation>Deine eigene synchronisierte Blockchain</translation>
+        </message>
+        <message>
+            <source>Otevřít</source>
+            <translation>Öffnen</translation>
+        </message>
+    </context>
+    <context>
+        <name>MiningPage</name>
+        <message>
+            <source>Těžba běží se zamčenou peněženkou.</source>
+            <translation>Mining läuft bei gesperrter Wallet.</translation>
+        </message>
+        <message>
+            <source>Režim těžby</source>
+            <translation>Mining-Modus</translation>
+        </message>
+        <message>
+            <source>Společná těžba</source>
+            <translation>Gemeinsames Mining</translation>
+        </message>
+        <message>
+            <source>Duch svatý · RandomX</source>
+            <translation>Heiliger Geist · RandomX</translation>
+        </message>
+        <message>
+            <source>Veřejný testovací pool CATH · %1</source>
+            <translation>Öffentlicher CATH-Testpool · %1</translation>
+        </message>
+        <message>
+            <source>Pro zahájení těžby odemkni peněženku v Přehledu.</source>
+            <translation>Entsperre deine Wallet in der Übersicht, um das Mining zu starten.</translation>
+        </message>
+        <message>
+            <source>Výplatní adresa</source>
+            <translation>Auszahlungsadresse</translation>
+        </message>
+        <message>
+            <source>Vlákna CPU</source>
+            <translation>CPU-Threads</translation>
+        </message>
+        <message>
+            <source>Vytížení na vlákno (%)</source>
+            <translation>CPU-Auslastung pro Thread (%)</translation>
+        </message>
+        <message>
+            <source>Zastavit těžbu</source>
+            <translation>Mining beenden</translation>
+        </message>
+        <message>
+            <source>Spustit těžbu</source>
+            <translation>Mining starten</translation>
+        </message>
+        <message>
+            <source>Výkon · %1 H/s</source>
+            <translation>Hashrate · %1 H/s</translation>
+        </message>
+        <message>
+            <source>Přijaté podíly · %1</source>
+            <translation>Angenommene Shares · %1</translation>
+        </message>
+        <message>
+            <source>Odmítnuté podíly · %1</source>
+            <translation>Abgelehnte Shares · %1</translation>
+        </message>
+        <message>
+            <source>Pool hlavní sítě CATH · %1</source>
+            <translation>CATH-Mainnet-Pool · %1</translation>
+        </message>
+        <message>
+            <source>Hlášky těžaře</source>
+            <translation>Miner-Meldungen</translation>
+        </message>
+        <message>
+            <source>Po spuštění se zde zobrazí odpovědi poolu.</source>
+            <translation>Nach dem Start erscheinen hier die Antworten des Pools.</translation>
+        </message>
+    </context>
+    <context>
+        <name>NativePage</name>
+        <message>
+            <source>Zpět k Oltáři</source>
+            <translation>Zurück zum Altar</translation>
+        </message>
+        <message>
+            <source>Nativní CATH · veřejná testovací síť</source>
+            <translation>Natives CATH · öffentliches Testnetz</translation>
+        </message>
+        <message>
+            <source>Odemkni svou peněženku heslem.</source>
+            <translation>Entsperre deine Wallet mit deinem Passwort.</translation>
+        </message>
+        <message>
+            <source>Opiš Boží slova ve stejném pořadí a zvol heslo pro toto zařízení.</source>
+            <translation>Gib Gottes Worte in der ursprünglichen Reihenfolge ein und wähle ein Passwort für dieses Gerät.</translation>
+        </message>
+        <message>
+            <source>Založ si peněženku nebo ji obnov ze svých Božích slov.</source>
+            <translation>Erstelle eine Wallet oder stelle sie mit Gottes Worten wieder her.</translation>
+        </message>
+        <message>
+            <source>Obnovovací fráze v původním pořadí</source>
+            <translation>Wiederherstellungsphrase in ursprünglicher Reihenfolge</translation>
+        </message>
+        <message>
+            <source>Heslo peněženky</source>
+            <translation>Wallet-Passwort</translation>
+        </message>
+        <message>
+            <source>Zopakuj heslo</source>
+            <translation>Passwort wiederholen</translation>
+        </message>
+        <message>
+            <source>Odemknout peněženku</source>
+            <translation>Wallet entsperren</translation>
+        </message>
+        <message>
+            <source>Obnovit peněženku</source>
+            <translation>Wallet wiederherstellen</translation>
+        </message>
+        <message>
+            <source>Vytvořit peněženku</source>
+            <translation>Wallet erstellen</translation>
+        </message>
+        <message>
+            <source>Založit novou peněženku</source>
+            <translation>Neue Wallet erstellen</translation>
+        </message>
+        <message>
+            <source>Obnovit z Božích slov</source>
+            <translation>Mit Gottes Worten wiederherstellen</translation>
+        </message>
+        <message>
+            <source>Zůstatek</source>
+            <translation>Guthaben</translation>
+        </message>
+        <message>
+            <source>K odeslání · %1 CATH</source>
+            <translation>Zum Senden verfügbar · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Mana · potvrzená, čeká na dozrání · %1 CATH</source>
+            <translation>Mana · bestätigt, noch gesperrt · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Mana · dostupná · %1 CATH</source>
+            <translation>Verfügbares Mana · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Farnost · %1
 Čeká na potvrzení · %2 dokladů
 Karma · %3   Aura · %4/7
 Strážce brány · %5
 Dostupný příděl · %6 CATH</source>
-      <translation>Pfarrei · %1
+            <translation>Pfarrei · %1
 Ausstehende Nachweise · %2
 Karma · %3   Aura · %4/7
 Torwächter · %5
 Verfügbares Kontingent · %6 CATH</translation>
-    </message>
-    <message>
-      <source>Načíst záznam farnosti</source>
-      <translation>Pfarreieintrag laden</translation>
-    </message>
-    <message>
-      <source>Záznam farnosti CATH</source>
-      <translation>CATH-Pfarreieintrag</translation>
-    </message>
-    <message>
-      <source>Obnovit zůstatek</source>
-      <translation>Guthaben aktualisieren</translation>
-    </message>
-    <message>
-      <source>Nativní adresa příjemce</source>
-      <translation>Native Empfangsadresse</translation>
-    </message>
-    <message>
-      <source>Částka v CATH</source>
-      <translation>Betrag in CATH</translation>
-    </message>
-    <message>
-      <source>Zkontrolovat platbu</source>
-      <translation>Zahlung prüfen</translation>
-    </message>
-    <message>
-      <source>Příjemce
+        </message>
+        <message>
+            <source>Načíst záznam farnosti</source>
+            <translation>Pfarreieintrag laden</translation>
+        </message>
+        <message>
+            <source>Záznam farnosti CATH</source>
+            <translation>CATH-Pfarreieintrag</translation>
+        </message>
+        <message>
+            <source>Obnovit zůstatek</source>
+            <translation>Guthaben aktualisieren</translation>
+        </message>
+        <message>
+            <source>Nativní adresa příjemce</source>
+            <translation>Native Empfangsadresse</translation>
+        </message>
+        <message>
+            <source>Částka v CATH</source>
+            <translation>Betrag in CATH</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat platbu</source>
+            <translation>Zahlung prüfen</translation>
+        </message>
+        <message>
+            <source>Příjemce
 %1
 
 Částka · %2 CATH
 Síťový poplatek · %3 CATH</source>
-      <translation>Empfänger
+            <translation>Empfänger
 %1
 
 Betrag · %2 CATH
 Netzwerkgebühr · %3 CATH</translation>
-    </message>
-    <message>
-      <source>Zopakovat předání této platby</source>
-      <translation>Diese Zahlung erneut übermitteln</translation>
-    </message>
-    <message>
-      <source>Potvrdit a odeslat</source>
-      <translation>Bestätigen und senden</translation>
-    </message>
-    <message>
-      <source>Upravit platbu</source>
-      <translation>Zahlung bearbeiten</translation>
-    </message>
-    <message>
-      <source>ID transakce
+        </message>
+        <message>
+            <source>Zopakovat předání této platby</source>
+            <translation>Diese Zahlung erneut übermitteln</translation>
+        </message>
+        <message>
+            <source>Potvrdit a odeslat</source>
+            <translation>Bestätigen und senden</translation>
+        </message>
+        <message>
+            <source>Upravit platbu</source>
+            <translation>Zahlung bearbeiten</translation>
+        </message>
+        <message>
+            <source>ID transakce
 %1</source>
-      <translation>Transaktions-ID
+            <translation>Transaktions-ID
 %1</translation>
-    </message>
-    <message>
-      <source>Tuto adresu můžeš dát plátci nebo zadat mineru pro výplatu z poolu.</source>
-      <translation>Gib dem Absender diese Adresse oder verwende sie für Auszahlungen aus dem Mining-Pool.</translation>
-    </message>
-    <message>
-      <source>Zkopírovat příjmovou adresu</source>
-      <translation>Empfangsadresse kopieren</translation>
-    </message>
-    <message>
-      <source>Potvrdit vlastnictví adresy pro genesis</source>
-      <translation>Adressinhaberschaft für den Genesis-Block bestätigen</translation>
-    </message>
-    <message>
-      <source>Podepíšeš veřejný doklad, že ovládáš tuto adresu pro uvedený kandidát genesis CATH.</source>
-      <translation>Unterschreibe einen öffentlichen Nachweis, dass du diese Adresse für den angegebenen CATH-Genesis-Kandidaten kontrollierst.</translation>
-    </message>
-    <message>
-      <source>Podepsat vlastnictví adresy</source>
-      <translation>Nachweis der Adressinhaberschaft signieren</translation>
-    </message>
-    <message>
-      <source>Kopírovat veřejný doklad</source>
-      <translation>Öffentlichen Nachweis kopieren</translation>
-    </message>
-    <message>
-      <source>Podpisová výzva farnosti RandomX</source>
-      <translation>Signaturanfrage der RandomX-Pfarrei</translation>
-    </message>
-    <message>
-      <source>Podepsat přihlášení těžaře</source>
-      <translation>Miner-Anmeldung signieren</translation>
-    </message>
-    <message>
-      <source>Podpis přihlášení</source>
-      <translation>Anmeldesignatur</translation>
-    </message>
-    <message>
-      <source>Aktualizovat historii</source>
-      <translation>Verlauf aktualisieren</translation>
-    </message>
-    <message>
-      <source>Kniha zatím neobsahuje žádnou platbu.</source>
-      <translation>Das Buch enthält noch keine Zahlungen.</translation>
-    </message>
-    <message>
-      <source>Blok %1</source>
-      <translation>Block %1</translation>
-    </message>
-    <message>
-      <source>Čeká v síti</source>
-      <translation>Wartet im Netzwerk</translation>
-    </message>
-    <message>
-      <source>Boží slova jsou obnovovací fráze tvé peněženky. Kdo je zná, může utratit její mince. Opiš si je v uvedeném pořadí.</source>
-      <translation>Gottes Worte sind die Wiederherstellungsphrase deiner Wallet. Wer sie kennt, kann deine Coins ausgeben. Schreibe sie in der angezeigten Reihenfolge auf.</translation>
-    </message>
-    <message>
-      <source>Ani farář je po tobě chtít nebude.</source>
-      <translation>Nicht einmal der Pfarrer wird dich danach fragen.</translation>
-    </message>
-    <message>
-      <source>Pro zobrazení znovu zadej heslo</source>
-      <translation>Zum Anzeigen das Passwort erneut eingeben</translation>
-    </message>
-    <message>
-      <source>Zobrazit Boží slova</source>
-      <translation>Gottes Worte anzeigen</translation>
-    </message>
-    <message>
-      <source>Skrýt Boží slova</source>
-      <translation>Gottes Worte ausblenden</translation>
-    </message>
-    <message>
-      <source>Slova se sama skryjí po 30 sekundách.</source>
-      <translation>Die Worte werden nach 30 Sekunden ausgeblendet.</translation>
-    </message>
-    <message>
-      <source>Zamknout peněženku</source>
-      <translation>Wallet sperren</translation>
-    </message>
-    <message>
-      <source>Otevřít původní vývojovou knihu</source>
-      <translation>Ursprüngliches Entwicklungsbuch öffnen</translation>
-    </message>
-    <message>
-      <source>Moje peněženky</source>
-      <translation>Meine Wallets</translation>
-    </message>
-    <message>
-      <source>Vybraná peněženka</source>
-      <translation>Ausgewählte Wallet</translation>
-    </message>
-    <message>
-      <source>Otevřít peněženku</source>
-      <translation>Wallet öffnen</translation>
-    </message>
-    <message>
-      <source>Tato peněženka používá tvá vlastní slova a šifrovaný soubor .cathkeys. Pro obnovu potřebuješ obojí.</source>
-      <translation>Diese Wallet verwendet deine eigenen Wörter und eine verschlüsselte .cathkeys-Datei. Zur Wiederherstellung benötigst du beides.</translation>
-    </message>
-    <message>
-      <source>Zobrazit nativních 25 slov</source>
-      <translation>Ursprüngliche 25 Wörter anzeigen</translation>
-    </message>
-    <message>
-      <source>Zobrazit veřejný doklad</source>
-      <translation>Öffentlichen Nachweis anzeigen</translation>
-    </message>
-    <message>
-      <source>Přihlášení těžaře k poolu</source>
-      <translation>Miner-Anmeldung beim Pool</translation>
-    </message>
-    <message>
-      <source>Podepsáno a ověřeno v peněžence</source>
-      <translation>Signiert und in dieser Wallet geprüft</translation>
-    </message>
-    <message>
-      <source>Doklad o vlastnictví adresy</source>
-      <translation>Nachweis über den Besitz der Adresse</translation>
-    </message>
-    <message>
-      <source>Podepisuješ zakladatelskou adresu tohoto kandidáta genesis.</source>
-      <translation>Du signierst für die Gründeradresse dieses Genesis-Kandidaten.</translation>
-    </message>
-    <message>
-      <source>Podepisuješ svou aktuální adresu. Zakladatelský výstup tohoto kandidáta patří jiné adrese.</source>
-      <translation>Du signierst für deine aktuelle Adresse. Die Gründerzuteilung dieses Kandidaten gehört einer anderen Adresse.</translation>
-    </message>
-    <message>
-      <source>Skrýt podepisovanou výzvu</source>
-      <translation>Signaturanfrage ausblenden</translation>
-    </message>
-    <message>
-      <source>Zobrazit podepisovanou výzvu</source>
-      <translation>Signaturanfrage anzeigen</translation>
-    </message>
-    <message>
-      <source>Podepisuji a ověřuji…</source>
-      <translation>Signatur wird erstellt und geprüft…</translation>
-    </message>
-    <message>
-      <source>Zadej heslo k otevřené peněžence.</source>
-      <translation>Gib das Passwort der geöffneten Wallet ein.</translation>
-    </message>
-    <message>
-      <source>Tento veřejný JSON můžeš předat k ověření.</source>
-      <translation>Du kannst diesen öffentlichen JSON-Nachweis zur Prüfung weitergeben.</translation>
-    </message>
-    <message>
-      <source>Uložit JSON do souboru</source>
-      <translation>JSON als Datei speichern</translation>
-    </message>
-    <message>
-      <source>Zkopírovat JSON</source>
-      <translation>JSON kopieren</translation>
-    </message>
-    <message>
-      <source>Veřejný JSON je ve schránce.</source>
-      <translation>Der öffentliche JSON-Nachweis ist in der Zwischenablage.</translation>
-    </message>
-    <message>
-      <source>Soubor s veřejným JSON je uložený.</source>
-      <translation>Die öffentliche JSON-Datei wurde gespeichert.</translation>
-    </message>
-    <message>
-      <source>Kopírování se nepodařilo ověřit. Doklad můžeš uložit do souboru.</source>
-      <translation>Das Kopieren konnte nicht bestätigt werden. Du kannst den Nachweis als Datei speichern.</translation>
-    </message>
-    <message>
-      <source>Soubor se nepodařilo uložit. Vyber jiné umístění.</source>
-      <translation>Die Datei konnte nicht gespeichert werden. Wähle einen anderen Speicherort.</translation>
-    </message>
-    <message>
-      <source>Veřejný JSON</source>
-      <translation>Öffentlicher JSON-Nachweis</translation>
-    </message>
-    <message>
-      <source>Zpět na příjem</source>
-      <translation>Zurück zu Empfangen</translation>
-    </message>
-    <message>
-      <source>Nativní CATH · hlavní síť</source>
-      <translation>Nativer CATH · Mainnet</translation>
-    </message>
-    <message>
-      <source>Přidat nebo obnovit peněženku</source>
-      <translation>Wallet hinzufügen oder wiederherstellen</translation>
-    </message>
-    <message>
-      <source>Variabilní symbol (nepovinný)</source>
-      <translation>Variables Symbol (optional)</translation>
-    </message>
-    <message>
-      <source>Variabilní symbol · %1</source>
-      <translation>Variables Symbol · %1</translation>
-    </message>
-    <message>
-      <source>Vytvořit adresu s VS</source>
-      <translation>Adresse mit variablem Symbol erstellen</translation>
-    </message>
-    <message>
-      <source>Kopírovat adresu s VS</source>
-      <translation>Adresse mit variablem Symbol kopieren</translation>
-    </message>
-      <message>
-        <source>Zjišťuji stav synchronizace…</source>
-        <translation>Synchronisierung wird geprüft …</translation>
-    </message>
-    <message>
-        <source>Synchronizace · %1 % · Zbývá bloků %2</source>
-        <translation>Synchronisierung · %1 % · %2 Blöcke verbleibend</translation>
-    </message>
-    <message>
-        <source>Rozpracovanou stakingovou transakci najdeš v kapitole Staking.</source>
-        <translation>Die vorbereitete Staking-Transaktion findest du im Kapitel Staking.</translation>
-    </message>
-    <message>
-      <source>Jedna platba</source>
-      <translation>Einzelzahlung</translation>
-    </message>
-    <message>
-      <source>Hromadná platba</source>
-      <translation>Sammelzahlung</translation>
-    </message>
-    <message>
-      <source>Na každý řádek vlož adresu;částku nebo CSV adresa,částka. Použij 2 až 100 různých adres bez VS.</source>
-      <translation>Füge je Zeile Adresse;Betrag oder CSV Adresse,Betrag ein. Verwende 2 bis 100 verschiedene Adressen ohne Verwendungszweck.</translation>
-    </message>
-    <message>
-      <source>Adresa1;1,5
+        </message>
+        <message>
+            <source>Tuto adresu můžeš dát plátci nebo zadat mineru pro výplatu z poolu.</source>
+            <translation>Gib dem Absender diese Adresse oder verwende sie für Auszahlungen aus dem Mining-Pool.</translation>
+        </message>
+        <message>
+            <source>Zkopírovat příjmovou adresu</source>
+            <translation>Empfangsadresse kopieren</translation>
+        </message>
+        <message>
+            <source>Potvrdit vlastnictví adresy pro genesis</source>
+            <translation>Adressinhaberschaft für den Genesis-Block bestätigen</translation>
+        </message>
+        <message>
+            <source>Podepíšeš veřejný doklad, že ovládáš tuto adresu pro uvedený kandidát genesis CATH.</source>
+            <translation>Unterschreibe einen öffentlichen Nachweis, dass du diese Adresse für den angegebenen CATH-Genesis-Kandidaten kontrollierst.</translation>
+        </message>
+        <message>
+            <source>Podepsat vlastnictví adresy</source>
+            <translation>Nachweis der Adressinhaberschaft signieren</translation>
+        </message>
+        <message>
+            <source>Kopírovat veřejný doklad</source>
+            <translation>Öffentlichen Nachweis kopieren</translation>
+        </message>
+        <message>
+            <source>Podpisová výzva farnosti RandomX</source>
+            <translation>Signaturanfrage der RandomX-Pfarrei</translation>
+        </message>
+        <message>
+            <source>Podepsat přihlášení těžaře</source>
+            <translation>Miner-Anmeldung signieren</translation>
+        </message>
+        <message>
+            <source>Podpis přihlášení</source>
+            <translation>Anmeldesignatur</translation>
+        </message>
+        <message>
+            <source>Aktualizovat historii</source>
+            <translation>Verlauf aktualisieren</translation>
+        </message>
+        <message>
+            <source>Kniha zatím neobsahuje žádnou platbu.</source>
+            <translation>Das Buch enthält noch keine Zahlungen.</translation>
+        </message>
+        <message>
+            <source>Blok %1</source>
+            <translation>Block %1</translation>
+        </message>
+        <message>
+            <source>Čeká v síti</source>
+            <translation>Wartet im Netzwerk</translation>
+        </message>
+        <message>
+            <source>Boží slova jsou obnovovací fráze tvé peněženky. Kdo je zná, může utratit její mince. Opiš si je v uvedeném pořadí.</source>
+            <translation>Gottes Worte sind die Wiederherstellungsphrase deiner Wallet. Wer sie kennt, kann deine Coins ausgeben. Schreibe sie in der angezeigten Reihenfolge auf.</translation>
+        </message>
+        <message>
+            <source>Ani farář je po tobě chtít nebude.</source>
+            <translation>Nicht einmal der Pfarrer wird dich danach fragen.</translation>
+        </message>
+        <message>
+            <source>Pro zobrazení znovu zadej heslo</source>
+            <translation>Zum Anzeigen das Passwort erneut eingeben</translation>
+        </message>
+        <message>
+            <source>Zobrazit Boží slova</source>
+            <translation>Gottes Worte anzeigen</translation>
+        </message>
+        <message>
+            <source>Skrýt Boží slova</source>
+            <translation>Gottes Worte ausblenden</translation>
+        </message>
+        <message>
+            <source>Slova se sama skryjí po 30 sekundách.</source>
+            <translation>Die Worte werden nach 30 Sekunden ausgeblendet.</translation>
+        </message>
+        <message>
+            <source>Zamknout peněženku</source>
+            <translation>Wallet sperren</translation>
+        </message>
+        <message>
+            <source>Otevřít původní vývojovou knihu</source>
+            <translation>Ursprüngliches Entwicklungsbuch öffnen</translation>
+        </message>
+        <message>
+            <source>Moje peněženky</source>
+            <translation>Meine Wallets</translation>
+        </message>
+        <message>
+            <source>Vybraná peněženka</source>
+            <translation>Ausgewählte Wallet</translation>
+        </message>
+        <message>
+            <source>Otevřít peněženku</source>
+            <translation>Wallet öffnen</translation>
+        </message>
+        <message>
+            <source>Tato peněženka používá tvá vlastní slova a šifrovaný soubor .cathkeys. Pro obnovu potřebuješ obojí.</source>
+            <translation>Diese Wallet verwendet deine eigenen Wörter und eine verschlüsselte .cathkeys-Datei. Zur Wiederherstellung benötigst du beides.</translation>
+        </message>
+        <message>
+            <source>Zobrazit nativních 25 slov</source>
+            <translation>Ursprüngliche 25 Wörter anzeigen</translation>
+        </message>
+        <message>
+            <source>Zobrazit veřejný doklad</source>
+            <translation>Öffentlichen Nachweis anzeigen</translation>
+        </message>
+        <message>
+            <source>Přihlášení těžaře k poolu</source>
+            <translation>Miner-Anmeldung beim Pool</translation>
+        </message>
+        <message>
+            <source>Podepsáno a ověřeno v peněžence</source>
+            <translation>Signiert und in dieser Wallet geprüft</translation>
+        </message>
+        <message>
+            <source>Doklad o vlastnictví adresy</source>
+            <translation>Nachweis über den Besitz der Adresse</translation>
+        </message>
+        <message>
+            <source>Podepisuješ zakladatelskou adresu tohoto kandidáta genesis.</source>
+            <translation>Du signierst für die Gründeradresse dieses Genesis-Kandidaten.</translation>
+        </message>
+        <message>
+            <source>Podepisuješ svou aktuální adresu. Zakladatelský výstup tohoto kandidáta patří jiné adrese.</source>
+            <translation>Du signierst für deine aktuelle Adresse. Die Gründerzuteilung dieses Kandidaten gehört einer anderen Adresse.</translation>
+        </message>
+        <message>
+            <source>Skrýt podepisovanou výzvu</source>
+            <translation>Signaturanfrage ausblenden</translation>
+        </message>
+        <message>
+            <source>Zobrazit podepisovanou výzvu</source>
+            <translation>Signaturanfrage anzeigen</translation>
+        </message>
+        <message>
+            <source>Podepisuji a ověřuji…</source>
+            <translation>Signatur wird erstellt und geprüft…</translation>
+        </message>
+        <message>
+            <source>Zadej heslo k otevřené peněžence.</source>
+            <translation>Gib das Passwort der geöffneten Wallet ein.</translation>
+        </message>
+        <message>
+            <source>Tento veřejný JSON můžeš předat k ověření.</source>
+            <translation>Du kannst diesen öffentlichen JSON-Nachweis zur Prüfung weitergeben.</translation>
+        </message>
+        <message>
+            <source>Uložit JSON do souboru</source>
+            <translation>JSON als Datei speichern</translation>
+        </message>
+        <message>
+            <source>Zkopírovat JSON</source>
+            <translation>JSON kopieren</translation>
+        </message>
+        <message>
+            <source>Veřejný JSON je ve schránce.</source>
+            <translation>Der öffentliche JSON-Nachweis ist in der Zwischenablage.</translation>
+        </message>
+        <message>
+            <source>Soubor s veřejným JSON je uložený.</source>
+            <translation>Die öffentliche JSON-Datei wurde gespeichert.</translation>
+        </message>
+        <message>
+            <source>Kopírování se nepodařilo ověřit. Doklad můžeš uložit do souboru.</source>
+            <translation>Das Kopieren konnte nicht bestätigt werden. Du kannst den Nachweis als Datei speichern.</translation>
+        </message>
+        <message>
+            <source>Soubor se nepodařilo uložit. Vyber jiné umístění.</source>
+            <translation>Die Datei konnte nicht gespeichert werden. Wähle einen anderen Speicherort.</translation>
+        </message>
+        <message>
+            <source>Veřejný JSON</source>
+            <translation>Öffentlicher JSON-Nachweis</translation>
+        </message>
+        <message>
+            <source>Zpět na příjem</source>
+            <translation>Zurück zu Empfangen</translation>
+        </message>
+        <message>
+            <source>Nativní CATH · hlavní síť</source>
+            <translation>Nativer CATH · Mainnet</translation>
+        </message>
+        <message>
+            <source>Přidat nebo obnovit peněženku</source>
+            <translation>Wallet hinzufügen oder wiederherstellen</translation>
+        </message>
+        <message>
+            <source>Variabilní symbol (nepovinný)</source>
+            <translation>Variables Symbol (optional)</translation>
+        </message>
+        <message>
+            <source>Variabilní symbol · %1</source>
+            <translation>Variables Symbol · %1</translation>
+        </message>
+        <message>
+            <source>Vytvořit adresu s VS</source>
+            <translation>Adresse mit variablem Symbol erstellen</translation>
+        </message>
+        <message>
+            <source>Kopírovat adresu s VS</source>
+            <translation>Adresse mit variablem Symbol kopieren</translation>
+        </message>
+        <message>
+            <source>Zjišťuji stav synchronizace…</source>
+            <translation>Synchronisierung wird geprüft …</translation>
+        </message>
+        <message>
+            <source>Synchronizace · %1 % · Zbývá bloků %2</source>
+            <translation>Synchronisierung · %1 % · %2 Blöcke verbleibend</translation>
+        </message>
+        <message>
+            <source>Rozpracovanou stakingovou transakci najdeš v kapitole Staking.</source>
+            <translation>Die vorbereitete Staking-Transaktion findest du im Kapitel Staking.</translation>
+        </message>
+        <message>
+            <source>Jedna platba</source>
+            <translation>Einzelzahlung</translation>
+        </message>
+        <message>
+            <source>Hromadná platba</source>
+            <translation>Sammelzahlung</translation>
+        </message>
+        <message>
+            <source>Na každý řádek vlož adresu;částku nebo CSV adresa,částka. Použij 2 až 100 různých adres bez VS.</source>
+            <translation>Füge je Zeile Adresse;Betrag oder CSV Adresse,Betrag ein. Verwende 2 bis 100 verschiedene Adressen ohne Verwendungszweck.</translation>
+        </message>
+        <message>
+            <source>Adresa1;1,5
 Adresa2;2,75</source>
-      <translation>Adresse1;1,5
+            <translation>Adresse1;1,5
 Adresse2;2,75</translation>
-    </message>
-    <message>
-      <source>Adresy a částky hromadné platby</source>
-      <translation>Adressen und Beträge der Sammelzahlung</translation>
-    </message>
-    <message>
-      <source>Zkontrolovat hromadnou platbu</source>
-      <translation>Sammelzahlung prüfen</translation>
-    </message>
-    <message>
-      <source>%1 příjemců · 1 transakce
+        </message>
+        <message>
+            <source>Adresy a částky hromadné platby</source>
+            <translation>Adressen und Beträge der Sammelzahlung</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat hromadnou platbu</source>
+            <translation>Sammelzahlung prüfen</translation>
+        </message>
+        <message>
+            <source>%1 příjemců · 1 transakce
 Celkem · %2 CATH
 Síťový poplatek · %3 CATH</source>
-      <translation>%1 Empfänger · 1 Transaktion
+            <translation>%1 Empfänger · 1 Transaktion
 Gesamt · %2 CATH
 Netzwerkgebühr · %3 CATH</translation>
-    </message>
-    <message>
-      <source>%1 CATH
+        </message>
+        <message>
+            <source>%1 CATH
 %2</source>
-      <translation>%1 CATH
+            <translation>%1 CATH
 %2</translation>
-    </message>
-</context>
-  <context>
-    <name>SettingsPage</name>
-    <message>
-      <source>Spustit peněženku se systémem</source>
-      <translation>Wallet bei Anmeldung starten</translation>
-    </message>
-    <message>
-      <source>Spustit těžbu po startu peněženky</source>
-      <translation>Mining beim Wallet-Start einschalten</translation>
-    </message>
-    <message>
-      <source>Těžba se spustí i se zamčenou peněženkou. Použije uloženou veřejnou adresu.</source>
-      <translation>Mining startet bei gesperrter Wallet mit der gespeicherten öffentlichen Adresse.</translation>
-    </message>
-    <message>
-      <source>Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.</source>
-      <translation>Wallet einmal entsperren, um die öffentliche Mining-Adresse zu speichern.</translation>
-    </message>
-    <message>
-      <source>Jazyk</source>
-      <translation>Sprache</translation>
-    </message>
-    <message>
-      <source>Povolit snímky obrazovky</source>
-      <translation>Screenshots erlauben</translation>
-    </message>
-      <message>
-        <source>Aktualizace peněženky</source>
-        <translation>Wallet-Updates</translation>
-    </message>
-    <message>
-        <source>Nainstalovaná verze %1</source>
-        <translation>Installierte Version %1</translation>
-    </message>
-    <message>
-        <source>Automaticky hledat aktualizace</source>
-        <translation>Automatisch nach Updates suchen</translation>
-    </message>
-    <message>
-        <source>Zkontrolovat aktualizace</source>
-        <translation>Nach Updates suchen</translation>
-    </message>
-    <message>
-        <source>Je dostupná verze %1.</source>
-        <translation>Version %1 ist verfügbar.</translation>
-    </message>
-    <message>
-        <source>Otevřít oficiální stažení</source>
-        <translation>Offizielle Downloads öffnen</translation>
-    </message>
-</context>
-  <context>
-    <name>Main</name>
-    <message>
-      <source>Oltář</source>
-      <translation>Altar</translation>
-    </message>
-    <message>
-      <source>Satirické příspěvky v CATH</source>
-      <translation>Satirische Gaben in CATH</translation>
-    </message>
-    <message>
-      <source>Zpovědnice</source>
-      <translation>Zpovědnice</translation>
-    </message>
-    <message>
-      <source>Globální chat CATH</source>
-      <translation>Globaler CATH-Chat</translation>
-    </message>
-    <message>
-      <source>CATH Wallet · Kniha apoštola</source>
-      <translation>CATH Wallet · Das Buch des Apostels</translation>
-    </message>
-    <message>
-      <source>Přehled</source>
-      <translation>Übersicht</translation>
-    </message>
-    <message>
-      <source>Odeslat</source>
-      <translation>Senden</translation>
-    </message>
-    <message>
-      <source>Přijmout</source>
-      <translation>Empfangen</translation>
-    </message>
-    <message>
-      <source>Historie</source>
-      <translation>Verlauf</translation>
-    </message>
-    <message>
-      <source>Boží slova</source>
-      <translation>Gottes Worte</translation>
-    </message>
-    <message>
-      <source>Těžba</source>
-      <translation>Mining</translation>
-    </message>
-    <message>
-      <source>Nastavení</source>
-      <translation>Einstellungen</translation>
-    </message>
-    <message>
-      <source>Zůstatek a síť</source>
-      <translation>Guthaben und Netzwerk</translation>
-    </message>
-    <message>
-      <source>Koncept platby a hlas</source>
-      <translation>Zahlungsentwurf und Sprachaufnahme</translation>
-    </message>
-    <message>
-      <source>Příjem plateb</source>
-      <translation>Zahlungen empfangen</translation>
-    </message>
-    <message>
-      <source>Pohyb mincí</source>
-      <translation>Coin-Bewegungen</translation>
-    </message>
-    <message>
-      <source>Obnovovací fráze peněženky</source>
-      <translation>Wiederherstellungsphrase der Wallet</translation>
-    </message>
-    <message>
-      <source>Těžba na CPU</source>
-      <translation>CPU-Mining</translation>
-    </message>
-    <message>
-      <source>Jazyk a obrazovka</source>
-      <translation>Sprache und Bildschirm</translation>
-    </message>
-    <message>
-      <source>Peněženka</source>
-      <translation>Wallet</translation>
-    </message>
-    <message>
-      <source>Vývojová verze</source>
-      <translation>Entwicklungsversion</translation>
-    </message>
-    <message>
-      <source>Zavřít knihu</source>
-      <translation>Buch schließen</translation>
-    </message>
-    <message>
-      <source>Hashrate s tebou.</source>
-      <translation>Die Hashrate sei mit dir.</translation>
-    </message>
-    <message>
-      <source>Kniha
-apoštola</source>
-      <translation>Das Buch
-des Apostels</translation>
-    </message>
-    <message>
-      <source>Otevřít peněženku</source>
-      <translation>Wallet öffnen</translation>
-    </message>
-    <message>
-      <source>Obsah</source>
-      <translation>Inhalt</translation>
-    </message>
-    <message>
-      <source>Zpět do nativní peněženky</source>
-      <translation>Zurück zur nativen Wallet</translation>
-    </message>
-    <message>
-      <source>Dostupný zůstatek · devnet</source>
-      <translation>Verfügbares Guthaben · Devnet</translation>
-    </message>
-    <message>
-      <source>Načítám data uzlu…</source>
-      <translation>Knotendaten werden geladen…</translation>
-    </message>
-    <message>
-      <source>Ověřený snímek zkoušky</source>
-      <translation>Geprüfter Teststand</translation>
-    </message>
-    <message>
-      <source>Stav podle uzlu</source>
-      <translation>Stand laut Knoten</translation>
-    </message>
-    <message>
-      <source> · blok %1</source>
-      <translation> · Block %1</translation>
-    </message>
-    <message>
-      <source>Načti testovací účet z ukázky nebo připoj uzel.</source>
-      <translation>Lade das Beispielkonto oder verbinde dich mit einem Knoten.</translation>
-    </message>
-    <message>
-      <source>Potvrzeno %1 CATH</source>
-      <translation>Bestätigt · %1 CATH</translation>
-    </message>
-    <message>
-      <source>Ukázat účet ze zkoušky</source>
-      <translation>Testkonto anzeigen</translation>
-    </message>
-    <message>
-      <source>Skrýt nastavení uzlu</source>
-      <translation>Knoteneinstellungen ausblenden</translation>
-    </message>
-    <message>
-      <source>Připojit testovací uzel</source>
-      <translation>Mit Testknoten verbinden</translation>
-    </message>
-    <message>
-      <source>Adresa uzlu</source>
-      <translation>Knotenadresse</translation>
-    </message>
-    <message>
-      <source>Sledovaná adresa</source>
-      <translation>Beobachtete Adresse</translation>
-    </message>
-    <message>
-      <source>Prázdné pole použije vlastní adresu</source>
-      <translation>Für die eigene Adresse leer lassen</translation>
-    </message>
-    <message>
-      <source>Načíst zůstatek a historii</source>
-      <translation>Guthaben und Verlauf laden</translation>
-    </message>
-    <message>
-      <source>Prohlížeč původního devnetu</source>
-      <translation>Explorer des ursprünglichen Devnets</translation>
-    </message>
-    <message>
-      <source>Připrav si koncept platby. Odesílání z této verze čeká na zpracování podepsaných převodů v uzlu.</source>
-      <translation>Erstelle einen Zahlungsentwurf. Zum Senden aus dieser Version muss der Knoten signierte Überweisungen verarbeiten können.</translation>
-    </message>
-    <message>
-      <source>Adresa příjemce</source>
-      <translation>Empfangsadresse</translation>
-    </message>
-    <message>
-      <source>Částka v CATH</source>
-      <translation>Betrag in CATH</translation>
-    </message>
-    <message>
-      <source>Poznámka k platbě</source>
-      <translation>Zahlungsnotiz</translation>
-    </message>
-    <message>
-      <source>Nepovinná</source>
-      <translation>Optional</translation>
-    </message>
-    <message>
-      <source>Hlasová příloha</source>
-      <translation>Sprachanhang</translation>
-    </message>
-    <message>
-      <source>Zastavit nahrávání</source>
-      <translation>Aufnahme beenden</translation>
-    </message>
-    <message>
-      <source>Nahrát hlas</source>
-      <translation>Sprache aufnehmen</translation>
-    </message>
-    <message>
-      <source>Zastavit přehrávání</source>
-      <translation>Wiedergabe beenden</translation>
-    </message>
-    <message>
-      <source>Přehrát</source>
-      <translation>Abspielen</translation>
-    </message>
-    <message>
-      <source>Odebrat nahrávku</source>
-      <translation>Aufnahme entfernen</translation>
-    </message>
-    <message>
-      <source>Nahrávám…</source>
-      <translation>Aufnahme läuft…</translation>
-    </message>
-    <message>
-      <source>Hlas je připravený v této relaci.</source>
-      <translation>Die Sprachaufnahme ist in dieser Sitzung verfügbar.</translation>
-    </message>
-    <message>
-      <source>Až 30 sekund. Nahrávka zůstává v zařízení.</source>
-      <translation>Bis zu 30 Sekunden. Die Aufnahme bleibt auf diesem Gerät.</translation>
-    </message>
-    <message>
-      <source>Připravit koncept</source>
-      <translation>Entwurf vorbereiten</translation>
-    </message>
-    <message>
-      <source>Vymazat koncept</source>
-      <translation>Entwurf löschen</translation>
-    </message>
-    <message>
-      <source>Připravený koncept · %1 CATH
-%2</source>
-      <translation>Vorbereiteter Entwurf · %1 CATH
-%2</translation>
-    </message>
-    <message>
-      <source>Tvoje příjmová adresa na testovací síti CATH.</source>
-      <translation>Deine Empfangsadresse im CATH-Testnetz.</translation>
-    </message>
-    <message>
-      <source>Odemkni uložený klíč, aby peněženka ověřila a zobrazila tvoji adresu.</source>
-      <translation>Entsperre den gespeicherten Schlüssel, damit die Wallet deine Adresse prüfen und anzeigen kann.</translation>
-    </message>
-    <message>
-      <source>Vytvoř testovací adresu. Soukromý klíč zůstane šifrovaný v zařízení.</source>
-      <translation>Erstelle eine Testadresse. Dein privater Schlüssel bleibt verschlüsselt auf diesem Gerät.</translation>
-    </message>
-    <message>
-      <source>Adresa zkopírována</source>
-      <translation>Adresse kopiert</translation>
-    </message>
-    <message>
-      <source>Zkopírovat adresu</source>
-      <translation>Adresse kopieren</translation>
-    </message>
-    <message>
-      <source>Heslo ke klíči</source>
-      <translation>Schlüsselpasswort</translation>
-    </message>
-    <message>
-      <source>Zopakuj heslo</source>
-      <translation>Passwort wiederholen</translation>
-    </message>
-    <message>
-      <source>Odemknout adresu</source>
-      <translation>Adresse entsperren</translation>
-    </message>
-    <message>
-      <source>Vytvořit testovací adresu</source>
-      <translation>Testadresse erstellen</translation>
-    </message>
-    <message>
-      <source>Ověřený snímek zkoušky · blok %1</source>
-      <translation>Geprüfter Teststand · Block %1</translation>
-    </message>
-    <message>
-      <source>Potvrzeno podle uzlu · blok %1</source>
-      <translation>Vom Knoten bestätigt · Block %1</translation>
-    </message>
-    <message>
-      <source>Načti ukázku nebo účet z testovacího uzlu v přehledu.</source>
-      <translation>Lade in der Übersicht das Beispiel oder ein Konto von deinem Testknoten.</translation>
-    </message>
-    <message>
-      <source>Tato adresa zatím nemá potvrzené převody ani odměny.</source>
-      <translation>Für diese Adresse gibt es noch keine bestätigten Überweisungen oder Belohnungen.</translation>
-    </message>
-    <message>
-      <source>Blok %1</source>
-      <translation>Block %1</translation>
-    </message>
-    <message>
-      <source>Zobrazeno 60 z %1 záznamů.</source>
-      <translation>60 von %1 Einträgen werden angezeigt.</translation>
-    </message>
-    <message>
-      <source>Bible</source>
-      <translation>Bibel</translation>
-    </message>
-    <message>
-      <source>Biblia Catholica</source>
-      <translation>Biblia Catholica</translation>
-    </message>
-    <message>
-      <source>Jazyk</source>
-      <translation>Sprache</translation>
-    </message>
-    <message>
-      <source>Skrýt lištu</source>
-      <translation>Leiste ausblenden</translation>
-    </message>
-    <message>
-      <source>Zobrazit lištu</source>
-      <translation>Leiste einblenden</translation>
-    </message>
-    <message>
-      <source>Kapitoly, nastavení a jazyk</source>
-      <translation>Kapitel, Einstellungen und Sprache</translation>
-    </message>
-      <message>
-        <source>Staking</source>
-        <translation>Staking</translation>
-    </message>
-    <message>
-        <source>Platby CATH</source>
-        <translation>CATH-Zahlungen</translation>
-    </message>
-    <message>
-        <source>Jazyk a aktualizace</source>
-        <translation>Sprache und Updates</translation>
-    </message>
-    <message>
-        <source>Vklady a výběry CATH</source>
-        <translation>CATH-Einlagen und -Auszahlungen</translation>
-    </message>
-</context>
-  <context>
-    <name>Runtime</name>
-    <message>
-      <source>Zvol heslo dlouhé 12 až 256 znaků.</source>
-      <translation>Wähle ein Passwort mit 12 bis 256 Zeichen.</translation>
-    </message>
-    <message>
-      <source>Úložiště klíče není dostupné.</source>
-      <translation>Der Schlüsselspeicher ist nicht verfügbar.</translation>
-    </message>
-    <message>
-      <source>Klíč už existuje nebo se právě vytváří.</source>
-      <translation>Der Schlüssel ist bereits vorhanden oder wird gerade erstellt.</translation>
-    </message>
-    <message>
-      <source>Vytvoření klíče selhalo.</source>
-      <translation>Der Schlüssel konnte nicht erstellt werden.</translation>
-    </message>
-    <message>
-      <source>Šifrování klíče selhalo.</source>
-      <translation>Der Schlüssel konnte nicht verschlüsselt werden.</translation>
-    </message>
-    <message>
-      <source>Zašifrovaný klíč se nepodařilo uložit.</source>
-      <translation>Der verschlüsselte Schlüssel konnte nicht gespeichert werden.</translation>
-    </message>
-    <message>
-      <source>Soubor klíče není dostupný.</source>
-      <translation>Die Schlüsseldatei ist nicht verfügbar.</translation>
-    </message>
-    <message>
-      <source>Soubor klíče je poškozený nebo patří jiné síti.</source>
-      <translation>Die Schlüsseldatei ist beschädigt oder gehört zu einem anderen Netzwerk.</translation>
-    </message>
-    <message>
-      <source>Nesprávné heslo nebo poškozený klíč.</source>
-      <translation>Falsches Passwort oder beschädigter Schlüssel.</translation>
-    </message>
-    <message>
-      <source>Odměna za těžbu</source>
-      <translation>Mining-Belohnung</translation>
-    </message>
-    <message>
-      <source>Příchozí převod</source>
-      <translation>Eingehende Überweisung</translation>
-    </message>
-    <message>
-      <source>Odchozí převod</source>
-      <translation>Ausgehende Überweisung</translation>
-    </message>
-    <message>
-      <source>Snímek testovacího účtu je nedostupný.</source>
-      <translation>Der Testkontostand ist nicht verfügbar.</translation>
-    </message>
-    <message>
-      <source>Vytvoř, odemkni nebo zadej platnou testovací adresu CATH.</source>
-      <translation>Erstelle oder entsperre eine gültige CATH-Testadresse oder gib sie ein.</translation>
-    </message>
-    <message>
-      <source>Použij adresu HTTPS nebo místní HTTP na 127.0.0.1 bez další cesty.</source>
-      <translation>Verwende eine HTTPS-Adresse oder lokales HTTP unter 127.0.0.1 ohne zusätzlichen Pfad.</translation>
-    </message>
-    <message>
-      <source>Odpověď uzlu je příliš velká.</source>
-      <translation>Die Antwort des Knotens ist zu groß.</translation>
-    </message>
-    <message>
-      <source>Uzel neodpověděl platně. Zkontroluj připojení a adresu uzlu.</source>
-      <translation>Der Knoten hat ungültig geantwortet. Prüfe die Verbindung und die Knotenadresse.</translation>
-    </message>
-    <message>
-      <source>Odpověď neodpovídá testovací síti nebo sledované adrese.</source>
-      <translation>Die Antwort passt nicht zum Testnetz oder zur beobachteten Adresse.</translation>
-    </message>
-    <message>
-      <source>Službu těžby se nepodařilo spustit.</source>
-      <translation>Der Mining-Dienst konnte nicht gestartet werden.</translation>
-    </message>
-    <message>
-      <source>Připojuji se k poolu…</source>
-      <translation>Verbindung zum Pool wird aufgebaut…</translation>
-    </message>
-    <message>
-      <source>Těžba zastavena.</source>
-      <translation>Mining beendet.</translation>
-    </message>
-    <message>
-      <source>V cestě ti stojí peklo. Obnovuji spojení…</source>
-      <translation>Die Hölle steht dir im Weg. Verbindung wird wiederhergestellt…</translation>
-    </message>
-    <message>
-      <source>Přihlašuji miner do poolu…</source>
-      <translation>Miner wird beim Pool angemeldet…</translation>
-    </message>
-    <message>
-      <source>Pool poslal neplatnou odpověď.</source>
-      <translation>Der Pool hat eine ungültige Antwort gesendet.</translation>
-    </message>
-    <message>
-      <source>Pool odmítl share.</source>
-      <translation>Der Pool hat den Share abgelehnt.</translation>
-    </message>
-    <message>
-      <source>Pool odmítl požadavek.</source>
-      <translation>Der Pool hat die Anfrage abgelehnt.</translation>
-    </message>
-    <message>
-      <source>Pool nevrátil worker ID.</source>
-      <translation>Der Pool hat keine Worker-ID zurückgegeben.</translation>
-    </message>
-    <message>
-      <source>Těžba běží</source>
-      <translation>Mining läuft</translation>
-    </message>
-    <message>
-      <source>Pool poslal nepodporovaný algoritmus.</source>
-      <translation>Der Pool hat einen nicht unterstützten Algorithmus gesendet.</translation>
-    </message>
-    <message>
-      <source>Pool poslal neplatný mining job.</source>
-      <translation>Der Pool hat einen ungültigen Mining-Auftrag gesendet.</translation>
-    </message>
-    <message>
-      <source>Pool poslal nulový target.</source>
-      <translation>Der Pool hat einen Zielwert von null gesendet.</translation>
-    </message>
-    <message>
-      <source>Připravuji RandomX cache…</source>
-      <translation>Der RandomX-Cache wird vorbereitet…</translation>
-    </message>
-    <message>
-      <source>RandomX cache se nepodařilo vytvořit.</source>
-      <translation>Der RandomX-Cache konnte nicht erstellt werden.</translation>
-    </message>
-    <message>
-      <source>RandomX VM se nepodařilo vytvořit.</source>
-      <translation>Die virtuelle RandomX-Maschine konnte nicht erstellt werden.</translation>
-    </message>
-    <message>
-      <source>Místní jádro peněženky se ukončilo. Peněženku můžeš znovu odemknout.</source>
-      <translation>Der lokale Wallet-Prozess wurde beendet. Du kannst die Wallet erneut entsperren.</translation>
-    </message>
-    <message>
-      <source>Místní jádro CATH není dostupné.</source>
-      <translation>Der lokale CATH-Prozess ist nicht verfügbar.</translation>
-    </message>
-    <message>
-      <source>Místní spojení se nepodařilo otevřít.</source>
-      <translation>Die lokale Verbindung konnte nicht hergestellt werden.</translation>
-    </message>
-    <message>
-      <source>Soukromou relaci nelze vytvořit.</source>
-      <translation>Es konnte keine private Sitzung erstellt werden.</translation>
-    </message>
-    <message>
-      <source>Místní jádro CATH se nepodařilo spustit.</source>
-      <translation>Der lokale CATH-Prozess konnte nicht gestartet werden.</translation>
-    </message>
-    <message>
-      <source>Jádro CATH požadavek nedokončilo. Zkontroluj spojení a zkus to znovu.</source>
-      <translation>Der CATH-Prozess konnte die Anfrage nicht abschließen. Prüfe die Verbindung und versuche es erneut.</translation>
-    </message>
-    <message>
-      <source>Pro novou peněženku zadej heslo alespoň o osmi znacích.</source>
-      <translation>Gib für die neue Wallet ein Passwort mit mindestens acht Zeichen ein.</translation>
-    </message>
-    <message>
-      <source>V tomto zařízení už je uložená nativní peněženka.</source>
-      <translation>Auf diesem Gerät ist bereits eine native Wallet gespeichert.</translation>
-    </message>
-    <message>
-      <source>Otevírám místní peněženku…</source>
-      <translation>Die lokale Wallet wird geöffnet…</translation>
-    </message>
-    <message>
-      <source>Peněženku se nepodařilo odemknout. Zkontroluj heslo.</source>
-      <translation>Die Wallet konnte nicht entsperrt werden. Prüfe dein Passwort.</translation>
-    </message>
-    <message>
-      <source>Peněženku se nepodařilo vytvořit. Při obnově ověř všechna slova i jejich pořadí.</source>
-      <translation>Die Wallet konnte nicht erstellt werden. Prüfe beim Wiederherstellen alle Wörter und ihre Reihenfolge.</translation>
-    </message>
-    <message>
-      <source>Jádro nevrátilo příjmovou adresu.</source>
-      <translation>Der Wallet-Prozess hat keine Empfangsadresse geliefert.</translation>
-    </message>
-    <message>
-      <source>Záznam rozpracované platby nelze načíst.</source>
-      <translation>Der Eintrag zur offenen Zahlung konnte nicht geladen werden.</translation>
-    </message>
-    <message>
-      <source>Záznam rozpracované platby nelze ověřit.</source>
-      <translation>Der Eintrag zur offenen Zahlung konnte nicht geprüft werden.</translation>
-    </message>
-    <message>
-      <source>Peněženka je odemčená.</source>
-      <translation>Wallet entsperrt.</translation>
-    </message>
-    <message>
-      <source>Načítám nativní řetězec…</source>
-      <translation>Die native Blockchain wird geladen…</translation>
-    </message>
-    <message>
-      <source>Synchronizace se nezdařila. Přístup k místní záloze zůstává dostupný.</source>
-      <translation>Die Synchronisierung ist fehlgeschlagen. Deine lokale Sicherung ist weiterhin verfügbar.</translation>
-    </message>
-    <message>
-      <source>Příjem</source>
-      <translation>Empfangen</translation>
-    </message>
-    <message>
-      <source>Odesláno</source>
-      <translation>Gesendet</translation>
-    </message>
-    <message>
-      <source>Čeká na potvrzení</source>
-      <translation>Wartet auf Bestätigung</translation>
-    </message>
-    <message>
-      <source>Synchronizováno s testovací sítí CATH.</source>
-      <translation>Mit dem CATH-Testnetz synchronisiert.</translation>
-    </message>
-    <message>
-      <source>Zůstatek načten. Údaj o maně není dostupný.</source>
-      <translation>Guthaben geladen. Mana-Daten sind nicht verfügbar.</translation>
-    </message>
-    <message>
-      <source>Záznam farnosti se nepodařilo otevřít.</source>
-      <translation>Der Pfarreieintrag konnte nicht geöffnet werden.</translation>
-    </message>
-    <message>
-      <source>Záznam farnosti neodpovídá této peněžence nebo neobsahuje platný stav.</source>
-      <translation>Der Pfarreieintrag gehört zu einer anderen Wallet oder enthält einen ungültigen Status.</translation>
-    </message>
-    <message>
-      <source>normální</source>
-      <translation>normal</translation>
-    </message>
-    <message>
-      <source>varování</source>
-      <translation>Warnung</translation>
-    </message>
-    <message>
-      <source>pozastavená</source>
-      <translation>ausgesetzt</translation>
-    </message>
-    <message>
-      <source>Záznam farnosti načten.</source>
-      <translation>Pfarreieintrag geladen.</translation>
-    </message>
-    <message>
-      <source>Výzva neodpovídá této adrese a síti CATH.</source>
-      <translation>Die Signaturanfrage passt nicht zu dieser Adresse und diesem CATH-Netz.</translation>
-    </message>
-    <message>
-      <source>Podpis je připraven pro přihlášení těžaře.</source>
-      <translation>Die Signatur für die Miner-Anmeldung ist bereit.</translation>
-    </message>
-    <message>
-      <source>Heslo nesouhlasí.</source>
-      <translation>Falsches Passwort.</translation>
-    </message>
-    <message>
-      <source>Jádro nepotvrdilo podpis této adresy.</source>
-      <translation>Der Wallet-Prozess konnte die Signatur für diese Adresse nicht bestätigen.</translation>
-    </message>
-    <message>
-      <source>Vlastnictví adresy je podepsané. Veřejný doklad můžeš zkopírovat.</source>
-      <translation>Die Adressinhaberschaft wurde signiert. Du kannst den öffentlichen Nachweis jetzt kopieren.</translation>
-    </message>
-    <message>
-      <source>Heslo nesouhlasí. Boží slova zůstávají skrytá.</source>
-      <translation>Falsches Passwort. Gottes Worte bleiben verborgen.</translation>
-    </message>
-    <message>
-      <source>Tato peněženka nemá obnovovací frázi.</source>
-      <translation>Diese Wallet hat keine Wiederherstellungsphrase.</translation>
-    </message>
-    <message>
-      <source>Obnovovací frázi se nepodařilo načíst.</source>
-      <translation>Die Wiederherstellungsphrase konnte nicht geladen werden.</translation>
-    </message>
-    <message>
-      <source>Zadej nativní adresu příjemce a kladnou částku s nejvýše osmi desetinnými místy.</source>
-      <translation>Gib eine native Empfangsadresse und einen positiven Betrag mit höchstens acht Nachkommastellen ein.</translation>
-    </message>
-    <message>
-      <source>Připravuji platbu a počítám síťový poplatek…</source>
-      <translation>Die Zahlung wird vorbereitet und die Netzwerkgebühr berechnet…</translation>
-    </message>
-    <message>
-      <source>Údaje připravené platby se neshodují.</source>
-      <translation>Die Angaben zur vorbereiteten Zahlung stimmen nicht überein.</translation>
-    </message>
-    <message>
-      <source>Před odesláním ověř příjemce, částku a poplatek.</source>
-      <translation>Prüfe Empfänger, Betrag und Gebühr vor dem Senden.</translation>
-    </message>
-    <message>
-      <source>Platbu se nepodařilo připravit. Ověř adresu, spojení a dostupný zůstatek včetně poplatku.</source>
-      <translation>Die Zahlung konnte nicht vorbereitet werden. Prüfe Adresse, Verbindung und verfügbares Guthaben einschließlich der Gebühr.</translation>
-    </message>
-    <message>
-      <source>Platbu se nepodařilo bezpečně uložit.</source>
-      <translation>Die Zahlung konnte nicht sicher gespeichert werden.</translation>
-    </message>
-    <message>
-      <source>Předávám podepsanou platbu uzlu…</source>
-      <translation>Die signierte Zahlung wird an den Knoten übermittelt…</translation>
-    </message>
-    <message>
-      <source>Výsledek odeslání zatím není potvrzený. Můžeš zopakovat stejnou platbu.</source>
-      <translation>Die Übermittlung ist noch unbestätigt. Du kannst dieselbe Zahlung erneut übermitteln.</translation>
-    </message>
-    <message>
-      <source>Platba byla předána. Záznam o předání se nepodařilo uzavřít.</source>
-      <translation>Zahlung übermittelt. Der Übermittlungseintrag konnte nicht abgeschlossen werden.</translation>
-    </message>
-    <message>
-      <source>Platba předána uzlu. Čeká na potvrzení v bloku.</source>
-      <translation>Zahlung an den Knoten übermittelt. Bestätigung im Block steht aus.</translation>
-    </message>
-    <message>
-      <source>Kniha je zavřená. Peněženka je zamčená.</source>
-      <translation>Das Buch ist geschlossen. Die Wallet ist gesperrt.</translation>
-    </message>
-    <message>
-      <source>Nahrávku se nepodařilo uložit.</source>
-      <translation>Die Aufnahme konnte nicht gespeichert werden.</translation>
-    </message>
-    <message>
-      <source>Nahrávku se nepodařilo přehrát.</source>
-      <translation>Die Aufnahme konnte nicht abgespielt werden.</translation>
-    </message>
-    <message>
-      <source>Zadej adresu příjemce pro koncept.</source>
-      <translation>Gib eine Empfangsadresse für den Entwurf ein.</translation>
-    </message>
-    <message>
-      <source>Poznámka může mít nejvýše 280 znaků.</source>
-      <translation>Die Notiz darf höchstens 280 Zeichen enthalten.</translation>
-    </message>
-    <message>
-      <source>Zadej částku s nejvýše osmi desetinnými místy.</source>
-      <translation>Gib einen Betrag mit höchstens acht Nachkommastellen ein.</translation>
-    </message>
-    <message>
-      <source>Částka překračuje rozsah peněženky.</source>
-      <translation>Der Betrag liegt außerhalb des zulässigen Bereichs.</translation>
-    </message>
-    <message>
-      <source>Zadej kladnou částku.</source>
-      <translation>Gib einen positiven Betrag ein.</translation>
-    </message>
-    <message>
-      <source>Nepodařilo se vytvořit dočasný adresář pro zvuk.</source>
-      <translation>Für die Aufnahme konnte kein temporärer Ordner erstellt werden.</translation>
-    </message>
-    <message>
-      <source>Povol přístup k mikrofonu v nastavení systému.</source>
-      <translation>Erlaube den Mikrofonzugriff in den Systemeinstellungen.</translation>
-    </message>
-    <message>
-      <source>Systém nenašel dostupný mikrofon.</source>
-      <translation>Es ist kein Mikrofon verfügbar.</translation>
-    </message>
-    <message>
-      <source>Systém nemá dostupný kodek Opus ani AAC.</source>
-      <translation>Das System verfügt weder über einen Opus- noch über einen AAC-Codec.</translation>
-    </message>
-    <message>
-      <source>Nahrávka je prázdná nebo překročila velikostní limit.</source>
-      <translation>Die Aufnahme ist leer oder überschreitet die Größenbegrenzung.</translation>
-    </message>
-    <message>
-      <source>Zadaná hesla se neshodují.</source>
-      <translation>Die Passwörter stimmen nicht überein.</translation>
-    </message>
-    <message>
-      <source>Zadej obnovovací frázi.</source>
-      <translation>Gib die Wiederherstellungsphrase ein.</translation>
-    </message>
-    <message>
-      <source>Seznam peněženek se nepodařilo ověřit.</source>
-      <translation>Die Wallet-Liste konnte nicht geprüft werden.</translation>
-    </message>
-    <message>
-      <source>Nejdřív dokonči nebo zruš rozpracovanou platbu.</source>
-      <translation>Schließe zuerst die vorbereitete Zahlung ab oder verwirf sie.</translation>
-    </message>
-    <message>
-      <source>Výběr peněženky se nepodařilo uložit.</source>
-      <translation>Die Wallet-Auswahl konnte nicht gespeichert werden.</translation>
-    </message>
-    <message>
-      <source>Vybraná peněženka je připravená k odemčení.</source>
-      <translation>Die ausgewählte Wallet kann jetzt entsperrt werden.</translation>
-    </message>
-    <message>
-      <source>Zkontroluj heslo peněženky.</source>
-      <translation>Prüfe das Wallet-Passwort.</translation>
-    </message>
-    <message>
-      <source>Zadej všech 25 slov nativní zálohy ve správném pořadí.</source>
-      <translation>Gib alle 25 ursprünglichen Sicherungswörter in der richtigen Reihenfolge ein.</translation>
-    </message>
-    <message>
-      <source>Vyber záložní soubor a zadej vlastní slova.</source>
-      <translation>Wähle eine Sicherungsdatei und gib deine eigenen Wörter ein.</translation>
-    </message>
-    <message>
-      <source>Vyber záložní soubor mimo složku peněženky.</source>
-      <translation>Wähle eine Sicherungsdatei außerhalb des Wallet-Ordners.</translation>
-    </message>
-    <message>
-      <source>Pro novou peněženku nelze vytvořit složku.</source>
-      <translation>Für die neue Wallet konnte kein Ordner erstellt werden.</translation>
-    </message>
-    <message>
-      <source>Připravuji peněženku…</source>
-      <translation>Wallet wird vorbereitet…</translation>
-    </message>
-    <message>
-      <source>Záložní soubor se nepodařilo načíst.</source>
-      <translation>Die Sicherungsdatei konnte nicht gelesen werden.</translation>
-    </message>
-    <message>
-      <source>Místní jádro se nepodařilo otevřít.</source>
-      <translation>Der lokale Wallet-Prozess konnte nicht geöffnet werden.</translation>
-    </message>
-    <message>
-      <source>Jádro odmítlo operaci. Zkontroluj slova a vybranou zálohu.</source>
-      <translation>Der Wallet-Prozess hat die Anfrage abgelehnt. Prüfe die Wörter und die gewählte Sicherung.</translation>
-    </message>
-    <message>
-      <source>Jádro nevrátilo nativní adresu CATH.</source>
-      <translation>Der Wallet-Prozess hat keine native CATH-Adresse zurückgegeben.</translation>
-    </message>
-    <message>
-      <source>Tuto adresu už máš mezi uloženými peněženkami.</source>
-      <translation>Diese Adresse ist bereits unter deinen gespeicherten Wallets.</translation>
-    </message>
-    <message>
-      <source>Záloha neobsahuje nativní peněženku s 25 slovy.</source>
-      <translation>Diese Sicherung enthält keine native Wallet mit 25 Wörtern.</translation>
-    </message>
-    <message>
-      <source>Uložení a kontrola záložního souboru se nezdařily.</source>
-      <translation>Die Sicherungsdatei konnte nicht gespeichert und geprüft werden.</translation>
-    </message>
-    <message>
-      <source>Ověření nové peněženky selhalo.</source>
-      <translation>Die neue Wallet konnte nicht geprüft werden.</translation>
-    </message>
-    <message>
-      <source>Stav původní peněženky se změnil. Otevři ji a zkus to znovu.</source>
-      <translation>Der Zustand der ursprünglichen Wallet hat sich geändert. Öffne sie und versuche es erneut.</translation>
-    </message>
-    <message>
-      <source>Nová peněženka je vybraná.</source>
-      <translation>Neue Wallet ausgewählt.</translation>
-    </message>
-    <message>
-      <source>Podpis se nepodařilo vytvořit a ověřit. Zkus to znovu.</source>
-      <translation>Die Signatur konnte nicht erstellt und geprüft werden. Versuche es erneut.</translation>
-    </message>
-    <message>
-      <source>Synchronizováno s hlavní sítí CATH.</source>
-      <translation>Mit dem CATH-Mainnet synchronisiert.</translation>
-    </message>
-    <message>
-      <source>Variabilní symbol musí obsahovat 1 až 10 číslic.</source>
-      <translation>Das variable Symbol muss aus 1 bis 10 Ziffern bestehen.</translation>
-    </message>
-    <message>
-      <source>Adresu s variabilním symbolem se nepodařilo vytvořit.</source>
-      <translation>Die Adresse mit variablem Symbol konnte nicht erstellt werden.</translation>
-    </message>
-    <message>
-      <source>Adresa s variabilním symbolem je připravená.</source>
-      <translation>Die Adresse mit variablem Symbol ist bereit.</translation>
-    </message>
-    <message>
-      <source>Neplatná adresa CATH.</source>
-      <translation>Ungültige CATH-Adresse.</translation>
-    </message>
-    <message>
-      <source>Variabilní symbol nesouhlasí s adresou příjemce.</source>
-      <translation>Das variable Symbol stimmt nicht mit der Empfängeradresse überein.</translation>
-    </message>
-    <message>
-      <source>Pro platbu s variabilním symbolem použij hlavní adresu příjemce.</source>
-      <translation>Für eine Zahlung mit variablem Symbol verwende die Hauptadresse des Empfängers.</translation>
-    </message>
-    <message>
-      <source>Podíl přijat.</source>
-      <translation>Share angenommen.</translation>
-    </message>
-    <message>
-      <source>Podíl odmítnut.</source>
-      <translation>Share abgelehnt.</translation>
-    </message>
-    <message>
-      <source>Padl ti anděl.</source>
-      <translation>Ein Engel ist für dich gefallen.</translation>
-    </message>
-    <message>
-      <source>Habemus blok! I viděl uzel, že hash je dobrý.</source>
-      <translation>Habemus Block! Und der Knoten sah, dass der Hash gut war.</translation>
-    </message>
-    <message>
-      <source>Tři králové přinesli své dary.</source>
-      <translation>Die Heiligen Drei Könige haben ihre Gaben gebracht.</translation>
-    </message>
-    <message>
-      <source>Čeká na potvrzení.</source>
-      <translation>Wartet auf Bestätigung.</translation>
-    </message>
-  </context>
-  <context>
-    <name>BiblePage</name>
-    <message>
-      <source>Text knihy se nepodařilo načíst.</source>
-      <translation>Das Buch konnte nicht geladen werden.</translation>
-    </message>
-    <message>
-      <source>Kniha · %1</source>
-      <translation>Buch · %1</translation>
-    </message>
-    <message>
-      <source>Předchozí kapitola</source>
-      <translation>Vorheriges Kapitel</translation>
-    </message>
-    <message>
-      <source>Kapitola %1 · %2</source>
-      <translation>Kapitel %1 · %2</translation>
-    </message>
-    <message>
-      <source>Další kapitola</source>
-      <translation>Nächstes Kapitel</translation>
-    </message>
-    <message>
-      <source>Pokračovat ve čtení</source>
-      <translation>Weiterlesen</translation>
-    </message>
-    <message>
-      <source>Vyber knihu</source>
-      <translation>Buch auswählen</translation>
-    </message>
-    <message>
-      <source>Vyber kapitolu</source>
-      <translation>Kapitel auswählen</translation>
-    </message>
-    <message>
-      <source>Hledat v seznamu</source>
-      <translation>Liste durchsuchen</translation>
-    </message>
-    <message>
-      <source>Žádné výsledky</source>
-      <translation>Keine Ergebnisse</translation>
-    </message>
-    <message>
-      <source>Zavřít seznam</source>
-      <translation>Liste schließen</translation>
-    </message>
-  </context>
-  <context>
-    <name>BooksPage</name>
-    <message>
-      <source>Vygenerovat nová Boží slova</source>
-      <translation>Neue Wiederherstellungswörter erzeugen</translation>
-    </message>
-    <message>
-      <source>Použít vlastní slova</source>
-      <translation>Eigene Wörter verwenden</translation>
-    </message>
-    <message>
-      <source>Obnovit z vlastních slov a souboru</source>
-      <translation>Mit eigenen Wörtern und Datei wiederherstellen</translation>
-    </message>
-    <message>
-      <source>Použít jinou 25slovnou frázi</source>
-      <translation>Andere 25-Wort-Phrase verwenden</translation>
-    </message>
-    <message>
-      <source>Vznikne nová adresa s náhodnými 25 slovy. Předchozí adresu a její mince najdeš v Přehledu.</source>
-      <translation>Es entsteht eine neue Adresse mit 25 zufälligen Wörtern. Deine bisherige Adresse und ihr Guthaben findest du in der Übersicht.</translation>
-    </message>
-    <message>
-      <source>Zvol vlastní slova v libovolném jazyce. Vznikne nová adresa. Pro obnovu si uschovej svá slova a šifrovaný soubor .cathkeys.</source>
-      <translation>Wähle eigene Wörter in einer beliebigen Sprache. Es entsteht eine neue Adresse. Bewahre für die Wiederherstellung sowohl die Wörter als auch die verschlüsselte .cathkeys-Datei auf.</translation>
-    </message>
-    <message>
-      <source>Vyber šifrovaný soubor .cathkeys a zadej vlastní slova, která jsi při jeho uložení použil.</source>
-      <translation>Wähle die verschlüsselte .cathkeys-Datei und gib die eigenen Wörter ein, die du beim Speichern gewählt hast.</translation>
-    </message>
-    <message>
-      <source>Zadej původních 25 slov ve stejném pořadí. Obnovená adresa se přidá do Přehledu.</source>
-      <translation>Gib die ursprünglichen 25 Wörter in der richtigen Reihenfolge ein. Die wiederhergestellte Adresse erscheint in der Übersicht.</translation>
-    </message>
-    <message>
-      <source>Vybrat šifrovanou zálohu</source>
-      <translation>Verschlüsselte Sicherung auswählen</translation>
-    </message>
-    <message>
-      <source>Zvolit místo pro šifrovanou zálohu</source>
-      <translation>Speicherort für die verschlüsselte Sicherung wählen</translation>
-    </message>
-    <message>
-      <source>Záloha peněženky (*.cathkeys)</source>
-      <translation>Wallet-Sicherung (*.cathkeys)</translation>
-    </message>
-    <message>
-      <source>Záložní soubor je vybraný.</source>
-      <translation>Sicherungsdatei ausgewählt.</translation>
-    </message>
-    <message>
-      <source>Původních 25 slov</source>
-      <translation>Ursprüngliche 25 Wörter</translation>
-    </message>
-    <message>
-      <source>Moje vlastní slova</source>
-      <translation>Meine eigenen Wörter</translation>
-    </message>
-    <message>
-      <source>Zopakuj vlastní slova</source>
-      <translation>Eigene Wörter wiederholen</translation>
-    </message>
-    <message>
-      <source>Potvrď heslo peněženky</source>
-      <translation>Wallet-Passwort bestätigen</translation>
-    </message>
-    <message>
-      <source>Nové heslo peněženky</source>
-      <translation>Neues Wallet-Passwort</translation>
-    </message>
-    <message>
-      <source>Zopakuj nové heslo</source>
-      <translation>Neues Passwort wiederholen</translation>
-    </message>
-    <message>
-      <source>Obnovit a vybrat peněženku</source>
-      <translation>Wallet wiederherstellen und auswählen</translation>
-    </message>
-    <message>
-      <source>Vytvořit a vybrat novou peněženku</source>
-      <translation>Neue Wallet erstellen und auswählen</translation>
-    </message>
-    <message>
-      <source>Zadané údaje se při opakování neshodují.</source>
-      <translation>Die wiederholten Eingaben stimmen nicht überein.</translation>
-    </message>
-    <message>
-      <source>Zpět</source>
-      <translation>Zurück</translation>
-    </message>
-  </context>
-  <context>
-    <name>NativeWallet</name>
-    <message>
-      <source>Oltář potřebuje hlavní příjmovou adresu CATH.</source>
-      <translation>Der Altar benötigt eine CATH-Hauptadresse.</translation>
-    </message>
-    <message>
-      <source>Variabilní symbol musí obsahovat 1 až 10 číslic.</source>
-      <translation>Das variable Symbol muss aus 1 bis 10 Ziffern bestehen.</translation>
-    </message>
-    <message>
-      <source>Adresu s variabilním symbolem se nepodařilo vytvořit.</source>
-      <translation>Die Adresse mit variablem Symbol konnte nicht erstellt werden.</translation>
-    </message>
-    <message>
-      <source>Adresa s variabilním symbolem je připravená.</source>
-      <translation>Die Adresse mit variablem Symbol ist bereit.</translation>
-    </message>
-    <message>
-      <source>Neplatná adresa CATH.</source>
-      <translation>Ungültige CATH-Adresse.</translation>
-    </message>
-    <message>
-      <source>Variabilní symbol nesouhlasí s adresou příjemce.</source>
-      <translation>Das variable Symbol stimmt nicht mit der Empfängeradresse überein.</translation>
-    </message>
-    <message>
-      <source>Pro platbu s variabilním symbolem použij hlavní adresu příjemce.</source>
-      <translation>Für eine Zahlung mit variablem Symbol verwende die Hauptadresse des Empfängers.</translation>
-    </message>
-      <message>
-        <source>Výška hlavní sítě není dostupná.</source>
-        <translation>Die Blockhöhe des Hauptnetzes ist nicht verfügbar.</translation>
-    </message>
-    <message>
-        <source>Výška peněženky není dostupná.</source>
-        <translation>Die Blockhöhe der Wallet ist nicht verfügbar.</translation>
-    </message>
-    <message>
-        <source>Uzel zatím nepotvrdil aktivaci stakingu.</source>
-        <translation>Der Knoten hat die Staking-Aktivierung noch nicht bestätigt.</translation>
-    </message>
-    <message>
-        <source>Staking se nepodařilo načíst. Ověř synchronizaci a zkus to znovu.</source>
-        <translation>Staking konnte nicht geladen werden. Prüfe die Synchronisierung und versuche es erneut.</translation>
-    </message>
-    <message>
-        <source>Zadej kladnou částku CATH a vyber dobu vkladu.</source>
-        <translation>Gib einen positiven CATH-Betrag ein und wähle eine Laufzeit.</translation>
-    </message>
-    <message>
-        <source>Připravuji stakingovou transakci a počítám poplatek…</source>
-        <translation>Staking-Transaktion wird vorbereitet und die Gebühr berechnet …</translation>
-    </message>
-    <message>
-        <source>Jádro nevrátilo úplné údaje transakce.</source>
-        <translation>Die Wallet-Engine hat unvollständige Transaktionsdaten zurückgegeben.</translation>
-    </message>
-    <message>
-        <source>Před odesláním ověř údaje stakingové transakce.</source>
-        <translation>Prüfe die Staking-Transaktion vor dem Senden.</translation>
-    </message>
-    <message>
-        <source>Stakingovou transakci se nepodařilo připravit. Ověř synchronizaci a dostupný zůstatek.</source>
-        <translation>Die Staking-Transaktion konnte nicht vorbereitet werden. Prüfe die Synchronisierung und den verfügbaren Betrag.</translation>
-    </message>
-    <message>
-        <source>Transakce předána uzlu. Čeká na potvrzení v bloku.</source>
-        <translation>Die Transaktion wurde an den Knoten übermittelt und wartet auf eine Blockbestätigung.</translation>
-    </message>
-    <message>
-      <source>Seznam hromadné platby je příliš dlouhý.</source>
-      <translation>Die Liste für die Sammelzahlung ist zu lang.</translation>
-    </message>
-    <message>
-      <source>Řádek %1: zadej adresu CATH bez VS a kladnou částku s nejvýše osmi desetinnými místy.</source>
-      <translation>Zeile %1: Gib eine CATH-Adresse ohne Verwendungszweck und einen positiven Betrag mit bis zu acht Nachkommastellen ein.</translation>
-    </message>
-    <message>
-      <source>Řádek %1: příjemce už je v seznamu.</source>
-      <translation>Zeile %1: Der Empfänger ist bereits in der Liste.</translation>
-    </message>
-    <message>
-      <source>Celková částka je příliš vysoká.</source>
-      <translation>Der Gesamtbetrag ist zu hoch.</translation>
-    </message>
-    <message>
-      <source>Hromadná platba potřebuje 2 až 100 příjemců.</source>
-      <translation>Eine Sammelzahlung erfordert 2 bis 100 Empfänger.</translation>
-    </message>
-    <message>
-      <source>Ověřuji příjemce a počítám síťový poplatek…</source>
-      <translation>Empfänger werden geprüft und die Netzwerkgebühr berechnet…</translation>
-    </message>
-    <message>
-      <source>Příjemce %1 nemá platnou adresu CATH bez VS.</source>
-      <translation>Empfänger %1 benötigt eine gültige CATH-Adresse ohne Verwendungszweck.</translation>
-    </message>
-    <message>
-      <source>Adresy příjemců se nepodařilo ověřit.</source>
-      <translation>Die Empfängeradressen konnten nicht geprüft werden.</translation>
-    </message>
-    <message>
-      <source>Částky jednotlivých plateb vrácené jádrem se neshodují.</source>
-      <translation>Die vom Wallet-Kern zurückgegebenen Einzelbeträge stimmen nicht überein.</translation>
-    </message>
-    <message>
-      <source>Zkontroluj všechny příjemce, částky a poplatek jedné transakce.</source>
-      <translation>Prüfe alle Empfänger, Beträge und die Gebühr für eine Transaktion.</translation>
-    </message>
-    <message>
-      <source>Hromadnou platbu nelze sestavit jako jednu transakci. Zkontroluj dostupný zůstatek nebo zkrať seznam.</source>
-      <translation>Die Sammelzahlung konnte nicht als eine Transaktion erstellt werden. Prüfe das verfügbare Guthaben oder kürze die Liste.</translation>
-    </message>
-</context>
-<context>
-    <name>StakingPage</name>
-    <message>
-        <source>Aktivace stakingu od bloku %1</source>
-        <translation>Staking-Aktivierung ab Block %1</translation>
-    </message>
-    <message>
-        <source>Výška hlavní sítě zatím není dostupná.</source>
-        <translation>Die Blockhöhe des Hauptnetzes ist nicht verfügbar.</translation>
-    </message>
-    <message>
-        <source>Do aktivace zbývá bloků %1.</source>
-        <translation>Noch %1 Blöcke bis zur Aktivierung.</translation>
-    </message>
-    <message>
-        <source>Počkej na dosynchronizování peněženky.</source>
-        <translation>Warte, bis die Wallet vollständig synchronisiert ist.</translation>
-    </message>
-    <message>
-        <source>Staking je aktivní.</source>
-        <translation>Staking ist aktiv.</translation>
-    </message>
-    <message>
-        <source>Načti vklady a ověř dostupnost stakingu.</source>
-        <translation>Lade deine Einlagen und prüfe, ob Staking verfügbar ist.</translation>
-    </message>
-    <message>
-        <source>Načíst moje vklady</source>
-        <translation>Meine Einlagen laden</translation>
-    </message>
-    <message>
-        <source>Nejprve dokonči rozpracovanou platbu v kapitole Odeslat.</source>
-        <translation>Schließe zuerst die vorbereitete Zahlung im Kapitel Senden ab.</translation>
-    </message>
-    <message>
-        <source>Nový vklad</source>
-        <translation>Neue Einlage</translation>
-    </message>
-    <message>
-        <source>Částka v CATH</source>
-        <translation>Betrag in CATH</translation>
-    </message>
-    <message>
-        <source>Doba vkladu</source>
-        <translation>Laufzeit</translation>
-    </message>
-    <message>
-        <source>Doba vkladu · %1 dní</source>
-        <translation>Laufzeit · %1 Tage</translation>
-    </message>
-    <message>
-        <source>Zkontrolovat vklad</source>
-        <translation>Einlage prüfen</translation>
-    </message>
-    <message>
-        <source>Moje vklady</source>
-        <translation>Meine Einlagen</translation>
-    </message>
-    <message>
-        <source>Zatím nemáš žádný vklad.</source>
-        <translation>Du hast noch keine Einlagen.</translation>
-    </message>
-    <message>
-        <source>%1 CATH · %2 dní</source>
-        <translation>%1 CATH · %2 Tage</translation>
-    </message>
-    <message>
-        <source>Vybráno</source>
-        <translation>Ausgezahlt</translation>
-    </message>
-    <message>
-        <source>Zkontrolovat výběr</source>
-        <translation>Auszahlung prüfen</translation>
-    </message>
-    <message>
-        <source>Vklad · %1 CATH na %2 dní</source>
-        <translation>Einlage · %1 CATH für %2 Tage</translation>
-    </message>
-    <message>
-        <source>Výběr vkladu · jistina %1 CATH</source>
-        <translation>Auszahlung · Einlage von %1 CATH</translation>
-    </message>
-    <message>
-        <source>Síťový poplatek · %1 CATH</source>
-        <translation>Netzwerkgebühr · %1 CATH</translation>
-    </message>
-    <message>
-        <source>Při výběru před koncem sjednané doby se odměna nevyplatí.</source>
-        <translation>Bei einer Auszahlung vor Laufzeitende entfällt die Belohnung.</translation>
-    </message>
-    <message>
-        <source>Zopakovat předání transakce</source>
-        <translation>Diese Transaktion erneut übermitteln</translation>
-    </message>
-    <message>
-        <source>Potvrdit a odeslat</source>
-        <translation>Bestätigen und senden</translation>
-    </message>
-    <message>
-        <source>Zrušit</source>
-        <translation>Abbrechen</translation>
-    </message>
-</context>
-<context>
-    <name>WalletUpdates</name>
-    <message>
-        <source>Pro tuto platformu není dostupný kanál aktualizací.</source>
-        <translation>Für diese Plattform sind keine Updates verfügbar.</translation>
-    </message>
-    <message>
-        <source>Kontroluji aktualizace…</source>
-        <translation>Suche nach Updates …</translation>
-    </message>
-    <message>
-        <source>Vydání se nepodařilo ověřit. Zkus to znovu.</source>
-        <translation>Die Version konnte nicht geprüft werden. Versuche es erneut.</translation>
-    </message>
-    <message>
-        <source>Novější verze peněženky není dostupná.</source>
-        <translation>Es ist keine neuere Wallet-Version verfügbar.</translation>
-    </message>
-    <message>
-        <source>Stránku vydání se nepodařilo otevřít.</source>
-        <translation>Die Downloadseite konnte nicht geöffnet werden.</translation>
-    </message>
-</context>
-  <context>
-    <name>DesktopStartup</name>
-    <message>
-      <source>Nastavení spuštění se systémem se nepodařilo uložit.</source>
-      <translation>Die Einstellung zum Start bei Anmeldung konnte nicht gespeichert werden.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Confessional</name>
-    <message>
-      <source>Zpráva byla nahlášena.</source>
-      <translation>Nachricht gemeldet.</translation>
-    </message>
-    <message>
-      <source>Vstup do místnosti znovu.</source>
-      <translation>Raum erneut betreten.</translation>
-    </message>
-    <message>
-      <source>Počkej chvíli před dalším pokusem.</source>
-      <translation>Warte einen Moment und versuche es erneut.</translation>
-    </message>
-    <message>
-      <source>Zpráva obsahuje odkaz nebo telefonní číslo.</source>
-      <translation>Die Nachricht enthält einen Link oder eine Telefonnummer.</translation>
-    </message>
-    <message>
-      <source>Zpráva musí mít 1 až 500 znaků.</source>
-      <translation>Die Nachricht muss 1 bis 500 Zeichen enthalten.</translation>
-    </message>
-    <message>
-      <source>Se Zpovědnicí se nepodařilo spojit.</source>
-      <translation>Keine Verbindung zur Zpovědnice.</translation>
-    </message>
-  </context>
-  <context>
-    <name>ConfessionalPage</name>
-    <message>
-      <source>Místnost</source>
-      <translation>Raum</translation>
-    </message>
-    <message>
-      <source>Vstoupit</source>
-      <translation>Betreten</translation>
-    </message>
-    <message>
-      <source>Odejít</source>
-      <translation>Verlassen</translation>
-    </message>
-    <message>
-      <source>%1 · Online %2</source>
-      <translation>%1 · Online %2</translation>
-    </message>
-    <message>
-      <source>Nahlásit</source>
-      <translation>Melden</translation>
-    </message>
-    <message>
-      <source>Veřejná zpráva</source>
-      <translation>Öffentliche Nachricht</translation>
-    </message>
-    <message>
-      <source>Odeslat zprávu</source>
-      <translation>Nachricht senden</translation>
-    </message>
-  </context>
-  <context>
-    <name>AltarPage</name>
-    <message>
-      <source>Požehnání</source>
-      <translation>Segen</translation>
-    </message>
-    <message>
-      <source>Kázání</source>
-      <translation>Predigt</translation>
-    </message>
-    <message>
-      <source>Očista</source>
-      <translation>Reinigung</translation>
-    </message>
-    <message>
-      <source>Vykoupení</source>
-      <translation>Erlösung</translation>
-    </message>
-    <message>
-      <source>Digitální svíčka</source>
-      <translation>Digitale Kerze</translation>
-    </message>
-    <message>
-      <source>Ať ti pool odpoví dřív než modlitba vyprchá.</source>
-      <translation>Möge dein Pool antworten, bevor dein Gebet verhallt.</translation>
-    </message>
-    <message>
-      <source>Požehnání odesláno. Ať jsou tvé podíly platné.</source>
-      <translation>Segen gesendet. Mögen deine Shares gültig sein.</translation>
-    </message>
-    <message>
-      <source>Krátké slovo z digitální kazatelny.</source>
-      <translation>Ein kurzes Wort von der digitalen Kanzel.</translation>
-    </message>
-    <message>
-      <source>Kázání dne: Kdo slíbil jistý výnos, ať jako první ukáže účet.</source>
-      <translation>Predigt des Tages: Wer sichere Rendite versprach, zeige zuerst die Rechnung.</translation>
-    </message>
-    <message>
-      <source>Smýt prach z neplatných podílů.</source>
-      <translation>Den Staub ungültiger Shares abwaschen.</translation>
-    </message>
-    <message>
-      <source>Očista dokončena. Historie těžaře si své hříchy pamatuje.</source>
-      <translation>Reinigung abgeschlossen. Das Mining-Protokoll erinnert sich an seine Sünden.</translation>
-    </message>
-    <message>
-      <source>Slavnostní návrat z říše odmítnutých podílů.</source>
-      <translation>Eine feierliche Rückkehr aus dem Reich der abgelehnten Shares.</translation>
-    </message>
-    <message>
-      <source>Vykoupení přijato. Síťový poplatek zůstává smrtelný.</source>
-      <translation>Erlösung empfangen. Die Netzgebühr bleibt sterblich.</translation>
-    </message>
-    <message>
-      <source>Zapálit malý plamen v knize.</source>
-      <translation>Eine kleine Flamme im Buch entzünden.</translation>
-    </message>
-    <message>
-      <source>Digitální svíčka hoří. Ať se data cestou neztratí.</source>
-      <translation>Die digitale Kerze brennt. Mögen die Daten ihren Weg finden.</translation>
-    </message>
-    <message>
-      <source>Dobrovolné satirické příspěvky autorovi CATH. Síťový poplatek uvidíš před potvrzením.</source>
-      <translation>Freiwillige satirische Gaben an den Autor von CATH. Die Netzgebühr siehst du vor der Bestätigung.</translation>
-    </message>
-    <message>
-      <source>Odemknout peněženku</source>
-      <translation>Wallet entsperren</translation>
-    </message>
-    <message>
-      <source>Zobrazit připravenou platbu</source>
-      <translation>Vorbereitete Zahlung ansehen</translation>
-    </message>
-    <message>
-      <source>Přispět %1 CATH</source>
-      <translation>%1 CATH beitragen</translation>
-    </message>
-  </context>
+        </message>
+        <message>
+            <source>Nahrát zvuk k platbě</source>
+            <translation>Ton zur Zahlung aufnehmen</translation>
+        </message>
+        <message>
+            <source>Ukončit nahrávání</source>
+            <translation>Aufnahme beenden</translation>
+        </message>
+        <message>
+            <source>Přehrát nahrávku</source>
+            <translation>Aufnahme abspielen</translation>
+        </message>
+        <message>
+            <source>Odebrat</source>
+            <translation>Entfernen</translation>
+        </message>
+        <message>
+            <source>Součástí platby je šifrovaná zvuková příloha.</source>
+            <translation>Die Zahlung enthält einen verschlüsselten Audioanhang.</translation>
+        </message>
+        <message>
+            <source>Povolit příjem zvuku k platbám</source>
+            <translation>Tonempfang zu Zahlungen erlauben</translation>
+        </message>
+        <message>
+            <source>Přehrát zvuk k platbě</source>
+            <translation>Ton zur Zahlung abspielen</translation>
+        </message>
+        <message>
+            <source>Zopakovat doručení zvuku</source>
+            <translation>Audio erneut zustellen</translation>
+        </message>
+        <message>
+            <source>Připravit převod Genesis</source>
+            <translation>Genesis-Umwandlung vorbereiten</translation>
+        </message>
+        <message>
+            <source>Genesis: převod na vlastní adresu, nikoliv příjemci původní platby. Po potvrzení a odemčení nových výstupů znovu připrav původní platbu.</source>
+            <translation>Genesis: Umwandlung an die eigene Adresse, nicht an den ursprünglichen Empfänger. Nach Bestätigung und Freigabe der neuen Ausgänge die ursprüngliche Zahlung erneut vorbereiten.</translation>
+        </message>
+        <message>
+            <source>Potvrdit převod Genesis na vlastní adresu</source>
+            <translation>Genesis-Umwandlung an eigene Adresse bestätigen</translation>
+        </message>
+        <message>
+            <source>Neověřený zůstatek</source>
+            <translation>Nicht überprüftes Guthaben</translation>
+        </message>
+        <message>
+            <source>Ověřuji zůstatek peněženky…</source>
+            <translation>Wallet-Guthaben wird geprüft…</translation>
+        </message>
+        <message>
+            <source>Bloky peněženky / sítě: %1 / %2</source>
+            <translation>Wallet- / Netzwerkblöcke: %1 / %2</translation>
+        </message>
+        <message>
+            <source>Synchronizovat peněženku</source>
+            <translation>Wallet synchronisieren</translation>
+        </message>
+        <message>
+            <source>Opravit historii peněženky</source>
+            <translation>Wallet-Verlauf reparieren</translation>
+        </message>
+        <message>
+            <source>Znovu načte historii blockchainu bez změny adresy a klíčů. Neodešle žádné mince.</source>
+            <translation>Blockchain-Verlauf neu laden, ohne Adresse oder Schlüssel zu ändern. Es werden keine Coins gesendet.</translation>
+        </message>
+        <message>
+            <source>Ověřit převod Genesis v síti</source>
+            <translation>Genesis-Umwandlung im Netzwerk prüfen</translation>
+        </message>
+        <message>
+            <source>Zvuk: nejvýše 30 sekund a 256 kB.</source>
+            <translation>Audio: maximal 30 Sekunden und 256 kB.</translation>
+        </message>
+        <message>
+            <source>Přiložit MP3</source>
+            <translation>MP3 anhängen</translation>
+        </message>
+        <message>
+            <source>Vyber MP3 k platbě</source>
+            <translation>MP3 zur Zahlung auswählen</translation>
+        </message>
+        <message>
+            <source>Zvuk: nejvýše 30 sekund. Mikrofon 256 kB, MP3 512 kB.</source>
+            <translation>Ton: maximal 30 Sekunden. Mikrofon 256 kB, MP3 512 kB.</translation>
+        </message>
+        <message>
+            <source>Potvrzení: neověřeno</source>
+            <translation>Bestätigungen: nicht überprüft</translation>
+        </message>
+        <message>
+            <source>Potvrzení: %1</source>
+            <translation>Bestätigungen: %1</translation>
+        </message>
+        <message>
+            <source> (poslední načtený stav)</source>
+            <translation> (zuletzt eingelesener Stand)</translation>
+        </message>
+        <message>
+            <source>Do běžného odemčení zbývá %1 bloků</source>
+            <translation>%1 Blöcke bis zur normalen Freigabe</translation>
+        </message>
+        <message>
+            <source>Platba má další omezení odemčení.</source>
+            <translation>Für die Zahlung gilt eine zusätzliche Freigabebeschränkung.</translation>
+        </message>
+        <message>
+            <source>Platba selhala</source>
+            <translation>Zahlung fehlgeschlagen</translation>
+        </message>
+        <message>
+            <source>Zpráva k platbě</source>
+            <translation>Nachricht zur Zahlung</translation>
+        </message>
+        <message>
+            <source>Zpráva příjemci</source>
+            <translation>Nachricht an den Empfänger</translation>
+        </message>
+        <message>
+            <source>Zadaná hesla se neshodují.</source>
+            <translation>Die Passwörter stimmen nicht überein.</translation>
+        </message>
+        <message>
+            <source>Zadej obnovovací frázi.</source>
+            <translation>Gib die Wiederherstellungsphrase ein.</translation>
+        </message>
+        <message>
+            <source>Adresář příjemců</source>
+            <translation>Empfängeradressbuch</translation>
+        </message>
+        <message>
+            <source>Najít jméno nebo adresu</source>
+            <translation>Name oder Adresse suchen</translation>
+        </message>
+        <message>
+            <source>Kontakty jsou uložené v této peněžence.</source>
+            <translation>Kontakte werden in dieser Wallet gespeichert.</translation>
+        </message>
+        <message>
+            <source>Zopakovat uložení adresáře</source>
+            <translation>Adressbuch erneut speichern</translation>
+        </message>
+        <message>
+            <source>Použít</source>
+            <translation>Verwenden</translation>
+        </message>
+        <message>
+            <source>Upravit</source>
+            <translation>Bearbeiten</translation>
+        </message>
+        <message>
+            <source>Smazat</source>
+            <translation>Löschen</translation>
+        </message>
+        <message>
+            <source>Odstranit kontakt z adresáře?</source>
+            <translation>Diesen Kontakt aus dem Adressbuch entfernen?</translation>
+        </message>
+        <message>
+            <source>Přidat známou adresu</source>
+            <translation>Bekannte Adresse hinzufügen</translation>
+        </message>
+        <message>
+            <source>Jméno příjemce</source>
+            <translation>Name des Empfängers</translation>
+        </message>
+        <message>
+            <source>Celá adresa CATH</source>
+            <translation>Vollständige CATH-Adresse</translation>
+        </message>
+        <message>
+            <source>Uložit kontakt</source>
+            <translation>Kontakt speichern</translation>
+        </message>
+        <message>
+            <source>Zavřít úpravu kontaktu</source>
+            <translation>Kontaktbearbeitung schließen</translation>
+        </message>
+        <message>
+            <source>Zpráva pro příjemce (nepovinná)</source>
+            <translation>Nachricht an den Empfänger (optional)</translation>
+        </message>
+        <message>
+            <source>Zpráva se příjemci doručí šifrovaně k této platbě.</source>
+            <translation>Die Nachricht wird dem Empfänger verschlüsselt zu dieser Zahlung zugestellt.</translation>
+        </message>
+        <message>
+            <source>Zpráva pro příjemce</source>
+            <translation>Nachricht für den Empfänger</translation>
+        </message>
+        <message>
+            <source>Nejvýše 4096 bajtů v UTF-8. Příjemce potřebuje peněženku s podporou zpráv.</source>
+            <translation>Höchstens 4096 Bytes in UTF-8. Der Empfänger benötigt eine Wallet mit Nachrichtenunterstützung.</translation>
+        </message>
+        <message>
+            <source>Součástí platby je šifrovaná zpráva pro příjemce.</source>
+            <translation>Diese Zahlung enthält eine verschlüsselte Nachricht für den Empfänger.</translation>
+        </message>
+        <message>
+            <source>ID rozpracované transakce
+%1</source>
+            <translation>ID der ausstehenden Transaktion
+%1</translation>
+        </message>
+        <message>
+            <source>Zkopírovat ID transakce</source>
+            <translation>Transaktions-ID kopieren</translation>
+        </message>
+        <message>
+            <source>Ověřit stav platby</source>
+            <translation>Zahlungsstatus prüfen</translation>
+        </message>
+        <message>
+            <source>Ověřit příjem zpráv a zvuku k platbám</source>
+            <translation>Empfang von Zahlungsnachrichten und Audio prüfen</translation>
+        </message>
+        <message>
+            <source>Zopakovat doručení zpráv a zvuku</source>
+            <translation>Zustellung von Nachrichten und Audio wiederholen</translation>
+        </message>
+        <message>
+            <source>Datum: neověřeno</source>
+            <translation>Datum: nicht verifiziert</translation>
+        </message>
+        <message>
+            <source>Potvrzení: neověřeno (poslední načtený stav: %1)</source>
+            <translation>Bestätigungen: nicht verifiziert (zuletzt geladener Stand: %1)</translation>
+        </message>
+        <message>
+            <source>Zkopírovat TXID</source>
+            <translation>TXID kopieren</translation>
+        </message>
+        <message>
+            <source>Otevřít zprávu / zvuk</source>
+            <translation>Nachricht / Audio öffnen</translation>
+        </message>
+    </context>
+    <context>
+        <name>NativeWallet</name>
+        <message>
+            <source>Oltář potřebuje hlavní příjmovou adresu CATH.</source>
+            <translation>Der Altar benötigt eine CATH-Hauptadresse.</translation>
+        </message>
+        <message>
+            <source>Variabilní symbol musí obsahovat 1 až 10 číslic.</source>
+            <translation>Das variable Symbol muss aus 1 bis 10 Ziffern bestehen.</translation>
+        </message>
+        <message>
+            <source>Adresu s variabilním symbolem se nepodařilo vytvořit.</source>
+            <translation>Die Adresse mit variablem Symbol konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Adresa s variabilním symbolem je připravená.</source>
+            <translation>Die Adresse mit variablem Symbol ist bereit.</translation>
+        </message>
+        <message>
+            <source>Neplatná adresa CATH.</source>
+            <translation>Ungültige CATH-Adresse.</translation>
+        </message>
+        <message>
+            <source>Variabilní symbol nesouhlasí s adresou příjemce.</source>
+            <translation>Das variable Symbol stimmt nicht mit der Empfängeradresse überein.</translation>
+        </message>
+        <message>
+            <source>Pro platbu s variabilním symbolem použij hlavní adresu příjemce.</source>
+            <translation>Für eine Zahlung mit variablem Symbol verwende die Hauptadresse des Empfängers.</translation>
+        </message>
+        <message>
+            <source>Výška hlavní sítě není dostupná.</source>
+            <translation>Die Blockhöhe des Hauptnetzes ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Výška peněženky není dostupná.</source>
+            <translation>Die Blockhöhe der Wallet ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Uzel zatím nepotvrdil aktivaci stakingu.</source>
+            <translation>Der Knoten hat die Staking-Aktivierung noch nicht bestätigt.</translation>
+        </message>
+        <message>
+            <source>Staking se nepodařilo načíst. Ověř synchronizaci a zkus to znovu.</source>
+            <translation>Staking konnte nicht geladen werden. Prüfe die Synchronisierung und versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Zadej kladnou částku CATH a vyber dobu vkladu.</source>
+            <translation>Gib einen positiven CATH-Betrag ein und wähle eine Laufzeit.</translation>
+        </message>
+        <message>
+            <source>Připravuji stakingovou transakci a počítám poplatek…</source>
+            <translation>Staking-Transaktion wird vorbereitet und die Gebühr berechnet …</translation>
+        </message>
+        <message>
+            <source>Jádro nevrátilo úplné údaje transakce.</source>
+            <translation>Die Wallet-Engine hat unvollständige Transaktionsdaten zurückgegeben.</translation>
+        </message>
+        <message>
+            <source>Před odesláním ověř údaje stakingové transakce.</source>
+            <translation>Prüfe die Staking-Transaktion vor dem Senden.</translation>
+        </message>
+        <message>
+            <source>Stakingovou transakci se nepodařilo připravit. Ověř synchronizaci a dostupný zůstatek.</source>
+            <translation>Die Staking-Transaktion konnte nicht vorbereitet werden. Prüfe die Synchronisierung und den verfügbaren Betrag.</translation>
+        </message>
+        <message>
+            <source>Transakce předána uzlu. Čeká na potvrzení v bloku.</source>
+            <translation>Die Transaktion wurde an den Knoten übermittelt und wartet auf eine Blockbestätigung.</translation>
+        </message>
+        <message>
+            <source>Seznam hromadné platby je příliš dlouhý.</source>
+            <translation>Die Liste für die Sammelzahlung ist zu lang.</translation>
+        </message>
+        <message>
+            <source>Řádek %1: zadej adresu CATH bez VS a kladnou částku s nejvýše osmi desetinnými místy.</source>
+            <translation>Zeile %1: Gib eine CATH-Adresse ohne Verwendungszweck und einen positiven Betrag mit bis zu acht Nachkommastellen ein.</translation>
+        </message>
+        <message>
+            <source>Řádek %1: příjemce už je v seznamu.</source>
+            <translation>Zeile %1: Der Empfänger ist bereits in der Liste.</translation>
+        </message>
+        <message>
+            <source>Celková částka je příliš vysoká.</source>
+            <translation>Der Gesamtbetrag ist zu hoch.</translation>
+        </message>
+        <message>
+            <source>Hromadná platba potřebuje 2 až 100 příjemců.</source>
+            <translation>Eine Sammelzahlung erfordert 2 bis 100 Empfänger.</translation>
+        </message>
+        <message>
+            <source>Ověřuji příjemce a počítám síťový poplatek…</source>
+            <translation>Empfänger werden geprüft und die Netzwerkgebühr berechnet…</translation>
+        </message>
+        <message>
+            <source>Příjemce %1 nemá platnou adresu CATH bez VS.</source>
+            <translation>Empfänger %1 benötigt eine gültige CATH-Adresse ohne Verwendungszweck.</translation>
+        </message>
+        <message>
+            <source>Adresy příjemců se nepodařilo ověřit.</source>
+            <translation>Die Empfängeradressen konnten nicht geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Částky jednotlivých plateb vrácené jádrem se neshodují.</source>
+            <translation>Die vom Wallet-Kern zurückgegebenen Einzelbeträge stimmen nicht überein.</translation>
+        </message>
+        <message>
+            <source>Zkontroluj všechny příjemce, částky a poplatek jedné transakce.</source>
+            <translation>Prüfe alle Empfänger, Beträge und die Gebühr für eine Transaktion.</translation>
+        </message>
+        <message>
+            <source>Hromadnou platbu nelze sestavit jako jednu transakci. Zkontroluj dostupný zůstatek nebo zkrať seznam.</source>
+            <translation>Die Sammelzahlung konnte nicht als eine Transaktion erstellt werden. Prüfe das verfügbare Guthaben oder kürze die Liste.</translation>
+        </message>
+        <message>
+            <source>Příjem zvuku se nepodařilo zapnout. Zkus to znovu.</source>
+            <translation>Der Audioempfang konnte nicht aktiviert werden. Erneut versuchen.</translation>
+        </message>
+        <message>
+            <source>Příjem zvuku je zapnutý pro tuto adresu.</source>
+            <translation>Der Audioempfang ist für diese Adresse aktiviert.</translation>
+        </message>
+        <message>
+            <source>Příjemce nemá ověřený příjem zvuku nebo služba neodpovídá. Požádej ho o zapnutí příjmu, případně nahrávku odeber.</source>
+            <translation>Der Empfänger hat den verifizierten Audioempfang noch nicht aktiviert oder der Dienst antwortet nicht. Bitte ihn, ihn zu aktivieren, oder entferne die Aufnahme.</translation>
+        </message>
+        <message>
+            <source>Nahrávku nelze přiložit. Nahraj ji znovu nebo ji odeber.</source>
+            <translation>Die Aufnahme konnte nicht angehängt werden. Nimm sie erneut auf oder entferne sie.</translation>
+        </message>
+        <message>
+            <source>Pro zvukovou přílohu použij hlavní příjmovou adresu CATH.</source>
+            <translation>Verwende für den Audioanhang die primäre CATH-Empfangsadresse.</translation>
+        </message>
+        <message>
+            <source>Pro zvukovou přílohu zvol jinou peněženku než tuto.</source>
+            <translation>Wähle für diesen Audioanhang eine andere Wallet.</translation>
+        </message>
+        <message>
+            <source>Formát nahrávky se nepodařilo ověřit.</source>
+            <translation>Das Audioformat konnte nicht verifiziert werden.</translation>
+        </message>
+        <message>
+            <source>Žádné zvukové přílohy nečekají na doručení.</source>
+            <translation>Es warten keine Audioanhänge auf Zustellung.</translation>
+        </message>
+        <message>
+            <source>Rozpracovanou zvukovou přílohu nelze načíst.</source>
+            <translation>Der ausstehende Audioanhang konnte nicht geladen werden.</translation>
+        </message>
+        <message>
+            <source>Rozpracovanou zvukovou přílohu nelze ověřit.</source>
+            <translation>Der ausstehende Audioanhang konnte nicht geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Platba byla odeslána. Zvuk čeká v odchozí frontě. V Historii zvol Zopakovat doručení zvuku.</source>
+            <translation>Zahlung gesendet. Der Ton wartet auf Zustellung. Wähle im Verlauf Audio erneut zustellen.</translation>
+        </message>
+        <message>
+            <source>Doručuji šifrovaný zvuk k platbě…</source>
+            <translation>Verschlüsselter Ton zur Zahlung wird zugestellt…</translation>
+        </message>
+        <message>
+            <source>Platba byla odeslána a zvuková příloha doručena.</source>
+            <translation>Zahlung gesendet und Audioanhang zugestellt.</translation>
+        </message>
+        <message>
+            <source>K platbě není dostupný ověřený zvuk. Doručení může ještě probíhat.</source>
+            <translation>Für diese Zahlung ist kein verifizierter Ton verfügbar. Die Zustellung kann noch ausstehen.</translation>
+        </message>
+        <message>
+            <source>Přehrávám ověřený zvuk k platbě.</source>
+            <translation>Verifizierter Ton zur Zahlung wird abgespielt.</translation>
+        </message>
+        <message>
+            <source>Platba byla předána. Zopakuj potvrzení pro uložení zvukové přílohy.</source>
+            <translation>Zahlung weitergeleitet. Wiederhole die Bestätigung, um den Audioanhang zu speichern.</translation>
+        </message>
+        <message>
+            <source>Genesis potřebuje nejprve převod na vlastní adresu. Použij Připravit převod Genesis.</source>
+            <translation>Genesis muss zuerst an die eigene Adresse umgewandelt werden. Genesis-Umwandlung vorbereiten auswählen.</translation>
+        </message>
+        <message>
+            <source>Nejprve dokonči synchronizaci peněženky.</source>
+            <translation>Zuerst die Wallet-Synchronisierung abschließen.</translation>
+        </message>
+        <message>
+            <source>Ověřuji původní výstup Genesis…</source>
+            <translation>Ursprünglicher Genesis-Ausgang wird geprüft…</translation>
+        </message>
+        <message>
+            <source>Výstup Genesis není možné bezpečně převést.</source>
+            <translation>Der Genesis-Ausgang kann nicht sicher umgewandelt werden.</translation>
+        </message>
+        <message>
+            <source>Žádný původní dostupný výstup Genesis. Další převod není potřeba.</source>
+            <translation>Kein ursprünglicher verfügbarer Genesis-Ausgang. Keine weitere Umwandlung erforderlich.</translation>
+        </message>
+        <message>
+            <source>Genesis: jádro nevrátilo přesně jednu bezpečnou transakci.</source>
+            <translation>Genesis: Der Kern hat nicht genau eine sichere Transaktion zurückgegeben.</translation>
+        </message>
+        <message>
+            <source>Genesis: nesouhlasí vstup, částka nebo síťový poplatek.</source>
+            <translation>Genesis: Eingang, Betrag oder Netzwerkgebühr stimmen nicht überein.</translation>
+        </message>
+        <message>
+            <source>Převod Genesis na vlastní adresu. Ověř částku a poplatek; nic zatím nebylo odesláno.</source>
+            <translation>Genesis-Umwandlung an die eigene Adresse. Betrag und Gebühr prüfen; es wurde noch nichts gesendet.</translation>
+        </message>
+        <message>
+            <source>Převod Genesis nelze připravit.</source>
+            <translation>Genesis-Umwandlung konnte nicht vorbereitet werden.</translation>
+        </message>
+        <message>
+            <source>Platbu se nepodařilo připravit. Ověř adresu, spojení a dostupný zůstatek včetně poplatku.</source>
+            <translation>Zahlung konnte nicht vorbereitet werden. Adresse, Verbindung und verfügbares Guthaben einschließlich Gebühr prüfen.</translation>
+        </message>
+        <message>
+            <source>Synchronizuji peněženku…</source>
+            <translation>Wallet wird synchronisiert…</translation>
+        </message>
+        <message>
+            <source>Synchronizace pokračuje…</source>
+            <translation>Synchronisierung läuft weiter…</translation>
+        </message>
+        <message>
+            <source>Ověřuji zůstatek peněženky…</source>
+            <translation>Wallet-Guthaben wird geprüft…</translation>
+        </message>
+        <message>
+            <source>Jádro nevrátilo výsledek synchronizace.</source>
+            <translation>Der Wallet-Kern hat kein Synchronisierungsergebnis geliefert.</translation>
+        </message>
+        <message>
+            <source>Synchronizace jádra selhala.</source>
+            <translation>Synchronisierung des Wallet-Kerns fehlgeschlagen.</translation>
+        </message>
+        <message>
+            <source>Zůstatek se nepodařilo ověřit.</source>
+            <translation>Das Guthaben konnte nicht überprüft werden.</translation>
+        </message>
+        <message>
+            <source>Genesis už je potvrzeně utracený. Použij Opravit historii peněženky.</source>
+            <translation>Genesis wurde bereits ausgegeben. Wallet-Verlauf reparieren.</translation>
+        </message>
+        <message>
+            <source>Historie Genesis vyžaduje opravu.</source>
+            <translation>Der Genesis-Verlauf muss repariert werden.</translation>
+        </message>
+        <message>
+            <source>Stav původního výstupu Genesis nelze ověřit. Nic nebylo připraveno.</source>
+            <translation>Der ursprüngliche Genesis-Ausgang konnte nicht überprüft werden. Es wurde nichts vorbereitet.</translation>
+        </message>
+        <message>
+            <source>Záznam Genesis nelze ověřit.</source>
+            <translation>Der Genesis-Eintrag konnte nicht überprüft werden.</translation>
+        </message>
+        <message>
+            <source>Ověřuji převod Genesis v blockchainu…</source>
+            <translation>Genesis-Umwandlung wird auf der Blockchain geprüft…</translation>
+        </message>
+        <message>
+            <source>Stav převodu Genesis nelze ověřit.</source>
+            <translation>Status der Genesis-Umwandlung konnte nicht überprüft werden.</translation>
+        </message>
+        <message>
+            <source>Převod Genesis zatím čeká na potvrzení.</source>
+            <translation>Genesis-Umwandlung wartet noch auf Bestätigung.</translation>
+        </message>
+        <message>
+            <source>Původní výstup Genesis nebyl nalezen. Záznam zůstává zachován.</source>
+            <translation>Ursprünglicher Genesis-Ausgang nicht gefunden. Der Eintrag bleibt erhalten.</translation>
+        </message>
+        <message>
+            <source>Původní výstup není potvrzeně utracený. Záznam zůstává zachován.</source>
+            <translation>Die Ausgabe des ursprünglichen Ausgangs ist nicht bestätigt. Der Eintrag bleibt erhalten.</translation>
+        </message>
+        <message>
+            <source>Záznam převodu Genesis nelze bezpečně archivovat.</source>
+            <translation>Der Genesis-Umwandlungseintrag konnte nicht sicher archiviert werden.</translation>
+        </message>
+        <message>
+            <source>Nejprve vyřeš rozpracovanou platbu.</source>
+            <translation>Zuerst die ausstehende Zahlung klären.</translation>
+        </message>
+        <message>
+            <source>Opravuji historii peněženky…</source>
+            <translation>Wallet-Verlauf wird repariert…</translation>
+        </message>
+        <message>
+            <source>Historie byla znovu načtena. Ověřuji zůstatek.</source>
+            <translation>Verlauf wurde neu geladen. Guthaben wird geprüft.</translation>
+        </message>
+        <message>
+            <source>Opravenou historii nelze uložit.</source>
+            <translation>Der reparierte Verlauf konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Oprava historie selhala.</source>
+            <translation>Reparatur des Verlaufs fehlgeschlagen.</translation>
+        </message>
+        <message>
+            <source>Před opravou se nepodařilo uložit peněženku.</source>
+            <translation>Die Wallet konnte vor der Reparatur nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Genesis už je utracený. Oprav historii peněženky.</source>
+            <translation>Genesis wurde bereits ausgegeben. Wallet-Verlauf reparieren.</translation>
+        </message>
+        <message>
+            <source>Stav Genesis v blockchainu nelze ověřit.</source>
+            <translation>Genesis-Status auf der Blockchain konnte nicht überprüft werden.</translation>
+        </message>
+        <message>
+            <source>Původní výstup Genesis nelze ověřit.</source>
+            <translation>Der ursprüngliche Genesis-Ausgang konnte nicht überprüft werden.</translation>
+        </message>
+        <message>
+            <source>Načítám potvrzenou Genesis transakci…</source>
+            <translation>Bestätigte Genesis-Transaktion wird eingelesen…</translation>
+        </message>
+        <message>
+            <source>Potvrzenou Genesis transakci nelze bezpečně ověřit.</source>
+            <translation>Die bestätigte Genesis-Transaktion konnte nicht sicher überprüft werden.</translation>
+        </message>
+        <message>
+            <source>Před opravou se nepodařilo zálohovat historii peněženky.</source>
+            <translation>Wallet-Verlauf konnte vor der Reparatur nicht gesichert werden.</translation>
+        </message>
+        <message>
+            <source>Jádro zatím neověřilo vlastnictví převedených Genesis mincí.</source>
+            <translation>Der Kern hat den Besitz der umgewandelten Genesis-Coins noch nicht überprüft.</translation>
+        </message>
+        <message>
+            <source>Genesis transakce byla ověřena a načtena. Ověřuji zůstatek.</source>
+            <translation>Genesis-Transaktion überprüft und eingelesen. Guthaben wird geprüft.</translation>
+        </message>
+        <message>
+            <source>Opravenou historii nelze ověřit.</source>
+            <translation>Der reparierte Verlauf konnte nicht überprüft werden.</translation>
+        </message>
+        <message>
+            <source>Přímé načtení Genesis selhalo.</source>
+            <translation>Direktes Einlesen der Genesis-Transaktion fehlgeschlagen.</translation>
+        </message>
+        <message>
+            <source>Platba selhala</source>
+            <translation>Zahlung fehlgeschlagen</translation>
+        </message>
+        <message>
+            <source>Příjem zpráv a zvuku se zatím nepodařilo zapnout. Peněženka to zkusí znovu automaticky.</source>
+            <translation>Der Empfang von Nachrichten und Audio konnte noch nicht aktiviert werden. Die Wallet versucht es automatisch erneut.</translation>
+        </message>
+        <message>
+            <source>Příjem zpráv a zvuku je zapnutý pro tuto adresu.</source>
+            <translation>Der Empfang von Nachrichten und Audio ist für diese Adresse aktiviert.</translation>
+        </message>
+        <message>
+            <source>Příjemce zatím nemá ověřený příjem příloh nebo služba neodpovídá. Otevření nové peněženky příjem zapne automaticky. Platbu lze připravit znovu po obnovení služby nebo bez přílohy.</source>
+            <translation>Der Empfänger hat noch keinen verifizierten Anhangempfang oder der Dienst antwortet nicht. Beim Öffnen der neuen Wallet wird der Empfang automatisch aktiviert. Bereite die Zahlung nach Wiederherstellung des Dienstes oder ohne Anhang erneut vor.</translation>
+        </message>
+        <message>
+            <source>Pro zprávu nebo zvuk k platbě zvol jinou peněženku než tuto.</source>
+            <translation>Wähle für eine Zahlungsnachricht oder Audio eine andere Wallet als diese.</translation>
+        </message>
+        <message>
+            <source>Zpráva nebo nahrávka není platná. Zpráva může mít nejvýše 4096 bajtů v UTF-8.</source>
+            <translation>Die Nachricht oder Aufnahme ist ungültig. Nachrichten dürfen höchstens 4096 Bytes in UTF-8 enthalten.</translation>
+        </message>
+        <message>
+            <source>Služba zatím nepodporuje zprávy k platbám. Platba nebyla připravena; zkus to po aktualizaci služby.</source>
+            <translation>Der Dienst unterstützt noch keine Zahlungsnachrichten. Die Zahlung wurde nicht vorbereitet; versuche es nach der Aktualisierung des Dienstes erneut.</translation>
+        </message>
+        <message>
+            <source>Žádné zprávy ani zvukové přílohy nečekají na doručení.</source>
+            <translation>Es warten keine Nachrichten oder Audioanhänge auf Zustellung.</translation>
+        </message>
+        <message>
+            <source>Rozpracovanou přílohu nelze načíst.</source>
+            <translation>Der ausstehende Anhang konnte nicht geladen werden.</translation>
+        </message>
+        <message>
+            <source>Rozpracovanou přílohu nelze ověřit.</source>
+            <translation>Der ausstehende Anhang konnte nicht verifiziert werden.</translation>
+        </message>
+        <message>
+            <source>Platba byla odeslána. Příloha je bezpečně uložená a její doručení se zopakuje automaticky.</source>
+            <translation>Die Zahlung wurde gesendet. Der Anhang ist sicher gespeichert und seine Zustellung wird automatisch erneut versucht.</translation>
+        </message>
+        <message>
+            <source>Doručuji šifrovanou přílohu k platbě…</source>
+            <translation>Der verschlüsselte Zahlungsanhang wird zugestellt…</translation>
+        </message>
+        <message>
+            <source>Platba byla odeslána a její příloha doručena do schránky příjemce.</source>
+            <translation>Die Zahlung wurde gesendet und ihr Anhang wurde dem Postfach des Empfängers zugestellt.</translation>
+        </message>
+        <message>
+            <source>K platbě není dostupná ověřená příloha. Doručení může ještě probíhat.</source>
+            <translation>Für diese Zahlung ist kein verifizierter Anhang verfügbar. Die Zustellung kann noch laufen.</translation>
+        </message>
+        <message>
+            <source>Zpráva k platbě byla ověřena a dešifrována.</source>
+            <translation>Die Zahlungsnachricht wurde verifiziert und entschlüsselt.</translation>
+        </message>
+        <message>
+            <source>Změna v adresáři čeká na uložení. Použij Zopakovat uložení adresáře.</source>
+            <translation>Eine Adressbuchänderung wartet auf das Speichern. Verwende „Adressbuch erneut speichern“.</translation>
+        </message>
+        <message>
+            <source>Adresář se nepodařilo ověřit. Zkus ho znovu načíst.</source>
+            <translation>Das Adressbuch konnte nicht verifiziert werden. Versuche, es erneut zu laden.</translation>
+        </message>
+        <message>
+            <source>Adresář se nepodařilo načíst. Uložené kontakty zůstávají v peněžence.</source>
+            <translation>Das Adressbuch konnte nicht geladen werden. Gespeicherte Kontakte bleiben in der Wallet erhalten.</translation>
+        </message>
+        <message>
+            <source>Změna ještě není potvrzená na disku. Nezavírej peněženku a použij Zopakovat uložení adresáře.</source>
+            <translation>Die Änderung ist noch nicht auf dem Datenträger bestätigt. Lass die Wallet geöffnet und verwende „Adressbuch erneut speichern“.</translation>
+        </message>
+        <message>
+            <source>Ukládám změnu adresáře…</source>
+            <translation>Die Adressbuchänderung wird gespeichert…</translation>
+        </message>
+        <message>
+            <source>Nejprve zopakuj uložení předchozí změny adresáře.</source>
+            <translation>Versuche zuerst, die vorherige Adressbuchänderung erneut zu speichern.</translation>
+        </message>
+        <message>
+            <source>Zadej jméno do 80 znaků a celou adresu CATH.</source>
+            <translation>Gib einen Namen mit höchstens 80 Zeichen und eine vollständige CATH-Adresse ein.</translation>
+        </message>
+        <message>
+            <source>Tato adresa už je v adresáři. Uprav existující kontakt.</source>
+            <translation>Diese Adresse ist bereits im Adressbuch. Bearbeite den vorhandenen Kontakt.</translation>
+        </message>
+        <message>
+            <source>Kontakt se změnil. Znovu načti adresář.</source>
+            <translation>Der Kontakt hat sich geändert. Lade das Adressbuch erneut.</translation>
+        </message>
+        <message>
+            <source>Ověřuji adresu příjemce…</source>
+            <translation>Die Empfängeradresse wird verifiziert…</translation>
+        </message>
+        <message>
+            <source>Kontakt se nepodařilo uložit. Zkontroluj adresu a zkus to znovu.</source>
+            <translation>Der Kontakt konnte nicht gespeichert werden. Prüfe die Adresse und versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Kontakt je uložený.</source>
+            <translation>Kontakt gespeichert.</translation>
+        </message>
+        <message>
+            <source>Kontakt je odstraněný.</source>
+            <translation>Kontakt entfernt.</translation>
+        </message>
+        <message>
+            <source>Kontakt se nepodařilo odstranit.</source>
+            <translation>Der Kontakt konnte nicht entfernt werden.</translation>
+        </message>
+        <message>
+            <source>Ověřuji spojení a stav peněženky…</source>
+            <translation>Verbindung und Wallet-Status werden geprüft…</translation>
+        </message>
+        <message>
+            <source>Místní jádro peněženky se ukončilo. Peněženku můžeš znovu odemknout.</source>
+            <translation>Der lokale Wallet-Prozess wurde beendet. Du kannst die Wallet erneut entsperren.</translation>
+        </message>
+        <message>
+            <source>Místní jádro CATH není dostupné.</source>
+            <translation>Der lokale CATH-Prozess ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Místní spojení se nepodařilo otevřít.</source>
+            <translation>Die lokale Verbindung konnte nicht hergestellt werden.</translation>
+        </message>
+        <message>
+            <source>Soukromou relaci nelze vytvořit.</source>
+            <translation>Es konnte keine private Sitzung erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Místní jádro CATH se nepodařilo spustit.</source>
+            <translation>Der lokale CATH-Prozess konnte nicht gestartet werden.</translation>
+        </message>
+        <message>
+            <source>Jádro CATH požadavek nedokončilo. Zkontroluj spojení a zkus to znovu.</source>
+            <translation>Der CATH-Prozess konnte die Anfrage nicht abschließen. Prüfe die Verbindung und versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Pro novou peněženku zadej heslo alespoň o osmi znacích.</source>
+            <translation>Gib für die neue Wallet ein Passwort mit mindestens acht Zeichen ein.</translation>
+        </message>
+        <message>
+            <source>V tomto zařízení už je uložená nativní peněženka.</source>
+            <translation>Auf diesem Gerät ist bereits eine native Wallet gespeichert.</translation>
+        </message>
+        <message>
+            <source>Otevírám místní peněženku…</source>
+            <translation>Die lokale Wallet wird geöffnet…</translation>
+        </message>
+        <message>
+            <source>Peněženku se nepodařilo odemknout. Zkontroluj heslo.</source>
+            <translation>Die Wallet konnte nicht entsperrt werden. Prüfe dein Passwort.</translation>
+        </message>
+        <message>
+            <source>Peněženku se nepodařilo vytvořit. Při obnově ověř všechna slova i jejich pořadí.</source>
+            <translation>Die Wallet konnte nicht erstellt werden. Prüfe beim Wiederherstellen alle Wörter und ihre Reihenfolge.</translation>
+        </message>
+        <message>
+            <source>Jádro nevrátilo příjmovou adresu.</source>
+            <translation>Der Wallet-Prozess hat keine Empfangsadresse geliefert.</translation>
+        </message>
+        <message>
+            <source>Záznam rozpracované platby nelze načíst.</source>
+            <translation>Der Eintrag zur offenen Zahlung konnte nicht geladen werden.</translation>
+        </message>
+        <message>
+            <source>Záznam rozpracované platby nelze ověřit.</source>
+            <translation>Der Eintrag zur offenen Zahlung konnte nicht geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Peněženka je odemčená.</source>
+            <translation>Wallet entsperrt.</translation>
+        </message>
+        <message>
+            <source>Příjem</source>
+            <translation>Empfangen</translation>
+        </message>
+        <message>
+            <source>Odesláno</source>
+            <translation>Gesendet</translation>
+        </message>
+        <message>
+            <source>Čeká na potvrzení</source>
+            <translation>Wartet auf Bestätigung</translation>
+        </message>
+        <message>
+            <source>Záznam farnosti se nepodařilo otevřít.</source>
+            <translation>Der Pfarreieintrag konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>Záznam farnosti neodpovídá této peněžence nebo neobsahuje platný stav.</source>
+            <translation>Der Pfarreieintrag gehört zu einer anderen Wallet oder enthält einen ungültigen Status.</translation>
+        </message>
+        <message>
+            <source>normální</source>
+            <translation>normal</translation>
+        </message>
+        <message>
+            <source>varování</source>
+            <translation>Warnung</translation>
+        </message>
+        <message>
+            <source>pozastavená</source>
+            <translation>ausgesetzt</translation>
+        </message>
+        <message>
+            <source>Záznam farnosti načten.</source>
+            <translation>Pfarreieintrag geladen.</translation>
+        </message>
+        <message>
+            <source>Výzva neodpovídá této adrese a síti CATH.</source>
+            <translation>Die Signaturanfrage passt nicht zu dieser Adresse und diesem CATH-Netz.</translation>
+        </message>
+        <message>
+            <source>Podpis je připraven pro přihlášení těžaře.</source>
+            <translation>Die Signatur für die Miner-Anmeldung ist bereit.</translation>
+        </message>
+        <message>
+            <source>Heslo nesouhlasí.</source>
+            <translation>Falsches Passwort.</translation>
+        </message>
+        <message>
+            <source>Podpis se nepodařilo vytvořit a ověřit. Zkus to znovu.</source>
+            <translation>Die Signatur konnte nicht erstellt und geprüft werden. Versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Heslo nesouhlasí. Boží slova zůstávají skrytá.</source>
+            <translation>Falsches Passwort. Gottes Worte bleiben verborgen.</translation>
+        </message>
+        <message>
+            <source>Tato peněženka nemá obnovovací frázi.</source>
+            <translation>Diese Wallet hat keine Wiederherstellungsphrase.</translation>
+        </message>
+        <message>
+            <source>Obnovovací frázi se nepodařilo načíst.</source>
+            <translation>Die Wiederherstellungsphrase konnte nicht geladen werden.</translation>
+        </message>
+        <message>
+            <source>Zadej nativní adresu příjemce a kladnou částku s nejvýše osmi desetinnými místy.</source>
+            <translation>Gib eine native Empfangsadresse und einen positiven Betrag mit höchstens acht Nachkommastellen ein.</translation>
+        </message>
+        <message>
+            <source>Zadej adresu příjemce a kladnou částku.</source>
+            <translation>Gib die Empfängeradresse und einen positiven Betrag ein.</translation>
+        </message>
+        <message>
+            <source>Připravuji platbu a počítám síťový poplatek…</source>
+            <translation>Die Zahlung wird vorbereitet und die Netzwerkgebühr berechnet…</translation>
+        </message>
+        <message>
+            <source>Pro zprávu nebo zvuk použij hlavní příjmovou adresu CATH.</source>
+            <translation>Verwende für Nachrichten oder Audio die primäre CATH-Empfangsadresse.</translation>
+        </message>
+        <message>
+            <source>Údaje připravené platby se neshodují.</source>
+            <translation>Die Angaben zur vorbereiteten Zahlung stimmen nicht überein.</translation>
+        </message>
+        <message>
+            <source>Před odesláním ověř příjemce, částku a poplatek.</source>
+            <translation>Prüfe Empfänger, Betrag und Gebühr vor dem Senden.</translation>
+        </message>
+        <message>
+            <source>Platbu se nepodařilo bezpečně uložit.</source>
+            <translation>Die Zahlung konnte nicht sicher gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Předávám podepsanou platbu uzlu…</source>
+            <translation>Die signierte Zahlung wird an den Knoten übermittelt…</translation>
+        </message>
+        <message>
+            <source>Síť transakci eviduje. Peněženka ověřuje místní záznam a použití mincí; kontrola pokračuje automaticky.</source>
+            <translation>Das Netzwerk hat die Transaktion erfasst. Die Wallet prüft den lokalen Eintrag und die verwendeten Coins; die Prüfung wird automatisch fortgesetzt.</translation>
+        </message>
+        <message>
+            <source>Uzel platbu zatím neeviduje. Stejnou podepsanou transakci peněženka znovu předá automaticky.</source>
+            <translation>Der Knoten hat die Zahlung noch nicht erfasst. Die Wallet übermittelt dieselbe signierte Transaktion automatisch erneut.</translation>
+        </message>
+        <message>
+            <source>Stav platby zatím nelze ověřit. Záznam zůstává uložený a kontrola pokračuje automaticky.</source>
+            <translation>Der Zahlungsstatus kann noch nicht verifiziert werden. Der Eintrag bleibt gespeichert und die Prüfung wird automatisch fortgesetzt.</translation>
+        </message>
+        <message>
+            <source>Ověřuji stav původní transakce v síti…</source>
+            <translation>Der Status der ursprünglichen Transaktion im Netzwerk wird geprüft…</translation>
+        </message>
+        <message>
+            <source>Uzel platbu přijal. Uložení peněženky ještě není potvrzené; ověření se zopakuje automaticky.</source>
+            <translation>Der Knoten hat die Zahlung angenommen. Das Speichern der Wallet ist noch nicht bestätigt; die Prüfung wird automatisch wiederholt.</translation>
+        </message>
+        <message>
+            <source>Platba byla předána. Uložení zprávy nebo zvuku se dokončí automaticky; původní záznam zůstává zachovaný.</source>
+            <translation>Die Zahlung wurde übermittelt. Das Speichern der Nachricht oder des Audios wird automatisch abgeschlossen; der ursprüngliche Eintrag bleibt erhalten.</translation>
+        </message>
+        <message>
+            <source>Platba byla předána. Záznam o předání se nepodařilo uzavřít.</source>
+            <translation>Zahlung übermittelt. Der Übermittlungseintrag konnte nicht abgeschlossen werden.</translation>
+        </message>
+        <message>
+            <source>Kniha je zavřená. Peněženka je zamčená.</source>
+            <translation>Das Buch ist geschlossen. Die Wallet ist gesperrt.</translation>
+        </message>
+    </context>
+    <context>
+        <name>NodePage</name>
+        <message>
+            <source>Peněženka může provozovat vlastní ověřený uzel. Stažení probíhá z GitHubu a před spuštěním se kontroluje podpis vydavatele i obsah balíku.</source>
+            <translation>Die Wallet kann einen eigenen verifizierten Knoten betreiben. Der Download erfolgt von GitHub; vor dem Start werden die Signatur des Herausgebers und der Paketinhalt geprüft.</translation>
+        </message>
+        <message>
+            <source>Pro tento systém zatím není podepsaný balík CATH uzlu. Tato peněženka může dál používat dostupné vzdálené uzly.</source>
+            <translation>Für dieses System ist noch kein signiertes CATH-Knotenpaket verfügbar. Diese Wallet kann weiterhin verfügbare entfernte Knoten verwenden.</translation>
+        </message>
+        <message>
+            <source>Verze uzlu %1</source>
+            <translation>Knotenversion %1</translation>
+        </message>
+        <message>
+            <source>Bloky: %1 / %2 · dostupné uzly: %3</source>
+            <translation>Blöcke: %1 / %2 · verfügbare Knoten: %3</translation>
+        </message>
+        <message>
+            <source>Ověřit nové vydání a spustit uzel</source>
+            <translation>Neues Release verifizieren und Knoten starten</translation>
+        </message>
+        <message>
+            <source>Stáhnout a spustit vlastní uzel</source>
+            <translation>Eigenen Knoten herunterladen und starten</translation>
+        </message>
+        <message>
+            <source>Spustit už nainstalovaný uzel</source>
+            <translation>Installierten Knoten starten</translation>
+        </message>
+        <message>
+            <source>Zastavit uzel a vypnout jeho automatický start</source>
+            <translation>Knoten stoppen und seinen automatischen Start deaktivieren</translation>
+        </message>
+        <message>
+            <source>Spouštět vlastní uzel s peněženkou</source>
+            <translation>Eigenen Knoten mit der Wallet starten</translation>
+        </message>
+        <message>
+            <source>Spouštět peněženku se systémem</source>
+            <translation>Wallet bei Anmeldung starten</translation>
+        </message>
+        <message>
+            <source>Ostatní CATH uzly</source>
+            <translation>Andere CATH-Knoten</translation>
+        </message>
+        <message>
+            <source>Ulož známé veřejné CATH peer adresy, každou na samostatný řádek. Pro spojení při výpadku Lajkto přidej také uzel provozovaný na jiném serveru. Úplná kola blockchainu vždy ověřuje místní uzel.</source>
+            <translation>Speichere bekannte öffentliche CATH-Peer-Adressen, jeweils eine pro Zeile. Füge für Verbindungen bei einem Lajkto-Ausfall auch einen Knoten auf einem anderen Server hinzu. Vollständige Blockchain-Runden werden immer vom lokalen Knoten verifiziert.</translation>
+        </message>
+        <message>
+            <source>Nabízet veřejná data uzlu ostatním</source>
+            <translation>Öffentliche Knotendaten mit anderen teilen</translation>
+        </message>
+        <message>
+            <source>Port veřejného peer spojení</source>
+            <translation>Port für öffentliche Peer-Verbindungen</translation>
+        </message>
+        <message>
+            <source>Sdílí se veřejný blockchain a ověřené transakce. Soukromé RPC peněženky zůstává pouze na tomto zařízení. Pro příchozí spojení z internetu může být potřeba povolit zvolený port v routeru.</source>
+            <translation>Geteilt werden die öffentliche Blockchain und verifizierte Transaktionen. Das private Wallet-RPC bleibt ausschließlich auf diesem Gerät. Für eingehende Internetverbindungen musst du den gewählten Port möglicherweise im Router freigeben.</translation>
+        </message>
+        <message>
+            <source>Uložit síť uzlů</source>
+            <translation>Knotennetzwerk speichern</translation>
+        </message>
+    </context>
+    <context>
+        <name>Runtime</name>
+        <message>
+            <source>Zvol heslo dlouhé 12 až 256 znaků.</source>
+            <translation>Wähle ein Passwort mit 12 bis 256 Zeichen.</translation>
+        </message>
+        <message>
+            <source>Úložiště klíče není dostupné.</source>
+            <translation>Der Schlüsselspeicher ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Klíč už existuje nebo se právě vytváří.</source>
+            <translation>Der Schlüssel ist bereits vorhanden oder wird gerade erstellt.</translation>
+        </message>
+        <message>
+            <source>Vytvoření klíče selhalo.</source>
+            <translation>Der Schlüssel konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Šifrování klíče selhalo.</source>
+            <translation>Der Schlüssel konnte nicht verschlüsselt werden.</translation>
+        </message>
+        <message>
+            <source>Zašifrovaný klíč se nepodařilo uložit.</source>
+            <translation>Der verschlüsselte Schlüssel konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Soubor klíče není dostupný.</source>
+            <translation>Die Schlüsseldatei ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Soubor klíče je poškozený nebo patří jiné síti.</source>
+            <translation>Die Schlüsseldatei ist beschädigt oder gehört zu einem anderen Netzwerk.</translation>
+        </message>
+        <message>
+            <source>Nesprávné heslo nebo poškozený klíč.</source>
+            <translation>Falsches Passwort oder beschädigter Schlüssel.</translation>
+        </message>
+        <message>
+            <source>Odměna za těžbu</source>
+            <translation>Mining-Belohnung</translation>
+        </message>
+        <message>
+            <source>Příchozí převod</source>
+            <translation>Eingehende Überweisung</translation>
+        </message>
+        <message>
+            <source>Odchozí převod</source>
+            <translation>Ausgehende Überweisung</translation>
+        </message>
+        <message>
+            <source>Snímek testovacího účtu je nedostupný.</source>
+            <translation>Der Testkontostand ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Vytvoř, odemkni nebo zadej platnou testovací adresu CATH.</source>
+            <translation>Erstelle oder entsperre eine gültige CATH-Testadresse oder gib sie ein.</translation>
+        </message>
+        <message>
+            <source>Použij adresu HTTPS nebo místní HTTP na 127.0.0.1 bez další cesty.</source>
+            <translation>Verwende eine HTTPS-Adresse oder lokales HTTP unter 127.0.0.1 ohne zusätzlichen Pfad.</translation>
+        </message>
+        <message>
+            <source>Odpověď uzlu je příliš velká.</source>
+            <translation>Die Antwort des Knotens ist zu groß.</translation>
+        </message>
+        <message>
+            <source>Uzel neodpověděl platně. Zkontroluj připojení a adresu uzlu.</source>
+            <translation>Der Knoten hat ungültig geantwortet. Prüfe die Verbindung und die Knotenadresse.</translation>
+        </message>
+        <message>
+            <source>Odpověď neodpovídá testovací síti nebo sledované adrese.</source>
+            <translation>Die Antwort passt nicht zum Testnetz oder zur beobachteten Adresse.</translation>
+        </message>
+        <message>
+            <source>Službu těžby se nepodařilo spustit.</source>
+            <translation>Der Mining-Dienst konnte nicht gestartet werden.</translation>
+        </message>
+        <message>
+            <source>Připojuji se k poolu…</source>
+            <translation>Verbindung zum Pool wird aufgebaut…</translation>
+        </message>
+        <message>
+            <source>Těžba zastavena.</source>
+            <translation>Mining beendet.</translation>
+        </message>
+        <message>
+            <source>V cestě ti stojí peklo. Obnovuji spojení…</source>
+            <translation>Die Hölle steht dir im Weg. Verbindung wird wiederhergestellt…</translation>
+        </message>
+        <message>
+            <source>Přihlašuji miner do poolu…</source>
+            <translation>Miner wird beim Pool angemeldet…</translation>
+        </message>
+        <message>
+            <source>Pool poslal neplatnou odpověď.</source>
+            <translation>Der Pool hat eine ungültige Antwort gesendet.</translation>
+        </message>
+        <message>
+            <source>Pool odmítl share.</source>
+            <translation>Der Pool hat den Share abgelehnt.</translation>
+        </message>
+        <message>
+            <source>Pool odmítl požadavek.</source>
+            <translation>Der Pool hat die Anfrage abgelehnt.</translation>
+        </message>
+        <message>
+            <source>Pool nevrátil worker ID.</source>
+            <translation>Der Pool hat keine Worker-ID zurückgegeben.</translation>
+        </message>
+        <message>
+            <source>Těžba běží</source>
+            <translation>Mining läuft</translation>
+        </message>
+        <message>
+            <source>Pool poslal nepodporovaný algoritmus.</source>
+            <translation>Der Pool hat einen nicht unterstützten Algorithmus gesendet.</translation>
+        </message>
+        <message>
+            <source>Pool poslal neplatný mining job.</source>
+            <translation>Der Pool hat einen ungültigen Mining-Auftrag gesendet.</translation>
+        </message>
+        <message>
+            <source>Pool poslal nulový target.</source>
+            <translation>Der Pool hat einen Zielwert von null gesendet.</translation>
+        </message>
+        <message>
+            <source>Připravuji RandomX cache…</source>
+            <translation>Der RandomX-Cache wird vorbereitet…</translation>
+        </message>
+        <message>
+            <source>RandomX cache se nepodařilo vytvořit.</source>
+            <translation>Der RandomX-Cache konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>RandomX VM se nepodařilo vytvořit.</source>
+            <translation>Die virtuelle RandomX-Maschine konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Místní jádro peněženky se ukončilo. Peněženku můžeš znovu odemknout.</source>
+            <translation>Der lokale Wallet-Prozess wurde beendet. Du kannst die Wallet erneut entsperren.</translation>
+        </message>
+        <message>
+            <source>Místní jádro CATH není dostupné.</source>
+            <translation>Der lokale CATH-Prozess ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Místní spojení se nepodařilo otevřít.</source>
+            <translation>Die lokale Verbindung konnte nicht hergestellt werden.</translation>
+        </message>
+        <message>
+            <source>Soukromou relaci nelze vytvořit.</source>
+            <translation>Es konnte keine private Sitzung erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Místní jádro CATH se nepodařilo spustit.</source>
+            <translation>Der lokale CATH-Prozess konnte nicht gestartet werden.</translation>
+        </message>
+        <message>
+            <source>Jádro CATH požadavek nedokončilo. Zkontroluj spojení a zkus to znovu.</source>
+            <translation>Der CATH-Prozess konnte die Anfrage nicht abschließen. Prüfe die Verbindung und versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Pro novou peněženku zadej heslo alespoň o osmi znacích.</source>
+            <translation>Gib für die neue Wallet ein Passwort mit mindestens acht Zeichen ein.</translation>
+        </message>
+        <message>
+            <source>V tomto zařízení už je uložená nativní peněženka.</source>
+            <translation>Auf diesem Gerät ist bereits eine native Wallet gespeichert.</translation>
+        </message>
+        <message>
+            <source>Otevírám místní peněženku…</source>
+            <translation>Die lokale Wallet wird geöffnet…</translation>
+        </message>
+        <message>
+            <source>Peněženku se nepodařilo odemknout. Zkontroluj heslo.</source>
+            <translation>Die Wallet konnte nicht entsperrt werden. Prüfe dein Passwort.</translation>
+        </message>
+        <message>
+            <source>Peněženku se nepodařilo vytvořit. Při obnově ověř všechna slova i jejich pořadí.</source>
+            <translation>Die Wallet konnte nicht erstellt werden. Prüfe beim Wiederherstellen alle Wörter und ihre Reihenfolge.</translation>
+        </message>
+        <message>
+            <source>Jádro nevrátilo příjmovou adresu.</source>
+            <translation>Der Wallet-Prozess hat keine Empfangsadresse geliefert.</translation>
+        </message>
+        <message>
+            <source>Záznam rozpracované platby nelze načíst.</source>
+            <translation>Der Eintrag zur offenen Zahlung konnte nicht geladen werden.</translation>
+        </message>
+        <message>
+            <source>Záznam rozpracované platby nelze ověřit.</source>
+            <translation>Der Eintrag zur offenen Zahlung konnte nicht geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Peněženka je odemčená.</source>
+            <translation>Wallet entsperrt.</translation>
+        </message>
+        <message>
+            <source>Načítám nativní řetězec…</source>
+            <translation>Die native Blockchain wird geladen…</translation>
+        </message>
+        <message>
+            <source>Synchronizace se nezdařila. Přístup k místní záloze zůstává dostupný.</source>
+            <translation>Die Synchronisierung ist fehlgeschlagen. Deine lokale Sicherung ist weiterhin verfügbar.</translation>
+        </message>
+        <message>
+            <source>Příjem</source>
+            <translation>Empfangen</translation>
+        </message>
+        <message>
+            <source>Odesláno</source>
+            <translation>Gesendet</translation>
+        </message>
+        <message>
+            <source>Čeká na potvrzení</source>
+            <translation>Wartet auf Bestätigung</translation>
+        </message>
+        <message>
+            <source>Synchronizováno s testovací sítí CATH.</source>
+            <translation>Mit dem CATH-Testnetz synchronisiert.</translation>
+        </message>
+        <message>
+            <source>Zůstatek načten. Údaj o maně není dostupný.</source>
+            <translation>Guthaben geladen. Mana-Daten sind nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Záznam farnosti se nepodařilo otevřít.</source>
+            <translation>Der Pfarreieintrag konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>Záznam farnosti neodpovídá této peněžence nebo neobsahuje platný stav.</source>
+            <translation>Der Pfarreieintrag gehört zu einer anderen Wallet oder enthält einen ungültigen Status.</translation>
+        </message>
+        <message>
+            <source>normální</source>
+            <translation>normal</translation>
+        </message>
+        <message>
+            <source>varování</source>
+            <translation>Warnung</translation>
+        </message>
+        <message>
+            <source>pozastavená</source>
+            <translation>ausgesetzt</translation>
+        </message>
+        <message>
+            <source>Záznam farnosti načten.</source>
+            <translation>Pfarreieintrag geladen.</translation>
+        </message>
+        <message>
+            <source>Výzva neodpovídá této adrese a síti CATH.</source>
+            <translation>Die Signaturanfrage passt nicht zu dieser Adresse und diesem CATH-Netz.</translation>
+        </message>
+        <message>
+            <source>Podpis je připraven pro přihlášení těžaře.</source>
+            <translation>Die Signatur für die Miner-Anmeldung ist bereit.</translation>
+        </message>
+        <message>
+            <source>Heslo nesouhlasí.</source>
+            <translation>Falsches Passwort.</translation>
+        </message>
+        <message>
+            <source>Jádro nepotvrdilo podpis této adresy.</source>
+            <translation>Der Wallet-Prozess konnte die Signatur für diese Adresse nicht bestätigen.</translation>
+        </message>
+        <message>
+            <source>Vlastnictví adresy je podepsané. Veřejný doklad můžeš zkopírovat.</source>
+            <translation>Die Adressinhaberschaft wurde signiert. Du kannst den öffentlichen Nachweis jetzt kopieren.</translation>
+        </message>
+        <message>
+            <source>Heslo nesouhlasí. Boží slova zůstávají skrytá.</source>
+            <translation>Falsches Passwort. Gottes Worte bleiben verborgen.</translation>
+        </message>
+        <message>
+            <source>Tato peněženka nemá obnovovací frázi.</source>
+            <translation>Diese Wallet hat keine Wiederherstellungsphrase.</translation>
+        </message>
+        <message>
+            <source>Obnovovací frázi se nepodařilo načíst.</source>
+            <translation>Die Wiederherstellungsphrase konnte nicht geladen werden.</translation>
+        </message>
+        <message>
+            <source>Zadej nativní adresu příjemce a kladnou částku s nejvýše osmi desetinnými místy.</source>
+            <translation>Gib eine native Empfangsadresse und einen positiven Betrag mit höchstens acht Nachkommastellen ein.</translation>
+        </message>
+        <message>
+            <source>Připravuji platbu a počítám síťový poplatek…</source>
+            <translation>Die Zahlung wird vorbereitet und die Netzwerkgebühr berechnet…</translation>
+        </message>
+        <message>
+            <source>Údaje připravené platby se neshodují.</source>
+            <translation>Die Angaben zur vorbereiteten Zahlung stimmen nicht überein.</translation>
+        </message>
+        <message>
+            <source>Před odesláním ověř příjemce, částku a poplatek.</source>
+            <translation>Prüfe Empfänger, Betrag und Gebühr vor dem Senden.</translation>
+        </message>
+        <message>
+            <source>Platbu se nepodařilo připravit. Ověř adresu, spojení a dostupný zůstatek včetně poplatku.</source>
+            <translation>Die Zahlung konnte nicht vorbereitet werden. Prüfe Adresse, Verbindung und verfügbares Guthaben einschließlich der Gebühr.</translation>
+        </message>
+        <message>
+            <source>Platbu se nepodařilo bezpečně uložit.</source>
+            <translation>Die Zahlung konnte nicht sicher gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Předávám podepsanou platbu uzlu…</source>
+            <translation>Die signierte Zahlung wird an den Knoten übermittelt…</translation>
+        </message>
+        <message>
+            <source>Výsledek odeslání zatím není potvrzený. Můžeš zopakovat stejnou platbu.</source>
+            <translation>Die Übermittlung ist noch unbestätigt. Du kannst dieselbe Zahlung erneut übermitteln.</translation>
+        </message>
+        <message>
+            <source>Platba byla předána. Záznam o předání se nepodařilo uzavřít.</source>
+            <translation>Zahlung übermittelt. Der Übermittlungseintrag konnte nicht abgeschlossen werden.</translation>
+        </message>
+        <message>
+            <source>Platba předána uzlu. Čeká na potvrzení v bloku.</source>
+            <translation>Zahlung an den Knoten übermittelt. Bestätigung im Block steht aus.</translation>
+        </message>
+        <message>
+            <source>Kniha je zavřená. Peněženka je zamčená.</source>
+            <translation>Das Buch ist geschlossen. Die Wallet ist gesperrt.</translation>
+        </message>
+        <message>
+            <source>Nahrávku se nepodařilo uložit.</source>
+            <translation>Die Aufnahme konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Nahrávku se nepodařilo přehrát.</source>
+            <translation>Die Aufnahme konnte nicht abgespielt werden.</translation>
+        </message>
+        <message>
+            <source>Zadej adresu příjemce pro koncept.</source>
+            <translation>Gib eine Empfangsadresse für den Entwurf ein.</translation>
+        </message>
+        <message>
+            <source>Poznámka může mít nejvýše 280 znaků.</source>
+            <translation>Die Notiz darf höchstens 280 Zeichen enthalten.</translation>
+        </message>
+        <message>
+            <source>Zadej částku s nejvýše osmi desetinnými místy.</source>
+            <translation>Gib einen Betrag mit höchstens acht Nachkommastellen ein.</translation>
+        </message>
+        <message>
+            <source>Částka překračuje rozsah peněženky.</source>
+            <translation>Der Betrag liegt außerhalb des zulässigen Bereichs.</translation>
+        </message>
+        <message>
+            <source>Zadej kladnou částku.</source>
+            <translation>Gib einen positiven Betrag ein.</translation>
+        </message>
+        <message>
+            <source>Nepodařilo se vytvořit dočasný adresář pro zvuk.</source>
+            <translation>Für die Aufnahme konnte kein temporärer Ordner erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Povol přístup k mikrofonu v nastavení systému.</source>
+            <translation>Erlaube den Mikrofonzugriff in den Systemeinstellungen.</translation>
+        </message>
+        <message>
+            <source>Systém nenašel dostupný mikrofon.</source>
+            <translation>Es ist kein Mikrofon verfügbar.</translation>
+        </message>
+        <message>
+            <source>Systém nemá dostupný kodek Opus ani AAC.</source>
+            <translation>Das System verfügt weder über einen Opus- noch über einen AAC-Codec.</translation>
+        </message>
+        <message>
+            <source>Nahrávka je prázdná nebo překročila velikostní limit.</source>
+            <translation>Die Aufnahme ist leer oder überschreitet die Größenbegrenzung.</translation>
+        </message>
+        <message>
+            <source>Zadaná hesla se neshodují.</source>
+            <translation>Die Passwörter stimmen nicht überein.</translation>
+        </message>
+        <message>
+            <source>Zadej obnovovací frázi.</source>
+            <translation>Gib die Wiederherstellungsphrase ein.</translation>
+        </message>
+        <message>
+            <source>Seznam peněženek se nepodařilo ověřit.</source>
+            <translation>Die Wallet-Liste konnte nicht geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Nejdřív dokonči nebo zruš rozpracovanou platbu.</source>
+            <translation>Schließe zuerst die vorbereitete Zahlung ab oder verwirf sie.</translation>
+        </message>
+        <message>
+            <source>Výběr peněženky se nepodařilo uložit.</source>
+            <translation>Die Wallet-Auswahl konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Vybraná peněženka je připravená k odemčení.</source>
+            <translation>Die ausgewählte Wallet kann jetzt entsperrt werden.</translation>
+        </message>
+        <message>
+            <source>Zkontroluj heslo peněženky.</source>
+            <translation>Prüfe das Wallet-Passwort.</translation>
+        </message>
+        <message>
+            <source>Zadej všech 25 slov nativní zálohy ve správném pořadí.</source>
+            <translation>Gib alle 25 ursprünglichen Sicherungswörter in der richtigen Reihenfolge ein.</translation>
+        </message>
+        <message>
+            <source>Vyber záložní soubor a zadej vlastní slova.</source>
+            <translation>Wähle eine Sicherungsdatei und gib deine eigenen Wörter ein.</translation>
+        </message>
+        <message>
+            <source>Vyber záložní soubor mimo složku peněženky.</source>
+            <translation>Wähle eine Sicherungsdatei außerhalb des Wallet-Ordners.</translation>
+        </message>
+        <message>
+            <source>Pro novou peněženku nelze vytvořit složku.</source>
+            <translation>Für die neue Wallet konnte kein Ordner erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Připravuji peněženku…</source>
+            <translation>Wallet wird vorbereitet…</translation>
+        </message>
+        <message>
+            <source>Záložní soubor se nepodařilo načíst.</source>
+            <translation>Die Sicherungsdatei konnte nicht gelesen werden.</translation>
+        </message>
+        <message>
+            <source>Místní jádro se nepodařilo otevřít.</source>
+            <translation>Der lokale Wallet-Prozess konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>Jádro odmítlo operaci. Zkontroluj slova a vybranou zálohu.</source>
+            <translation>Der Wallet-Prozess hat die Anfrage abgelehnt. Prüfe die Wörter und die gewählte Sicherung.</translation>
+        </message>
+        <message>
+            <source>Jádro nevrátilo nativní adresu CATH.</source>
+            <translation>Der Wallet-Prozess hat keine native CATH-Adresse zurückgegeben.</translation>
+        </message>
+        <message>
+            <source>Tuto adresu už máš mezi uloženými peněženkami.</source>
+            <translation>Diese Adresse ist bereits unter deinen gespeicherten Wallets.</translation>
+        </message>
+        <message>
+            <source>Záloha neobsahuje nativní peněženku s 25 slovy.</source>
+            <translation>Diese Sicherung enthält keine native Wallet mit 25 Wörtern.</translation>
+        </message>
+        <message>
+            <source>Uložení a kontrola záložního souboru se nezdařily.</source>
+            <translation>Die Sicherungsdatei konnte nicht gespeichert und geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Ověření nové peněženky selhalo.</source>
+            <translation>Die neue Wallet konnte nicht geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Stav původní peněženky se změnil. Otevři ji a zkus to znovu.</source>
+            <translation>Der Zustand der ursprünglichen Wallet hat sich geändert. Öffne sie und versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Nová peněženka je vybraná.</source>
+            <translation>Neue Wallet ausgewählt.</translation>
+        </message>
+        <message>
+            <source>Podpis se nepodařilo vytvořit a ověřit. Zkus to znovu.</source>
+            <translation>Die Signatur konnte nicht erstellt und geprüft werden. Versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Synchronizováno s hlavní sítí CATH.</source>
+            <translation>Mit dem CATH-Mainnet synchronisiert.</translation>
+        </message>
+        <message>
+            <source>Variabilní symbol musí obsahovat 1 až 10 číslic.</source>
+            <translation>Das variable Symbol muss aus 1 bis 10 Ziffern bestehen.</translation>
+        </message>
+        <message>
+            <source>Adresu s variabilním symbolem se nepodařilo vytvořit.</source>
+            <translation>Die Adresse mit variablem Symbol konnte nicht erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Adresa s variabilním symbolem je připravená.</source>
+            <translation>Die Adresse mit variablem Symbol ist bereit.</translation>
+        </message>
+        <message>
+            <source>Neplatná adresa CATH.</source>
+            <translation>Ungültige CATH-Adresse.</translation>
+        </message>
+        <message>
+            <source>Variabilní symbol nesouhlasí s adresou příjemce.</source>
+            <translation>Das variable Symbol stimmt nicht mit der Empfängeradresse überein.</translation>
+        </message>
+        <message>
+            <source>Pro platbu s variabilním symbolem použij hlavní adresu příjemce.</source>
+            <translation>Für eine Zahlung mit variablem Symbol verwende die Hauptadresse des Empfängers.</translation>
+        </message>
+        <message>
+            <source>Podíl přijat.</source>
+            <translation>Share angenommen.</translation>
+        </message>
+        <message>
+            <source>Podíl odmítnut.</source>
+            <translation>Share abgelehnt.</translation>
+        </message>
+        <message>
+            <source>Padl ti anděl.</source>
+            <translation>Ein Engel ist für dich gefallen.</translation>
+        </message>
+        <message>
+            <source>Habemus blok! I viděl uzel, že hash je dobrý.</source>
+            <translation>Habemus Block! Und der Knoten sah, dass der Hash gut war.</translation>
+        </message>
+        <message>
+            <source>Tři králové přinesli své dary.</source>
+            <translation>Die Heiligen Drei Könige haben ihre Gaben gebracht.</translation>
+        </message>
+        <message>
+            <source>Čeká na potvrzení.</source>
+            <translation>Wartet auf Bestätigung.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SettingsPage</name>
+        <message>
+            <source>Spustit peněženku se systémem</source>
+            <translation>Wallet bei Anmeldung starten</translation>
+        </message>
+        <message>
+            <source>Spustit těžbu po startu peněženky</source>
+            <translation>Mining beim Wallet-Start einschalten</translation>
+        </message>
+        <message>
+            <source>Těžba se spustí i se zamčenou peněženkou. Použije uloženou veřejnou adresu.</source>
+            <translation>Mining startet bei gesperrter Wallet mit der gespeicherten öffentlichen Adresse.</translation>
+        </message>
+        <message>
+            <source>Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.</source>
+            <translation>Wallet einmal entsperren, um die öffentliche Mining-Adresse zu speichern.</translation>
+        </message>
+        <message>
+            <source>Jazyk</source>
+            <translation>Sprache</translation>
+        </message>
+        <message>
+            <source>Povolit snímky obrazovky</source>
+            <translation>Screenshots erlauben</translation>
+        </message>
+        <message>
+            <source>Aktualizace peněženky</source>
+            <translation>Wallet-Updates</translation>
+        </message>
+        <message>
+            <source>Nainstalovaná verze %1</source>
+            <translation>Installierte Version %1</translation>
+        </message>
+        <message>
+            <source>Automaticky hledat aktualizace</source>
+            <translation>Automatisch nach Updates suchen</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat aktualizace</source>
+            <translation>Nach Updates suchen</translation>
+        </message>
+        <message>
+            <source>Je dostupná verze %1.</source>
+            <translation>Version %1 ist verfügbar.</translation>
+        </message>
+        <message>
+            <source>Otevřít oficiální stažení</source>
+            <translation>Offizielle Downloads öffnen</translation>
+        </message>
+        <message>
+            <source>Reklamy</source>
+            <translation>Werbung</translation>
+        </message>
+        <message>
+            <source>Automaticky přehrát zvuk nové platby</source>
+            <translation>Ton neuer Zahlungen automatisch abspielen</translation>
+        </message>
+        <message>
+            <source>Automaticky hledat a stahovat aktualizace</source>
+            <translation>Automatisch nach Updates suchen und sie herunterladen</translation>
+        </message>
+        <message>
+            <source>Nainstalovat ověřenou aktualizaci</source>
+            <translation>Verifiziertes Update installieren</translation>
+        </message>
+        <message>
+            <source>Stáhnout ověřenou aktualizaci</source>
+            <translation>Verifiziertes Update herunterladen</translation>
+        </message>
+        <message>
+            <source>Vlastní CATH uzel</source>
+            <translation>Eigener CATH-Knoten</translation>
+        </message>
+    </context>
+    <context>
+        <name>StakingPage</name>
+        <message>
+            <source>Aktivace stakingu od bloku %1</source>
+            <translation>Staking-Aktivierung ab Block %1</translation>
+        </message>
+        <message>
+            <source>Výška hlavní sítě zatím není dostupná.</source>
+            <translation>Die Blockhöhe des Hauptnetzes ist nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Do aktivace zbývá bloků %1.</source>
+            <translation>Noch %1 Blöcke bis zur Aktivierung.</translation>
+        </message>
+        <message>
+            <source>Počkej na dosynchronizování peněženky.</source>
+            <translation>Warte, bis die Wallet vollständig synchronisiert ist.</translation>
+        </message>
+        <message>
+            <source>Staking je aktivní.</source>
+            <translation>Staking ist aktiv.</translation>
+        </message>
+        <message>
+            <source>Načti vklady a ověř dostupnost stakingu.</source>
+            <translation>Lade deine Einlagen und prüfe, ob Staking verfügbar ist.</translation>
+        </message>
+        <message>
+            <source>Načíst moje vklady</source>
+            <translation>Meine Einlagen laden</translation>
+        </message>
+        <message>
+            <source>Nejprve dokonči rozpracovanou platbu v kapitole Odeslat.</source>
+            <translation>Schließe zuerst die vorbereitete Zahlung im Kapitel Senden ab.</translation>
+        </message>
+        <message>
+            <source>Nový vklad</source>
+            <translation>Neue Einlage</translation>
+        </message>
+        <message>
+            <source>Částka v CATH</source>
+            <translation>Betrag in CATH</translation>
+        </message>
+        <message>
+            <source>Doba vkladu</source>
+            <translation>Laufzeit</translation>
+        </message>
+        <message>
+            <source>Doba vkladu · %1 dní</source>
+            <translation>Laufzeit · %1 Tage</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat vklad</source>
+            <translation>Einlage prüfen</translation>
+        </message>
+        <message>
+            <source>Moje vklady</source>
+            <translation>Meine Einlagen</translation>
+        </message>
+        <message>
+            <source>Zatím nemáš žádný vklad.</source>
+            <translation>Du hast noch keine Einlagen.</translation>
+        </message>
+        <message>
+            <source>%1 CATH · %2 dní</source>
+            <translation>%1 CATH · %2 Tage</translation>
+        </message>
+        <message>
+            <source>Vybráno</source>
+            <translation>Ausgezahlt</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat výběr</source>
+            <translation>Auszahlung prüfen</translation>
+        </message>
+        <message>
+            <source>Vklad · %1 CATH na %2 dní</source>
+            <translation>Einlage · %1 CATH für %2 Tage</translation>
+        </message>
+        <message>
+            <source>Výběr vkladu · jistina %1 CATH</source>
+            <translation>Auszahlung · Einlage von %1 CATH</translation>
+        </message>
+        <message>
+            <source>Síťový poplatek · %1 CATH</source>
+            <translation>Netzwerkgebühr · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Při výběru před koncem sjednané doby se odměna nevyplatí.</source>
+            <translation>Bei einer Auszahlung vor Laufzeitende entfällt die Belohnung.</translation>
+        </message>
+        <message>
+            <source>Zopakovat předání transakce</source>
+            <translation>Diese Transaktion erneut übermitteln</translation>
+        </message>
+        <message>
+            <source>Potvrdit a odeslat</source>
+            <translation>Bestätigen und senden</translation>
+        </message>
+        <message>
+            <source>Zrušit</source>
+            <translation>Abbrechen</translation>
+        </message>
+    </context>
+    <context>
+        <name>Wallet</name>
+        <message>
+            <source>Zvuk může trvat nejvýše 30 sekund.</source>
+            <translation>Audio darf höchstens 30 Sekunden dauern.</translation>
+        </message>
+        <message>
+            <source>Vyber místní MP3 soubor.</source>
+            <translation>Lokale MP3-Datei auswählen.</translation>
+        </message>
+        <message>
+            <source>MP3 soubor nelze otevřít.</source>
+            <translation>Die MP3-Datei konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>MP3 musí být platná nahrávka do 30 sekund a 256 kB.</source>
+            <translation>MP3 muss gültiges Audio bis 30 Sekunden und 256 kB sein.</translation>
+        </message>
+        <message>
+            <source>MP3 soubor se nepodařilo přiložit.</source>
+            <translation>Die MP3-Datei konnte nicht angehängt werden.</translation>
+        </message>
+        <message>
+            <source>MP3 musí být platná nahrávka do 30 sekund a 512 kB.</source>
+            <translation>MP3 muss gültiges Audio bis 30 Sekunden und 512 kB sein.</translation>
+        </message>
+        <message>
+            <source>Nahrávku se nepodařilo uložit.</source>
+            <translation>Die Aufnahme konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Nahrávku se nepodařilo přehrát.</source>
+            <translation>Die Aufnahme konnte nicht abgespielt werden.</translation>
+        </message>
+        <message>
+            <source>Zadej adresu příjemce pro koncept.</source>
+            <translation>Gib eine Empfangsadresse für den Entwurf ein.</translation>
+        </message>
+        <message>
+            <source>Poznámka může mít nejvýše 280 znaků.</source>
+            <translation>Die Notiz darf höchstens 280 Zeichen enthalten.</translation>
+        </message>
+        <message>
+            <source>Zadej částku s nejvýše osmi desetinnými místy.</source>
+            <translation>Gib einen Betrag mit höchstens acht Nachkommastellen ein.</translation>
+        </message>
+        <message>
+            <source>Částka překračuje rozsah peněženky.</source>
+            <translation>Der Betrag liegt außerhalb des zulässigen Bereichs.</translation>
+        </message>
+        <message>
+            <source>Zadej kladnou částku.</source>
+            <translation>Gib einen positiven Betrag ein.</translation>
+        </message>
+        <message>
+            <source>Nepodařilo se vytvořit dočasný adresář pro zvuk.</source>
+            <translation>Für die Aufnahme konnte kein temporärer Ordner erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Povol přístup k mikrofonu v nastavení systému.</source>
+            <translation>Erlaube den Mikrofonzugriff in den Systemeinstellungen.</translation>
+        </message>
+        <message>
+            <source>Systém nenašel dostupný mikrofon.</source>
+            <translation>Es ist kein Mikrofon verfügbar.</translation>
+        </message>
+        <message>
+            <source>Systém nemá dostupný kodek Opus ani AAC.</source>
+            <translation>Das System verfügt weder über einen Opus- noch über einen AAC-Codec.</translation>
+        </message>
+        <message>
+            <source>Nahrávka je prázdná nebo překročila velikostní limit.</source>
+            <translation>Die Aufnahme ist leer oder überschreitet die Größenbegrenzung.</translation>
+        </message>
+        <message>
+            <source>Nahrávku se nepodařilo uložit k přehrání.</source>
+            <translation>Die Aufnahme konnte nicht zur Wiedergabe gespeichert werden.</translation>
+        </message>
+    </context>
+    <context>
+        <name>WalletAds</name>
+        <message>
+            <source>Ověř odměnu, denní limit a dvoupísmenný kód země.</source>
+            <translation>Vergütung, Tageslimit und zweistelligen Ländercode prüfen.</translation>
+        </message>
+        <message>
+            <source>Nabídka pro příjem reklam byla uložena.</source>
+            <translation>Werbeeinstellungen gespeichert.</translation>
+        </message>
+        <message>
+            <source>Denní limit reklam je vyčerpán.</source>
+            <translation>Tageslimit für Werbung erreicht.</translation>
+        </message>
+        <message>
+            <source>Katalog reklam CATH teď není dostupný.</source>
+            <translation>Der CATH-Werbekatalog ist derzeit nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Katalog reklam CATH nelze načíst.</source>
+            <translation>Der CATH-Werbekatalog konnte nicht geladen werden.</translation>
+        </message>
+        <message>
+            <source>Pro tvoje nastavení teď není schválená kampaň.</source>
+            <translation>Derzeit passt keine genehmigte Kampagne zu deinen Einstellungen.</translation>
+        </message>
+    </context>
+    <context>
+        <name>WalletBooks</name>
+        <message>
+            <source>Seznam peněženek se nepodařilo ověřit.</source>
+            <translation>Die Wallet-Liste konnte nicht geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Nejdřív dokonči nebo zruš rozpracovanou platbu.</source>
+            <translation>Schließe zuerst die vorbereitete Zahlung ab oder verwirf sie.</translation>
+        </message>
+        <message>
+            <source>Výběr peněženky se nepodařilo uložit.</source>
+            <translation>Die Wallet-Auswahl konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>Vybraná peněženka je připravená k odemčení.</source>
+            <translation>Die ausgewählte Wallet kann jetzt entsperrt werden.</translation>
+        </message>
+        <message>
+            <source>Zkontroluj heslo peněženky.</source>
+            <translation>Prüfe das Wallet-Passwort.</translation>
+        </message>
+        <message>
+            <source>Zadej všech 25 slov nativní zálohy ve správném pořadí.</source>
+            <translation>Gib alle 25 ursprünglichen Sicherungswörter in der richtigen Reihenfolge ein.</translation>
+        </message>
+        <message>
+            <source>Vyber záložní soubor a zadej vlastní slova.</source>
+            <translation>Wähle eine Sicherungsdatei und gib deine eigenen Wörter ein.</translation>
+        </message>
+        <message>
+            <source>Vyber záložní soubor mimo složku peněženky.</source>
+            <translation>Wähle eine Sicherungsdatei außerhalb des Wallet-Ordners.</translation>
+        </message>
+        <message>
+            <source>Pro novou peněženku nelze vytvořit složku.</source>
+            <translation>Für die neue Wallet konnte kein Ordner erstellt werden.</translation>
+        </message>
+        <message>
+            <source>Připravuji peněženku…</source>
+            <translation>Wallet wird vorbereitet…</translation>
+        </message>
+        <message>
+            <source>Záložní soubor se nepodařilo načíst.</source>
+            <translation>Die Sicherungsdatei konnte nicht gelesen werden.</translation>
+        </message>
+        <message>
+            <source>Místní jádro se nepodařilo otevřít.</source>
+            <translation>Der lokale Wallet-Prozess konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>Jádro odmítlo operaci. Zkontroluj slova a vybranou zálohu.</source>
+            <translation>Der Wallet-Prozess hat die Anfrage abgelehnt. Prüfe die Wörter und die gewählte Sicherung.</translation>
+        </message>
+        <message>
+            <source>Jádro nevrátilo nativní adresu CATH.</source>
+            <translation>Der Wallet-Prozess hat keine native CATH-Adresse zurückgegeben.</translation>
+        </message>
+        <message>
+            <source>Tuto adresu už máš mezi uloženými peněženkami.</source>
+            <translation>Diese Adresse ist bereits unter deinen gespeicherten Wallets.</translation>
+        </message>
+        <message>
+            <source>Záloha neobsahuje nativní peněženku s 25 slovy.</source>
+            <translation>Diese Sicherung enthält keine native Wallet mit 25 Wörtern.</translation>
+        </message>
+        <message>
+            <source>Uložení a kontrola záložního souboru se nezdařily.</source>
+            <translation>Die Sicherungsdatei konnte nicht gespeichert und geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Ověření nové peněženky selhalo.</source>
+            <translation>Die neue Wallet konnte nicht geprüft werden.</translation>
+        </message>
+        <message>
+            <source>Stav původní peněženky se změnil. Otevři ji a zkus to znovu.</source>
+            <translation>Der Zustand der ursprünglichen Wallet hat sich geändert. Öffne sie und versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Nová peněženka je vybraná.</source>
+            <translation>Neue Wallet ausgewählt.</translation>
+        </message>
+    </context>
+    <context>
+        <name>WalletUpdates</name>
+        <message>
+            <source>Pro tuto platformu není dostupný kanál aktualizací.</source>
+            <translation>Für diese Plattform sind keine Updates verfügbar.</translation>
+        </message>
+        <message>
+            <source>Kontroluji aktualizace…</source>
+            <translation>Suche nach Updates …</translation>
+        </message>
+        <message>
+            <source>Vydání se nepodařilo ověřit. Zkus to znovu.</source>
+            <translation>Die Version konnte nicht geprüft werden. Versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Novější verze peněženky není dostupná.</source>
+            <translation>Es ist keine neuere Wallet-Version verfügbar.</translation>
+        </message>
+        <message>
+            <source>Stránku vydání se nepodařilo otevřít.</source>
+            <translation>Die Downloadseite konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>Nelze otevřít úložiště aktualizace.</source>
+            <translation>Der Updatespeicher konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>Stahuji aktualizaci…</source>
+            <translation>Update wird heruntergeladen…</translation>
+        </message>
+        <message>
+            <source>Stažení nebo ověření podpisu aktualizace selhalo.</source>
+            <translation>Der Updatedownload oder die Signaturprüfung ist fehlgeschlagen.</translation>
+        </message>
+        <message>
+            <source>Ověřená aktualizace je připravena.</source>
+            <translation>Das verifizierte Update ist bereit.</translation>
+        </message>
+        <message>
+            <source>Ověřený instalační balík chybí nebo už není platný.</source>
+            <translation>Das verifizierte Installationspaket fehlt oder ist nicht mehr gültig.</translation>
+        </message>
+    </context>
 </TS>

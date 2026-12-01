@@ -1,4 +1,5 @@
 #include "wallet.h"
+#include "walletads.h"
 #include "desktopstartup.h"
 #include "confessional.h"
 #include "walletupdates.h"
@@ -8,6 +9,8 @@
 #include "preferences.h"
 #include "devwallet.h"
 #include "nativewallet.h"
+#include "cathnode.h"
+#include "cathpeer.h"
 
 #include <QCommandLineOption>
 #include <QCommandLineParser>
@@ -67,6 +70,10 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
                   "form field fits and has a touch target");
     ok &= require(title->property("text").toString() == QCoreApplication::translate("Main","Odeslat"), "chapter navigates");
     ok &= require(scroll->property("contentHeight").toReal() >= field->height(), "locked form can scroll");
+    for (const auto *name : {"sendRecipient", "sendAmount", "sendVariableSymbol", "recordPaymentVoice", "attachPaymentMp3",
+                             "receiveVariableSymbol", "registerPaymentVoice"})
+        ok &= require(findVisualItem(window->contentItem(), QLatin1String(name)), "payment control exists in the actual page");
+
 
     qInfo("Layout %dx%d  content=%d  field=%d  pages=%s", width, window->height(),
           qRound(scroll->width()), qRound(field->width()), width < 680 ? "single" : "spread");
@@ -86,6 +93,11 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
     ok &= require(window->findChild<QQuickItem *>("mineAtWalletStart"), "settings offers starting mining at launch");
     if (window->findChild<QQuickItem *>("walletStartAtLogin") && QSysInfo::productType() == QStringLiteral("debian"))
         ok &= require(window->findChild<QQuickItem *>("walletStartAtLogin")->isVisible(), "desktop startup switch visible");
+    auto *adsSettings = window->findChild<QQuickItem *>("openAdsSettings");
+    ok &= require(adsSettings && adsSettings->isVisible(), "settings exposes advertising");
+    if (adsSettings) QMetaObject::invokeMethod(adsSettings, "clicked");
+    ok &= require(window->property("page").toInt() == 11 &&
+                  window->findChild<QQuickItem *>("receiveCathAds"), "settings ad button opens advertising");
     QMetaObject::invokeMethod(window, "turnTo", Q_ARG(QVariant, 9));
     ok &= require(window->findChild<QQuickItem *>("confessionalRooms"), "Zpovednice loads its room picker");
     const auto *chat = findVisualItem(window->contentItem(), QStringLiteral("chapter9"));
@@ -96,6 +108,30 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
     for (const auto *item : {"blessing", "sermon", "cleansing", "redemption", "candle"})
         ok &= require(findVisualItem(window->contentItem(), QStringLiteral("altar-") + QLatin1String(item)),
                       "altar offering is visible to a locked wallet");
+    if (width < 680) {
+        auto *toggle = window->findChild<QQuickItem *>("toolbarToggle");
+        if (toggle && !rail->isVisible()) QMetaObject::invokeMethod(toggle, "clicked");
+    }
+    auto *adsButton = findVisualItem(window->contentItem(), QStringLiteral("chapter11"));
+    ok &= require(adsButton && adsButton->isVisible(), "advertising is reachable through the actual chapter menu");
+    if (adsButton) QMetaObject::invokeMethod(adsButton, "clicked");
+    ok &= require(window->property("page").toInt() == 11, "advertising chapter button navigates");
+    ok &= require(window->findChild<QQuickItem *>("receiveCathAds") &&
+                  window->findChild<QQuickItem *>("showCathAdsWhileLocked"),
+                  "advertising preferences are available while the wallet is locked");
+    QMetaObject::invokeMethod(window, "turnTo", Q_ARG(QVariant, 12));
+    QCoreApplication::processEvents();
+    auto *nodeStatus=findVisualItem(window->contentItem(),QStringLiteral("localNodeStatus"));
+    auto *peerAddresses=findVisualItem(window->contentItem(),QStringLiteral("ownNodePeers"));
+    auto *peerPort=findVisualItem(window->contentItem(),QStringLiteral("ownNodePeerPort"));
+    ok &= require(nodeStatus && peerAddresses && peerPort, "own node page loads its actual controls");
+    if(nodeStatus && peerAddresses && peerPort) {
+        ok &= require(nodeStatus->width()>80 && nodeStatus->width()<=body->width()
+                      && peerAddresses->width()>80 && peerAddresses->width()<=body->width()
+                      && peerPort->width()>80 && peerPort->width()<=body->width() && peerPort->height()>=44,
+                      "own node controls fit the mobile and desktop page");
+    }
+    if(!capture.isEmpty())ok &= require(window->grabWindow().save(capture+"-node.png"),"own node screenshot saved");
     QMetaObject::invokeMethod(window, "closeBook");
     ok &= require(!window->property("bookOpened").toBool(), "close restores the cover");
     QCoreApplication::exit(ok ? 0 : 1);
@@ -129,17 +165,50 @@ int main(int argc, char **argv)
     args.addOption(capture);
     args.process(app);
 
+    if (args.isSet(layout)) {
+        QStandardPaths::setTestModeEnabled(true);
+        QCoreApplication::setOrganizationName(QStringLiteral("CATH-Wallet-QA"));
+        QCoreApplication::setApplicationName(QStringLiteral("CATH Layout"));
+    }
+
     const auto dataPath = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     if (dataPath.isEmpty())
         return 1;
     Wallet wallet;
+    WalletAds walletAds;
     DevWallet devnet(QDir(dataPath).filePath(QStringLiteral("cath-dev-key-v1.json")));
     const auto walletHome = QDir(dataPath).filePath(QStringLiteral("native-mainnet"));
     NativeWallet native(walletHome);
+    QObject::connect(&native, &NativeWallet::voiceReceived, &wallet, &Wallet::playReceivedVoice);
+    QObject::connect(&wallet,&Wallet::audioChanged,&native,[&] {
+        native.setVoiceAudioBusy(wallet.recording() || wallet.playing());
+    });
+    QObject::connect(&native, &NativeWallet::closed, &wallet, &Wallet::clearVoice);
     WalletBooks walletBooks(walletHome, native);
     QQmlApplicationEngine engine;
     Mining mining;
     DesktopStartup desktopStartup;
+    CathNodeHost cathNodeHost;
+    CathPeer cathPeer;
+    QObject::connect(&cathNodeHost, &CathNodeHost::localEndpointChanged,
+                     &native, &NativeWallet::setLocalNodeEndpoint);
+    QObject::connect(&cathNodeHost, &CathNodeHost::rpcEndpointChanged,
+                     &cathPeer, &CathPeer::setLocalEndpoint);
+    QObject::connect(&cathPeer, &CathPeer::stateChanged,
+                     &cathNodeHost, &CathNodeHost::setPeerState);
+    QObject::connect(&cathPeer, &CathPeer::listenChanged,
+                     &cathNodeHost, &CathNodeHost::setListenState);
+    QObject::connect(&native, &NativeWallet::localTransactionQueued,
+                     &cathPeer, &CathPeer::requestRelay);
+    const auto configurePeer = [&cathPeer](const QStringList &peers, int port, bool share) {
+        cathPeer.setPeers(peers);
+        cathPeer.setListenPort(port);
+        cathPeer.setShareEnabled(share);
+    };
+    QObject::connect(&cathNodeHost, &CathNodeHost::peerConfigurationChanged,
+                     &cathPeer, configurePeer);
+    configurePeer(cathNodeHost.peers(), cathNodeHost.listenPort(), cathNodeHost.shareEnabled());
+    engine.rootContext()->setContextProperty(QStringLiteral("cathNodeHost"), &cathNodeHost);
     Confessional confessional;
     engine.rootContext()->setContextProperty(QStringLiteral("confessional"), &confessional);
     QObject::connect(&walletBooks, &WalletBooks::switching, &mining, &Mining::switchWallet);
@@ -158,12 +227,16 @@ int main(int argc, char **argv)
     engine.rootContext()->setContextProperty(QStringLiteral("nativeWallet"), &native);
     engine.rootContext()->setContextProperty(QStringLiteral("devnet"), &devnet);
     engine.rootContext()->setContextProperty(QStringLiteral("wallet"), &wallet);
+    engine.rootContext()->setContextProperty(QStringLiteral("walletAds"), &walletAds);
+    QObject::connect(&native, &NativeWallet::changed, &walletAds, [&] { walletAds.setWalletOpen(native.isOpen()); });
     engine.loadFromModule("CathWallet", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
 
-    if (!args.isSet(layout))
+    if (!args.isSet(layout)) {
         QTimer::singleShot(0, &mining, &Mining::startIfEnabled);
+        QTimer::singleShot(0, &cathNodeHost, &CathNodeHost::startIfEnabled);
+    }
 
     if (args.isSet(layout)) {
         bool valid = false;

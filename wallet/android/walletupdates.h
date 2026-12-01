@@ -36,5 +36,5 @@ private:
     bool m_automatic = false;
     bool m_checking = false;
     bool m_downloading = false;
-    QString m_status, m_availableVersion, m_verifiedVersion;
+    QString m_status, m_availableVersion, m_verifiedVersion, m_downloadUrl;
 };

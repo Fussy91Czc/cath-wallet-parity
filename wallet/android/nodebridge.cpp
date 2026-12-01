@@ -3,7 +3,10 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkReply>
+#include <QNetworkProxy>
+#include <QJsonArray>
 #include <QSet>
+#include <QPointer>
 #include <QTcpSocket>
 #include <QTimer>
 #include <QUrlQuery>
@@ -11,23 +14,29 @@
 
 namespace {
 constexpr int maximumBody = 2 * 1024 * 1024;
-bool validPeer(QNetworkReply *reply)
+bool validGateway(QNetworkReply *reply)
 {
-    return !reply->error() &&
-        reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200 &&
-        reply->rawHeader("X-CATH-Genesis") == cath_mainnet::genesis &&
+    return reply->rawHeader("X-CATH-Genesis") == cath_mainnet::genesis &&
         reply->rawHeader("X-CATH-Rules") == QByteArray::number(cath_mainnet::rules_version) &&
         reply->rawHeader("X-CATH-Staking-Height") == QByteArray::number(cath_mainnet::staking_height);
 }
 
-QNetworkRequest peerRequest(const QString &route)
+QNetworkRequest peerRequest(const QUrl &base, const QString &route, bool local)
 {
-    QUrl endpoint(QString::fromLatin1(cath_mainnet::gateway));
-    QUrlQuery query;
-    query.addQueryItem("route", route);
-    endpoint.setQuery(query);
+    QUrl endpoint(base);
+    if (local) {
+        endpoint.setPath(QStringLiteral("/") + route);
+        endpoint.setQuery(QString());
+    } else {
+        QUrlQuery query;
+        query.addQueryItem("route", route);
+        endpoint.setQuery(query);
+    }
     QNetworkRequest request(endpoint);
-    request.setTransferTimeout(24000);
+    request.setTransferTimeout(local ? 6000 : 24000);
+    request.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
+    request.setAttribute(QNetworkRequest::CacheSaveControlAttribute, false);
+    request.setRawHeader("Cache-Control", "no-cache, no-store");
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
     return request;
 }
@@ -58,8 +67,9 @@ void respond(QTcpSocket *s, int code, const QByteArray &content = {}, const QByt
 }
 }
 
-NodeBridge::NodeBridge(QObject *parent) : QTcpServer(parent)
+NodeBridge::NodeBridge(QObject *parent) : QTcpServer(parent), gatewayEndpoint(QString::fromLatin1(cath_mainnet::gateway))
 {
+    localNetwork.setProxy(QNetworkProxy::NoProxy);
     connect(this, &QTcpServer::newConnection, this, [this] {
         while (hasPendingConnections()) attach(nextPendingConnection());
     });
@@ -70,26 +80,118 @@ void NodeBridge::stop()
     close();
     for (auto *s : findChildren<QTcpSocket *>(QString(), Qt::FindDirectChildrenOnly)) s->abort();
 }
+void NodeBridge::setLocalEndpoint(const QString &endpoint)
+{
+    QUrl requested(endpoint, QUrl::StrictMode);
+    if (!endpoint.isEmpty() && (!requested.isValid() || requested.scheme() != QStringLiteral("http") ||
+        requested.host() != QStringLiteral("127.0.0.1") || requested.port() < 1 || requested.port() > 65535 ||
+        !requested.userInfo().isEmpty() || requested.hasQuery() || requested.hasFragment() ||
+        (!requested.path().isEmpty() && requested.path() != QStringLiteral("/")))) requested = QUrl{};
+    if (endpoint.isEmpty()) requested = QUrl{};
+    requested.setPath(QString());
+    if (requested == candidateEndpoint && (requested.isEmpty() || requested == localEndpoint)) return;
+    candidateEndpoint = requested;
+    localEndpoint = QUrl{};
+    const auto generation = ++revision;
+    emit routeChanged();
+    if (requested.isEmpty()) return;
+    identityRead(requested, generation, QStringLiteral("get_info"), {}, [this, requested, generation](QJsonObject info) {
+        if (info.value("nettype").toString() != QStringLiteral("mainnet") ||
+            info.value("cath_rules_version").toInteger(-1) != cath_mainnet::rules_version ||
+            info.value("cath_staking_activation_height").toInteger(-1) != cath_mainnet::staking_height ||
+            info.value("height").toInteger(-1) < 1 || info.value("untrusted").toBool()) return;
+        identityRead(requested, generation, QStringLiteral("get_block_header_by_height"), {{"height",0}},
+            [this, requested, generation](QJsonObject result) {
+                const auto header = result.value("block_header").toObject();
+                if (generation != revision || header.value("height").toInteger(-1) != 0 ||
+                    header.value("hash").toString() != QLatin1String(cath_mainnet::genesis) ||
+                    header.value("orphan_status").toBool()) return;
+                localEndpoint = requested;
+                ++revision; // responses from the previous route cannot refresh wallet state
+                emit routeChanged();
+            });
+    });
+}
+
+void NodeBridge::identityRead(const QUrl &endpoint, quint64 generation, const QString &method,
+                              const QJsonObject &params, std::function<void(QJsonObject)> received)
+{
+    auto request = peerRequest(endpoint, QStringLiteral("json_rpc"), true);
+    request.setRawHeader("Content-Type", "application/json");
+    const QJsonObject payload{{"jsonrpc","2.0"},{"id","cath-node-identity"},{"method",method},{"params",params}};
+    auto *reply = localNetwork.post(request, QJsonDocument(payload).toJson(QJsonDocument::Compact));
+    reply->setReadBufferSize(16385);
+    connect(reply, &QNetworkReply::readyRead, reply, [reply] { if (reply->bytesAvailable() > 16384) reply->abort(); });
+    connect(reply, &QNetworkReply::finished, this, [this, reply, generation, received=std::move(received)] {
+        reply->deleteLater();
+        if (generation != revision) return;
+        const bool valid = !reply->error() && reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200 &&
+            reply->bytesAvailable() <= 16384;
+        const auto document = valid ? QJsonDocument::fromJson(reply->readAll()).object() : QJsonObject{};
+        const auto result = document.value("result").toObject();
+        received(!document.contains("error") && result.value("status").toString() == QStringLiteral("OK") ? result : QJsonObject{});
+    });
+}
+
+void NodeBridge::post(const QString &route, const QByteArray &body, qsizetype limit, Bytes received, bool forceGateway)
+{
+    const auto generation = revision;
+    const bool local = !forceGateway && !localEndpoint.isEmpty();
+    auto request = peerRequest(local ? localEndpoint : gatewayEndpoint, route, local);
+    request.setRawHeader("Content-Type", route.endsWith(QStringLiteral(".bin")) ? "application/octet-stream" : "application/json");
+    auto *reply = (local ? localNetwork : network).post(request, body);
+    reply->setReadBufferSize(limit + 1);
+    connect(reply, &QNetworkReply::readyRead, reply, [reply,limit] {
+        if (reply->bytesAvailable() > limit) reply->abort();
+    });
+    connect(reply, &QNetworkReply::metaDataChanged, reply, [reply,limit] {
+        bool known = false;
+        const auto size = reply->header(QNetworkRequest::ContentLengthHeader).toLongLong(&known);
+        if (known && size > limit) reply->abort();
+    });
+    connect(reply, &QNetworkReply::finished, this,
+        [this,reply,generation,local,route,body,limit,received=std::move(received)]() mutable {
+            reply->deleteLater();
+            if (generation != revision) { received({}); return; }
+            const bool valid = !reply->error() && reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200 &&
+                reply->bytesAvailable() <= limit && (local || validGateway(reply));
+            if (valid) {
+                const auto bytes = reply->readAll();
+                if (local && (route == QStringLiteral("sendrawtransaction") || route == QStringLiteral("send_raw_transaction")) &&
+                    QJsonDocument::fromJson(bytes).object().value("status").toString() == QStringLiteral("OK"))
+                    emit localTransactionQueued();
+                received(bytes); return;
+            }
+            // A read may use the verified public gateway during a local failure.
+            // An uncertain broadcast belongs to the wallet's durable relay journal.
+            if (local && route != QStringLiteral("sendrawtransaction") && route != QStringLiteral("send_raw_transaction")) {
+                post(route, body, limit, std::move(received), true);
+                return;
+            }
+            received({});
+        });
+}
+
 void NodeBridge::blockCount(std::function<void(qint64)> received)
 {
-    auto request = peerRequest(QStringLiteral("get_height"));
-    request.setRawHeader("Content-Type", "application/json");
-    auto *reply = network.post(request, QByteArrayLiteral("{}"));
-    reply->setReadBufferSize(4097);
-    connect(reply, &QNetworkReply::readyRead, reply, [reply] {
-        if (reply->bytesAvailable() > 4096)
-            reply->abort();
-    });
-    connect(reply, &QNetworkReply::finished, this, [reply, received = std::move(received)] {
-        reply->deleteLater();
-        if (!validPeer(reply) || reply->bytesAvailable() > 4096) {
-            received(-1);
-            return;
-        }
-        const auto info = QJsonDocument::fromJson(reply->readAll()).object();
-        const auto count = info.value("height").toInteger(-1);
-        received(info.value("status").toString() == QStringLiteral("OK") && count > 0 ? count : -1);
-    });
+    post(QStringLiteral("get_height"), QByteArrayLiteral("{}"), 4096,
+        [received=std::move(received)](QByteArray bytes) {
+            const auto info = QJsonDocument::fromJson(bytes).object();
+            const auto count = info.value("height").toInteger(-1);
+            received(info.value("status").toString() == QStringLiteral("OK") && count > 0 ? count : -1);
+        });
+}
+
+void NodeBridge::publicRead(const QString &route, const QJsonObject &body, std::function<void(QJsonObject)> received)
+{
+    if (route != QStringLiteral("get_transactions") && route != QStringLiteral("is_key_image_spent")) {
+        received({}); return;
+    }
+    post(route, QJsonDocument(body).toJson(QJsonDocument::Compact), maximumBody,
+        [received=std::move(received)](QByteArray bytes) {
+            const auto result = QJsonDocument::fromJson(bytes).object();
+            received(result.value("status").toString() == QStringLiteral("OK") ? result : QJsonObject{});
+        });
 }
 
 void NodeBridge::attach(QTcpSocket *s)
@@ -119,26 +221,19 @@ void NodeBridge::attach(QTcpSocket *s)
         }
         if (length < 0) return respond(s, 411);
         if (input->size() < headerEnd + 4 + length) return;
-        const auto route = request[1].mid(1);
+        auto route = request[1].mid(1);
+        // Native wallet2 uses this upstream alias during scan_tx.
+        if (route == "getblocks_by_height.bin") route = "get_blocks_by_height.bin";
         const auto body = input->mid(headerEnd + 4, length);
         if (!allowed(route, body)) return respond(s,404);
         s->setProperty("sent",true);
         input->clear();
-        auto req = peerRequest(QString::fromLatin1(route));
         const QByteArray type = route.endsWith(".bin") ? "application/octet-stream" : "application/json";
-        req.setRawHeader("Content-Type", type);
-        auto *reply = network.post(req, body);
-        connect(s, &QTcpSocket::disconnected, reply, [reply] {
-            if (!reply->isFinished())
-                reply->abort();
+        QPointer<QTcpSocket> socket(s);
+        post(QString::fromLatin1(route), body, 16*1024*1024, [socket,type](QByteArray bytes) {
+            if (!socket) return;
+            if (bytes.isEmpty()) respond(socket,503);
+            else respond(socket,200,bytes,type);
         });
-        connect(reply, &QNetworkReply::finished, s, [s,reply,type] {
-            const auto len = reply->bytesAvailable();
-            if (!validPeer(reply) || len > 16*1024*1024)
-                respond(s,503);
-            else
-                respond(s,200,reply->readAll(),type);
-        });
-        connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
     });
 }

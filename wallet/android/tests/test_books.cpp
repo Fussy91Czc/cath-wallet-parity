@@ -42,7 +42,11 @@ private slots:
         QVERIFY(!bytes.isEmpty() && !bytes.contains(personal.toUtf8()));
         QFile index(oldRoot+"/books.json");QVERIFY(index.open(QIODevice::ReadOnly));QVERIFY(!index.readAll().contains(personal.toUtf8()));index.close();
         const QString personalId=books.activeId();
-        books.select("original");QVERIFY(!wallet.isOpen());wallet.access(pass);
+        // Match the UI: wallet selection is enabled only when no operation is busy.
+        QTRY_VERIFY_WITH_TIMEOUT(!books.busy() && !wallet.busy(),90000);
+        books.select("original");
+        QCOMPARE(books.activeId(),QStringLiteral("original"));
+        QVERIFY(!wallet.isOpen());wallet.access(pass);
         QTRY_VERIFY_WITH_TIMEOUT(wallet.isOpen() && !wallet.busy(),90000);QCOMPARE(address(),original);
         wallet.lock();
         {
@@ -62,8 +66,10 @@ private slots:
         QCOMPARE(other.property("address").toString(),personalAddress);
         other.revealPersonal(newPass);QTRY_VERIFY_WITH_TIMEOUT(!other.words().isEmpty(),12000);
         QVERIFY(other.words()==personal);other.hideWords();
+        QTRY_VERIFY_WITH_TIMEOUT(!imported.busy() && !other.busy(),90000);
         imported.add("seed",newPass,seed,{});
         QTRY_VERIFY_WITH_TIMEOUT(!imported.busy(),100000);
+        QCOMPARE(imported.entries().size(),2);
         QTRY_VERIFY_WITH_TIMEOUT(other.isOpen() && !other.busy(),90000);
         QCOMPARE(other.property("address").toString(),generated);
         qInfo("Verified random generation, native recovery, protected backup with arbitrary Unicode words, bad credentials, selection and cold restart.");

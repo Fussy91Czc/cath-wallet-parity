@@ -1,0 +1,13 @@
+# Catholic Coin (CATH) licensing notices
+
+The original Catholic Coin software by Jiří Holý (FussyCraft / LAJKTO) is covered by the BSD 3-Clause terms in [LICENSE](LICENSE). The Monero, CryptoNote and Boolberry notices from the published CATH native source distribution are in [LICENSE-UPSTREAM.txt](LICENSE-UPSTREAM.txt). Retain the relevant notices in individual files and included dependencies when redistributing the source or binaries.
+
+| Component | Location of the applicable notice |
+| --- | --- |
+| Monero, CryptoNote and Boolberry-derived code used by the native CATH core | [Native source license](LICENSE-UPSTREAM.txt) |
+| LKCT code reused by the CATH wallet | [LKCT and upstream notices](wallet/android/vendor/LICENSE-LKCT.txt) |
+| RandomX source and Android distribution | [RandomX source license](wallet/android/vendor/randomx/LICENSE) · [APK notice](wallet/android/android/assets/LICENSE-RANDOMX.txt) |
+| libsodium in the Android wallet | [APK notice](wallet/android/android/assets/LICENSE-LIBSODIUM.txt) |
+| OpenSSL in the Android wallet | [APK notice](wallet/android/android/assets/LICENSE-OPENSSL.txt) |
+
+Consult the license or copyright notice included with other files and distribution packages.

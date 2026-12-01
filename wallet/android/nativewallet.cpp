@@ -1,4 +1,5 @@
 #include "nativewallet.h"
+#include "voicelimits.h"
 #include "altarcatalog.h"
 #include "variablesymbol.h"
 #include "cathnetwork.h"
@@ -13,6 +14,7 @@
 #include <QNetworkProxy>
 #include <QNetworkReply>
 #include <QSaveFile>
+#include <QSettings>
 #include <QRegularExpression>
 #include <QDateTime>
 #include <algorithm>
@@ -38,7 +40,7 @@ QByteArray readPrivateLogin(const QString &path) {
     HANDLE handle=CreateFileW(reinterpret_cast<LPCWSTR>(path.utf16()),GENERIC_READ,
         FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
     if (handle==INVALID_HANDLE_VALUE) return {};
-    QByteArray data(512,'\\0');
+    QByteArray data(512,'\0');
     DWORD received=0;
     const bool ok=ReadFile(handle,data.data(),DWORD(data.size()),&received,nullptr);
     CloseHandle(handle);
@@ -76,7 +78,16 @@ qint64 parseAmount(const QString &text) {
 
 NativeWallet::NativeWallet(const QString &home,QObject *parent) : QObject(parent), dir(home) {
     if (sodium_init() < 0) qFatal("Cryptographic initialization failed");
+    m_autoVoice=QSettings().value(QStringLiteral("voice/automatic"),true).toBool();
     local.setProxy(QNetworkProxy::NoProxy);
+    connect(&bridge, &NodeBridge::localTransactionQueued, this, &NativeWallet::localTransactionQueued);
+    connect(&bridge, &NodeBridge::routeChanged, this, [this] {
+        m_forceScan = m_forceBalance = true;
+        m_balanceBlocks = m_networkBlocks = -1;
+        m_syncStatus = tr("Ověřuji spojení a stav peněženky…");
+        emit syncChanged();
+        if (isOpen()) QTimer::singleShot(0, this, &NativeWallet::pollSync);
+    });
     connect(&local,&QNetworkAccessManager::authenticationRequired,this,[this](QNetworkReply *reply,QAuthenticator *auth) {
         if (reply->url().host()=="127.0.0.1" && reply->url().port()==rpcPort && !loginPassword.isEmpty() &&
             !reply->property("supplied").toBool()) {
@@ -168,20 +179,21 @@ void NativeWallet::start(std::function<void()> ready) {
     });
     timer->start();
 }
-void NativeWallet::call(const QString &method,const QJsonObject &params,Result next,OnError onError) {
+void NativeWallet::call(const QString &method,const QJsonObject &params,Result next,OnError onError,RpcError rpcError) {
     QNetworkRequest req(QUrl(QStringLiteral("http://127.0.0.1:%1/json_rpc").arg(rpcPort)));
-    req.setTransferTimeout(60000);
+    req.setTransferTimeout(method == QStringLiteral("refresh") || method == QStringLiteral("rescan_blockchain") || method == QStringLiteral("scan_tx") ? 180000 : 60000);
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::ManualRedirectPolicy);
     req.setRawHeader("Content-Type","application/json");
     const QJsonObject message{{"jsonrpc","2.0"},{"id","book"},{"method",method},{"params",params}};
     auto *reply=local.post(req,QJsonDocument(message).toJson(QJsonDocument::Compact));
     const auto generation=epoch;
-    connect(reply,&QNetworkReply::finished,this,[this,reply,generation,next=std::move(next),onError=std::move(onError)] {
+    connect(reply,&QNetworkReply::finished,this,[this,reply,generation,next=std::move(next),onError=std::move(onError),rpcError=std::move(rpcError)] {
         reply->deleteLater();
         if (generation!=epoch) return;
         const auto response=QJsonDocument::fromJson(reply->readAll()).object();
         if (reply->error() || !response.value("result").isObject() || response.contains("error")) {
-            if (onError) onError(); else fail(tr("Jádro CATH požadavek nedokončilo. Zkontroluj spojení a zkus to znovu."));
+            if (rpcError) rpcError(response.value("error").toObject().value("code").toInt());
+            else if (onError) onError(); else fail(tr("Jádro CATH požadavek nedokončilo. Zkontroluj spojení a zkus to znovu."));
             return;
         }
         next(response.value("result").toObject());
@@ -225,11 +237,31 @@ void NativeWallet::identity() {
         refresh();
     });
 }
+bool NativeWallet::syncReady() const
+{
+    return isOpen() && m_networkBlocks > 0 && m_walletBlocks == m_networkBlocks &&
+           m_balanceBlocks == m_walletBlocks && m_syncStatus.isEmpty() &&
+           !m_forceScan && !m_syncOwnsBusy;
+}
 void NativeWallet::refresh()
 {
     if (!isOpen()) return;
-    m_forceBalance = true;
+    m_forceScan = m_forceBalance = true;
+    m_syncStatus = tr("Synchronizuji peněženku…");
+    emit syncChanged();
+    if (!syncTimer.isActive()) syncTimer.start(5000);
     pollSync();
+}
+void NativeWallet::syncFailed(const QString &message)
+{
+    m_syncRequest = false;
+    m_forceScan = m_forceBalance = true;
+    m_balanceBlocks = -1;
+    m_syncStatus = message;
+    if (m_syncOwnsBusy) { m_syncOwnsBusy = false; m_busy = false; }
+    emit syncChanged();
+    emit changed();
+    if (isOpen()) syncTimer.start(5000);
 }
 void NativeWallet::pollSync()
 {
@@ -238,42 +270,104 @@ void NativeWallet::pollSync()
     const auto generation = epoch;
     bridge.blockCount([this, generation](qint64 count) {
         if (generation != epoch) return;
-        m_networkBlocks = count;
-        if (count < 1) {
+        syncAtCount(count);
+    });
+}
+void NativeWallet::syncAtCount(qint64 count)
+{
+    m_networkBlocks = count;
+    if (count < 1) {
+        syncFailed(tr("Výška hlavní sítě není dostupná.")); return;
+    }
+    if (busy()) {
+        m_syncRequest = false;
+        if (m_walletBlocks != count) m_syncStatus = tr("Synchronizace pokračuje…");
+        emit syncChanged();
+        syncTimer.start(5000);
+        return;
+    }
+    if (m_walletBlocks != count || m_forceScan || m_forceBalance || m_balanceBlocks != count)
+        m_syncStatus = tr("Synchronizuji peněženku…");
+    emit syncChanged();
+    call("get_height", {}, [this](QJsonObject result) {
+        m_walletBlocks = result.value("height").toInteger(-1);
+        if (m_walletBlocks < 1) {
+            syncFailed(tr("Výška peněženky není dostupná.")); return;
+        }
+        if (busy()) {
             m_syncRequest = false;
-            m_syncStatus = tr("Výška hlavní sítě není dostupná.");
             emit syncChanged();
-            syncTimer.start(15000);
+            syncTimer.start(5000);
             return;
         }
-        call("get_height", {}, [this](QJsonObject result) {
-            m_syncRequest = false;
-            m_walletBlocks = result.value("height").toInteger(-1);
-            m_syncStatus = m_walletBlocks < 0 ? tr("Výška peněženky není dostupná.") : QString();
+        if (m_forceScan || m_walletBlocks != m_networkBlocks) {
+            m_forceScan = false;
+            m_forceBalance = true;
+            m_syncOwnsBusy = m_busy = true;
+            m_syncStatus = tr("Synchronizuji peněženku…");
             emit syncChanged();
-            const bool caughtUp = m_walletBlocks >= m_networkBlocks;
-            syncTimer.start(caughtUp ? 15000 : 5000);
-            if (busy() || m_walletBlocks < 1 || (!m_forceBalance && m_walletBlocks == m_balanceBlocks))
-                return;
-            // Refresh balances near the tip. During a rescan, leave the engine free to scan.
-            if (caughtUp || m_forceBalance || m_balanceBlocks < 0) {
-                m_busy = true;
-                m_forceBalance = false;
-                emit changed();
-                balances();
-            }
-        }, [this] {
+            emit changed();
+            // The refresh RPC scans new blocks; reading get_height alone does not.
+            // start_height 0 uses the existing wallet cache and does not reset keys or rescan from genesis.
+            call("refresh", {{"start_height", 0}}, [this](QJsonObject result) {
+                if (result.value("blocks_fetched").toInteger(-1) < 0) {
+                    syncFailed(tr("Jádro nevrátilo výsledek synchronizace.")); return;
+                }
+                readSyncedHeight();
+            }, {}, [this](int code) {
+                syncFailed(tr("Synchronizace jádra selhala.") + (code ? QStringLiteral(" (RPC %1)").arg(code) : QString()));
+            });
+            return;
+        }
+        if (!m_forceBalance && m_walletBlocks == m_balanceBlocks) {
             m_syncRequest = false;
-            m_walletBlocks = -1;
-            m_syncStatus = tr("Výška peněženky není dostupná.");
+            m_syncStatus.clear();
             emit syncChanged();
             syncTimer.start(15000);
-        });
+            QTimer::singleShot(0,this,[this]{maybeRecoverPayment();refreshVoiceIndex();});
+            return;
+        }
+        m_syncOwnsBusy = m_busy = true;
+        m_forceBalance = false;
+        m_syncStatus = tr("Ověřuji zůstatek peněženky…");
+        emit syncChanged();
+        emit changed();
+        balances();
+    }, [this] {
+        m_walletBlocks = -1;
+        syncFailed(tr("Výška peněženky není dostupná."));
+    });
+}
+void NativeWallet::readSyncedHeight()
+{
+    call("get_height", {}, [this](QJsonObject result) {
+        m_walletBlocks = result.value("height").toInteger(-1);
+        if (m_walletBlocks < 1) {
+            syncFailed(tr("Výška peněženky není dostupná.")); return;
+        }
+        // A new block may have appeared while refreshing. Never label mismatched
+        // heights 100%; the next timer tick obtains a fresh network count.
+        if (m_walletBlocks != m_networkBlocks) {
+            m_syncRequest = false;
+            m_syncOwnsBusy = m_busy = false;
+            m_syncStatus = tr("Synchronizace pokračuje…");
+            emit syncChanged();
+            emit changed();
+            syncTimer.start(5000);
+            return;
+        }
+        m_forceBalance = false;
+        m_syncStatus = tr("Ověřuji zůstatek peněženky…");
+        emit syncChanged();
+        balances();
+    }, [this] {
+        m_walletBlocks = -1;
+        syncFailed(tr("Výška peněženky není dostupná."));
     });
 }
 bool NativeWallet::stakingSynchronized() const
 {
-    return m_networkBlocks > stakingHeight() && m_walletBlocks >= m_networkBlocks;
+    return syncReady() && m_networkBlocks > stakingHeight();
 }
 
 void NativeWallet::loadStakes()
@@ -354,40 +448,63 @@ void NativeWallet::prepareStakingTransaction(const QString &method, const QJsonO
 
 void NativeWallet::finishSync(bool loaded)
 {
-    if (loaded)
-        m_balanceBlocks = m_walletBlocks;
-    else
-        m_forceBalance = true;
-    m_busy = false;
+    if (!loaded || m_walletBlocks < 1 || m_walletBlocks != m_networkBlocks) {
+        syncFailed(tr("Zůstatek se nepodařilo ověřit.")); return;
+    }
+    m_balanceBlocks = m_walletBlocks;
+    m_syncRequest = false;
+    m_syncOwnsBusy = m_busy = false;
+    m_syncStatus = m_forceScan ? tr("Synchronizace pokračuje…") : QString();
+    emit syncChanged();
     emit changed();
+    syncTimer.start(m_forceScan ? 5000 : 15000);
+    QTimer::singleShot(0,this,[this]{maybeRecoverPayment();refreshVoiceIndex();});
 }
 void NativeWallet::balances()
 {
     const auto unavailable = [this] { finishSync(false); };
     call("get_balance", {{"account_index", 0}}, [this, unavailable](QJsonObject result) {
-        m_balance = amountText(result.value("balance").toInteger(-1));
-        m_unlocked = amountText(result.value("unlocked_balance").toInteger(-1));
-        call("get_transfers", {{"in",true},{"out",true},{"pending",true},{"pool",true},{"account_index",0}},
+        const auto balance = result.value("balance").toInteger(-1);
+        const auto unlocked = result.value("unlocked_balance").toInteger(-1);
+        if (balance < 0 || unlocked < 0 || unlocked > balance) { unavailable(); return; }
+        m_balance = amountText(balance);
+        m_unlocked = amountText(unlocked);
+        call("get_transfers", {{"in",true},{"out",true},{"pending",true},{"pool",true},{"failed",true},{"account_index",0}},
              [this](QJsonObject entries) { manaBalances(entries); }, unavailable);
     }, unavailable);
 }
-QVariantList NativeWallet::transferHistory(const QJsonObject &transfers, const QJsonArray &outputs) {
+QVariantList NativeWallet::transferHistory(const QJsonObject &transfers, const QJsonArray &outputs, qint64 scannedBlocks) {
     struct Event { qint64 timestamp; QVariantMap row; };
     QList<Event> recent;
     QVariantMap genesis;
-    for (const auto &name : {"in", "out", "pending", "pool"}) {
+    for (const auto &name : {"in", "out", "pending", "pool", "failed"}) {
         const QString category = QString::fromLatin1(name);
         const bool confirmed = category == "in" || category == "out";
-        const auto kind = category == "in" ? tr("Příjem") : category == "out" ? tr("Odesláno") : tr("Čeká na potvrzení");
+        const auto kind = category == "in" ? tr("Příjem") : category == "out" ? tr("Odesláno") : category == "failed" ? tr("Platba selhala") : tr("Čeká na potvrzení");
         for (const auto &value : transfers.value(category).toArray()) {
             const auto transfer = value.toObject();
             const auto height = confirmed ? transfer.value("height").toInteger(-1) : -1;
             const auto id = transfer.value("txid").toString();
             QVariantMap row{{"kind", kind}, {"height", height}, {"id", id},
+                            {"timestamp", transfer.value("timestamp").toInteger()},
                             {"amount", amountText(transfer.value("amount").toInteger())},
-                            {"variableSymbol", cath_vs::decode(transfer.value("payment_id").toString())}};
+                            {"variableSymbol", cath_vs::decode(transfer.value("payment_id").toString())},
+                            {"incoming", category == "in" || category == "pool"},
+                            {"failed", category=="failed"}};
+            // For confirmed txs, the count includes their containing block.
+            const qint64 count = !confirmed ? 0 : scannedBlocks<1 || height<0 ? -1 :
+                qMax(qint64(0),scannedBlocks-height);
+            row["confirmations"]=count;
+            const qint64 maturity=transfer.value("type").toString()=="block"?60:10;
+            row["maturityRemaining"]=(category=="failed" || count<0)?-1:qMax(qint64(0),maturity-count);
+            // The core may impose a longer explicit or staking/time lock.
+            // Never promise spendability from a confirmation count alone.
+            row["additionalLock"]=confirmed && count>=maturity && transfer.value("locked").toBool();
             if (category == "in" && height == 0 && id == QLatin1String(cath_mainnet::genesis_transaction)) {
                 row["kind"] = QStringLiteral("Genesis");
+                row["incoming"] = false;
+                row["maturityRemaining"] = -1;
+                row["additionalLock"] = false;
                 genesis = row;
             } else {
                 recent.append({transfer.value("timestamp").toInteger(), row});
@@ -403,7 +520,7 @@ QVariantList NativeWallet::transferHistory(const QJsonObject &transfers, const Q
             const qint64 amount = output.value("amount").toInteger(-1);
             if (output.value("block_height").toInteger(-1) == 0 &&
                 id == QLatin1String(cath_mainnet::genesis_transaction) && amount > 0) {
-                genesis = {{"kind", QStringLiteral("Genesis")}, {"height", qint64(0)}, {"id", id}, {"amount", amountText(amount)}, {"variableSymbol", QString()}};
+                genesis = {{"kind", QStringLiteral("Genesis")}, {"height", qint64(0)}, {"id", id}, {"timestamp",qint64(0)}, {"amount", amountText(amount)}, {"variableSymbol", QString()}, {"incoming", false}, {"failed",false}, {"confirmations",scannedBlocks>0?scannedBlocks:qint64(-1)}, {"maturityRemaining",qint64(-1)}, {"additionalLock",false}};
                 break;
             }
         }
@@ -419,7 +536,7 @@ QVariantList NativeWallet::transferHistory(const QJsonObject &transfers, const Q
 }
 void NativeWallet::manaBalances(const QJsonObject &transfers) {
     call("incoming_transfers",{{"transfer_type","all"},{"account_index",0}},[this,transfers](QJsonObject r){
-        m_history = transferHistory(transfers, r.value("transfers").toArray());
+        m_history = transferHistory(transfers, r.value("transfers").toArray(),m_walletBlocks);
         qint64 available=0,confirming=0;
         bool supported=true;
         for (const auto &entry:r.value("transfers").toArray()) {
@@ -432,11 +549,31 @@ void NativeWallet::manaBalances(const QJsonObject &transfers) {
         }
         m_manaAvailable=supported?amountText(available):QString();
         m_manaConfirmed=supported?amountText(confirming):QString();
-        finishSync(true);
+        const auto saveVerified=[this] {
+            call("store", {}, [this](QJsonObject){ finishSync(true); }, [this]{ finishSync(false); });
+        };
+        // A founder cache can falsely show the old 150M output as spendable
+        // even at the current block count. Check that specific output on-chain.
+        if (genesisFounder()) {
+            for (const auto &entry:r.value("transfers").toArray()) {
+                const auto o=entry.toObject();
+                if (o.value("tx_hash").toString()!=QLatin1String(cath_mainnet::genesis_transaction) ||
+                    o.value("block_height").toInteger(-1)!=0 || o.value("spent").toBool(true)) continue;
+                checkGenesisInput(o.value("key_image").toString(),[this,saveVerified](int status) {
+                    if (status==0) saveVerified();
+                    else if (status==1) {
+                        syncFailed(tr("Genesis už je utracený. Oprav historii peněženky."));
+                        syncTimer.start(15000);
+                    } else syncFailed(tr("Stav Genesis v blockchainu nelze ověřit."));
+                });
+                return;
+            }
+        }
+        saveVerified();
     },[this,transfers]{
-        m_history = transferHistory(transfers, {});
+        m_history = transferHistory(transfers, {},m_walletBlocks);
         m_manaAvailable.clear();m_manaConfirmed.clear();
-        finishSync(true);
+        finishSync(false);
     });
 }
 void NativeWallet::importParish(const QUrl &source) {
@@ -583,7 +720,9 @@ QVariantMap NativeWallet::review() const {
             {"fee",pending.value("fee").toString()},{"id",pending.value("id").toString()},{"committed",committed},{"variableSymbol",pending.value("variableSymbol").toString()},
             {"kind",pending.value("kind").toString()}, {"days",pending.value("days").toInt()},
             {"recipients",pending.value("recipients").toArray().toVariantList()},
-            {"altarOffering",pending.value("altarOffering").toString()}};
+            {"altarOffering",pending.value("altarOffering").toString()},
+            {"hasVoice",pending.contains("hasAudio") ? pending.value("hasAudio").toBool() : pending.value("voice").isObject()},
+            {"hasMessage",pending.value("hasMessage").toBool()}};
 }
 void NativeWallet::clearInvoice() {
     ++invoiceRevision;
@@ -614,15 +753,16 @@ void NativeWallet::makeInvoice(const QString &symbol) {
 void NativeWallet::copyInvoice() {
     if (isOpen() && !m_invoiceAddress.isEmpty()) QGuiApplication::clipboard()->setText(m_invoiceAddress);
 }
-void NativeWallet::prepare(const QString &recipient,const QString &amount,const QString &symbol) {
+void NativeWallet::prepare(const QString &recipient,const QString &amount,const QString &symbol,const QString &message) {
     if (!isOpen() || m_busy || !pending.isEmpty()) return;
     const auto value=parseAmount(amount);
     const auto dest=recipient.trimmed();
     if (value<=0 || dest.isEmpty()) {fail(tr("Zadej nativní adresu příjemce a kladnou částku s nejvýše osmi desetinnými místy."));return;}
-    preparePayment(dest, value, symbol, {});
+    preparePayment(dest, value, symbol, {}, message.isEmpty() ? QJsonObject{} : QJsonObject{{"text",message}});
 }
 void NativeWallet::prepareBatch(const QString &input) {
     if (!isOpen() || m_busy || !pending.isEmpty()) return;
+    if (!syncReady()) { fail(tr("Nejprve dokonči synchronizaci peněženky.")); return; }
     constexpr qsizetype maximumRecipients = 100;
     if (input.size() > maximumRecipients * 160) {
         fail(tr("Seznam hromadné platby je příliš dlouhý."));
@@ -702,38 +842,57 @@ void NativeWallet::prepareAltar(const QString &offering) {
     preparePayment(QString::fromLatin1(cath_altar::recipient), qint64(item->price) * 100000000,
                    QString::fromLatin1(item->symbol), offering);
 }
-void NativeWallet::preparePayment(const QString &dest, qint64 value, const QString &symbol, const QString &offering) {
+void NativeWallet::prepareWithVoice(const QString &recipient, const QString &amount, const QString &symbol,
+                                    const QByteArray &data, const QString &format, const QString &message) {
+    if (!isOpen() || busy() || !pending.isEmpty()) return;
+    const auto value = parseAmount(amount);
+    const auto dest = recipient.trimmed();
+    if (value <= 0 || dest.isEmpty()) { fail(tr("Zadej adresu příjemce a kladnou částku.")); return; }
+    if (!cath_voice::validMedia(data,format)) {
+        fail(tr("Nahrávku nelze přiložit. Nahraj ji znovu nebo ji odeber.")); return;
+    }
+    preparePayment(dest, value, symbol, {}, {{"data", QString::fromLatin1(data.toBase64())}, {"format", format}, {"text",message}});
+}
+void NativeWallet::preparePayment(const QString &dest, qint64 value, const QString &symbol, const QString &offering,
+                                  const QJsonObject &voice) {
+    if (!syncReady()) { fail(tr("Nejprve dokonči synchronizaci peněženky.")); return; }
     const QString vs = symbol.trimmed();
     const QString pid = cath_vs::encode(vs);
     if (!vs.isEmpty() && pid.isEmpty()) { fail(tr("Variabilní symbol musí obsahovat 1 až 10 číslic.")); return; }
     m_busy=true;m_status=tr("Připravuji platbu a počítám síťový poplatek…");emit changed();
-    if (vs.isEmpty() && dest.size() == 95) {
+    if (voice.isEmpty() && vs.isEmpty() && dest.size() == 95) {
         prepareTransfer(dest,dest,value,{},offering); return;
     }
     call("validate_address", {{"address",dest},{"any_net_type",false},{"allow_openalias",false}},
-         [this,dest,value,vs,pid,offering](QJsonObject valid) {
+         [this,dest,value,vs,pid,offering,voice](QJsonObject valid) {
         if (!valid.value("valid").toBool()) { fail(tr("Neplatná adresa CATH.")); return; }
         if (!offering.isEmpty() && (valid.value("integrated").toBool() || valid.value("subaddress").toBool())) {
             fail(tr("Oltář potřebuje hlavní příjmovou adresu CATH."));
             return;
         }
+        if (!voice.isEmpty() && valid.value("subaddress").toBool()) {
+            fail(tr("Pro zprávu nebo zvuk použij hlavní příjmovou adresu CATH.")); return;
+        }
         if (valid.value("integrated").toBool()) {
-            call("split_integrated_address",{{"integrated_address",dest}},[this,dest,value,vs,offering](QJsonObject info) {
+            call("split_integrated_address",{{"integrated_address",dest}},[this,dest,value,vs,offering,voice](QJsonObject info) {
                 const QString embedded = cath_vs::decode(info.value("payment_id").toString());
                 if (!vs.isEmpty() && vs != embedded) { fail(tr("Variabilní symbol nesouhlasí s adresou příjemce.")); return; }
-                prepareTransfer(dest,dest,value,embedded,offering);
+                if (voice.isEmpty()) prepareTransfer(dest,dest,value,embedded,offering);
+                else attachVoice(dest, dest, info.value("standard_address").toString(), value, embedded, voice);
             });
         } else if (vs.isEmpty()) {
-            prepareTransfer(dest,dest,value,{},offering);
+            if (voice.isEmpty()) prepareTransfer(dest,dest,value,{},offering);
+            else attachVoice(dest, dest, dest, value, {}, voice);
         } else if (valid.value("subaddress").toBool()) {
             fail(tr("Pro platbu s variabilním symbolem použij hlavní adresu příjemce."));
         } else {
-            call("make_integrated_address",{{"standard_address",dest},{"payment_id",pid}},[this,dest,value,vs,pid,offering](QJsonObject info) {
+            call("make_integrated_address",{{"standard_address",dest},{"payment_id",pid}},[this,dest,value,vs,pid,offering,voice](QJsonObject info) {
                 const QString integrated = info.value("integrated_address").toString();
                 if (integrated.isEmpty() || info.value("payment_id").toString() != pid) {
                     fail(tr("Adresu s variabilním symbolem se nepodařilo vytvořit.")); return;
                 }
-                prepareTransfer(integrated,dest,value,vs,offering);
+                if (voice.isEmpty()) prepareTransfer(integrated,dest,value,vs,offering);
+                else attachVoice(integrated, dest, dest, value, vs, voice);
             });
         }
     });
@@ -775,48 +934,478 @@ void NativeWallet::prepareTransfer(const QJsonArray &destinations, qint64 total,
              pending = details;
              finish(batch ? tr("Zkontroluj všechny příjemce, částky a poplatek jedné transakce.")
                           : tr("Před odesláním ověř příjemce, částku a poplatek."));
-         }, [this, batch] {
-             fail(batch ? tr("Hromadnou platbu nelze sestavit jako jednu transakci. Zkontroluj dostupný zůstatek nebo zkrať seznam.")
-                        : tr("Platbu se nepodařilo připravit. Ověř adresu, spojení a dostupný zůstatek včetně poplatku."));
-         });
+         }, {}, [this, batch](int code) {
+              if (code == -19 && genesisFounder()) {
+                  fail(tr("Genesis potřebuje nejprve převod na vlastní adresu. Použij Připravit převod Genesis."));
+                  return;
+              }
+              fail((batch ? tr("Hromadnou platbu nelze sestavit jako jednu transakci. Zkontroluj dostupný zůstatek nebo zkrať seznam.")
+                          : tr("Platbu se nepodařilo připravit. Ověř adresu, spojení a dostupný zůstatek včetně poplatku."))
+                   + (code ? QStringLiteral(" (RPC %1)").arg(code) : QString()));
+          });
 }
+// Prepare only the original unspent genesis output. Broadcast requires the
+// existing explicit send confirmation, just like every other payment.
+void NativeWallet::prepareGenesisMigration() {
+    if (!isOpen() || busy() || !pending.isEmpty() || !genesisFounder()) return;
+    if (!syncReady()) {
+        fail(tr("Nejprve dokonči synchronizaci peněženky.")); return;
+    }
+    constexpr qint64 genesisAmount = 15000000000000000LL;
+    const QRegularExpression hex64(QStringLiteral("^[0-9a-fA-F]{64}$"));
+    m_busy = true;
+    m_status = tr("Ověřuji původní výstup Genesis…");
+    emit changed();
+    call("incoming_transfers", {{"transfer_type","available"},{"account_index",0}},
+         [this, hex64](QJsonObject owned) {
+        QString genesisImage;
+        for (const auto &entry : owned.value("transfers").toArray()) {
+            const auto o = entry.toObject();
+            if (o.value("tx_hash").toString() != QLatin1String(cath_mainnet::genesis_transaction)) continue;
+            const QString image = o.value("key_image").toString();
+            if (!genesisImage.isEmpty() || o.value("amount").toInteger(-1) != genesisAmount ||
+                o.value("block_height").toInteger(-1) != 0 ||
+                o.value("spent").toBool(true) || o.value("frozen").toBool(true) ||
+                !o.value("unlocked").toBool() || !hex64.match(image).hasMatch()) {
+                fail(tr("Výstup Genesis není možné bezpečně převést.")); return;
+            }
+            genesisImage = image;
+        }
+        if (genesisImage.isEmpty()) {
+            fail(tr("Žádný původní dostupný výstup Genesis. Další převod není potřeba.")); return;
+        }
+        checkGenesisInput(genesisImage,[this,genesisImage](int status) {
+            if (status == 0) { sweepGenesis(genesisImage); return; }
+            if (status == 1) {
+                finish(tr("Genesis už je potvrzeně utracený. Použij Opravit historii peněženky."));
+                m_balanceBlocks=-1;
+                m_forceScan=m_forceBalance=true;
+                m_syncStatus=tr("Historie Genesis vyžaduje opravu.");
+                emit syncChanged();
+            } else fail(tr("Stav původního výstupu Genesis nelze ověřit. Nic nebylo připraveno."));
+        });
+    });
+}
+
+void NativeWallet::sweepGenesis(const QString &genesisImage) {
+    constexpr qint64 genesisAmount=15000000000000000LL;
+    const QRegularExpression hex64(QStringLiteral("^[0-9a-f]{64}$"));
+    call("sweep_dust", {{"do_not_relay",true},{"get_tx_metadata",true},{"get_tx_keys",false},{"get_tx_hex",false}},
+             [this, genesisImage, hex64](QJsonObject result) {
+            const auto ids = result.value("tx_hash_list").toArray();
+            const auto metas = result.value("tx_metadata_list").toArray();
+            const auto amounts = result.value("amount_list").toArray();
+            const auto fees = result.value("fee_list").toArray();
+            const auto spent = result.value("spent_key_images_list").toArray();
+            if (ids.size()!=1 || metas.size()!=1 || amounts.size()!=1 || fees.size()!=1 || spent.size()!=1) {
+                fail(tr("Genesis: jádro nevrátilo přesně jednu bezpečnou transakci.")); return;
+            }
+            const auto inputs = spent.at(0).toObject().value("key_images").toArray();
+            const QString id = ids.at(0).toString();
+            const QString metadata = metas.at(0).toString();
+            const qint64 amount = amounts.at(0).toInteger(-1), fee = fees.at(0).toInteger(-1);
+            // sweep_dust routes to this wallet's own primary address.
+            // Reject additional inputs, split transactions and mismatched sums.
+            if (inputs.size()!=1 || inputs.at(0).toString()!=genesisImage ||
+                !hex64.match(id).hasMatch() || metadata.isEmpty() ||
+                metadata.size()%2 || !QRegularExpression(QStringLiteral("^[0-9a-fA-F]+$")).match(metadata).hasMatch() ||
+                amount<=0 || amount>genesisAmount || fee<0 || fee!=genesisAmount-amount) {
+                fail(tr("Genesis: nesouhlasí vstup, částka nebo síťový poplatek.")); return;
+            }
+            pending = {{"kind","genesis-migration"},{"recipient",m_address},{"owner",m_address},
+                       {"id",id},{"metadata",metadata},{"amount",amountText(amount)},{"fee",amountText(fee)}};
+            finish(tr("Převod Genesis na vlastní adresu. Ověř částku a poplatek; nic zatím nebylo odesláno."));
+        }, {}, [this](int code) {
+            fail(tr("Převod Genesis nelze připravit.") + QStringLiteral(" (RPC %1)").arg(code));
+        });
+}
+
+void NativeWallet::publicRead(const QString &route, const QJsonObject &body, Result next) {
+    const auto generation=epoch;
+    auto guarded=[this,generation,next=std::move(next)](QJsonObject result) {
+        if (generation==epoch && isOpen()) next(result);
+    };
+    if (m_testPublicRead) m_testPublicRead(route,body,std::move(guarded));
+    else bridge.publicRead(route,body,std::move(guarded));
+}
+
+void NativeWallet::checkGenesisInput(const QString &image, std::function<void(int)> next) {
+    if (!QRegularExpression(QStringLiteral("^[0-9a-f]{64}$")).match(image).hasMatch()) {
+        next(-1); return;
+    }
+    publicRead("is_key_image_spent",{{"key_images",QJsonArray{image}}},
+        [next=std::move(next)](QJsonObject result) {
+            const auto spent=result.value("spent_status").toArray();
+            const int status=spent.size()==1 ? spent.at(0).toInt(-1) : -1;
+            next(result.value("status").toString()=="OK" && status>=0 && status<=2 ? status : -1);
+        });
+}
+
+void NativeWallet::recoverGenesisMigration() {
+    if (!isOpen() || busy() || !committed || !genesisFounder() ||
+        pending.value("kind").toString()!="genesis-migration" ||
+        pending.value("owner").toString()!=m_address || pending.value("recipient").toString()!=m_address) return;
+    const QString id=pending.value("id").toString();
+    const QRegularExpression hex64(QStringLiteral("^[0-9a-f]{64}$"));
+    if (!hex64.match(id).hasMatch()) { fail(tr("Záznam Genesis nelze ověřit.")); return; }
+    m_busy=true;
+    m_status=tr("Ověřuji převod Genesis v blockchainu…");
+    emit changed();
+    publicRead("get_transactions",{{"txs_hashes",QJsonArray{id}},{"decode_as_json",false}},
+        [this,id,hex64](QJsonObject result) {
+            if (result.value("status").toString()!="OK") { fail(tr("Stav převodu Genesis nelze ověřit.")); return; }
+            const auto txs=result.value("txs").toArray();
+            if (txs.size()==1 && txs.at(0).toObject().value("tx_hash").toString()==id) {
+                const auto t=txs.at(0).toObject();
+                if (t.value("in_pool").toBool(true) || t.value("confirmations").toInteger(0)<1 ||
+                    t.value("double_spend_seen").toBool(true)) {
+                    fail(tr("Převod Genesis zatím čeká na potvrzení.")); return;
+                }
+                finishRecoveredGenesis(true); return;
+            }
+            const auto missed=result.value("missed_tx").toArray();
+            if (!txs.isEmpty() || missed.size()!=1 || missed.at(0).toString()!=id) {
+                fail(tr("Stav převodu Genesis nelze ověřit.")); return;
+            }
+            // Only a missing founder migration may be archived, and only if its
+            // sole original genesis output is independently confirmed spent.
+            call("incoming_transfers",{{"transfer_type","all"},{"account_index",0}},
+                 [this,hex64](QJsonObject owned) {
+                    QString image;
+                    for (const auto &entry:owned.value("transfers").toArray()) {
+                        const auto o=entry.toObject();
+                        if (o.value("tx_hash").toString()!=QLatin1String(cath_mainnet::genesis_transaction)) continue;
+                        const auto candidate=o.value("key_image").toString();
+                        if (!image.isEmpty() || o.value("amount").toInteger(-1)!=15000000000000000LL ||
+                            o.value("block_height").toInteger(-1)!=0 || !hex64.match(candidate).hasMatch()) {
+                            fail(tr("Záznam Genesis nelze ověřit.")); return;
+                        }
+                        image=candidate;
+                    }
+                    if (image.isEmpty()) { fail(tr("Původní výstup Genesis nebyl nalezen. Záznam zůstává zachován.")); return; }
+                    checkGenesisInput(image,[this](int status) {
+                        if (status==1) finishRecoveredGenesis(false);
+                        else fail(tr("Původní výstup není potvrzeně utracený. Záznam zůstává zachován."));
+                    });
+                 });
+        });
+}
+
+void NativeWallet::finishRecoveredGenesis(bool sameTransaction) {
+    const auto id=pending.value("id").toString();
+    const auto archive=dir.filePath("relay-genesis-"+id+".json");
+    const auto original=dir.filePath("relay.json");
+    // Preserve the signed local journal; never re-broadcast it or delete it.
+    if (QFileInfo::exists(archive) || !QFile::rename(original,archive)) {
+        fail(tr("Záznam převodu Genesis nelze bezpečně archivovat.")); return;
+    }
+    if (sameTransaction) m_lastTx=id;
+    pending={};committed=false;
+    startHistoryRepair();
+}
+
+void NativeWallet::repairHistory() {
+    if (!isOpen() || busy()) return;
+    if (committed && pending.value("kind").toString()=="genesis-migration") {
+        recoverGenesisMigration(); return;
+    }
+    if (!pending.isEmpty()) { fail(tr("Nejprve vyřeš rozpracovanou platbu.")); return; }
+    startHistoryRepair();
+}
+
+void NativeWallet::startHistoryRepair() {
+    m_busy=true;
+    m_balanceBlocks=-1;
+    m_syncStatus=tr("Opravuji historii peněženky…");
+    m_status=m_syncStatus;
+    emit syncChanged();
+    emit changed();
+    if (genesisFounder()) {repairFounderHistory();return;}
+    startSoftHistoryRepair();
+}
+
+void NativeWallet::historyRepairFailed(const QString &message) {
+    m_balanceBlocks=-1;
+    m_syncStatus=message;
+    m_forceScan=m_forceBalance=true;
+    emit syncChanged();
+    fail(message);
+}
+
+bool NativeWallet::matchesFounderMigration(const QJsonObject &tx,const QString &image,qint64 &amount) {
+    constexpr qint64 principal=15000000000000000LL;
+    if (tx.value("tx_hash").toString()!=QLatin1String(cath_mainnet::founder_migration) ||
+        tx.value("in_pool").toBool(true) || tx.value("double_spend_seen").toBool(true) ||
+        tx.value("confirmations").toInteger(0)<10 || tx.value("block_height").toInteger(-1)!=1485) return false;
+    const auto decoded=QJsonDocument::fromJson(tx.value("as_json").toString().toUtf8()).object();
+    const auto vin=decoded.value("vin").toArray();
+    const auto key=vin.size()==1?vin.at(0).toObject().value("key").toObject():QJsonObject{};
+    const auto fee=decoded.value("rct_signatures").toObject().value("txnFee").toInteger(-1);
+    if (decoded.value("version").toInt()!=2 || decoded.value("vout").toArray().size()!=2 ||
+        key.value("amount").toInteger(-1)!=principal || key.value("k_image").toString()!=image ||
+        key.value("key_offsets").toArray().size()!=1 || fee<0 || fee>=principal) return false;
+    amount=principal-fee;
+    return true;
+}
+
+bool NativeWallet::verifiedFounderOutputs(const QJsonArray &outputs,const QString &image,qint64 amount) {
+    bool genesisSpent=false;
+    qint64 received=0;
+    for (const auto &entry:outputs) {
+        const auto o=entry.toObject();
+        const auto id=o.value("tx_hash").toString();
+        if (id==QLatin1String(cath_mainnet::genesis_transaction)) {
+            if (o.value("key_image").toString()!=image || o.value("block_height").toInteger(-1)!=0 ||
+                o.value("amount").toInteger(-1)!=15000000000000000LL || !o.value("spent").toBool()) return false;
+            genesisSpent=true;
+        }
+        if (id==QLatin1String(cath_mainnet::founder_migration)) {
+            const auto part=o.value("amount").toInteger(-1);
+            if (o.value("block_height").toInteger(-1)!=1485 || part<0 || part>amount-received) return false;
+            received+=part;
+        }
+    }
+    return genesisSpent && received==amount && amount>0;
+}
+
+void NativeWallet::repairFounderHistory() {
+    call("incoming_transfers",{{"transfer_type","all"},{"account_index",0}},[this](QJsonObject owned) {
+        QString image;
+        for (const auto &entry:owned.value("transfers").toArray()) {
+            const auto o=entry.toObject();
+            if (o.value("tx_hash").toString()!=QLatin1String(cath_mainnet::genesis_transaction)) continue;
+            const auto candidate=o.value("key_image").toString();
+            if (!image.isEmpty() || o.value("amount").toInteger(-1)!=15000000000000000LL ||
+                o.value("block_height").toInteger(-1)!=0 ||
+                !QRegularExpression(QStringLiteral("^[0-9a-f]{64}$")).match(candidate).hasMatch()) {
+                historyRepairFailed(tr("Původní výstup Genesis nelze ověřit."));return;
+            }
+            image=candidate;
+        }
+        if (image.isEmpty()) {historyRepairFailed(tr("Původní výstup Genesis nebyl nalezen. Záznam zůstává zachován."));return;}
+        checkGenesisInput(image,[this,image](int status) {
+            if (status==0) {startSoftHistoryRepair();return;}
+            if (status!=1) {historyRepairFailed(tr("Stav Genesis v blockchainu nelze ověřit."));return;}
+            scanFounderMigration(image);
+        });
+    },[this]{historyRepairFailed(tr("Původní výstup Genesis nelze ověřit."));});
+}
+
+void NativeWallet::scanFounderMigration(const QString &image) {
+    const QString id=QString::fromLatin1(cath_mainnet::founder_migration);
+    m_status=tr("Načítám potvrzenou Genesis transakci…");
+    m_syncStatus=m_status;emit syncChanged();emit changed();
+    publicRead("get_transactions",{{"txs_hashes",QJsonArray{id}},{"decode_as_json",true}},
+        [this,image,id](QJsonObject result) {
+            const auto txs=result.value("txs").toArray();
+            qint64 amount=0;
+            if (result.value("status").toString()!="OK" || txs.size()!=1 ||
+                !matchesFounderMigration(txs.at(0).toObject(),image,amount)) {
+                historyRepairFailed(tr("Potvrzenou Genesis transakci nelze bezpečně ověřit."));return;
+            }
+            // Store and preserve a private encrypted cache backup before the
+            // native scan detaches and reprocesses its local transaction history.
+            call("store",{},[this,image,id,amount](QJsonObject) {
+                const auto cache=dir.filePath("cath");
+                const QFileInfo original(cache);
+                const auto backup=dir.filePath("cath.before-genesis-scan-"+QString::number(QDateTime::currentMSecsSinceEpoch()));
+                if (!original.isFile() || original.isSymLink() || !QFile::copy(cache,backup)) {
+                    historyRepairFailed(tr("Před opravou se nepodařilo zálohovat historii peněženky."));return;
+                }
+                call("scan_tx",{{"txids",QJsonArray{id}}},[this,image,id,amount](QJsonObject) {
+                    // Native key ownership and exact atomic amount, not the
+                    // public transaction ID, determine whether recovery worked.
+                    call("incoming_transfers",{{"transfer_type","all"},{"account_index",0}},
+                        [this,image,id,amount](QJsonObject owned) {
+                            if (!verifiedFounderOutputs(owned.value("transfers").toArray(),image,amount)) {
+                                historyRepairFailed(tr("Jádro zatím neověřilo vlastnictví převedených Genesis mincí."));return;
+                            }
+                            call("store",{},[this,id](QJsonObject) {
+                                m_lastTx=id;
+                                m_walletBlocks=m_balanceBlocks=-1;
+                                finish(tr("Genesis transakce byla ověřena a načtena. Ověřuji zůstatek."));
+                                refresh();
+                            },[this]{historyRepairFailed(tr("Opravenou historii nelze uložit."));});
+                        },[this]{historyRepairFailed(tr("Opravenou historii nelze ověřit."));});
+                },{},[this](int code) {
+                    historyRepairFailed(tr("Přímé načtení Genesis selhalo.")+QStringLiteral(" (RPC %1)").arg(code));
+                });
+            },[this]{historyRepairFailed(tr("Před opravou se nepodařilo uložit peněženku."));});
+        });
+}
+
+void NativeWallet::startSoftHistoryRepair() {
+    // Preserve the existing soft native rescan for an unmigrated wallet.
+    call("store",{},[this](QJsonObject) {
+        call("rescan_blockchain",{{"hard",false}},[this](QJsonObject) {
+            call("store",{},[this](QJsonObject) {
+                finish(tr("Historie byla znovu načtena. Ověřuji zůstatek."));
+                m_walletBlocks=m_balanceBlocks=-1;
+                refresh();
+            },[this]{ fail(tr("Opravenou historii nelze uložit.")); });
+        },{},[this](int code){
+            fail(tr("Oprava historie selhala.")+QStringLiteral(" (RPC %1)").arg(code));
+            m_forceScan=m_forceBalance=true;
+            emit syncChanged();
+        });
+    },[this]{ fail(tr("Před opravou se nepodařilo uložit peněženku.")); });
+}
+
+
 void NativeWallet::cancelReview() { if (!m_busy && !committed) {pending={};m_status.clear();emit changed();} }
 void NativeWallet::send() {
     if (!isOpen() || pending.isEmpty() || m_busy) return;
+    if (committed && pending.value("kind").toString()=="genesis-migration") { recoverGenesisMigration(); return; }
     if (!committed) {
         QSaveFile f(dir.filePath("relay.json"));
         if (!f.open(QIODevice::WriteOnly)) {fail(tr("Platbu se nepodařilo bezpečně uložit."));return;}
         f.setPermissions(QFile::ReadOwner|QFile::WriteOwner);
         const auto bytes=QJsonDocument(pending).toJson(QJsonDocument::Compact);
-        if (f.write(bytes)!=bytes.size() || !f.commit()) {fail(tr("Platbu se nepodařilo bezpečně uložit."));return;}
+        if (bytes.size()>2097152 || f.write(bytes)!=bytes.size() || !f.commit()) {fail(tr("Platbu se nepodařilo bezpečně uložit."));return;}
         committed=true;
     }
+    relayPendingPayment();
+}
+void NativeWallet::relayPendingPayment() {
+    if (!isOpen() || !committed || pending.isEmpty()) return;
+    // Only the bytes already approved and journaled by the user are retried.
+    // A new transfer is never constructed by the recovery worker.
     m_busy=true;m_status=tr("Předávám podepsanou platbu uzlu…");emit changed();
+    m_nextPendingCheck=QDateTime::currentSecsSinceEpoch()+30;
     call("relay_tx",{{"hex",pending["metadata"]}},[this](QJsonObject r){
         if (r.value("tx_hash")!=pending["id"]) {recoverRelay();return;} accepted();
-    },[this]{recoverRelay();});
+    },{},[this](int code){
+        ++m_relayFailures;
+        m_nextRelayAttempt=QDateTime::currentSecsSinceEpoch()+qMin(300,30*(1<<qMin(m_relayFailures,3)));
+        recoverRelay(code);
+    });
 }
-void NativeWallet::recoverRelay() {
-    call("get_transfer_by_txid",{{"txid",pending.value("id")}},[this](QJsonObject r) {
-        const auto t=r.value("transfer").toObject();const auto type=t.value("type").toString();
-        if (t.value("txid")==pending["id"] && (type=="out" || type=="pending")) accepted();
-        else fail(tr("Výsledek odeslání zatím není potvrzený. Můžeš zopakovat stejnou platbu."));
-    },[this]{fail(tr("Výsledek odeslání zatím není potvrzený. Můžeš zopakovat stejnou platbu."));});
+int NativeWallet::verifiedPendingState(const QString &id,const QJsonObject &response) {
+    static const QRegularExpression hex(QStringLiteral("\\A[0-9a-f]{64}\\z"));
+    if (!hex.match(id).hasMatch() || response.value("status").toString()!="OK") return -1;
+    const auto txs=response.value("txs").toArray();
+    if (txs.size()==1) {
+        if (!response.value("missed_tx").toArray().isEmpty()) return -1;
+        const auto tx=txs.first().toObject();
+        if (tx.value("tx_hash").toString()!=id || !tx.value("in_pool").isBool() ||
+            !tx.value("double_spend_seen").isBool() || tx.value("double_spend_seen").toBool()) return -1;
+        if (tx.value("in_pool").toBool()) return tx.value("confirmations").toInteger(0)==0 ? 1 : -1;
+        if (tx.value("confirmations").toInteger(-1)>0 && tx.value("block_height").toInteger(-1)>=0) return 2;
+        return -1;
+    }
+    if (txs.isEmpty() && response.value("missed_tx").toArray()==QJsonArray{id}) return 0;
+    return -1;
+}
+bool NativeWallet::hasOutgoingTransfer(const QString &id, const QJsonObject &response, bool confirmedOnly) {
+    if (!QRegularExpression(QStringLiteral("\\A[0-9a-f]{64}\\z")).match(id).hasMatch()) return false;
+    const auto matches = [&](const QJsonValue &value) {
+        const auto tx = value.toObject();
+        const auto type = tx.value("type").toString();
+        return tx.value("txid").toString() == id &&
+            (type == QStringLiteral("out") || (!confirmedOnly && type == QStringLiteral("pending")));
+    };
+    if (matches(response.value("transfer"))) return true;
+    // Native RPC puts incoming self-payment rows before the outgoing row.
+    // Check all native-owned entries before deciding that the payment is unknown.
+    for (const auto &entry : response.value("transfers").toArray())
+        if (matches(entry)) return true;
+    return false;
+}
+
+void NativeWallet::setLocalNodeEndpoint(const QString &endpoint) {
+    bridge.setLocalEndpoint(endpoint);
+}
+
+void NativeWallet::recoverRelay(int code,bool retryWhenMissing) {
+    const auto id=pending.value("id").toString();
+    publicRead("get_transactions",{{"txs_hashes",QJsonArray{id}},{"decode_as_json",false}},
+               [this,id,code,retryWhenMissing](QJsonObject response) {
+        if (pending.value("id").toString()!=id) return;
+        const int state=verifiedPendingState(id,response);
+        if (state>0) {
+            // Seeing a transaction at the gateway is not enough to release the
+            // local payment barrier: the native cache must know its spent inputs.
+            const auto stillPending=[this] {
+                fail(tr("Síť transakci eviduje. Peněženka ověřuje místní záznam a použití mincí; kontrola pokračuje automaticky."));
+            };
+            const auto refreshKnown=[this,id,state,stillPending] {
+                if (state!=2) { stillPending(); return; }
+                call("scan_tx",{{"txids",QJsonArray{id}}},[this,id,stillPending](QJsonObject) {
+                    call("get_transfer_by_txid",{{"txid",id}},[this,id,stillPending](QJsonObject r) {
+                        if (hasOutgoingTransfer(id,r,true)) accepted();
+                        else stillPending();
+                    },stillPending);
+                },stillPending);
+            };
+            call("get_transfer_by_txid",{{"txid",id}},[this,id,refreshKnown](QJsonObject r) {
+                if (hasOutgoingTransfer(id,r)) accepted();
+                else refreshKnown();
+            },refreshKnown);
+            return;
+        }
+        if (state==0 && retryWhenMissing && QDateTime::currentSecsSinceEpoch()>=m_nextRelayAttempt) {
+            relayPendingPayment(); return;
+        }
+        fail((state==0 ? tr("Uzel platbu zatím neeviduje. Stejnou podepsanou transakci peněženka znovu předá automaticky.")
+                      : tr("Stav platby zatím nelze ověřit. Záznam zůstává uložený a kontrola pokračuje automaticky."))
+             +(code ? QStringLiteral(" (RPC %1)").arg(code) : QString()));
+    });
+}
+void NativeWallet::checkPendingPayment() {
+    if (!isOpen() || busy() || !committed || pending.isEmpty()) return;
+    if (pending.value("kind").toString()=="genesis-migration") { recoverGenesisMigration(); return; }
+    m_busy=true;
+    m_status=tr("Ověřuji stav původní transakce v síti…");
+    m_nextPendingCheck=QDateTime::currentSecsSinceEpoch()+30;
+    emit changed();
+    recoverRelay();
+}
+void NativeWallet::maybeRecoverPayment() {
+    const auto now=QDateTime::currentSecsSinceEpoch();
+    if (!syncReady() || busy() || !committed || pending.isEmpty() || now<m_nextPendingCheck) return;
+    m_nextPendingCheck=now+30;
+    if (pending.value("kind").toString()=="genesis-migration") { recoverGenesisMigration(); return; }
+    m_busy=true; emit changed();
+    recoverRelay(0,true);
+}
+void NativeWallet::copyTransactionId(const QString &id) {
+    static const QRegularExpression hex(QStringLiteral("\\A[0-9a-f]{64}\\z"));
+    if (isOpen() && hex.match(id).hasMatch()) QGuiApplication::clipboard()->setText(id);
 }
 void NativeWallet::accepted() {
+    // Retain relay.json until the native cache and attachment outbox are durable.
+    call("store",{},[this](QJsonObject){finishAccepted();},[this]{
+        fail(tr("Uzel platbu přijal. Uložení peněženky ještě není potvrzené; ověření se zopakuje automaticky."));
+    });
+}
+void NativeWallet::finishAccepted() {
+    if (!saveAcceptedVoice()) {
+        fail(tr("Platba byla předána. Uložení zprávy nebo zvuku se dokončí automaticky; původní záznam zůstává zachovaný.")); return;
+    }
+    QJsonObject voice = pending.value("voice").toObject();
+    voice.insert("id", pending.value("id"));
     m_lastTx=pending.value("id").toString();
     if (!QFile::remove(dir.filePath("relay.json"))) { fail(tr("Platba byla předána. Záznam o předání se nepodařilo uzavřít."));return; }
     m_altarReceipt=pending.value("altarOffering").toString();
     pending={};committed=false;
+    m_relayFailures=0;m_nextPendingCheck=m_nextRelayAttempt=0;
     finish(tr("Transakce předána uzlu. Čeká na potvrzení v bloku."));
     refresh();
+    if (voice.contains("ciphertext")) uploadAcceptedVoice(voice);
 }
 void NativeWallet::lock() {
     ++epoch;hideWords();
+    emit closed();
     syncTimer.stop();
     m_walletBlocks = m_networkBlocks = m_balanceBlocks = -1;
-    m_syncRequest = m_forceBalance = false;
+    m_syncRequest = m_forceBalance = m_forceScan = m_syncOwnsBusy = false;
     m_syncStatus.clear();
+    m_voiceIds.clear();m_remoteVoiceIds.clear();m_voiceAttempted.clear();
+    m_voiceIndexPending=false;m_nextVoiceIndex=0;
+    m_nextAttachmentRetry=m_nextVoiceRegistration=0;m_attachmentRetryFailures=0;
+    m_nextPendingCheck=m_nextRelayAttempt=0;m_relayFailures=0;
+    m_contacts.clear();m_contactsStatus.clear();m_contactsPendingSuccess.clear();
+    m_contactsBusy=m_contactsSavePending=false;emit contactsChanged();
     m_stakingReady = false;
     m_stakes.clear();
     emit syncChanged();

@@ -3,6 +3,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 ColumnLayout {
+    signal adsRequested()
+    signal nodeRequested()
     spacing: 12
     Text {
         text: qsTr("Aktualizace peněženky")
@@ -88,6 +90,25 @@ ColumnLayout {
         text: mining.startupAddress.length
             ? qsTr("Těžba se spustí i se zamčenou peněženkou. Použije uloženou veřejnou adresu.")
             : qsTr("Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.")
+    }
+    Switch {
+        objectName: "automaticPaymentVoice"
+        Layout.fillWidth: true
+        text: qsTr("Automaticky přehrát zvuk nové platby")
+        checked: nativeWallet.autoVoice
+        onToggled: nativeWallet.autoVoice = checked
+    }
+    BookButton {
+        objectName: "openNodeSettings"
+        Layout.fillWidth: true
+        text: qsTr("Vlastní CATH uzel")
+        onClicked: nodeRequested()
+    }
+    BookButton {
+        objectName: "openAdsSettings"
+        Layout.fillWidth: true
+        text: qsTr("Reklamy")
+        onClicked: adsRequested()
     }
     Text {
         text: qsTr("Jazyk")
