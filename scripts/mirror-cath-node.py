@@ -34,7 +34,8 @@ class SameOriginRedirect(urllib.request.HTTPRedirectHandler):
         target = urlsplit(newurl)
         require(target.scheme == "https" and target.hostname == "lajkto.eu" and
                 target.port in (None, 443) and not target.username and not target.password and
-                target.path.startswith("/cath/downloads/") and not target.query and not target.fragment,
+                re.fullmatch(r"/cath/downloads/[A-Za-z0-9][A-Za-z0-9._-]*", target.path) and
+                not target.query and not target.fragment,
                 "Refusing unexpected download redirect")
         return super().redirect_request(request, fp, code, message, headers, newurl)
 
