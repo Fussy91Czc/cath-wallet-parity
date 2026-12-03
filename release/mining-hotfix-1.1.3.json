@@ -1,0 +1,157 @@
+{
+  "version": "1.1.3",
+  "type": "mining-source-overlay",
+  "published_date": "2026-12-03",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "reviewed_base_commit": "7f60c36a808a21f92bc542a65661b24f05ea723a",
+  "download": {
+    "name": "CATH-Pool-Mining-Hotfix-1.1.3.zip",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Pool-Mining-Hotfix-1.1.3.zip",
+    "bytes": 64835,
+    "sha256": "b7b5a9dbcdc0ca7cb209cac1a41a96f01692173d6cb1eccc649552d56f18d792"
+  },
+  "checksums_url": "https://lajkto.eu/cath/downloads/CATH-Pool-Mining-Hotfix-1.1.3-SHA256SUMS.txt",
+  "notes": "pool/MINING-HOTFIX-1.1.3.md",
+  "required_existing_node_release": "1.1.0",
+  "scope": [
+    "per-session share difficulty for POOL and SOLO",
+    "share retargeting while another HTP lane is pending",
+    "independent lane timestamps and receipt threshold separation",
+    "installer references to existing Node 1.1.0"
+  ],
+  "portable_payout_engine_changed": false,
+  "portable_payout_minimum_cath": 20,
+  "official_service_payout_policy": {
+    "minimum_atoms": 10000000000,
+    "new_batch_seconds": 3600,
+    "maturity_both_nodes": 60,
+    "pending_journal_retry_seconds": 20,
+    "maximum_group_rounds": 32
+  },
+  "source_files": [
+    {
+      "path": "pool/engine/klienti/pool/public_pool.py",
+      "sha256": "3684222e6a83b15832a97704d0ab950afdf5c557776e32c70e0fee026fd14be8",
+      "base_sha256": "0888569bdf3c74e54e19ab013512912f361faf20c6a1339bc0da5778e692090f"
+    },
+    {
+      "path": "pool/engine/klienti/pool/native_pool.py",
+      "sha256": "5f2393b5f6b6fe58b2defa1f5aa6d7a15d3e3b8756b23ef2365944c867ab52cb",
+      "base_sha256": "7e7453046088a54f628681f9c169fcdba5181b300187473e93e69f386222b84f"
+    },
+    {
+      "path": "pool/engine/klienti/pool/receipts.py",
+      "sha256": "94739ae3ad49349f1d14175baa0ade96d782e5c26628bd079731949655d5e121",
+      "base_sha256": "d9ca395f8df17e68741c52cd03bc28c054a1ba9b9e2927dd8ca3aba542b64432"
+    },
+    {
+      "path": "scripts/install-operator.py",
+      "sha256": "7eca5e25c03d289a2e1e494931bebc7fee9f03ad6aa7218c8a756a0a8693d5cf",
+      "base_sha256": "28e02fda5b12f36c0b6a0332c7f52935333ab79680558657060440402629abdd"
+    },
+    {
+      "path": "node/node.py",
+      "sha256": "3822140895e2c51a0591be90a5c9ff16ee97197240961a6c87ff0f145f08cee2",
+      "base_sha256": "d5d0003130f25eac2bc586bb0b907bcec7eda1382b232b4a86ed993ae6bebf89"
+    },
+    {
+      "path": "release/assets.json",
+      "sha256": "b74f1999a24ed685ea3b0edc31df0450834c6131b7e5b2b7502b3c1225042423",
+      "base_sha256": "3f98e279901e66df5ef56399e412ba949d98a74883cd3c3297946c1fcd33ff96"
+    },
+    {
+      "path": "pool/operator.example.json",
+      "sha256": "53476ad9da19caae51cb20d452aaccc68e749b5bc243f4766d9260351dc60697",
+      "base_sha256": "81fb65e8b8455bd33d31437d6df02cf57dc800b7d0056fdf96030156ca9206ee"
+    },
+    {
+      "path": "pool/README.md",
+      "sha256": "ab1b0fc0c2ad3c11585085ae588ec9eeb8e64821b8369f9feeb8a0fcf9edd64b",
+      "base_sha256": "25e97d5cdc4fb2557d3917e96c467b0d8ac18a319eb5972906a9af3232e1203f"
+    },
+    {
+      "path": "pool/OPERATORS.en.md",
+      "sha256": "8916e10597c35d8323e14b05ee462dbdaf11fa4d4b85ad8e85923a47eea1868e",
+      "base_sha256": "225283b637c18eaaeb35f1500fe95ab29394184676d98400ee0cb77795b0281a"
+    },
+    {
+      "path": "pool/BETREIBER.de.md",
+      "sha256": "b8e5843b01d15f8292c120a3a98eea987e90f76ae56788e9b38c0a1d2c81a6b1",
+      "base_sha256": "801a434991498e85c0e7ffe2603ef23fdbf62da5aad5e883738bead618cb240a"
+    },
+    {
+      "path": "pool/MINING-HOTFIX-1.1.3.md",
+      "sha256": "d3febf3b01ff32addde12f934917fccfc1847b866bf523454ec33f3e6a2c15cb",
+      "base_sha256": null
+    },
+    {
+      "path": "pool/engine/qa/mining_vardiff.py",
+      "sha256": "8cb3b3d3aedee1de30a2f4b29aa965b35491b83cc490d7656d55df8605ee80f5",
+      "base_sha256": null
+    }
+  ],
+  "validation": {
+    "engine_full_module_fixtures": {
+      "passed": 14,
+      "failed": 0
+    },
+    "portable_mining_fixtures": {
+      "passed": 12,
+      "failed": 0
+    },
+    "existing_public_payout_qa": [
+      "minimum.py passed",
+      "payout_inputs.py passed"
+    ],
+    "installer_fixtures": {
+      "passed": 23,
+      "failed": 0
+    },
+    "overlay_safety_fixtures": {
+      "passed": 11,
+      "failed": 0
+    },
+    "exact_baseline_overlay_profiles": [
+      {
+        "profile": "github",
+        "dry_run": "passed without writes",
+        "apply": "passed",
+        "idempotence": "passed",
+        "runtime_and_private_config": "unchanged",
+        "portable_mining_qa": "12 passed"
+      },
+      {
+        "profile": "operator112",
+        "dry_run": "passed without writes",
+        "apply": "passed",
+        "idempotence": "passed",
+        "runtime_and_private_config": "unchanged",
+        "portable_mining_qa": "12 passed"
+      }
+    ],
+    "live_solo": {
+      "end_time": "2026-12-03T06:44:50+01:00",
+      "timezone": "Europe/Prague",
+      "cpu_threads": 1,
+      "execution": "sequential",
+      "algorithms": {
+        "sha256d": {
+          "accepted_shares": 2,
+          "rejected": 0,
+          "stale": 0
+        },
+        "scrypt": {
+          "accepted_shares": 2,
+          "rejected": 0,
+          "stale": 0
+        },
+        "randomx": {
+          "accepted_shares": 2,
+          "rejected": 0,
+          "stale": 0
+        }
+      },
+      "scope": "Accepted shares, not blocks or confirmed payouts"
+    }
+  }
+}

@@ -16,9 +16,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "release"))
 from fetch import download, digest
 
-BUNDLE = "CATH-Node-1.0.0-rc1"
-TOOLS = ROOT / "operator-tools-1.0.0-rc2"
+BUNDLE = "CATH-Node-1.1.0"
+NODE_VERSION = "CATH Native 1.1.0 (mainnet)"
+# The signer and RandomX still build from the separately pinned core-source.
+SIGNER_VERSION = "CATH Native 1.0.0 (mainnet)"
+TOOLS = ROOT / "operator-tools-node-1.1.0"
 CONFIG = ROOT / "pool/operator.local.json"
+
+
+def check_versions(directory):
+    profiles = ((directory / BUNDLE / "cath-node", NODE_VERSION),
+                (directory / "cath-wallet-cli", SIGNER_VERSION))
+    for program, expected in profiles:
+        version = subprocess.check_output([str(program), "--version"], text=True, timeout=20)
+        if expected not in version:
+            raise ValueError(f"Unexpected build profile for {program.name}: expected {expected}")
 
 
 def build(directory, jobs):
@@ -48,10 +60,7 @@ def build(directory, jobs):
     run(["cmake", "--build", str(rx), "--target", "randomx", "--parallel", str(jobs)], check=True)
     shutil.copy2(signer / "bin/lajkto-wallet-cli", directory / "cath-wallet-cli")
     shutil.copy2(rx / "librandomx.so", directory / "librandomx.so")
-    for program in (directory / BUNDLE / "cath-node", directory / "cath-wallet-cli"):
-        version = subprocess.check_output([str(program), "--version"], text=True)
-        if "CATH Native 1.0.0 (mainnet)" not in version:
-            raise ValueError("Unexpected build profile for " + program.name)
+    check_versions(directory)
     shutil.rmtree(work)
     manifest = {n:digest(directory / n) for n in ("cath-wallet-cli", "librandomx.so", BUNDLE + "/bin/cathd")}
     (directory / "installed.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -73,6 +82,7 @@ def install(jobs):
         for name in ("cath-wallet-cli", "librandomx.so", BUNDLE + "/bin/cathd"):
             if digest(TOOLS / name) != checks[name]:
                 raise ValueError("Installed file differs from build manifest: " + name)
+        check_versions(TOOLS)
         cfg = json.loads((ROOT / "pool/operator.example.json").read_text())
         base = "../" + TOOLS.name + "/"
         cfg.update(wallet_cli=base + "cath-wallet-cli", wallet_cli_sha256=checks["cath-wallet-cli"],

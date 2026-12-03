@@ -153,5 +153,5 @@ def bind_job(pool,session,base):
                    address=address,units=requested,salt=pool.mana_salt()))
     if answer['state']!='bound' or len(answer['prefix'])!=320 or len(answer['digest'])!=64:
         raise ValueError('Incomplete native CATH job binding')
-    template=Candidate('randomx',pool.plan.anchor,pool.plan.timestamp,0,payment=Commitment(answer['digest']))
+    template=Candidate('randomx',pool.plan.anchor,base.template.timestamp,0,payment=Commitment(answer['digest']))
     return ManaJob(base.id,template,base.target,(1<<256)//requested-1,answer['prefix'],answer['block_blob'])

@@ -9,6 +9,7 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 | Součást | Stažení | Návod nebo zdroj |
 |---|---|---|
 | **Biblia Catholica 0.4.2** | [Česky · 205 stran](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-cs.pdf) · [English · 219 pages](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-en.pdf) · [Deutsch · 228 Seiten](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-de.pdf) | [Číst Druhý břeh online](https://lajkto.eu/cath/biblia/#chapter-067-8) · [Kompletní vydání CZ/EN/DE](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-CZ-EN-DE.zip) |
+| **Mining Hotfix 1.1.3** | [Oprava poolu pro stávající sadu (ZIP)](https://lajkto.eu/cath/downloads/CATH-Pool-Mining-Hotfix-1.1.3.zip) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Pool-Mining-Hotfix-1.1.3-SHA256SUMS.txt) | [Postup, kompatibilita a výsledky testů](pool/MINING-HOTFIX-1.1.3.md) |
 | **Pool Easy Setup RC2** | [ZIP s instalátorem a výplatami 1.1.2](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip) | [Instalace a konfigurace](#pool-easy-setup) · [Zdroje poolu](pool/) |
 | **Uzel 1.1.0** | [Ověřené vydání pro Linux a Windows na GitHubu](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-node-v1.1.0) | [Spuštění a synchronizace](docs/node.cs.md) · [Podepsaný aktualizační kanál](node-updates/cath-node-updates-v1.json) |
 | **Peněženka Android 1.0.6** | [Podepsané APK pro ARM64](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.6.apk) | [Podpis balíku](release/android-1.0.6.json) · [Zdrojový balík 1.0.6](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.6-source.zip) |
@@ -20,6 +21,8 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 Aktuální desktopové balíčky, velikosti a SHA-256 obsahuje [manifest 1.0.15](wallet-releases/current.json). [Poznámky k vydání CZ/EN/DE](wallet-releases/RELEASE-NOTES.md) · [Ověřovací nástroj](scripts/mirror-wallet-release.py). Starší vydání a jejich manifesty zůstávají dostupné pro kontrolu původu.
 
 ## Pool Easy Setup
+
+**Těžební oprava 1.1.3:** Aktuální zdroje v tomto repozitáři ji již obsahují. Při instalaci ze staršího ZIPu s výplatami 1.1.2 nejprve použij [ověřovaný opravný balíček](pool/MINING-HOTFIX-1.1.3.md). Opravuje obtížnost podílů POOL i SOLO pro SHA-256d, Scrypt a RandomX a používá již vydaný uzel 1.1.0. Existující konfiguraci a data zachovává; přenosná výplatní implementace má dál minimum 20 CATH a původní zpracování kol.
 
 Sada pro Ubuntu 24.04 x86_64 obsahuje Stratum pro všechny tři algoritmy, konfigurační vzor, web poolu a návody pro dvě repliky hlavní sítě. Po instalaci závislostí spusť z kořene sady nebo tohoto repozitáře `python3 scripts/install-operator.py`. Instalátor ověří archiv uzlu i zdrojů, sestaví podpisovou peněženku a RandomX a vytvoří konfiguraci. Výplatní program 1.1.2 ověřuje před podpisem i odesláním vstupy na obou uzlech.
 
