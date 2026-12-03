@@ -1,0 +1,25 @@
+{
+  "platform": "Android ARM64",
+  "version": "1.0.17",
+  "version_code": 117,
+  "application_id": "eu.lajkto.cathwallet",
+  "network": "CATH mainnet",
+  "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb",
+  "signature_schemes": [
+    "v2",
+    "v3"
+  ],
+  "downloads": {
+    "apk": {
+      "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.17.apk",
+      "bytes": 36343694,
+      "sha256": "8281267f379ed8f1b479934c89682a80f5776792e9bbacbde50027d40669cf75"
+    },
+    "source": {
+      "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.17-Android-source.zip",
+      "bytes": 24195539,
+      "sha256": "64ee6d573d4912ed4aea348282e41712cffa1614a080ad725fa168adcfdfe35c"
+    },
+    "checksums": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.17-SHA256SUMS.txt"
+  }
+}
