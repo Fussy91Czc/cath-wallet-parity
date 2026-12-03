@@ -15,10 +15,10 @@
   },
   {
     "id": "node",
-    "name": "CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz",
-    "bytes": 7308051,
-    "sha256": "197618a03b6f4a8621f0aca8a99b56ab03d996ad2686b6fc5b7f8fb2c32b75a3",
-    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz"
+    "name": "CATH-Node-1.1.0-linux-x86_64.tar.gz",
+    "bytes": 7484058,
+    "sha256": "7cd624c18d35a7f9daff1f06433a2e6b21d85e19610b14155021f5a538192d5d",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.1.0-linux-x86_64.tar.gz"
   },
   {
     "id": "linux-deb",
@@ -81,10 +81,10 @@
   },
   {
     "id": "node-windows",
-    "name": "CATH-Node-1.0.0-rc1-Windows-x64.zip",
-    "sha256": "01ca35122db9d7aa9f83ee71f8199b45784e16ea958b7cbeea897d5ac717a9ef",
-    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-Windows-x64.zip",
-    "bytes": 10275599
+    "name": "CATH-Node-1.1.0-Windows-x64.zip",
+    "sha256": "1aa403a101d7aff734d32f8476c21e852db8d26548267e2eb7a5f03b93bd8b33",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.1.0-Windows-x64.zip",
+    "bytes": 10281260
   },
   {
     "id": "android-1.0.2",

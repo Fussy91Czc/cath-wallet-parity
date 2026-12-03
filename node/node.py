@@ -106,11 +106,12 @@ def update_on_start(bundle, base, data, ports):
 
     env = runtime_environment(bundle)
     updater = NodeUpdates(data / ".node-updates", env)
-    # Serial 1 is the bundled 1.0.0 release. Do not reinstall it from the feed.
+    # The bundled 1.1.0 release is signed feed serial 2. Never fall back
+    # to an older cached daemon when upgrading the base bundle.
     serial, previous = updater.current()
-    previous = previous or base
+    previous = previous if previous is not None and serial >= 2 else base
     try:
-        candidate = updater.check(max(1, serial))
+        candidate = updater.check(max(2, serial))
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
         print(f"CATH update deferred: {error}", file=sys.stderr, flush=True)
         return previous
@@ -170,7 +171,7 @@ def update_on_start(bundle, base, data, ports):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("run", "check", "sync", "follow"))
-    parser.add_argument("--bundle", type=Path, default=Path("CATH-Node-1.0.0-rc1"))
+    parser.add_argument("--bundle", type=Path, default=Path("CATH-Node-1.1.0"))
     default_data = (Path(os.environ["LOCALAPPDATA"]) / "Catholic-Coin-CATH" / "mainnet-node"
                     if os.name == "nt" else Path.home() / ".local/share/cath-mainnet")
     parser.add_argument("--data", type=Path, default=default_data)
@@ -202,8 +203,8 @@ def main():
         os.execv(sys.executable, cmd)
     launcher = bundle / "bin/cathd.exe" if os.name == "nt" else bundle / "cath-node"
     version = subprocess.check_output([str(launcher), "--version"], text=True)
-    if "CATH Native 1.0.0 (mainnet)" not in version:
-        raise ValueError("The package does not identify itself as CATH Native 1.0.0 (mainnet)")
+    if "CATH Native 1.1.0 (mainnet)" not in version:
+        raise ValueError("This launcher requires the CATH Native 1.1.0 (mainnet) bundle")
     os.umask(0o077)
     data = opt.data.expanduser().resolve()
     data.mkdir(parents=True, exist_ok=True, mode=0o700)

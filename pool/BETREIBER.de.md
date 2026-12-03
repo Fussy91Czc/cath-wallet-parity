@@ -1,5 +1,17 @@
 # Einen eigenen Pool betreiben
 
+## Mining-Hotfix 1.1.3 und Werkzeugversionen
+
+Der [Mining-Hotfix 1.1.3](MINING-HOTFIX-1.1.3.md) aktualisiert Stratum in einem bestehenden Kit; die Auszahlungsimplementierung bleibt erhalten. Prüfe vor dem Anwenden die ursprünglichen Dateiprüfsummen gemäß der Anleitung.
+
+Bei einer Neuinstallation verwendet dieser Installer die bereits veröffentlichte Knotenversion **1.1.0**. Signier-Wallet und RandomX werden weiterhin aus dem getrennt festgelegten Archiv `CATH-1.0.0-rc1-source.zip` gebaut: Die Wallet-CLI muss `CATH Native 1.0.0 (mainnet)`, der Knoten `CATH Native 1.1.0 (mainnet)` melden. Die älteren Signierquellen ersetzen den Knoten nicht. Das Linux-Knotenarchiv enthält Laufzeitbibliotheken und benötigt glibc 2.38 oder neuer; empfohlen bleibt Ubuntu 24.04 x86_64.
+
+Eine vorhandene `pool/operator.local.json` bleibt erhalten; der Installer beendet sich dann sofort. Er aktualisiert damit weder bestehende Knotenpfade noch Dienste. Der Hotfix erhält Laufzeitdaten, Auszahlungskonfiguration und Ledger. Prüfe bei bestehenden Installationen vor Verwendung des neuen Paketpfads, dass beide Replikate bereits Knoten 1.1.0 ausführen.
+
+### Auszahlungsregeln
+
+Das portable Kit behält sein Minimum von **20 CATH** und die rundenweise Abrechnung ohne stündlichen Zeitplan. Der offizielle LAJKTO-Pool verwendet separat ein Minimum von **100 CATH = 10000000000 Atomen**, neue Chargen alle **3600 Sekunden**, Wiederholungen ursprünglicher offener Transaktionen alle **20 Sekunden** und Aufholchargen mit höchstens **32 Runden**. Beide prüfen die Reife nach **60 Bestätigungen auf beiden Replikaten**. Dieser Mining-Hotfix übernimmt diese separate stündliche Auszahlungspolitik nicht in das portable Kit.
+
 ## Schnellinstallation für Ubuntu 24.04 x86_64
 
 Installiere die Build-Abhängigkeiten im entpackten Kit. Führe den zweiten Befehl als Betreiber aus. Er prüft den Download der Quellen und des Knotens, baut die lokale Signier-Wallet und RandomX und legt die Konfiguration an. Bei erneuter Ausführung bleiben vorhandene Einstellungen erhalten.
@@ -12,7 +24,7 @@ python3 scripts/install-operator.py
 Starte beide Knoten in eigenen Terminals. Verwende den folgenden Paketpfad für die beiden Knoten und die gegenseitigen Follower in der Knotenanleitung. Richte anschließend die Auszahlungs-Wallet ein und starte Stratum und Auszahlungen.
 
 ```sh
-BUNDLE=operator-tools-1.0.0-rc2/CATH-Node-1.0.0-rc1
+BUNDLE=operator-tools-node-1.1.0/CATH-Node-1.1.0
 python3 node/node.py run --bundle "$BUNDLE"
 ```
 

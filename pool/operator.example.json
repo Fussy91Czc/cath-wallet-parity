@@ -3,7 +3,7 @@
   "public_feed": "../web/pool-data/status.json",
   "wallet_cli": "../build/bin/cath-wallet-cli",
   "wallet_cli_sha256": "faf70aa6071e9657e0058f965bbfbf638c9ab4b32e60c3f2c07823c1a03496d0",
-  "node_libraries": "../CATH-Node-1.0.0-rc1/lib",
+  "node_libraries": "../CATH-Node-1.1.0/lib",
   "randomx_library": "../build-randomx/librandomx.so",
   "node_ports": [39471, 39474],
   "reserved_wallet_port": 39481,

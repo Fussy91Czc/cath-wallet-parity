@@ -32,6 +32,7 @@ class Member:
     template_blob: str
     commitment: str
     target: int
+    timestamp: int | None = None
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,7 @@ class MiningPlan:
     anchor: str
     timestamp: int
     members: dict[str, Member]
+    independent_lane_timing: bool = False
 
 
 class NativePool(Pool):
@@ -56,6 +58,7 @@ class NativePool(Pool):
         self.tx_count = None
         self.latest_blocks = {}
         self.rounds = 0
+        self.next_lane_refresh = 0.0
 
     def randomx_seed(self):
         return self.seed
@@ -75,8 +78,43 @@ class NativePool(Pool):
             if (item.get("lane") != lane or height != tip.height + offset or not HEX.fullmatch(blob)
                     or not HASH.fullmatch(commitment) or not HASH.fullmatch(target) or int(target, 16) == 0):
                 raise SyncError("Invalid native mining member")
-            members[ALGORITHMS[lane]] = Member(height, blob, commitment, int(target, 16))
-        return MiningPlan(anchor, stamp, members)
+            members[ALGORITHMS[lane]] = Member(height, blob, commitment, int(target, 16), stamp)
+        return MiningPlan(anchor, stamp, members, result.get("independent_lane_timing") is True)
+
+    def completed_lanes(self):
+        return set(self.pending)
+
+    def fresh_lane_plan(self, tip):
+        return self.read_plan(tip)
+
+    def persist_lane_plan(self, plan):
+        pass
+
+    def refresh_lane_jobs(self, tip):
+        old = self.plan
+        now = time.monotonic()
+        if old is None or not old.independent_lane_timing or now < self.next_lane_refresh:
+            return
+        self.next_lane_refresh = now + 10.0
+        solved = self.completed_lanes()
+        if solved.issuperset(old.members):
+            return
+        try:
+            fresh = self.fresh_lane_plan(tip)
+            if (not fresh.independent_lane_timing or fresh.anchor != old.anchor or
+                fresh.members.keys() != old.members.keys() or
+                any(fresh.members[k].target != old.members[k].target for k in old.members)):
+                raise SyncError("Lane rotation does not match the fixed round target")
+            members = {k: old.members[k] if k in solved else fresh.members[k] for k in old.members}
+            plan = MiningPlan(old.anchor, old.timestamp, members, True)
+            self.persist_lane_plan(plan)
+            self.plan = plan
+        except (OSError, SyncError, RuntimeError, ValueError, TypeError, KeyError) as error:
+            self.last_error = str(error)
+            return
+        for session in tuple(self.sessions):
+            if session.algorithm not in solved and session.worker is not None and not session.writer.is_closing():
+                self.send_job(session)
 
     def invalidate(self):
         self.plan = None
@@ -97,10 +135,12 @@ class NativePool(Pool):
                 raise SyncError("The mining source is not on the configured CATH network")
             tip = Tip(height, block_hash)
             if self.plan is not None and self.plan.anchor == tip.block_hash and (
-                    self.pending or self.tx_count == tx_count):
+                    self.completed_lanes() or self.tx_count == tx_count):
+                self.refresh_lane_jobs(tip)
                 return
             self.invalidate()
             self.plan = self.read_plan(tip)
+            self.next_lane_refresh = time.monotonic() + 10.0
             self.tx_count = tx_count
             self.last_error = None
         except (OSError, SyncError, ValueError, TypeError, KeyError) as error:
@@ -115,7 +155,7 @@ class NativePool(Pool):
         if self.plan is None or session.algorithm not in self.plan.members:
             raise ShareError(21, "no native job for this algorithm")
         member = self.plan.members[session.algorithm]
-        template = Candidate(session.algorithm, self.plan.anchor, self.plan.timestamp, 0,
+        template = Candidate(session.algorithm, self.plan.anchor, member.timestamp if member.timestamp is not None else self.plan.timestamp, 0,
                              payment=Commitment(member.commitment))
         session.job = Job(f"{next(self.sequence):x}", template, member.target)
         return session.job

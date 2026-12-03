@@ -2,7 +2,7 @@
 import argparse
 import asyncio
 from contextlib import nullcontext
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from functools import lru_cache
 import json
 import os
@@ -23,7 +23,7 @@ from htp import ALGORITHMS, CLASSIC_ALGORITHMS
 from mana import DAY, Gate, Parish
 from native_pool import NativePool, MiningPlan, Member
 from receipts import ManaJob, Receipts, bind_job, receipt_matches_address
-from pool import DIFF1, MAX_LINE, ShareError, notify
+from pool import DIFF1, MAX_LINE, Job, ShareError, notify
 from pow import ProofOfWork, RandomX
 from private_wallet import wallet_session
 from sync_cath import genesis, rpc, SyncError
@@ -33,6 +33,60 @@ PORTS = (43333, 43334, 43335)
 
 def share_target(target):
     return min((1 << 256) - 1, (target + 1) * 4 - 1)
+
+
+@dataclass(frozen=True)
+class SharedPoolJob(Job):
+    share_limit: int
+
+
+@dataclass(frozen=True)
+class SharedManaJob(ManaJob):
+    pool_share_limit: int
+
+
+# Expected work per share. Separate state for each authenticated mining session.
+# Keep the ordinary share target at least as easy as the consensus block target.
+SHARE_WORK = {
+    "sha256d": (1 << 24, 1 << 20),
+    "scrypt": (1 << 17, 1 << 10),
+    "randomx": (1 << 13, 1 << 7),
+}
+
+
+@dataclass
+class SharedDifficulty:
+    work: int
+    minimum: int
+    started: float | None = None
+    samples: int = 0
+    sample_work: int = 0
+
+    def limit(self, native_target, now):
+        if self.started is None:
+            self.started = now
+        elapsed = now - self.started
+        if elapsed >= 60 or self.samples >= 8:
+            if self.samples:
+                desired = int(self.sample_work * 15 / max(elapsed, 0.25))
+                self.work = max(self.minimum, min(1 << 48,
+                                max(self.work // 2, min(self.work * 16, desired))))
+            else:
+                self.work = max(self.minimum, self.work // 2)
+            self.started, self.samples, self.sample_work = now, 0, 0
+        return max(native_target, (1 << 256) // self.work - 1)
+
+    def accepted(self, assigned_target):
+        self.samples += 1
+        self.sample_work += (1 << 256) // (assigned_target + 1)
+
+
+def assigned_share_target(job):
+    if isinstance(job, SharedManaJob):
+        return job.pool_share_limit
+    if isinstance(job, (ManaJob, SharedPoolJob)):
+        return job.share_limit
+    return share_target(job.target)
 
 
 def varint(number):
@@ -52,11 +106,17 @@ def member_matches(row, anchor, member, lane, proof, stamp):
     if block_blob.count(full) != 1: return False
     base = extra[:-len(suffix)]
     restored = block_blob.replace(full,varint(len(base))+base,1)
+    # A new HTP round stores its closure time in all native headers, while
+    # each winning proof keeps the exact template timestamp in its witness.
     pos=0
-    for _ in range(3):
+    for _ in range(2):
         while restored[pos] & 128: pos += 1
         pos += 1
-    return restored[:pos] + bytes.fromhex(anchor) + restored[pos+32:] == bytes.fromhex(member["template_blob"])
+    stamp_pos=pos
+    while restored[pos] & 128: pos += 1
+    pos += 1
+    return (restored[:stamp_pos] + varint(stamp) + bytes.fromhex(anchor)
+            + restored[pos+32:]) == bytes.fromhex(member["template_blob"])
 
 
 def save_web(path, data):
@@ -228,7 +288,22 @@ class PublicPool(NativePool):
                (SELECT 1 FROM shares WHERE anchor=?)""",(tip.block_hash,tip.block_hash)).fetchone()
         if row:
             old=json.loads(row[0])
-            return MiningPlan(old["anchor"],old["timestamp"],{k:Member(**v) for k,v in old["members"].items()})
+            plan=MiningPlan(old["anchor"],old["timestamp"],{k:Member(**v) for k,v in old["members"].items()},old.get("independent_lane_timing") is True)
+            if not plan.independent_lane_timing:
+                # A cutover may occur with durable shares already in this old
+                # anchor. Keep every template and winning proof, but promote
+                # the existing plan if the native node now declares the epoch.
+                try:
+                    fresh=super().read_plan(tip)
+                    if fresh.independent_lane_timing:
+                        if (fresh.anchor!=plan.anchor or fresh.members.keys()!=plan.members.keys()
+                                or any(fresh.members[k].target!=plan.members[k].target for k in plan.members)):
+                            raise SyncError("Legacy plan targets do not match the activated native epoch")
+                        plan=MiningPlan(plan.anchor,plan.timestamp,plan.members,True)
+                        self.persist_lane_plan(plan)
+                except (OSError,ValueError,TypeError,KeyError):
+                    pass
+            return plan
         claims=self.receipts.eligible(self.daemon_port,tip.height) if self.receipt_capable else []
         # A batch may touch the last available atom. Keep the longest valid prefix.
         while True:
@@ -242,6 +317,48 @@ class PublicPool(NativePool):
         self.book.db.execute("INSERT OR REPLACE INTO plans VALUES(?,?,?)",(plan.anchor,tip.height,json.dumps(asdict(plan))))
         return plan
 
+    def completed_lanes(self):
+        if self.plan is None:
+            return set()
+        return set(self.proofs(self.plan.anchor))
+
+    def fresh_lane_plan(self,tip):
+        claims=self.receipts.eligible(self.daemon_port,tip.height) if self.receipt_capable else []
+        while True:
+            try:
+                return super().read_plan(tip,claims)
+            except SyncError:
+                if not claims: raise
+                claims.pop()
+
+    def refresh_lane_jobs(self, tip):
+        super().refresh_lane_jobs(tip)
+        # Native templates for solved lanes are frozen until the round closes.
+        # Their per-session share targets still need to adapt during that wait.
+        now = time.monotonic()
+        if self.plan is None or now < getattr(self, "next_share_refresh", 0.0):
+            return
+        self.next_share_refresh = now + 10.0
+        solved = self.completed_lanes()
+        for session in tuple(self.sessions):
+            difficulty = getattr(session, "shared_difficulty", None)
+            if (session.algorithm not in solved or session.worker is None
+                    or session.writer.is_closing() or difficulty is None
+                    or difficulty.started is None):
+                continue
+            if now - difficulty.started >= 60 or difficulty.samples >= 8:
+                self.send_job(session)
+
+    def persist_lane_plan(self,plan):
+        # The winning proof transaction already freezes its lane. Only the
+        # unproven member templates are replaced, retaining all accepted work.
+        height=plan.members["sha256d"].height
+        with self.book.write():
+            result=self.book.db.execute("UPDATE plans SET plan=? WHERE anchor=? AND height=?",
+                (json.dumps(asdict(plan)),plan.anchor,height))
+            if result.rowcount!=1:
+                raise RuntimeError("CATH independent lane plan lost its durable anchor")
+
     def invalidate(self):
         super().invalidate()
         self.gate = None
@@ -249,23 +366,37 @@ class PublicPool(NativePool):
 
     def make_job(self,session):
         job=super().make_job(session)
+        if session.algorithm in SHARE_WORK:
+            if not hasattr(session, "shared_difficulty"):
+                session.shared_difficulty = SharedDifficulty(*SHARE_WORK[session.algorithm])
+            limit = session.shared_difficulty.limit(job.target, time.monotonic())
+            job = SharedPoolJob(job.id, job.template, job.target, limit)
         if session.algorithm=='randomx' and self.receipt_capable and getattr(session,'mana_authenticated',False):
             try:
-                session.job=bind_job(self,session,job)
+                bound=bind_job(self,session,job)
+                if isinstance(bound, ManaJob) and isinstance(job, SharedPoolJob):
+                    # Receipt validation retains its native work requirement.
+                    # Ordinary pool accounting uses the separately assigned work.
+                    job=SharedManaJob(bound.id,bound.template,bound.target,
+                                      bound.share_limit,bound.prefix,bound.member_blob,job.share_limit)
+                else:
+                    job=bound
             except (OSError,SyncError,ValueError):
-                session.job=job
-        return session.job
+                pass
+        session.job=job
+        return job
 
     def send_job(self,session):
         if session.algorithm in CLASSIC_ALGORITHMS and self.plan:
             job=self.make_job(session)
-            self.send(session,dict(id=None,method="mining.set_difficulty",params=[DIFF1[session.algorithm]/share_target(job.target)]))
+            limit = assigned_share_target(job)
+            self.send(session,dict(id=None,method="mining.set_difficulty",params=[DIFF1[session.algorithm]/limit]))
             self.send(session,dict(id=None,method="mining.notify",params=notify(job.id,job.template,job.target)))
         else: super().send_job(session)
 
     def xmrig_job(self,job):
         result=super().xmrig_job(job)
-        target=job.share_limit if isinstance(job,ManaJob) else share_target(job.target)
+        target=assigned_share_target(job)
         limit=min((target+1)>>192,(1<<64)-1)
         result["target"]=limit.to_bytes(8,"little").hex()
         return result
@@ -298,7 +429,7 @@ class PublicPool(NativePool):
         def observe(valid):
             self.parish.record(self.subject(session), address, identifier, valid, now // DAY)
         value = self.proof(candidate, job.target)
-        target = job.share_limit if isinstance(job,ManaJob) else share_target(job.target)
+        target = assigned_share_target(job)
         wrong_hash = claimed_hash is not None and value.to_bytes(32,"little").hex() != claimed_hash
         if wrong_hash or value > target:
             if session.algorithm == "randomx":
@@ -313,7 +444,7 @@ class PublicPool(NativePool):
             if self.parish_book is self.book: observe(True)
             else:
                 with self.parish_book.write(): observe(True)
-            if not isinstance(job,ManaJob): return
+            if not isinstance(job,ManaJob) or value > job.share_limit: return
             if self.parish.profile(self.subject(session),address,now//DAY)["karma"]!="purgatory":
                 first=self.plan.members["randomx"].height-2
                 raw=self.receipts.enqueue(job,candidate.nonce,address,first)
@@ -323,6 +454,8 @@ class PublicPool(NativePool):
         if not self.book.accept(candidate.parent,session.algorithm,address,identifier,target,candidate,
                                 value <= job.target,now,on_accept,on_solution,solo=getattr(session,"solo",False)):
             raise ShareError(22,"Duplicate share")
+        if isinstance(job, (SharedPoolJob, SharedManaJob)):
+            session.shared_difficulty.accepted(target)
         if raw is not None:
             try: self.receipts.update(self.daemon_port,raw,"submit")
             except (OSError,SyncError): pass  # durable outbox is retried against the next template
@@ -347,7 +480,7 @@ class PublicPool(NativePool):
                 row=rpc(self.daemon_port,"get_block",dict(height=start+i))
                 header=row["block_header"]
                 if (header["prev_hash"]!=parent or header["htp_algorithm"]!=lane or
-                    not member_matches(row,anchor,plan["members"][lane],i,proofs[lane],plan["timestamp"])):break
+                    not member_matches(row,anchor,plan["members"][lane],i,proofs[lane],plan["members"][lane].get("timestamp") or plan["timestamp"])):break
                 parent=header["hash"]
                 details[lane]=dict(height=start+i,hash=parent,reward=json.loads(row["json"])["miner_tx"]["vout"][0]["amount"])
             if len(details)==3:
