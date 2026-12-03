@@ -14,6 +14,8 @@ Mining::Mining(QObject *parent) : QObject(parent), context(new QObject)
     soloMode = settings.value("mining/solo", false).toBool();
     startAutomatically = settings.value("mining/autoStart", false).toBool();
     savedAddress = settings.value("mining/publicAddress").toString();
+    const int savedProfile = settings.value("mining/mobileProfile", 0).toInt();
+    selectedProfile = savedProfile >= 0 && savedProfile <= 4 ? savedProfile : 0;
     context->moveToThread(&thread);
     connect(&thread,&QThread::finished,context,&QObject::deleteLater);
     thread.start();
@@ -37,6 +39,14 @@ Mining::~Mining()
 int Mining::maxThreads() const { return qMax(1,QThread::idealThreadCount()); }
 QString Mining::endpoint() const {
     return QStringLiteral("%1:%2").arg(QString::fromLatin1(cath_mainnet::pool_host)).arg(cath_mainnet::randomx_port);
+}
+void Mining::setMobileProfile(int value)
+{
+    if (value < 0 || value > 4) return;
+    if (!mobileProfiles() || running || selectedProfile == value) return;
+    selectedProfile = value;
+    settings.setValue("mining/mobileProfile", value);
+    emit changed();
 }
 void Mining::setThreads(int n)
 {
@@ -105,9 +115,11 @@ void Mining::start(const QString &address)
 #endif
     events.clear();
     activeAddress = address;
+    preparing=false; preparationPercent=0; memoryMode.clear(); safetyDetail.clear();
+    effectiveDuty=effectiveThreads=0; jitActive=false; thermalStatus=-1;
     running=true;
     const auto id=++session;
-    const int count=threadCount, percent=loadLimit;
+    const int count=threadCount, percent=loadLimit, profile=selectedProfile;
     const QString poolMode = soloMode ? QStringLiteral("solo") : QStringLiteral("x");
     const QString workerName = address +
 #ifdef Q_OS_ANDROID
@@ -119,7 +131,7 @@ void Mining::start(const QString &address)
     statusText=QStringLiteral("Připojuji se k poolu…");
     record(statusText);
     emit changed();
-    QMetaObject::invokeMethod(context,[this,id,count,percent,workerName,poolMode] {
+    QMetaObject::invokeMethod(context,[this,id,count,percent,profile,workerName,poolMode] {
         worker=new EmbeddedMiner(context);
         auto status=[this,id](const QString &s){
             if (id==session && running) {if (statusText != s) record(s); statusText=s; emit changed();}
@@ -129,12 +141,28 @@ void Mining::start(const QString &address)
         connect(worker,&EmbeddedMiner::notice,this,[this,id](const QString &message,const QString &detail) {
             if (id==session && running) record(message,detail);
         },Qt::QueuedConnection);
+        connect(worker,&EmbeddedMiner::preparationChanged,this,[this,id](bool busy,int percent) {
+            if (id!=session || !running) return;
+            preparing=busy; preparationPercent=percent; emit changed();
+        },Qt::QueuedConnection);
+        connect(worker,&EmbeddedMiner::runtimeChanged,this,[this,id](const QString &mode,bool jit,int duty,int threads,const QString &detail) {
+            if (id!=session || !running) return;
+            memoryMode=mode; jitActive=jit; effectiveDuty=duty; effectiveThreads=threads; safetyDetail=detail; emit changed();
+        },Qt::QueuedConnection);
+        connect(worker,&EmbeddedMiner::deviceStateChanged,this,[this,id](int thermal) {
+            if (id!=session || !running) return;
+            thermalStatus=thermal; emit changed();
+        },Qt::QueuedConnection);
+        connect(worker,&EmbeddedMiner::safetyStopped,this,[this,id](const QString &reason) {
+            if (id!=session || !running) return;
+            stop(); safetyDetail=reason; statusText=reason; record(reason); emit changed();
+        },Qt::QueuedConnection);
         connect(worker,&EmbeddedMiner::stats,this,[this,id](double rate,int a,int r){
             if (id!=session || !running) return;
             hashRate=rate; acceptedShares=a; rejectedShares=r; emit changed();
         },Qt::QueuedConnection);
         worker->start(QString::fromLatin1(cath_mainnet::pool_host),cath_mainnet::randomx_port,
-                      workerName,poolMode,count,percent);
+                      workerName,poolMode,count,percent,profile);
     },Qt::QueuedConnection);
 }
 
@@ -142,6 +170,8 @@ void Mining::stop()
 {
     if (!running) return;
     running=false; ++session; hashRate=0;
+    preparing=false; preparationPercent=0; memoryMode.clear(); jitActive=false;
+    effectiveDuty=effectiveThreads=0;
     activeAddress.clear();
     statusText=QStringLiteral("Těžba zastavena.");
     record(statusText);

@@ -567,6 +567,13 @@ ColumnLayout {
             text: nativeWallet.review.id ? qsTr("Příjemce\n%1\n\nČástka · %2 CATH\nSíťový poplatek · %3 CATH")
                 .arg(nativeWallet.review.recipient).arg(nativeWallet.review.amount).arg(nativeWallet.review.fee) : ""
         }
+        Paragraph {
+            visible: Number(nativeWallet.review.partCount || 0) > 1
+            wrapMode: Text.WrapAnywhere
+            text: nativeWallet.review.committed
+                ? qsTr("Odesílám část %1 z %2.").arg(nativeWallet.review.partNumber || 1).arg(nativeWallet.review.partCount || 1)
+                : qsTr("Platba se odešle jako %1 transakcí. Částka i poplatek výše jsou součtem všech částí.").arg(nativeWallet.review.partCount || 1)
+        }
         Paragraph { visible: !!nativeWallet.review.variableSymbol; text: qsTr("Variabilní symbol · %1").arg(nativeWallet.review.variableSymbol || "") }
         Paragraph { visible: nativeWallet.review.hasVoice === true; text: qsTr("Součástí platby je šifrovaná zvuková příloha.") }
         Paragraph { visible: nativeWallet.review.hasMessage === true; text: qsTr("Součástí platby je šifrovaná zpráva pro příjemce.") }
@@ -604,7 +611,7 @@ ColumnLayout {
             text: qsTr("Zpět k Oltáři")
             onClicked: sheet.returnToAltar()
         }
-        Paragraph { visible: Boolean(nativeWallet.transferId); text: qsTr("ID transakce\n%1").arg(nativeWallet.transferId); wrapMode: Text.WrapAnywhere }
+        Paragraph { visible: Boolean(nativeWallet.transferId) && !nativeWallet.review.id; text: qsTr("ID poslední odeslané transakce\n%1").arg(nativeWallet.transferId); wrapMode: Text.WrapAnywhere }
     }
     ColumnLayout {
         Layout.fillWidth: true; visible: sheet.page === 2 && nativeWallet.open

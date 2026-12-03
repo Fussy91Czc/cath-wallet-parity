@@ -18,7 +18,8 @@ public:
                const QString &login,
                const QString &password,
                int threadCount,
-               int cpuLimitPercent);
+               int cpuLimitPercent,
+               int mobileProfile = 0);
     void stop();
 
 signals:
@@ -28,6 +29,10 @@ signals:
     void status(const QString &text);
     void notice(const QString &message, const QString &detail);
     void error(const QString &text);
+    void preparationChanged(bool preparing, int percent);
+    void runtimeChanged(const QString &memoryMode, bool jit, int duty, int threads, const QString &detail);
+    void deviceStateChanged(int thermalStatus);
+    void safetyStopped(const QString &reason);
 
 private:
     class Impl;

@@ -28,6 +28,25 @@ ColumnLayout {
             onActivated: index => mining.solo = index === 1
         }
     }
+    LabelText { visible: mining.mobileProfiles; text: qsTr("Mobilní profil RandomX"); font.bold: true }
+    ComboBox {
+        objectName: "mobileRandomXProfile"
+        visible: mining.mobileProfiles
+        Layout.fillWidth: true
+        model: [qsTr("Auto"), "Light + JIT", qsTr("Vyvážený · light + JIT"), "Fast · full + JIT", "Turbo · full + JIT"]
+        currentIndex: mining.mobileProfile
+        enabled: !mining.active
+        onActivated: index => mining.mobileProfile = index
+        Accessible.name: qsTr("Mobilní profil RandomX")
+    }
+    LabelText {
+        visible: mining.mobileProfiles
+        text: qsTr("Auto: light, nejvýše 2 vlákna a 35 %. Light: nejvýše 35 %. Vyvážený: nejvýše 60 %. Fast: celý dataset, nejvýše 60 %. Turbo: celý dataset s tebou zvoleným limitem. Nižší vlastní limit platí vždy.")
+    }
+    LabelText {
+        visible: mining.mobileProfiles
+        text: qsTr("Celý dataset potřebuje přibližně 2080 MiB plus 256 MiB cache, paměť vláken a rezervu systému. Při nedostatku paměti se použije light režim. JIT se zapne jen tam, kde ho zařízení podporuje.")
+    }
     RowLayout {
         Layout.fillWidth: true
         LabelText { text: qsTr("Vlákna CPU") }
@@ -56,6 +75,18 @@ ColumnLayout {
         onClicked: mining.active ? mining.stop() : mining.start(nativeWallet.address)
     }
     LabelText { text: qsTranslate("Runtime",mining.status); visible: mining.status.length > 0 }
+    ProgressBar { Layout.fillWidth: true; visible: mining.preparing; from: 0; to: 100; value: mining.preparationPercent; indeterminate: mining.preparationPercent === 0 }
+    LabelText { visible: mining.preparing; text: qsTr("Příprava RandomX · %1 % · lze zastavit").arg(mining.preparationPercent) }
+    LabelText {
+        visible: mining.mobileProfiles && mining.memoryMode.length > 0
+        text: qsTr("Skutečný režim: %1 · %2 · %3 vláken · limit %4 %").arg(mining.memoryMode).arg(mining.jitActive ? "JIT" : qsTr("interpret")).arg(mining.effectiveThreads).arg(mining.effectiveDuty)
+    }
+    LabelText {
+        visible: mining.mobileProfiles
+        text: mining.thermalStatus < 0 ? qsTr("Teplotní stav zařízení není dostupný.") : qsTr("Teplotní stav Android: %1 / 6").arg(mining.thermalStatus)
+    }
+    LabelText { visible: mining.mobileProfiles && mining.safetyDetail.length > 0; text: mining.safetyDetail.split("\n").map(line => qsTranslate("Runtime", line)).join("\n") }
+
     LabelText { text: qsTr("Výkon · %1 H/s").arg(Number(mining.rate).toLocaleString(Qt.locale(preferences.language), "f", 1)); font.bold: true }
     LabelText { text: qsTr("Přijaté podíly · %1").arg(mining.accepted) }
     LabelText { text: qsTr("Odmítnuté podíly · %1").arg(mining.rejected) }

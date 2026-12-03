@@ -1,4 +1,5 @@
 #include "../nativewallet.h"
+#include "../splitpayment.h"
 #include <QCoreApplication>
 #include <QFile>
 #include <QFileInfo>
@@ -56,6 +57,38 @@ public:
             check(wallet.pending==payment&&wallet.committed,"failed attachment hand-off retains accepted payment state");
             check(read(blocked.filePath("relay.json"))==journal,"failed attachment hand-off retains exact original signed journal");
             check(wallet.m_lastTx.isEmpty(),"no false completion after persistence failure");
+        }
+        {
+            QJsonArray ids{QString(64,'1'),QString(64,'2')};
+            QJsonObject shape{{"tx_hash_list",ids},{"tx_metadata_list",QJsonArray{"aabb","ccdd"}},
+                {"amount_list",QJsonArray{2,5}},{"fee_list",QJsonArray{1,2}},
+                {"amounts_by_dest_list",QJsonArray{QJsonObject{{"amounts",QJsonArray{2}}},
+                    QJsonObject{{"amounts",QJsonArray{5}}}}}};
+            qint64 fee=0;
+            auto parts=cath_split::decode(shape,7,fee);
+            check(parts.size()==2&&fee==3,"two split payments and total fee");
+            auto malformed=shape;malformed["tx_hash_list"]=QJsonArray{ids.first(),ids.first()};
+            check(cath_split::decode(malformed,7,fee).isEmpty(),"reject duplicate txid");
+            malformed=shape;malformed["fee_list"]=QJsonArray{1};
+            check(cath_split::decode(malformed,7,fee).isEmpty(),"reject inconsistent lengths");
+            check(cath_split::decode(shape,8,fee).isEmpty(),"reject changed total");
+            malformed=shape;malformed["amounts_by_dest_list"]=QJsonArray{QJsonObject{{"amounts",QJsonArray{1,1}}},QJsonObject{{"amounts",QJsonArray{5}}}};
+            check(cath_split::decode(malformed,7,fee).isEmpty(),"reject unexpected extra destination");
+            QTemporaryDir home;
+            NativeWallet first(home.path());
+            QJsonObject journal{{"owner","test-owner"},{"parts",parts},{"totalAtoms",7},{"feeAtoms",3}};
+            cath_split::selectPart(journal,0);
+            check(cath_split::validJournal(journal)&&first.writeRelayJournal(journal),"persist all parts before first relay");
+            first.pending=journal;first.committed=true;
+            first.finishAccepted();
+            const auto stored=read(first.dir.filePath("relay.json"));
+            const auto resumed=QJsonDocument::fromJson(stored).object();
+            check(cath_split::validJournal(resumed)&&resumed["id"]==ids.at(1)&&resumed["partIndex"].toInt()==1,"resume only the next signed part");
+            auto altered=resumed;altered["metadata"]="ffff";
+            check(!cath_split::validJournal(altered),"reject inconsistent saved cursor");
+            NativeWallet restarted(home.path());restarted.pending=resumed;restarted.committed=true;
+            restarted.finishAccepted();
+            check(!QFileInfo::exists(first.dir.filePath("relay.json"))&&restarted.m_lastTx==ids.last().toString(),"clear only after final part");
         }
         if(ok)qInfo()<<"Durable encrypted sender/outbox journals, restart persistence and fail-closed acceptance hand-off passed";
         return ok?0:1;
