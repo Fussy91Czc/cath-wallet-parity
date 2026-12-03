@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.15 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.17 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,7 +9,7 @@ qt_standard_project_setup(REQUIRES 6.5)
 find_path(SODIUM_INCLUDE_DIR sodium.h REQUIRED)
 find_library(SODIUM_LIBRARY NAMES sodium libsodium REQUIRED)
 
-qt_add_executable(cath-wallet main.cpp wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp walletads.cpp walletads.h altarcatalog.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h desktopstartup.cpp desktopstartup.h confessional.cpp confessional.h embedded_miner.cpp embedded_miner.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
+qt_add_executable(cath-wallet main.cpp wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp walletads.cpp walletads.h altarcatalog.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h desktopstartup.cpp desktopstartup.h confessional.cpp confessional.h embedded_miner.cpp embedded_miner.h randomx_mobile.cpp randomx_mobile.h randomx_policy.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
 add_subdirectory(vendor/randomx EXCLUDE_FROM_ALL)
 target_sources(cath-wallet PRIVATE cathnode.cpp cathnode.h cathnodemanifest.h cathpeer.cpp cathpeer.h)
 target_include_directories(cath-wallet PRIVATE vendor/randomx/src)
@@ -62,7 +62,7 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 115
+        QT_ANDROID_VERSION_CODE 117
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )
@@ -98,7 +98,7 @@ if(BUILD_TESTING AND NOT ANDROID)
         target_link_libraries(test-startup PRIVATE Qt6::Test)
         add_test(NAME desktop-startup COMMAND test-startup)
     endif()
-    qt_add_executable(test-miner tests/test_miner.cpp embedded_miner.cpp embedded_miner.h)
+    qt_add_executable(test-miner tests/test_miner.cpp embedded_miner.cpp embedded_miner.h randomx_mobile.cpp randomx_mobile.h randomx_policy.h)
     target_include_directories(test-miner PRIVATE vendor/randomx/src)
     target_compile_definitions(test-miner PRIVATE CATH_WALLET_VERSION="${PROJECT_VERSION}")
     target_link_libraries(test-miner PRIVATE Qt6::Network Qt6::Test randomx)

@@ -72,5 +72,13 @@ public final class CathMiningService extends Service {
         stopForeground(STOP_FOREGROUND_REMOVE);
         super.onDestroy();
     }
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        MiningDeviceState.onTrimMemory(level);
+    }
+    @Override public void onLowMemory() {
+        super.onLowMemory();
+        MiningDeviceState.onLowMemory();
+    }
     @Override public IBinder onBind(Intent intent) { return null; }
 }

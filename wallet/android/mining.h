@@ -23,9 +23,28 @@ class Mining final : public QObject {
     Q_PROPERTY(bool mineOnStartup READ mineOnStartup WRITE setMineOnStartup NOTIFY changed)
     Q_PROPERTY(QString startupAddress READ startupAddress NOTIFY changed)
     Q_PROPERTY(QString payoutAddress READ payoutAddress NOTIFY changed)
+    Q_PROPERTY(bool mobileProfiles READ mobileProfiles CONSTANT)
+    Q_PROPERTY(int mobileProfile READ mobileProfile WRITE setMobileProfile NOTIFY changed)
+    Q_PROPERTY(bool preparing MEMBER preparing NOTIFY changed)
+    Q_PROPERTY(int preparationPercent MEMBER preparationPercent NOTIFY changed)
+    Q_PROPERTY(QString memoryMode MEMBER memoryMode NOTIFY changed)
+    Q_PROPERTY(bool jitActive MEMBER jitActive NOTIFY changed)
+    Q_PROPERTY(int effectiveDuty MEMBER effectiveDuty NOTIFY changed)
+    Q_PROPERTY(int effectiveThreads MEMBER effectiveThreads NOTIFY changed)
+    Q_PROPERTY(int thermalStatus MEMBER thermalStatus NOTIFY changed)
+    Q_PROPERTY(QString safetyDetail MEMBER safetyDetail NOTIFY changed)
 public:
     explicit Mining(QObject *parent = nullptr);
     ~Mining();
+    bool mobileProfiles() const {
+#ifdef Q_OS_ANDROID
+        return true;
+#else
+        return false;
+#endif
+    }
+    int mobileProfile() const { return selectedProfile; }
+    void setMobileProfile(int value);
     bool active() const { return running; }
     int threads() const { return threadCount; }
     int limit() const { return loadLimit; }
@@ -64,4 +83,8 @@ private:
     int acceptedShares = 0, rejectedShares = 0;
     double hashRate = 0;
     QString statusText;
+    int selectedProfile = 0;
+    bool preparing = false, jitActive = false;
+    int preparationPercent = 0, effectiveDuty = 0, effectiveThreads = 0, thermalStatus = -1;
+    QString memoryMode, safetyDetail;
 };

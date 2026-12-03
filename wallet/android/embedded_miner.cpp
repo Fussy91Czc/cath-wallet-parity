@@ -1,4 +1,5 @@
 #include "embedded_miner.h"
+#include "randomx_mobile.h"
 #include "cathnetwork.h"
 
 #include <QElapsedTimer>
@@ -65,47 +66,7 @@ struct MiningJob
     bool valid = false;
 };
 
-struct RandomXLightState
-{
-    randomx_flags flags = RANDOMX_FLAG_DEFAULT;
-    randomx_cache *cache = nullptr;
 
-    ~RandomXLightState()
-    {
-        if (cache)
-            randomx_release_cache(cache);
-    }
-
-    randomx_vm *createVm() const
-    {
-        randomx_vm *vm = randomx_create_vm(
-            randomx_flags(flags | RANDOMX_FLAG_LARGE_PAGES), cache, nullptr);
-        if (!vm)
-            vm = randomx_create_vm(flags, cache, nullptr);
-        return vm;
-    }
-};
-
-std::shared_ptr<RandomXLightState> buildRandomXLightState(const QByteArray &seed)
-{
-    auto state = std::make_shared<RandomXLightState>();
-
-    int flags = static_cast<int>(randomx_get_flags());
-    flags &= ~static_cast<int>(RANDOMX_FLAG_JIT);
-    flags &= ~static_cast<int>(RANDOMX_FLAG_FULL_MEM);
-    flags &= ~static_cast<int>(RANDOMX_FLAG_LARGE_PAGES);
-    state->flags = static_cast<randomx_flags>(flags);
-
-    state->cache = randomx_alloc_cache(
-        randomx_flags(state->flags | RANDOMX_FLAG_LARGE_PAGES));
-    if (!state->cache)
-        state->cache = randomx_alloc_cache(state->flags);
-    if (!state->cache)
-        return {};
-
-    randomx_init_cache(state->cache, seed.constData(), size_t(seed.size()));
-    return state;
-}
 }
 
 class EmbeddedMiner::Impl
@@ -114,6 +75,17 @@ public:
     explicit Impl(EmbeddedMiner *owner)
         : q(owner)
     {
+        preparation = std::make_unique<mobile_rx::Preparation>(q,
+            [this](quint64 token, std::shared_ptr<mobile_rx::Resources> state, const QString &detail) {
+                prepared(token, std::move(state), detail);
+            },
+            [this](quint64 token, int percent, const QString &text) {
+                if (token != preparationToken || stopping.load()) return;
+                emit q->preparationChanged(true, percent);
+                emit q->status(text);
+            });
+        safetyTimer.setInterval(1000);
+        QObject::connect(&safetyTimer, &QTimer::timeout, q, [this] { checkSafety(); });
         QObject::connect(&socket, &QTcpSocket::connected, q, [this] { onConnected(); });
         QObject::connect(&socket, &QTcpSocket::readyRead, q, [this] { onReadyRead(); });
         QObject::connect(&socket, &QTcpSocket::disconnected, q, [this] { onDisconnected(); });
@@ -147,7 +119,8 @@ public:
                const QString &newLogin,
                const QString &newPassword,
                int newThreadCount,
-               int newCpuLimitPercent)
+               int newCpuLimitPercent,
+               int newMobileProfile)
     {
         if (newHost.trimmed().isEmpty() || newPort == 0 || newLogin.trimmed().isEmpty())
             return false;
@@ -160,6 +133,12 @@ public:
         password = newPassword;
         threadCount = qMax(1, newThreadCount);
         cpuLimitPercent = qBound(10, newCpuLimitPercent, 100);
+        profile = mobile_rx::Profile(newMobileProfile >= 0 && newMobileProfile <= 4 ? newMobileProfile : 0);
+        forceLight = false;
+        activeFull = false;
+        effectiveDuty = cpuLimitPercent;
+        if (mobile) safetyTimer.start();
+        emit q->deviceStateChanged(mobile_rx::readDeviceState().thermal);
 
         stopping = false;
         stopWorkers = false;
@@ -191,6 +170,7 @@ public:
                                  startedEmitted;
 
         stopping = true;
+        safetyTimer.stop();
         statsTimer.stop();
         feedbackTimer.stop();
         reconnectTimer.stop();
@@ -216,6 +196,8 @@ public:
         rxBuffer.clear();
         sharePending = false;
         startedEmitted = false;
+        emit q->preparationChanged(false, 0);
+        emit q->runtimeChanged({}, false, 0, 0, {});
 
         if (hadActivity) {
             emit q->stats(0.0, accepted.load(), rejected.load());
@@ -400,6 +382,7 @@ private:
 
     void handleJob(const QJsonObject &object)
     {
+        if (stopping.load()) return;
         const QString algo = object.value(QStringLiteral("algo")).toString();
         if (!algo.isEmpty() && algo != QStringLiteral("rx/0")) {
             emit q->error(QStringLiteral("Pool poslal nepodporovaný algoritmus."));
@@ -434,38 +417,96 @@ private:
             if (job.valid && job.jobId==next.jobId && job.seed==next.seed && job.blob==next.blob && job.target==next.target) return;
         }
 
-        std::shared_ptr<RandomXLightState> nextState;
         {
             QMutexLocker locker(&jobMutex);
-            if (rxState && job.seed == next.seed)
-                nextState = rxState;
-        }
-
-        if (!nextState) {
-            invalidateJob();
-            emit q->status(QStringLiteral("Připravuji RandomX cache…"));
-            nextState = buildRandomXLightState(next.seed);
-            if (!nextState) {
-                emit q->error(QStringLiteral("RandomX cache se nepodařilo vytvořit."));
+            if (rxState && job.seed == next.seed) {
+                job = next;
+                ++generation;
                 return;
             }
         }
+        if (preparing && pendingJob.seed == next.seed) {
+            pendingJob = next; // New block/target while the same seed is initializing.
+            return;
+        }
+        prepareJob(next);
+    }
 
+    void prepareJob(const MiningJob &next)
+    {
+        invalidateJob();
+        pendingJob = next;
+        preparing = true;
+        emit q->preparationChanged(true, 0);
+        preparation->request(preparationToken, next.seed, profile,
+                             threadCount, cpuLimitPercent, forceLight, mobile);
+    }
+
+    void prepared(quint64 token, std::shared_ptr<mobile_rx::Resources> state, const QString &detail)
+    {
+        if (token != preparationToken || stopping.load() || !pendingJob.valid || workerId.isEmpty()) return;
+        preparing = false;
+        emit q->preparationChanged(false, state ? 100 : 0);
+        if (!state) {
+            stop();
+            emit q->safetyStopped(detail.isEmpty() ? QStringLiteral("Příprava RandomX selhala.") : detail);
+            return;
+        }
+        effectiveDuty = state->selection.duty;
+        activeFull = state->selection.full;
+        if (mobile && !activeFull && (profile == mobile_rx::Profile::Fast || profile == mobile_rx::Profile::Turbo))
+            forceLight = true;
         {
             QMutexLocker locker(&jobMutex);
-            job = next;
-            rxState = nextState;
+            job = pendingJob;
+            rxState = state;
         }
         ++generation;
-
+        emit q->runtimeChanged(activeFull ? QStringLiteral("full") : QStringLiteral("light"),
+                               state->jit, state->selection.duty, state->selection.threads, detail);
         emit q->status(QStringLiteral("Těžba běží"));
+    }
+
+    void checkSafety()
+    {
+        if (!mobile || stopping.load()) return;
+        const auto device = mobile_rx::readDeviceState();
+        emit q->deviceStateChanged(device.thermal);
+        if (device.thermal >= 3 || mobile_rx::pressure(device)) {
+            const QString reason = mobile_rx::reasonText(device.thermal >= 3
+                ? mobile_rx::Reason::Thermal : mobile_rx::Reason::LowMemory);
+            stop();
+            emit q->safetyStopped(reason);
+            return;
+        }
+        if (device.thermal >= 2 && activeFull && !preparing) {
+            MiningJob next;
+            { QMutexLocker locker(&jobMutex); next = job; }
+            forceLight = true;
+            if (next.valid) prepareJob(next);
+        } else if (device.thermal >= 1) {
+            const int cap = device.thermal >= 2 ? 25 : 40;
+            const int old = effectiveDuty.load();
+            if (old > cap) {
+                effectiveDuty = cap;
+                std::shared_ptr<mobile_rx::Resources> state;
+                { QMutexLocker locker(&jobMutex); state = rxState; }
+                if (state) emit q->runtimeChanged(activeFull ? QStringLiteral("full") : QStringLiteral("light"),
+                    state->jit, cap, state->selection.threads, QStringLiteral("Výkon byl snížen kvůli teplotě."));
+            }
+        }
     }
 
     void invalidateJob()
     {
+        preparation->cancel();
+        ++preparationToken;
+        preparing = false;
+        pendingJob = {};
         {
             QMutexLocker locker(&jobMutex);
             job.valid = false;
+            rxState.reset();
         }
         ++generation;
     }
@@ -481,11 +522,9 @@ private:
     {
         quint64 localGeneration = 0;
         MiningJob localJob;
-        std::shared_ptr<RandomXLightState> localState;
+        std::shared_ptr<mobile_rx::Resources> localState;
         randomx_vm *vm = nullptr;
         quint32 nonce = quint32(index);
-        auto throttleWindowStart = std::chrono::steady_clock::now();
-        int throttleHashes = 0;
 
         while (!stopWorkers.load(std::memory_order_relaxed)) {
             const quint64 currentGeneration = generation.load(std::memory_order_acquire);
@@ -503,10 +542,9 @@ private:
 
                 localGeneration = currentGeneration;
                 nonce = QRandomGenerator::global()->generate();
-                throttleWindowStart=std::chrono::steady_clock::now();
-                throttleHashes=0;
 
-                if (!localJob.valid || !localState) {
+                if (!localJob.valid || !localState || index >= localState->selection.threads) {
+                    localJob.valid = false;
                     std::this_thread::sleep_for(std::chrono::milliseconds(50));
                     continue;
                 }
@@ -515,7 +553,9 @@ private:
                 if (!vm) {
                     localJob.valid = false;
                     QMetaObject::invokeMethod(q, [this] {
-                        emit q->error(QStringLiteral("RandomX VM se nepodařilo vytvořit."));
+                        if (stopping.load()) return;
+                        stop();
+                        emit q->safetyStopped(QStringLiteral("RandomX VM se nepodařilo vytvořit."));
                     }, Qt::QueuedConnection);
                     std::this_thread::sleep_for(std::chrono::milliseconds(250));
                     continue;
@@ -531,21 +571,21 @@ private:
             writeLe32(blob.data() + kNonceOffset, nonce);
 
             std::array<char, 32> hash {};
+            const auto hashStarted = std::chrono::steady_clock::now();
             randomx_calculate_hash(vm, blob.constData(), size_t(blob.size()), hash.data());
             ++hashes;
 
-            if (cpuLimitPercent < 100 && ++throttleHashes >= 4) {
+            const int duty = effectiveDuty.load();
+            if (duty < 100) {
                 const auto now = std::chrono::steady_clock::now();
                 const auto activeUs = std::chrono::duration_cast<std::chrono::microseconds>(
-                    now - throttleWindowStart).count();
+                    now - hashStarted).count();
                 if (activeUs > 0) {
-                    const qint64 sleepUs = (activeUs * (100 - cpuLimitPercent)) / cpuLimitPercent;
+                    const qint64 sleepUs = (activeUs * (100 - duty)) / duty;
                     const auto until=now+std::chrono::microseconds(sleepUs);
                     while (!stopWorkers.load() && generation.load()==localGeneration && std::chrono::steady_clock::now()<until)
                         std::this_thread::sleep_for(std::min(std::chrono::microseconds(20000), std::chrono::duration_cast<std::chrono::microseconds>(until-std::chrono::steady_clock::now())));
                 }
-                throttleWindowStart = std::chrono::steady_clock::now();
-                throttleHashes = 0;
             }
 
             const quint64 hashHigh = qFromLittleEndian<quint64>(hash.data() + 24);
@@ -571,7 +611,7 @@ private:
                 }, Qt::QueuedConnection);
             }
 
-            nonce += quint32(threadCount);
+            nonce += quint32(localState->selection.threads);
         }
 
         if (vm)
@@ -648,7 +688,7 @@ private:
 
     QMutex jobMutex;
     MiningJob job;
-    std::shared_ptr<RandomXLightState> rxState;
+    std::shared_ptr<mobile_rx::Resources> rxState;
     std::atomic<quint64> generation {0};
 
     std::vector<std::thread> workers;
@@ -659,6 +699,18 @@ private:
     std::atomic<int> rejected {0};
     std::atomic<bool> sharePending {false};
 
+    std::unique_ptr<mobile_rx::Preparation> preparation;
+    quint64 preparationToken = 0;
+    MiningJob pendingJob;
+    mobile_rx::Profile profile = mobile_rx::Profile::Auto;
+    bool preparing = false, forceLight = false, activeFull = false;
+#ifdef Q_OS_ANDROID
+    const bool mobile = true;
+#else
+    const bool mobile = false;
+#endif
+    std::atomic<int> effectiveDuty {100};
+    QTimer safetyTimer;
     QTimer statsTimer;
     QTimer feedbackTimer;
     QString lastBlock, lastHoliday, lastReceipt;
@@ -682,9 +734,10 @@ bool EmbeddedMiner::start(const QString &host,
                           const QString &login,
                           const QString &password,
                           int threadCount,
-                          int cpuLimitPercent)
+                          int cpuLimitPercent,
+                          int mobileProfile)
 {
-    return m_impl->start(host, port, login, password, threadCount, cpuLimitPercent);
+    return m_impl->start(host, port, login, password, threadCount, cpuLimitPercent, mobileProfile);
 }
 
 void EmbeddedMiner::stop()

@@ -1,4 +1,5 @@
 #include "nativewallet.h"
+#include "splitpayment.h"
 #include "voicelimits.h"
 #include "altarcatalog.h"
 #include "variablesymbol.h"
@@ -181,7 +182,8 @@ void NativeWallet::start(std::function<void()> ready) {
 }
 void NativeWallet::call(const QString &method,const QJsonObject &params,Result next,OnError onError,RpcError rpcError) {
     QNetworkRequest req(QUrl(QStringLiteral("http://127.0.0.1:%1/json_rpc").arg(rpcPort)));
-    req.setTransferTimeout(method == QStringLiteral("refresh") || method == QStringLiteral("rescan_blockchain") || method == QStringLiteral("scan_tx") ? 180000 : 60000);
+    req.setTransferTimeout(method == QStringLiteral("transfer_split") || method == QStringLiteral("transfer") ? 600000 :
+                           method == QStringLiteral("refresh") || method == QStringLiteral("rescan_blockchain") || method == QStringLiteral("scan_tx") ? 180000 : 60000);
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::ManualRedirectPolicy);
     req.setRawHeader("Content-Type","application/json");
     const QJsonObject message{{"jsonrpc","2.0"},{"id","book"},{"method",method},{"params",params}};
@@ -226,9 +228,10 @@ void NativeWallet::identity() {
         if (m_address.isEmpty()) { lock();fail(tr("Jádro nevrátilo příjmovou adresu."));return; }
         QFile file(dir.filePath("relay.json"));
         if (file.exists()) {
-            if (!file.open(QIODevice::ReadOnly) || file.size()>2097152) { lock();fail(tr("Záznam rozpracované platby nelze načíst."));return; }
+            if (!file.open(QIODevice::ReadOnly) || file.size()>cath_split::journalLimit) { lock();fail(tr("Záznam rozpracované platby nelze načíst."));return; }
             pending=QJsonDocument::fromJson(file.readAll()).object();
-            if (pending["owner"].toString()!=m_address || pending["metadata"].toString().isEmpty()) {
+            if (pending["owner"].toString()!=m_address || pending["metadata"].toString().isEmpty() ||
+                (pending.contains("parts") && !cath_split::validJournal(pending))) {
                 lock();fail(tr("Záznam rozpracované platby nelze ověřit."));return;
             }
             committed=true;
@@ -717,7 +720,8 @@ void NativeWallet::copyAddress() { if (isOpen()) QGuiApplication::clipboard()->s
 QVariantMap NativeWallet::review() const {
     if (pending.isEmpty() || !isOpen()) return {};
     return {{"recipient",pending.value("recipient").toString()},{"amount",pending.value("amount").toString()},
-            {"fee",pending.value("fee").toString()},{"id",pending.value("id").toString()},{"committed",committed},{"variableSymbol",pending.value("variableSymbol").toString()},
+            {"fee",pending.value("fee").toString()},{"id",pending.value("id").toString()},{"committed",committed},{"partCount",pending.value("parts").toArray().size()},
+            {"partNumber",pending.value("partIndex").toInt()+1},{"variableSymbol",pending.value("variableSymbol").toString()},
             {"kind",pending.value("kind").toString()}, {"days",pending.value("days").toInt()},
             {"recipients",pending.value("recipients").toArray().toVariantList()},
             {"altarOffering",pending.value("altarOffering").toString()},
@@ -755,6 +759,7 @@ void NativeWallet::copyInvoice() {
 }
 void NativeWallet::prepare(const QString &recipient,const QString &amount,const QString &symbol,const QString &message) {
     if (!isOpen() || m_busy || !pending.isEmpty()) return;
+    m_lastTx.clear();
     const auto value=parseAmount(amount);
     const auto dest=recipient.trimmed();
     if (value<=0 || dest.isEmpty()) {fail(tr("Zadej nativní adresu příjemce a kladnou částku s nejvýše osmi desetinnými místy."));return;}
@@ -934,7 +939,13 @@ void NativeWallet::prepareTransfer(const QJsonArray &destinations, qint64 total,
              pending = details;
              finish(batch ? tr("Zkontroluj všechny příjemce, částky a poplatek jedné transakce.")
                           : tr("Před odesláním ověř příjemce, částku a poplatek."));
-         }, {}, [this, batch](int code) {
+         }, {}, [this, destinations, total, details, batch](int code) {
+              // A normal transfer is always prepared without relay. Only the native size error
+              // permits a second preparation, with the original destination and payment ID.
+              if (code == -18 && !batch && destinations.size()==1 && !details.contains("altarOffering") && !details.contains("voice")) {
+                  prepareSplitPayment(destinations,total,details);
+                  return;
+              }
               if (code == -19 && genesisFounder()) {
                   fail(tr("Genesis potřebuje nejprve převod na vlastní adresu. Použij Připravit převod Genesis."));
                   return;
@@ -944,6 +955,39 @@ void NativeWallet::prepareTransfer(const QJsonArray &destinations, qint64 total,
                    + (code ? QStringLiteral(" (RPC %1)").arg(code) : QString()));
           });
 }
+void NativeWallet::prepareSplitPayment(const QJsonArray &destinations, qint64 total, QJsonObject details) {
+    m_status=tr("Připravuji části velké platby a počítám celkový poplatek…");
+    emit changed();
+    call("transfer_split",{{"destinations",destinations},{"account_index",0},{"do_not_relay",true},{"get_tx_metadata",true}},
+         [this,total,details](QJsonObject result) mutable {
+             qint64 fees=0;
+             const auto parts=cath_split::decode(result,total,fees);
+             if (parts.isEmpty()) { fail(tr("Údaje připravené platby se neshodují.")); return; }
+             details["owner"]=m_address;
+             details["totalAtoms"]=total;
+             details["feeAtoms"]=fees;
+             details["amount"]=amountText(total);
+             details["fee"]=amountText(fees);
+             details["parts"]=parts;
+             cath_split::selectPart(details,0);
+             if (QJsonDocument(details).toJson(QJsonDocument::Compact).size()>cath_split::journalLimit) {
+                 fail(tr("Platba je pro místní záznam příliš velká. Zkus menší částku.")); return;
+             }
+             pending=details;
+             finish(tr("Před odesláním ověř příjemce, částku a poplatek."));
+         },{},[this](int code){
+             fail(tr("Velkou platbu se nepodařilo připravit.")+QStringLiteral(" (RPC %1)").arg(code));
+         });
+}
+
+bool NativeWallet::writeRelayJournal(const QJsonObject &record) {
+    const auto bytes=QJsonDocument(record).toJson(QJsonDocument::Compact);
+    QSaveFile file(dir.filePath("relay.json"));
+    if (bytes.size()>cath_split::journalLimit || !file.open(QIODevice::WriteOnly) ||
+        !file.setPermissions(QFile::ReadOwner|QFile::WriteOwner)) return false;
+    return file.write(bytes)==bytes.size() && file.commit();
+}
+
 // Prepare only the original unspent genesis output. Broadcast requires the
 // existing explicit send confirmation, just like every other payment.
 void NativeWallet::prepareGenesisMigration() {
@@ -1257,11 +1301,7 @@ void NativeWallet::send() {
     if (!isOpen() || pending.isEmpty() || m_busy) return;
     if (committed && pending.value("kind").toString()=="genesis-migration") { recoverGenesisMigration(); return; }
     if (!committed) {
-        QSaveFile f(dir.filePath("relay.json"));
-        if (!f.open(QIODevice::WriteOnly)) {fail(tr("Platbu se nepodařilo bezpečně uložit."));return;}
-        f.setPermissions(QFile::ReadOwner|QFile::WriteOwner);
-        const auto bytes=QJsonDocument(pending).toJson(QJsonDocument::Compact);
-        if (bytes.size()>2097152 || f.write(bytes)!=bytes.size() || !f.commit()) {fail(tr("Platbu se nepodařilo bezpečně uložit."));return;}
+        if (!writeRelayJournal(pending)) {fail(tr("Platbu se nepodařilo bezpečně uložit."));return;}
         committed=true;
     }
     relayPendingPayment();
@@ -1379,6 +1419,20 @@ void NativeWallet::accepted() {
     });
 }
 void NativeWallet::finishAccepted() {
+    const auto parts=pending.value("parts").toArray();
+    const int next=pending.value("partIndex").toInt()+1;
+    if (!parts.isEmpty() && next<parts.size()) {
+        // The native wallet cache was stored before entering this function. Advance the
+        // on-disk cursor before relaying the next signed transaction.
+        auto record=pending;
+        cath_split::selectPart(record,next);
+        if (!writeRelayJournal(record)) {fail(tr("Platbu se nepodařilo bezpečně uložit."));return;}
+        pending=record;
+        m_relayFailures=0;
+        m_nextRelayAttempt=0;
+        relayPendingPayment();
+        return;
+    }
     if (!saveAcceptedVoice()) {
         fail(tr("Platba byla předána. Uložení zprávy nebo zvuku se dokončí automaticky; původní záznam zůstává zachovaný.")); return;
     }

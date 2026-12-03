@@ -172,6 +172,8 @@ private:
     quint64 invoiceRevision = 0;
     void manaBalances(const QJsonObject &transfers);
     void finish(const QString &message);
+    void prepareSplitPayment(const QJsonArray &destinations, qint64 total, QJsonObject details);
+    bool writeRelayJournal(const QJsonObject &record);
     void accepted();
     void finishAccepted();
     void recoverRelay(int code = 0, bool retryWhenMissing = false);

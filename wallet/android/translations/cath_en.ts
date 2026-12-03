@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="en" sourcelanguage="cs">
     <context>
         <name>AdsPage</name>
@@ -1160,6 +1159,46 @@ Book</translation>
             <source>Po spuštění se zde zobrazí odpovědi poolu.</source>
             <translation>Pool replies will appear here when mining starts.</translation>
         </message>
+        <message>
+            <source>Mobilní profil RandomX</source>
+            <translation>Mobile RandomX profile</translation>
+        </message>
+        <message>
+            <source>Auto</source>
+            <translation>Auto</translation>
+        </message>
+        <message>
+            <source>Vyvážený · light + JIT</source>
+            <translation>Balanced · light + JIT</translation>
+        </message>
+        <message>
+            <source>Auto: light, nejvýše 2 vlákna a 35 %. Light: nejvýše 35 %. Vyvážený: nejvýše 60 %. Fast: celý dataset, nejvýše 60 %. Turbo: celý dataset s tebou zvoleným limitem. Nižší vlastní limit platí vždy.</source>
+            <translation>Auto: light, up to 2 threads and 35%. Light: up to 35%. Balanced: up to 60%. Fast: full dataset, up to 60%. Turbo: full dataset with your chosen cap. A lower custom cap always applies.</translation>
+        </message>
+        <message>
+            <source>Celý dataset potřebuje přibližně 2080 MiB plus 256 MiB cache, paměť vláken a rezervu systému. Při nedostatku paměti se použije light režim. JIT se zapne jen tam, kde ho zařízení podporuje.</source>
+            <translation>The full dataset needs about 2080 MiB plus 256 MiB of cache, thread memory and a system reserve. Low available memory selects light mode. JIT is enabled only where the device supports it.</translation>
+        </message>
+        <message>
+            <source>Příprava RandomX · %1 % · lze zastavit</source>
+            <translation>Preparing RandomX · %1% · can be stopped</translation>
+        </message>
+        <message>
+            <source>Skutečný režim: %1 · %2 · %3 vláken · limit %4 %</source>
+            <translation>Actual mode: %1 · %2 · %3 threads · limit %4%</translation>
+        </message>
+        <message>
+            <source>interpret</source>
+            <translation>interpreter</translation>
+        </message>
+        <message>
+            <source>Teplotní stav zařízení není dostupný.</source>
+            <translation>Device thermal status is unavailable.</translation>
+        </message>
+        <message>
+            <source>Teplotní stav Android: %1 / 6</source>
+            <translation>Android thermal status: %1 / 6</translation>
+        </message>
     </context>
     <context>
         <name>NativePage</name>
@@ -1791,7 +1830,9 @@ Network fee · %3 CATH</translation>
             <source>Otevřít zprávu / zvuk</source>
             <translation>Open message / audio</translation>
         </message>
-    </context>
+    <message><source>Odesílám část %1 z %2.</source><translation>Sending part %1 of %2.</translation></message><message><source>Platba se odešle jako %1 transakcí. Částka i poplatek výše jsou součtem všech částí.</source><translation>The payment will be sent in %1 transactions. The amount and fee above cover all parts.</translation></message><message><source>ID poslední odeslané transakce
+%1</source><translation>Last sent transaction ID
+%1</translation></message></context>
     <context>
         <name>NativeWallet</name>
         <message>
@@ -2446,7 +2487,7 @@ Network fee · %3 CATH</translation>
             <source>Kniha je zavřená. Peněženka je zamčená.</source>
             <translation>Book closed. Wallet locked.</translation>
         </message>
-    </context>
+    <message><source>Připravuji části velké platby a počítám celkový poplatek…</source><translation>Preparing the payment parts and calculating the total fee…</translation></message><message><source>Platba je pro místní záznam příliš velká. Zkus menší částku.</source><translation>The payment is too large to save locally. Try a smaller amount.</translation></message><message><source>Velkou platbu se nepodařilo připravit.</source><translation>Could not prepare the large payment.</translation></message></context>
     <context>
         <name>NodePage</name>
         <message>
@@ -2650,7 +2691,7 @@ Network fee · %3 CATH</translation>
         </message>
         <message>
             <source>RandomX VM se nepodařilo vytvořit.</source>
-            <translation>Could not create the RandomX virtual machine.</translation>
+            <translation>Could not create the RandomX VM.</translation>
         </message>
         <message>
             <source>Místní jádro peněženky se ukončilo. Peněženku můžeš znovu odemknout.</source>
@@ -3031,6 +3072,62 @@ Network fee · %3 CATH</translation>
         <message>
             <source>Čeká na potvrzení.</source>
             <translation>Awaiting confirmation.</translation>
+        </message>
+        <message>
+            <source>Údaje o dostupné paměti nejsou k dispozici. Těžba se nespustila.</source>
+            <translation>Available memory information is unavailable. Mining did not start.</translation>
+        </message>
+        <message>
+            <source>Android hlásí nedostatek paměti. Těžba je zastavena.</source>
+            <translation>Android reports memory pressure. Mining is stopped.</translation>
+        </message>
+        <message>
+            <source>Pro RandomX nezbývá dost paměti s rezervou pro systém.</source>
+            <translation>Not enough memory remains for RandomX with a system reserve.</translation>
+        </message>
+        <message>
+            <source>Android hlásí silné přehřívání. Těžba je zastavena.</source>
+            <translation>Android reports severe thermal throttling. Mining is stopped.</translation>
+        </message>
+        <message>
+            <source>Pro celý dataset nezbývá dost paměti. Používám light režim.</source>
+            <translation>Not enough memory is available for the full dataset. Using light mode.</translation>
+        </message>
+        <message>
+            <source>Android omezuje výkon kvůli teplotě. Používám light režim při 25 %.</source>
+            <translation>Android is limiting performance due to heat. Using light mode at 25%.</translation>
+        </message>
+        <message>
+            <source>Pro tuto relaci zůstává bezpečnější light režim.</source>
+            <translation>The safer light mode remains active for this session.</translation>
+        </message>
+        <message>
+            <source>Parametry RandomX datasetu neodpovídají rx/0.</source>
+            <translation>RandomX dataset parameters do not match rx/0.</translation>
+        </message>
+        <message>
+            <source>Připravuji celý RandomX dataset…</source>
+            <translation>Preparing the full RandomX dataset…</translation>
+        </message>
+        <message>
+            <source>JIT není dostupné. Používám interpretovaný výpočet.</source>
+            <translation>JIT is unavailable. Using the interpreter.</translation>
+        </message>
+        <message>
+            <source>RandomX je připraven.</source>
+            <translation>RandomX is ready.</translation>
+        </message>
+        <message>
+            <source>Příprava RandomX selhala; paměť byla uvolněna.</source>
+            <translation>RandomX preparation failed; memory was released.</translation>
+        </message>
+        <message>
+            <source>Příprava RandomX selhala.</source>
+            <translation>RandomX preparation failed.</translation>
+        </message>
+        <message>
+            <source>Výkon byl snížen kvůli teplotě.</source>
+            <translation>Performance was reduced due to heat.</translation>
         </message>
     </context>
     <context>
