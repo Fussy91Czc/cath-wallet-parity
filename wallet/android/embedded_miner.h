@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QObject>
+#include "classicalgorithm.h"
 #include <QString>
 
 #include <memory>
@@ -19,7 +20,7 @@ public:
                const QString &password,
                int threadCount,
                int cpuLimitPercent,
-               int mobileProfile = 0);
+               int mobileProfile = 0, cath_classic::Algorithm algorithm = cath_classic::Algorithm::RandomX);
     void stop();
 
 signals:

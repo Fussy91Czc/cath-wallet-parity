@@ -9,6 +9,7 @@ class EmbeddedMiner;
 
 class Mining final : public QObject {
     Q_OBJECT
+    Q_PROPERTY(int algorithm READ algorithm WRITE setAlgorithm NOTIFY changed)
     Q_PROPERTY(bool active READ active NOTIFY changed)
     Q_PROPERTY(double rate MEMBER hashRate NOTIFY changed)
     Q_PROPERTY(int accepted MEMBER acceptedShares NOTIFY changed)
@@ -19,7 +20,7 @@ class Mining final : public QObject {
     Q_PROPERTY(int limit READ limit WRITE setLimit NOTIFY changed)
     Q_PROPERTY(bool solo READ solo WRITE setSolo NOTIFY changed)
     Q_PROPERTY(int maxThreads READ maxThreads CONSTANT)
-    Q_PROPERTY(QString endpoint READ endpoint CONSTANT)
+    Q_PROPERTY(QString endpoint READ endpoint NOTIFY changed)
     Q_PROPERTY(bool mineOnStartup READ mineOnStartup WRITE setMineOnStartup NOTIFY changed)
     Q_PROPERTY(QString startupAddress READ startupAddress NOTIFY changed)
     Q_PROPERTY(QString payoutAddress READ payoutAddress NOTIFY changed)
@@ -50,6 +51,8 @@ public:
     int limit() const { return loadLimit; }
     bool solo() const { return soloMode; }
     int maxThreads() const;
+    int algorithm() const { return selectedAlgorithm; }
+    void setAlgorithm(int index);
     QString endpoint() const;
     bool mineOnStartup() const { return startAutomatically; }
     QString startupAddress() const { return savedAddress; }
@@ -67,6 +70,8 @@ signals:
     void changed();
     void eventsChanged();
 private:
+    void stopWorker(bool stopService);
+    void startWorker(const QString &address, bool startService);
     void record(const QString &message, const QString &detail = {});
     QVariantList events;
     QSettings settings;
@@ -83,6 +88,7 @@ private:
     int acceptedShares = 0, rejectedShares = 0;
     double hashRate = 0;
     QString statusText;
+    int selectedAlgorithm = 2;
     int selectedProfile = 0;
     bool preparing = false, jitActive = false;
     int preparationPercent = 0, effectiveDuty = 0, effectiveThreads = 0, thermalStatus = -1;

@@ -64,7 +64,7 @@ public final class CathMiningService extends Service {
         return START_NOT_STICKY;
     }
     @Override public void onTaskRemoved(Intent rootIntent) {
-        stopRequested.set(true); stopSelf();
+        super.onTaskRemoved(rootIntent);
     }
     @Override public void onDestroy() {
         active=false;

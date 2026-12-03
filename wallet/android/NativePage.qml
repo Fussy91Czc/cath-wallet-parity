@@ -29,6 +29,13 @@ ColumnLayout {
         genesisPassword.clear()
         Qt.inputMethod.hide()
     }
+    Connections {
+        target: mobile
+        function onScanned(address) {
+            if (sheet.page === 1 && nativeWallet.open && !sheet.batchMode && !nativeWallet.review.id)
+                recipient.text = address
+        }
+    }
     property bool batchMode: false
     property bool showContacts: false
     property bool editContact: false
@@ -198,6 +205,12 @@ ColumnLayout {
             inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
             background: Rectangle { color: "#fffaee"; radius: 4; border.color: "#cabb9d" }
         }
+        BookButton {
+            visible: mobile.android && mobile.enrolled && nativeWallet.exists
+            Layout.fillWidth: true; enabled: !nativeWallet.busy
+            text: qsTr("Odemknout biometrií"); onClicked: mobile.unlock()
+        }
+        Paragraph { visible: mobile.android && mobile.status.length > 0; text: mobile.status }
         SecretField { id: password; objectName: "unlockPassword"; Accessible.name: placeholderText; placeholderText: qsTr("Heslo peněženky") }
         SecretField { id: repeated; visible: !nativeWallet.exists; Accessible.name: placeholderText; placeholderText: qsTr("Zopakuj heslo") }
         BookButton {
@@ -373,7 +386,12 @@ ColumnLayout {
             }
         }
         Paragraph { visible: !batchMode && !nativeWallet.review.id; text: qsTr("Nativní adresa příjemce") }
-        BookField { id: recipient; objectName: "sendRecipient"; Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; placeholderText: qsTr("Nativní adresa příjemce"); Accessible.name: placeholderText }
+        BookButton {
+            visible: mobile.android && !sheet.batchMode && !nativeWallet.review.id
+            Layout.fillWidth: true; text: qsTr("Načíst adresu z QR kódu"); onClicked: mobile.scan()
+        }
+        BookField {
+            id: recipient; objectName: "sendRecipient"; Layout.fillWidth: true; visible: !batchMode && !nativeWallet.review.id; placeholderText: qsTr("Nativní adresa příjemce"); Accessible.name: placeholderText }
         BookButton {
             objectName: "openRecipientContacts"
             Layout.fillWidth: true
@@ -620,6 +638,10 @@ ColumnLayout {
             visible: !sheet.showGenesis
             Paragraph { text: qsTr("Tuto adresu můžeš dát plátci nebo zadat mineru pro výplatu z poolu.") }
             Paragraph { text: nativeWallet.address; wrapMode: Text.WrapAnywhere; color: "#68291f"; font.pixelSize: 17 }
+            BookButton {
+                visible: mobile.android; Layout.fillWidth: true; text: qsTr("Zobrazit QR kód adresy")
+                onClicked: mobile.showQr(nativeWallet.invoiceAddress || nativeWallet.address)
+            }
             BookButton { Layout.fillWidth: true; text: qsTr("Zkopírovat příjmovou adresu"); onClicked: nativeWallet.copyAddress() }
             BookButton {
                 Layout.fillWidth: true
@@ -783,7 +805,7 @@ ColumnLayout {
                 required property var modelData
                 Layout.fillWidth: true
                 Paragraph { text: qsTranslate("Runtime", modelData.kind) + " · " + modelData.amount + " CATH"; font.bold: true }
-                Paragraph { text: modelData.timestamp > 0 ? new Date(modelData.timestamp * 1000).toLocaleString(Qt.locale(), "dd.MM.yyyy HH:mm") : qsTr("Datum: neověřeno") }
+                Paragraph { text: modelData.timestamp > 0 ? new Date(modelData.timestamp * 1000).toLocaleString(Qt.locale(), "dd.MM.yyyy HH:mm:ss") : qsTr("Datum: neověřeno") }
                 Paragraph {
                     text: modelData.failed ? qsTr("Platba selhala") : modelData.height >= 0 ? qsTr("Blok %1").arg(modelData.height) : qsTr("Čeká v síti")
                 }

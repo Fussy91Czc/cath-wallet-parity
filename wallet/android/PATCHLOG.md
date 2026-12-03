@@ -1,3 +1,10 @@
+# CATH Wallet 1.0.18 for Android
+
+- Switch among SHA-256d, Scrypt and RandomX in POOL or SOLO, including during a running session.
+- Continue user-started mining and wallet synchronization when switching apps. Download and verify updates using Android DownloadManager.
+- Configure incoming-payment notification sounds, use offline address QR codes, unlock with biometrics, and back up or restore an encrypted seed using NFC. Show seconds in payment history.
+- Retain the address book, encrypted per-recipient messages and large split payments introduced in earlier releases.
+
 # CATH Wallet 1.0.14 candidate
 
 - Show actual confirmation count on every displayed history entry, including zero for pending/failed; normal maturity is 10 blocks for payments and 60 for mined rewards. Mark stale history.

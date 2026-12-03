@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.17 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.18 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,7 +9,7 @@ qt_standard_project_setup(REQUIRES 6.5)
 find_path(SODIUM_INCLUDE_DIR sodium.h REQUIRED)
 find_library(SODIUM_LIBRARY NAMES sodium libsodium REQUIRED)
 
-qt_add_executable(cath-wallet main.cpp wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp walletads.cpp walletads.h altarcatalog.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h desktopstartup.cpp desktopstartup.h confessional.cpp confessional.h embedded_miner.cpp embedded_miner.h randomx_mobile.cpp randomx_mobile.h randomx_policy.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
+qt_add_executable(cath-wallet main.cpp mobiletools.cpp mobiletools.h wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp walletads.cpp walletads.h altarcatalog.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h desktopstartup.cpp desktopstartup.h confessional.cpp confessional.h embedded_miner.cpp embedded_miner.h randomx_mobile.cpp randomx_mobile.h randomx_policy.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
 add_subdirectory(vendor/randomx EXCLUDE_FROM_ALL)
 target_sources(cath-wallet PRIVATE cathnode.cpp cathnode.h cathnodemanifest.h cathpeer.cpp cathpeer.h)
 target_include_directories(cath-wallet PRIVATE vendor/randomx/src)
@@ -37,7 +37,7 @@ qt_add_qml_module(cath-wallet
     URI CathWallet
     VERSION 1.0
     RESOURCE_PREFIX /qt/qml
-    QML_FILES AdsPage.qml Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml NodePage.qml SettingsPage.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
+    QML_FILES MobileSettings.qml AdsPage.qml Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml NodePage.qml SettingsPage.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
     RESOURCES assets/bible-cover.jpg assets/devnet-summary.json assets/payment-demo.json
 )
 if(NOT ANDROID)
@@ -62,7 +62,7 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 117
+        QT_ANDROID_VERSION_CODE 118
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )
@@ -99,9 +99,9 @@ if(BUILD_TESTING AND NOT ANDROID)
         add_test(NAME desktop-startup COMMAND test-startup)
     endif()
     qt_add_executable(test-miner tests/test_miner.cpp embedded_miner.cpp embedded_miner.h randomx_mobile.cpp randomx_mobile.h randomx_policy.h)
-    target_include_directories(test-miner PRIVATE vendor/randomx/src)
+    target_include_directories(test-miner PRIVATE vendor/randomx/src "${SODIUM_INCLUDE_DIR}")
     target_compile_definitions(test-miner PRIVATE CATH_WALLET_VERSION="${PROJECT_VERSION}")
-    target_link_libraries(test-miner PRIVATE Qt6::Network Qt6::Test randomx)
+    target_link_libraries(test-miner PRIVATE Qt6::Network Qt6::Test randomx "${SODIUM_LIBRARY}")
     add_test(NAME miner-shared-and-solo COMMAND test-miner)
     set_tests_properties(miner-shared-and-solo PROPERTIES TIMEOUT 65)
     qt_add_executable(test-draft tests/test_draft.cpp wallet.cpp wallet.h)

@@ -1,4 +1,6 @@
 #include "embedded_miner.h"
+#include "classicwork.h"
+#include <QSet>
 #include "randomx_mobile.h"
 #include "cathnetwork.h"
 
@@ -60,6 +62,7 @@ struct MiningJob
 {
     QByteArray blob;
     QByteArray seed;
+    cath_classic::Work classic;
     QString jobId;
     quint64 target = 0;
     quint64 height = 0;
@@ -120,13 +123,14 @@ public:
                const QString &newPassword,
                int newThreadCount,
                int newCpuLimitPercent,
-               int newMobileProfile)
+               int newMobileProfile, cath_classic::Algorithm selected)
     {
         if (newHost.trimmed().isEmpty() || newPort == 0 || newLogin.trimmed().isEmpty())
             return false;
 
         stop();
 
+        algorithm = selected;
         host = newHost.trimmed();
         port = newPort;
         login = newLogin.trimmed();
@@ -220,6 +224,12 @@ private:
 
         emit q->status(QStringLiteral("Přihlašuji miner do poolu…"));
 
+        if (classic()) {
+            extra1.clear(); extraSize = 0; nextExtra = 0;
+            difficulty = 0; lastClassicId.clear(); pendingClassic.clear();
+            sendJson({{"id",1},{"method","mining.subscribe"},{"params",QJsonArray{"CATH-Wallet/" CATH_WALLET_VERSION}}});
+            return;
+        }
         QJsonObject params;
         params.insert(QStringLiteral("login"), login);
         params.insert(QStringLiteral("pass"), password);
@@ -239,6 +249,7 @@ private:
         feedbackTimer.stop();
         invalidateJob();
         workerId.clear();
+        pendingClassic.clear();
 
         if (stopping.load())
             return;
@@ -313,6 +324,8 @@ private:
         const QJsonObject root = doc.object();
         const int id = root.value(QStringLiteral("id")).toInt(-1);
 
+        if (classic()) { handleClassic(root,id); return; }
+
         if (root.contains(QStringLiteral("error")) && !root.value(QStringLiteral("error")).isNull()) {
 
 
@@ -377,6 +390,99 @@ private:
             }
             poolFeedback(result.value("cath").toObject());
             emit q->stats(currentHashRate, accepted.load(), rejected.load());
+        }
+    }
+
+    bool classic() const { return algorithm != cath_classic::Algorithm::RandomX; }
+
+    void handleClassic(const QJsonObject &r,int id)
+    {
+        const auto method=r.value("method").toString();
+        const auto params=r.value("params").toArray();
+        const bool failed=!r.value("error").isNull() && !r.value("error").isUndefined();
+        if (pendingClassic.remove(id)) {
+            if (!failed && r.value("result").toBool()) {
+                ++accepted;
+                emit q->notice(QStringLiteral("Podíl přijat."),QString::number(accepted.load()));
+            } else {
+                ++rejected;
+                emit q->notice(QStringLiteral("Podíl odmítnut."),r.value("error").toArray().at(1).toString().left(160));
+            }
+            emit q->stats(currentHashRate,accepted.load(),rejected.load());
+            return;
+        }
+        if (failed && (id==1 || id==2)) { socket.abort(); return; }
+        if (id==1) {
+            const auto sub=r.value("result").toArray();
+            extra1=fromHexStrict(sub.at(1).toString());
+            extraSize=sub.at(2).toInt();
+            if (extra1.isEmpty() || extra1.size()>32 || extraSize<1 || extraSize>8) {socket.abort();return;}
+            sendJson({{"id",2},{"method","mining.authorize"},{"params",QJsonArray{login,password}}});
+        } else if (id==2) {
+            if (!r.value("result").toBool()) {socket.abort();return;}
+            workerId=login;
+            emit q->started(); emit q->status(QStringLiteral("Těžba běží"));
+        } else if (method=="mining.set_difficulty") {
+            difficulty=params.at(0).toDouble();
+        } else if (method=="mining.notify" && !workerId.isEmpty()) {
+            const QString idValue=params.at(0).toString();
+            if (!idValue.isEmpty() && idValue==lastClassicId) return;
+            quint64 encoded=qToBigEndian(++nextExtra);
+            QByteArray extra(reinterpret_cast<const char*>(&encoded)+8-extraSize,extraSize);
+            MiningJob next;
+            if (!cath_classic::makeWork(params,extra1,extra,cath_classic::shareTarget(algorithm,difficulty),next.classic)) {
+                invalidateJob(); emit q->error(QStringLiteral("Pool poslal neplatný mining job.")); return;
+            }
+            lastClassicId=idValue;
+            next.jobId=idValue; next.valid=true;
+            QMutexLocker lock(&jobMutex); job=std::move(next); ++generation;
+        }
+    }
+
+    void classicLoop(int index)
+    {
+        quint64 seen=0,nonce=0;
+        cath_classic::Work work;
+        while (!stopWorkers.load()) {
+            const auto current=generation.load();
+            if (current!=seen) {
+                QMutexLocker lock(&jobMutex);
+                work=job.valid?job.classic:cath_classic::Work{};
+                seen=current; nonce=quint32(index);
+            }
+            if (work.header.isEmpty() || nonce>UINT32_MAX) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(30));continue;
+            }
+            const auto started=std::chrono::steady_clock::now();
+            const int batch=algorithm==cath_classic::Algorithm::Sha256d ? 256 : 2;
+            unsigned char proof[32];
+            for (int k=0;k<batch && nonce<=UINT32_MAX && !stopWorkers.load() && generation.load()==seen;++k,nonce+=threadCount) {
+                qToLittleEndian(quint32(nonce),work.header.data()+76);
+                if (!cath_classic::hash(algorithm,work.header,proof)) {
+                    QMetaObject::invokeMethod(q,[this]{if(!stopping.load()){stop(); emit q->safetyStopped(QStringLiteral("Nedostatek paměti pro těžbu."));}},Qt::QueuedConnection);
+                    return;
+                }
+                ++hashes;
+                if (cath_classic::meetsTarget(proof,work.target) && queuedClassic.load()<64) {
+                    ++queuedClassic;
+                    const QString submitNonce=QStringLiteral("%1").arg(nonce,8,16,QChar('0'));
+                    QMetaObject::invokeMethod(q,[this,seen,id=work.id,extra=work.extra,time=work.time,submitNonce]{
+                        --queuedClassic;
+                        if (stopping.load() || generation.load()!=seen || workerId.isEmpty() || socket.state()!=QTcpSocket::ConnectedState || pendingClassic.size()>=64) return;
+                        const int request=nextRequestId++;
+                        pendingClassic.insert(request);
+                        sendJson({{"id",request},{"method","mining.submit"},{"params",QJsonArray{login,id,extra,time,submitNonce}}});
+                    },Qt::QueuedConnection);
+                }
+            }
+            const int duty=effectiveDuty.load();
+            if (duty<100) {
+                auto duration=(std::chrono::steady_clock::now()-started)*(100-duty)/duty;
+                auto until=std::chrono::steady_clock::now()+duration;
+                while (!stopWorkers.load() && seen==generation.load() && std::chrono::steady_clock::now()<until)
+                    std::this_thread::sleep_for(std::min(std::chrono::microseconds(10000),
+                        std::chrono::duration_cast<std::chrono::microseconds>(until-std::chrono::steady_clock::now())));
+            }
         }
     }
 
@@ -520,6 +626,7 @@ private:
 
     void workerLoop(int index)
     {
+        if (classic()) { classicLoop(index); return; }
         quint64 localGeneration = 0;
         MiningJob localJob;
         std::shared_ptr<mobile_rx::Resources> localState;
@@ -673,6 +780,14 @@ private:
 
     EmbeddedMiner *q = nullptr;
 
+    cath_classic::Algorithm algorithm=cath_classic::Algorithm::RandomX;
+    QByteArray extra1;
+    QString lastClassicId;
+    quint64 nextExtra=0;
+    int extraSize=0;
+    double difficulty=0;
+    QSet<int> pendingClassic;
+    std::atomic<int> queuedClassic{0};
     QString host;
     quint16 port = 0;
     QString login;
@@ -735,9 +850,9 @@ bool EmbeddedMiner::start(const QString &host,
                           const QString &password,
                           int threadCount,
                           int cpuLimitPercent,
-                          int mobileProfile)
+                          int mobileProfile, cath_classic::Algorithm algorithm)
 {
-    return m_impl->start(host, port, login, password, threadCount, cpuLimitPercent, mobileProfile);
+    return m_impl->start(host, port, login, password, threadCount, cpuLimitPercent, mobileProfile, algorithm);
 }
 
 void EmbeddedMiner::stop()

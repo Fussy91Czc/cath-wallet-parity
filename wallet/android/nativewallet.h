@@ -112,6 +112,7 @@ public:
     Q_INVOKABLE void copyAddress();
 signals:
     void localTransactionQueued();
+    void historyLoaded();
     void contactsChanged();
     void contactSaved();
     void paymentMessageReceived(const QString &id, const QString &text);
@@ -122,6 +123,7 @@ signals:
     void voiceReceived(const QByteArray &data, const QString &format);
 private:
     friend class WalletBooks;
+    friend class MobileTools;
     friend class NativeProof;
     void changeDirectory(const QString &home);
     bool matchesPassword(const QString &password) const;
