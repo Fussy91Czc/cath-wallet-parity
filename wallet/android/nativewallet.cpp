@@ -540,6 +540,7 @@ QVariantList NativeWallet::transferHistory(const QJsonObject &transfers, const Q
 void NativeWallet::manaBalances(const QJsonObject &transfers) {
     call("incoming_transfers",{{"transfer_type","all"},{"account_index",0}},[this,transfers](QJsonObject r){
         m_history = transferHistory(transfers, r.value("transfers").toArray(),m_walletBlocks);
+        emit historyLoaded();
         qint64 available=0,confirming=0;
         bool supported=true;
         for (const auto &entry:r.value("transfers").toArray()) {

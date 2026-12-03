@@ -1088,6 +1088,22 @@ des Apostels</translation>
             <source>Otevřít</source>
             <translation>Öffnen</translation>
         </message>
+        <message>
+            <source>Heslo peněženky</source>
+            <translation>Wallet-Passwort</translation>
+        </message>
+        <message>
+            <source>Odemknout biometrií</source>
+            <translation>Biometrisch entsperren</translation>
+        </message>
+        <message>
+            <source>Odemknout heslem</source>
+            <translation>Mit Passwort entsperren</translation>
+        </message>
+        <message>
+            <source>Peněženka je zamčená</source>
+            <translation>Wallet gesperrt</translation>
+        </message>
     </context>
     <context>
         <name>MiningPage</name>
@@ -1198,6 +1214,10 @@ des Apostels</translation>
         <message>
             <source>Teplotní stav Android: %1 / 6</source>
             <translation>Android-Temperaturstatus: %1 / 6</translation>
+        </message>
+        <message>
+            <source>Algoritmus těžby</source>
+            <translation>Mining-Algorithmus</translation>
         </message>
     </context>
     <context>
@@ -2554,6 +2574,18 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Uložit síť uzlů</source>
             <translation>Knotennetzwerk speichern</translation>
         </message>
+        <message>
+            <source>Načíst adresu z QR kódu</source>
+            <translation>Adresse aus QR-Code lesen</translation>
+        </message>
+        <message>
+            <source>Odemknout biometrií</source>
+            <translation>Biometrisch entsperren</translation>
+        </message>
+        <message>
+            <source>Zobrazit QR kód adresy</source>
+            <translation>QR-Code der Adresse anzeigen</translation>
+        </message>
     </context>
     <context>
         <name>Runtime</name>
@@ -3129,6 +3161,10 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Výkon byl snížen kvůli teplotě.</source>
             <translation>Die Leistung wurde wegen der Temperatur reduziert.</translation>
         </message>
+        <message>
+            <source>Nedostatek paměti pro těžbu.</source>
+            <translation>Nicht genügend Speicher fürs Mining.</translation>
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -3538,6 +3574,124 @@ Netzwerkgebühr · %3 CATH</translation>
         <message>
             <source>Ověřený instalační balík chybí nebo už není platný.</source>
             <translation>Das verifizierte Installationspaket fehlt oder ist nicht mehr gültig.</translation>
+        </message>
+        <message>
+            <source>Stažení se nepodařilo spustit.</source>
+            <translation>Download konnte nicht gestartet werden.</translation>
+        </message>
+    </context>
+    <context>
+        <name>MobileSettings</name>
+        <message>
+            <source>Biometrie vyžaduje zaregistrovaný otisk nebo jinou silnou biometrii telefonu.</source>
+            <translation>Für die biometrische Entsperrung muss am Telefon ein Fingerabdruck oder ein anderes starkes biometrisches Merkmal registriert sein.</translation>
+        </message>
+        <message>
+            <source>Heslo ke kartě (alespoň 12 znaků)</source>
+            <translation>Kartenpassphrase (mindestens 12 Zeichen)</translation>
+        </message>
+        <message>
+            <source>Heslo peněženky</source>
+            <translation>Wallet-Passwort</translation>
+        </message>
+        <message>
+            <source>K obnově na jiném telefonu potřebuješ kartu a její samostatné heslo. Pro zápis použij prázdnou NDEF kartu.</source>
+            <translation>Für die Wiederherstellung auf einem anderen Telefon brauchst du die Karte und ihre Passphrase. Verwende zum Sichern eine leere NDEF-Karte.</translation>
+        </message>
+        <message>
+            <source>Nové heslo peněženky</source>
+            <translation>Neues Wallet-Passwort</translation>
+        </message>
+        <message>
+            <source>Obnovit peněženku z NFC karty</source>
+            <translation>Wallet von NFC-Karte wiederherstellen</translation>
+        </message>
+        <message>
+            <source>Obnovit systémový zvuk</source>
+            <translation>Systemton wiederherstellen</translation>
+        </message>
+        <message>
+            <source>Oznámení a zvuky</source>
+            <translation>Benachrichtigungen und Töne</translation>
+        </message>
+        <message>
+            <source>Pokračovat</source>
+            <translation>Weiter</translation>
+        </message>
+        <message>
+            <source>Upozornit na příchozí platbu</source>
+            <translation>Über Zahlungseingänge informieren</translation>
+        </message>
+        <message>
+            <source>Vybrat vlastní zvuk</source>
+            <translation>Eigene Tondatei auswählen</translation>
+        </message>
+        <message>
+            <source>Vypnout biometrický zámek</source>
+            <translation>Biometrische Sperre deaktivieren</translation>
+        </message>
+        <message>
+            <source>Zabezpečení peněženky</source>
+            <translation>Wallet-Sicherheit</translation>
+        </message>
+        <message>
+            <source>Zadaná hesla se neshodují.</source>
+            <translation>Die Passwörter stimmen nicht überein.</translation>
+        </message>
+        <message>
+            <source>Zapnout biometrický zámek</source>
+            <translation>Biometrische Sperre aktivieren</translation>
+        </message>
+        <message>
+            <source>Zopakuj heslo ke kartě</source>
+            <translation>Kartenpassphrase wiederholen</translation>
+        </message>
+        <message>
+            <source>Zopakuj nové heslo</source>
+            <translation>Neues Passwort wiederholen</translation>
+        </message>
+        <message>
+            <source>Zrušit</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Zvuk oznámení</source>
+            <translation>Benachrichtigungston</translation>
+        </message>
+        <message>
+            <source>Zálohovat 25 slov na NFC kartu</source>
+            <translation>25 Wiederherstellungswörter auf NFC-Karte sichern</translation>
+        </message>
+        <message>
+            <source>Šifrovaná NFC záloha</source>
+            <translation>Verschlüsselte NFC-Sicherung</translation>
+        </message>
+    </context>
+    <context>
+        <name>MobileTools</name>
+        <message>
+            <source>Heslo peněženky nesouhlasí.</source>
+            <translation>Falsches Wallet-Passwort.</translation>
+        </message>
+        <message>
+            <source>Obnovovací fráze není dostupná.</source>
+            <translation>Wiederherstellungsphrase nicht verfügbar.</translation>
+        </message>
+        <message>
+            <source>Zadej heslo k NFC záloze.</source>
+            <translation>Gib die Passphrase der NFC-Sicherung ein.</translation>
+        </message>
+        <message>
+            <source>Zkontroluj heslo peněženky.</source>
+            <translation>Überprüfe dein Wallet-Passwort.</translation>
+        </message>
+        <message>
+            <source>Zvol heslo ke kartě alespoň o 12 znacích.</source>
+            <translation>Wähle eine Kartenpassphrase mit mindestens 12 Zeichen.</translation>
+        </message>
+        <message>
+            <source>Zálohu jsem z karty znovu načetla a ověřila.</source>
+            <translation>Sicherung auf die Karte geschrieben und überprüft.</translation>
         </message>
     </context>
 </TS>

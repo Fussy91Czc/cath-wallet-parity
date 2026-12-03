@@ -23,6 +23,7 @@ public:
     bool inAppInstallSupported() const;
     void setAutomatic(bool enabled);
 
+    void androidDownloadFinished(bool ok,const QString &version);
     Q_INVOKABLE void checkNow();
     Q_INVOKABLE void openDownload();
     Q_INVOKABLE void downloadUpdate();
@@ -31,7 +32,7 @@ signals:
     void changed();
 private:
     QSettings settings;
-    QTimer timer;
+    QTimer timer, downloadTimer;
     QNetworkAccessManager network;
     bool m_automatic = false;
     bool m_checking = false;

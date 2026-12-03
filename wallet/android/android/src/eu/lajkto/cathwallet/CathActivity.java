@@ -12,12 +12,25 @@ import org.qtproject.qt.android.bindings.QtActivity;
 
 public final class CathActivity extends QtActivity {
     private static volatile WeakReference<CathActivity> current = new WeakReference<>(null);
+    static CathActivity currentActivity() { return current.get(); }
     static final String PREFS = "cath_interface";
     @Override public void onCreate(Bundle state) {
         current = new WeakReference<>(this);
         applyCapture();
         super.onCreate(state);
+        if(WalletExtras.alerts() && !getSharedPreferences(PREFS,MODE_PRIVATE).getBoolean("alertsAsked",false)) {
+            getSharedPreferences(PREFS,MODE_PRIVATE).edit().putBoolean("alertsAsked",true).apply();
+            WalletExtras.permission(this);
+        }
     }
+    @Override protected void onActivityResult(int request,int result,Intent data) {
+        super.onActivityResult(request,result,data); WalletExtras.activityResult(this,request,result,data);
+    }
+    @Override public void onRequestPermissionsResult(int request,String[] perms,int[] results) {
+        super.onRequestPermissionsResult(request,perms,results);
+        if(request==WalletExtras.CAMERA && results.length>0 && results[0]==PackageManager.PERMISSION_GRANTED)WalletExtras.scan();
+    }
+    @Override public void onStop() { super.onStop(); WalletSecurity.cancel(); }
     private void applyCapture() {
         if (getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("screenshots", false))
             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);

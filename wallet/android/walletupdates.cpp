@@ -47,6 +47,23 @@ QRegularExpression platformPackage()
 
 WalletUpdates::WalletUpdates(QObject *parent) : QObject(parent)
 {
+#if defined(Q_OS_ANDROID) && defined(Q_PROCESSOR_ARM_64)
+    constexpr char download[]="eu/lajkto/cathwallet/WalletDownload";
+    const QString ready=QJniObject::callStaticObjectMethod(download,"ready","()Ljava/lang/String;").toString();
+    if (QVersionNumber::fromString(ready)>QVersionNumber::fromString(QCoreApplication::applicationVersion()))
+        m_availableVersion=m_verifiedVersion=ready;
+    const QString pending=QJniObject::callStaticObjectMethod(download,"pending","()Ljava/lang/String;").toString();
+    downloadTimer.setInterval(1800);
+    connect(&downloadTimer,&QTimer::timeout,this,[this]{
+        int state=QJniObject::callStaticMethod<jint>("eu/lajkto/cathwallet/WalletDownload","poll","()I");
+        if (state<0) androidDownloadFinished(false,m_availableVersion);
+        else if (state==0 && m_downloading) {
+            const auto ready=QJniObject::callStaticObjectMethod("eu/lajkto/cathwallet/WalletDownload","ready","()Ljava/lang/String;").toString();
+            androidDownloadFinished(!ready.isEmpty()&&ready==m_availableVersion,m_availableVersion);
+        }
+    });
+    if (!pending.isEmpty()){m_downloading=true;m_availableVersion=pending;m_status=tr("Stahuji aktualizaci…");downloadTimer.start();}
+#endif
     m_automatic = settings.value(QStringLiteral("updates/automatic"), false).toBool();
     timer.setInterval(6 * 60 * 60 * 1000);
     connect(&timer, &QTimer::timeout, this, &WalletUpdates::checkNow);
@@ -143,73 +160,21 @@ void WalletUpdates::downloadUpdate()
 {
 #if defined(Q_OS_ANDROID) && defined(Q_PROCESSOR_ARM_64)
     if (m_downloading || m_availableVersion.isEmpty() || m_availableVersion == m_verifiedVersion) return;
-    constexpr qint64 maxApk = 160 * 1024 * 1024;
-    constexpr char provider[] = "eu/lajkto/cathwallet/CathUpdateProvider";
-    const QJniObject activity = QNativeInterface::QAndroidApplication::context();
-    const QString path = QJniObject::callStaticObjectMethod(provider, "path",
-        "(Landroid/app/Activity;)Ljava/lang/String;", activity.object()).toString();
-    if (path.isEmpty()) {
-        m_status = tr("Nelze otevřít úložiště aktualizace.");
-        emit changed();
-        return;
-    }
-    const auto version = m_availableVersion;
-    const auto candidate = path + QStringLiteral(".candidate.apk");
-    auto output = std::make_shared<QSaveFile>(candidate);
-    if (!output->open(QIODevice::WriteOnly)) {
-        m_status = tr("Nelze otevřít úložiště aktualizace.");
-        emit changed();
-        return;
-    }
-    QNetworkRequest request{QUrl(QStringLiteral("https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-%1.apk").arg(version))};
-    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
-    request.setTransferTimeout(30000);
-    auto *reply = network.get(request);
-    auto *deadline = new QTimer(reply);
-    deadline->setSingleShot(true);
-    connect(deadline, &QTimer::timeout, reply, &QNetworkReply::abort);
-    deadline->start(300000);
-    reply->setReadBufferSize(256 * 1024);
-    m_downloading = true;
-    m_status = tr("Stahuji aktualizaci…");
+    const auto version=QJniObject::fromString(m_availableVersion);
+    m_downloading=QJniObject::callStaticMethod<jboolean>("eu/lajkto/cathwallet/WalletDownload","begin",
+        "(Ljava/lang/String;)Z",version.object());
+    m_status=m_downloading?tr("Stahuji aktualizaci…"):tr("Stažení se nepodařilo spustit.");
+    if(m_downloading)downloadTimer.start();
     emit changed();
-
-    const auto drain = [reply, output] {
-        while (reply->bytesAvailable() > 0) {
-            const QByteArray block = reply->read(64 * 1024);
-            if (block.isEmpty() || block.size() > maxApk - output->size() || output->write(block) != block.size()) {
-                output->cancelWriting();
-                reply->abort();
-                return;
-            }
-        }
-    };
-    connect(reply, &QNetworkReply::readyRead, this, drain);
-    connect(reply, &QNetworkReply::finished, this, [this, reply, output, drain, path, candidate, version] {
-        drain();
-        const bool validResponse = !reply->error()
-            && reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() == 200;
-        reply->deleteLater();
-        m_downloading = false;
-        m_status = tr("Stažení nebo ověření podpisu aktualizace selhalo.");
-        if (validResponse && output->size() > 0 && output->commit()) {
-            const QJniObject file = QJniObject::fromString(candidate);
-            const QJniObject release = QJniObject::fromString(version);
-            const QJniObject activity = QNativeInterface::QAndroidApplication::context();
-            const bool verified = QJniObject::callStaticMethod<jboolean>(
-                "eu/lajkto/cathwallet/CathUpdateProvider", "verify",
-                "(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Z",
-                activity.object(), file.object(), release.object());
-            QFile::remove(path);
-            if (verified && QFile::rename(candidate, path)) {
-                m_verifiedVersion = version;
-                m_status = tr("Ověřená aktualizace je připravena.");
-            }
-        }
-        QFile::remove(candidate);
-        emit changed();
-    });
 #endif
+}
+
+void WalletUpdates::androidDownloadFinished(bool ok,const QString &version)
+{
+    downloadTimer.stop();m_downloading=false;
+    if(ok){m_verifiedVersion=m_availableVersion=version;m_status=tr("Ověřená aktualizace je připravena.");}
+    else m_status=tr("Stažení nebo ověření podpisu aktualizace selhalo.");
+    emit changed();
 }
 
 void WalletUpdates::installUpdate()

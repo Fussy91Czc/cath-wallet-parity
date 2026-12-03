@@ -91,6 +91,7 @@ ColumnLayout {
             ? qsTr("Těžba se spustí i se zamčenou peněženkou. Použije uloženou veřejnou adresu.")
             : qsTr("Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.")
     }
+    MobileSettings { Layout.fillWidth: true }
     Switch {
         objectName: "automaticPaymentVoice"
         Layout.fillWidth: true

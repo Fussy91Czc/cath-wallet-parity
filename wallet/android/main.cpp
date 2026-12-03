@@ -1,4 +1,8 @@
 #include "wallet.h"
+#include "mobiletools.h"
+#ifdef Q_OS_ANDROID
+#include <QJniObject>
+#endif
 #include "walletads.h"
 #include "desktopstartup.h"
 #include "confessional.h"
@@ -141,6 +145,7 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
 int main(int argc, char **argv)
 {
 #if defined(Q_OS_ANDROID)
+    qputenv("QT_BLOCK_EVENT_LOOPS_WHEN_SUSPENDED",QByteArrayLiteral("0"));
     qputenv("ANDROID_OPENSSL_SUFFIX", QByteArrayLiteral("_3"));
 #endif
     QGuiApplication app(argc, argv);
@@ -220,6 +225,19 @@ int main(int argc, char **argv)
     BibleReader bibleReader;
     Preferences preferences(engine);
     WalletUpdates walletUpdates;
+    MobileTools mobile(native,walletBooks);
+    engine.rootContext()->setContextProperty(QStringLiteral("mobile"),&mobile);
+#ifdef Q_OS_ANDROID
+    const auto backgroundSync=[&]{
+        const bool wanted=(native.isOpen() && !native.syncReady()) || cathNodeHost.busy() ||
+                    (cathNodeHost.running() && cathNodeHost.targetHeight()>cathNodeHost.height());
+        QJniObject::callStaticMethod<void>("eu/lajkto/cathwallet/CathSyncService","run","(Z)V",jboolean(wanted));
+    };
+    QObject::connect(&native,&NativeWallet::syncChanged,&mobile,backgroundSync);
+    QObject::connect(&native,&NativeWallet::changed,&mobile,backgroundSync);
+    QObject::connect(&cathNodeHost,&CathNodeHost::changed,&mobile,backgroundSync);
+    QObject::connect(&mobile,&MobileTools::downloadFinished,&walletUpdates,&WalletUpdates::androidDownloadFinished);
+#endif
     engine.rootContext()->setContextProperty(QStringLiteral("walletUpdates"), &walletUpdates);
     engine.rootContext()->setContextProperty(QStringLiteral("bibleReader"), &bibleReader);
     engine.rootContext()->setContextProperty(QStringLiteral("preferences"), &preferences);

@@ -1,5 +1,7 @@
 #include "../cathnetwork.h"
 #include "../embedded_miner.h"
+#include "../classicwork.h"
+#include <QJsonArray>
 
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -11,6 +13,61 @@
 class MinerTest : public QObject {
     Q_OBJECT
 private slots:
+    void classicProofs() {
+        QByteArray header(80,Qt::Uninitialized);for(int i=0;i<80;++i)header[i]=char(i);
+        unsigned char out[32];
+        QVERIFY(cath_classic::hash(cath_classic::Algorithm::Sha256d,header,out));
+        QCOMPARE(QByteArray(reinterpret_cast<const char*>(out),32).toHex(),QByteArray("852c98044fb00507122ff63bda7b529566348fc204f72b00dff1afd7b40501e4"));
+        QVERIFY(cath_classic::hash(cath_classic::Algorithm::Scrypt,header,out));
+        QCOMPARE(QByteArray(reinterpret_cast<const char*>(out),32).toHex(),QByteArray("bc540a1a801df96e493005c71e010e2d387607fbf0fec416fd3c2645aa1ba9d2"));
+    }
+    void classicShare_data(){
+        QTest::addColumn<int>("lane");QTest::addColumn<QString>("mode");
+        QTest::newRow("sha pool")<<0<<QString("x"); QTest::newRow("sha solo")<<0<<QString("solo");
+        QTest::newRow("scrypt pool")<<1<<QString("x"); QTest::newRow("scrypt solo")<<1<<QString("solo");
+    }
+    void classicShare(){
+        QFETCH(int,lane);QFETCH(QString,mode);
+        QTcpServer pool;QVERIFY(pool.listen(QHostAddress::LocalHost)); EmbeddedMiner miner;
+        QSignalSpy stats(&miner,&EmbeddedMiner::stats);
+        auto algo=static_cast<cath_classic::Algorithm>(lane);
+        QVERIFY(miner.start("127.0.0.1",pool.serverPort(),"qa.mobile",mode,1,10,0,algo));
+        QTRY_VERIFY(pool.hasPendingConnections());auto *client=pool.nextPendingConnection();
+        auto reply=[&](QJsonObject obj){client->write(QJsonDocument(obj).toJson(QJsonDocument::Compact)+'\n');};
+        auto line=[&]{return QJsonDocument::fromJson(client->readLine()).object();};
+        QTRY_VERIFY(client->canReadLine());QCOMPARE(line()["method"].toString(),"mining.subscribe");
+        reply({{"id",1},{"result",QJsonArray{QJsonArray{},"01020304",4}}});
+        QTRY_VERIFY(client->canReadLine());const auto auth=line();QCOMPARE(auth["method"].toString(),"mining.authorize");QCOMPARE(auth["params"].toArray()[1].toString(),mode);
+        reply({{"id",2},{"result",true}});
+        const QString parent=QString("aabbccdd").repeated(8);
+        for(int i=0;i<2;++i){
+            const double diff=std::ldexp(1.0,lane==0?-20:-12)*(1+i);
+            const QString job=QString::number(i+1);
+            const QJsonArray params={job,parent,"0102","04",QJsonArray{},"20000001","1effffff","6a123456",true};
+            reply({{"method","mining.set_difficulty"},{"params",QJsonArray{diff}}});
+            reply({{"method","mining.notify"},{"params",params}});
+            bool matched=false;
+            QTRY_VERIFY_WITH_TIMEOUT(([&]{
+                while(client->canReadLine()){
+                    const auto m=line();const auto values=m["params"].toArray();
+                    if (values.at(1).toString() != job) {
+                        // A real Stratum server answers requests from the preceding job as well.
+                        reply({{"id", m["id"]}, {"error", QJsonArray{21, "stale job", QJsonValue()}}});
+                        continue;
+                    }
+                    cath_classic::Work proof;
+                    if(m["method"]!="mining.submit" || values[0].toString()!="qa.mobile" || values[3].toString()!="6a123456" ||
+                       !cath_classic::makeWork(params,QByteArray::fromHex("01020304"),QByteArray::fromHex(values[2].toString().toLatin1()),cath_classic::shareTarget(algo,diff),proof))return false;
+                    if(proof.header.mid(4,4)!=QByteArray::fromHex("ddccbbaa"))return false;
+                    qToLittleEndian(values[4].toString().toUInt(nullptr,16),proof.header.data()+76);
+                    unsigned char out[32];if(!cath_classic::hash(algo,proof.header,out)||!cath_classic::meetsTarget(out,proof.target))return false;
+                    reply({{"id",m["id"]},{"result",true}});matched=true;return true;
+                }return matched;
+            })(),8000);
+            QTRY_VERIFY(!stats.isEmpty() && stats.last().at(1).toInt()>=i+1);
+        }
+        miner.stop();
+    }
     void randomXShare_data() {
         QTest::addColumn<QString>("mode");
         QTest::newRow("shared") << QStringLiteral("x");

@@ -47,6 +47,24 @@ ApplicationWindow {
 
     Component.onCompleted: { coverButton.forceActiveFocus(); walletAds.refresh() }
 
+    Popup {
+        id: privacy
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: parent ? parent.width : 320; height: parent ? parent.height : 600
+        visible: mobile.locked; modal: true; focus: true; closePolicy: Popup.NoAutoClose
+        z: 10000
+        background: Rectangle { color: "#fff8e9" }
+        ColumnLayout {
+            anchors.centerIn: parent; width: Math.min(330,parent.width-28)
+            Text { text: qsTr("Peněženka je zamčená"); font.bold: true }
+            BookButton { Layout.fillWidth: true; text: qsTr("Odemknout biometrií"); onClicked: mobile.unlock() }
+            BookField { id: resumePass; Layout.fillWidth: true; echoMode: TextInput.Password; inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText; placeholderText: qsTr("Heslo peněženky") }
+            BookButton { Layout.fillWidth: true; text: qsTr("Odemknout heslem"); onClicked: { mobile.passwordUnlock(resumePass.text); resumePass.clear() } }
+            Text { Layout.fillWidth: true; text: mobile.status; wrapMode: Text.Wrap }
+        }
+        onClosed: resumePass.clear()
+    }
     onClosing: function(event) {
         if (Qt.platform.os === "android" && bookOpened) {
             event.accepted = false

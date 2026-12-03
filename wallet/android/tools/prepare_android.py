@@ -1,5 +1,7 @@
 """Prepare the project's Qt/Gradle Android resources after androiddeployqt --aux-mode."""
 import argparse
+import hashlib
+from urllib.request import urlopen
 import json
 from pathlib import Path
 import shutil
@@ -45,6 +47,22 @@ def prepare(settings, gradle):
     kept = [line for line in existing if line.split("=", 1)[0].strip() not in properties]
     kept.extend(f"{key}={value}" for key, value in properties.items())
     path.write_text("\n".join(kept) + "\n", encoding="utf-8")
+    library = gradle / "libs" / "zxing-core-3.5.3.jar"
+    library.parent.mkdir(exist_ok=True)
+    bundled = src / "libs" / library.name
+    if bundled.is_file():
+        data = bundled.read_bytes()
+    elif library.is_file():
+        data = library.read_bytes()
+    else:
+        with urlopen("https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.3/core-3.5.3.jar", timeout=45) as response:
+            data = response.read(1_000_000)
+    if hashlib.sha256(data).hexdigest() != "8d8064c1636fdaef7189dd9055c7d59950a8940a12f2293956446ec3c109fd82":
+        raise ValueError("Unexpected ZXing 3.5.3 artifact")
+    library.write_bytes(data)
+    build = gradle / "build.gradle"
+    if build.is_file():
+        build.write_text(build.read_text().replace('resConfig "en"', 'resConfigs "en", "cs", "de"'))
     for name in ("assets","res","src"):
         for file in (src / name).rglob("*"):
             if file.is_file():
