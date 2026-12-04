@@ -1,17 +1,22 @@
-# CATH Wallet 1.0.18 · Android ARM64
+# CATH Wallet 1.0.19 · Android ARM64
 
 ## Česky
 
-- V Těžbě přepneš mezi SHA‑256d, Scrypt a RandomX i za běhu. Volba zůstává uložená. Každý algoritmus podporuje společný POOL i SOLO.
-- Spuštěná těžba a synchronizace mají vlastní oznámení pro běh na pozadí. Aktualizace APK stahuje systémový správce. Podpis a verze se kontrolují před instalací.
-- V Nastavení můžeš zapnout oznámení příchozích plateb, vypnout zvuk nebo vybrat vlastní zvukový soubor. Historie zobrazuje čas včetně sekund.
-- V Přijmout zobrazíš QR kód adresy. V Odeslat načteš adresu fotoaparátem, vybereš uložený kontakt a můžeš připojit šifrovanou zprávu pro příjemce.
-- Na podporovaných telefonech můžeš zapnout biometrické odemykání a uložit šifrovanou zálohu 25 slov na prázdnou kartu NDEF NFC. Pro obnovu na jiném telefonu potřebuješ kartu a její samostatné heslo. Obnova vytvoří další peněženku.
+- V Odeslat vyhledej kontakt podle jména či části adresy. Klepnutí na jméno nebo na adresu vyplní příjemce. Seznam má vlastní posuv a každý kontakt má nabídku pro úpravu a smazání.
+- V Přijmout je QR kód přímo pod veřejnou adresou. Klepnutím ho zvětšíš. Adresa s variabilním symbolem má vlastní QR kód.
+- Biometriku můžeš zapnout v Nastavení i během synchronizace. Potvrď heslo peněženky a otisk nebo jinou silnou biometrii. Pokud otisk chybí, peněženka otevře jeho registraci v Androidu. Heslo lze dál použít k odemčení.
+- V Nastavení najdeš zkušební oznámení příchozí platby. Zvol tón CATH, systémový zvuk, vlastní soubor nebo ticho. Zobrazení banneru a přehrávání zvuku řídí také nastavení telefonu.
 
 ## English
 
-Switch among SHA‑256d, Scrypt and RandomX while mining in POOL or SOLO. Mining and synchronization can continue in the background. The Android download manager handles wallet updates. Choose a notification sound for incoming payments, use address QR codes, enable biometric unlocking, or back up and restore an encrypted seed using NFC. The address book, encrypted payment messages and split payments are available.
+- In Send, search for a name or part of an address. Tap the contact name or address to fill the recipient. Contacts scroll independently and each row has edit and delete actions.
+- Receive shows a scannable QR below the public address. Tap to enlarge. An integrated address with a payment reference has a separate QR.
+- Enable biometric unlock in Settings, including while syncing. Verify the wallet password and confirm with a strong biometric. Android enrollment is available when needed.
+- Preview incoming-payment notifications in Settings. Choose the included CATH tone, the system tone, a custom file or silence. Banners and sounds follow Android notification settings.
 
 ## Deutsch
 
-Beim Mining kannst du im POOL oder SOLO zwischen SHA‑256d, Scrypt und RandomX wechseln. Mining und Synchronisierung können im Hintergrund weiterlaufen. Android übernimmt das Herunterladen von Wallet-Updates. Du kannst einen eigenen Benachrichtigungston auswählen, Adress-QR-Codes nutzen, die Wallet biometrisch entsperren und eine verschlüsselte Sicherung auf eine NFC-Karte schreiben oder daraus wiederherstellen. Adressbuch, verschlüsselte Zahlungsnachrichten und aufgeteilte Zahlungen stehen weiterhin zur Verfügung.
+- Unter Senden nach einem Namen oder einem Teil der Adresse suchen. Ein Tipp auf den Namen oder die Adresse trägt den Empfänger ein. Die Liste lässt sich separat scrollen. Jeder Eintrag bietet Bearbeiten und Löschen.
+- Unter Empfangen steht der QR-Code direkt unter der öffentlichen Adresse. Antippen vergrößert ihn. Eine integrierte Adresse mit Zahlungsreferenz hat einen eigenen QR-Code.
+- Biometrisches Entsperren kann auch während der Synchronisierung in den Einstellungen aktiviert werden. Wallet-Passwort und starke Biometrie bestätigen. Bei Bedarf öffnet sich die Registrierung in Android.
+- Eine Testbenachrichtigung für Zahlungseingänge ist in den Einstellungen verfügbar. Zur Wahl stehen CATH-Ton, Systemton, eigene Datei und lautlos. Banner und Töne berücksichtigen die Android-Einstellungen.
