@@ -1,23 +1,65 @@
 {
   "schema": "lajkto-wallet-release-v1",
   "coin": "CATH",
-  "tag": "cath-wallet-android-v1.0.18",
-  "title": "CATH Wallet 1.0.18 for Android ARM64",
+  "tag": "cath-wallet-v1.0.20",
+  "title": "CATH Wallet 1.0.20",
   "assets": [
     {
-      "name": "CATH-Wallet-Android-arm64-1.0.18.apk",
-      "sha256": "1d07b46eee7038fde68b9d9316286a4c424d5667a5794166de3ca386a3c1be6b",
-      "bytes": 36646867
+      "name": "CATH-Wallet-Android-arm64-1.0.20.apk",
+      "bytes": 36737035,
+      "sha256": "a1d95ff702835ee1aa465b7e767fa131159a464fe458e835f9954fa6b3bf2013"
     },
     {
-      "name": "CATH-Wallet-1.0.18-Android-source.zip",
-      "sha256": "41bbd915868fff19572be7f6c32c261713c043ac97050435d59ca4c3e793315a",
-      "bytes": 24793242
+      "name": "CATH-Wallet-1.0.20-Windows-x64.zip",
+      "bytes": 127522065,
+      "sha256": "f5dd0fc77f332c9edac0fbad8eb0caa68c48ffbaa357d28f4e76b49b8bb1e3a9"
     },
     {
-      "name": "CATH-Wallet-Android-1.0.18-Release-Notes.md",
-      "sha256": "d4f99bc8be26b112f599fd5a607e46a468fc96100efd2a57730b161d74d652c9",
-      "bytes": 1928
+      "name": "CATH-Wallet-1.0.20-Debian13-amd64.deb",
+      "bytes": 8648588,
+      "sha256": "dcc4eb82537cce20c20e6b078bf2a416431d5453d0b180c3458bd4c24939deda"
+    },
+    {
+      "name": "CATH-Wallet-1.0.20-source.zip",
+      "bytes": 25593813,
+      "sha256": "54bd20eddf3bc29ed43779f81cece428ca8a66b26947c97875f5362173501e85"
+    },
+    {
+      "name": "CATH-Wallet-1.0.20-Release-Notes.md",
+      "bytes": 1879,
+      "sha256": "fd14ee08dbdeb113de0588cfec11bafe1bfc41b89862ac8440c080ee03a586e6"
+    },
+    {
+      "name": "CATH-Wallet-1.0.20-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 76075319,
+      "sha256": "2e2981f1d5f71c97ce560b2f4461ee6e9864aae473fde9b9976835d93f5999af"
+    },
+    {
+      "name": "CATH-Wallet-1.0.20-Ubuntu22.04-amd64.deb",
+      "bytes": 58914972,
+      "sha256": "b5b32cdd1856b5916b6af3901c01341ea02bee9c44aa3d884d760018a5b72045"
+    },
+    {
+      "name": "CATH-Wallet-1.0.20-Linux-x86_64.AppImage",
+      "bytes": 76098040,
+      "sha256": "56c2c42278538b78db14b0b9b7b3d7b2366f694b721c147bb4e448e5f698d5d3"
+    },
+    {
+      "name": "CATH-Wallet-1.0.20-Linux-Release-Notes.md",
+      "bytes": 1254,
+      "sha256": "8c312af3ea833b45387810b16436f79e7577dce7d3d2c59c8ec7dc7429dd9018"
     }
+  ],
+  "verified_platforms": [
+    "Android ARM64 (build and signing)",
+    "Windows x64",
+    "Debian 13 amd64",
+    "Debian 11 legacy x86_64",
+    "Ubuntu 22.04 compatible DEB (built and tested in Debian 11)",
+    "AppImage x86_64 (extraction and layout)"
+  ],
+  "limitations": [
+    "Physical Android upgrade and audio playback not verified",
+    "Older Linux audio needs compatible GStreamer system modules"
   ]
 }
