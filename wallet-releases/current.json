@@ -1,67 +1,78 @@
 {
   "schema": "lajkto-wallet-release-v1",
   "coin": "CATH",
-  "tag": "cath-wallet-linux-v1.0.21",
-  "title": "CATH Wallet 1.0.21 (Linux audio) / 1.0.20 (Android, Windows, Debian 13)",
+  "tag": "cath-wallet-v1.0.22",
+  "title": "CATH Wallet 1.0.22 – optional amount visibility and encrypted recovery",
   "assets": [
     {
-      "name": "CATH-Wallet-1.0.21-Linux-Legacy-Debian11-x86_64.tar.gz",
-      "bytes": 80772813,
-      "sha256": "6399266e379ff40535143724e7c7e6fc4ce37b62633ad613f8f95676d7bf8708"
+      "name": "CATH-Wallet-1.0.22-Debian13-amd64.deb",
+      "bytes": 8040152,
+      "sha256": "bda95bb5c1c83ddae51a74554771ec74b47db638bc194d1b46d12dd1ad7db7ae"
     },
     {
-      "name": "CATH-Wallet-1.0.21-Ubuntu22.04-amd64.deb",
-      "bytes": 63129812,
-      "sha256": "6fb30b90cf64f13cb5ffd3dfd099a0533d61d80b46149f2f5208a4e1119d92e0"
-    },
-    {
-      "name": "CATH-Wallet-1.0.21-Linux-x86_64.AppImage",
-      "bytes": 80726520,
-      "sha256": "37a3eda7bafead6435fecd764250ac1b16f7db06025e7c58b4539b258925b9bc"
-    },
-    {
-      "name": "CATH-Wallet-1.0.21-Linux-Audio-Dependency-Sources.tar.gz",
+      "name": "CATH-Wallet-1.0.22-Linux-Audio-Dependency-Sources.tar.gz",
       "bytes": 35581247,
       "sha256": "a9880102fccbea1103d2e972588d8893216231b9d555e10fea26459020577f8e"
     },
     {
-      "name": "CATH-Wallet-1.0.21-Linux-source.zip",
-      "bytes": 25603256,
-      "sha256": "2f164885625108c8e85568295e95f8aa67d59e80424aa57578d67e1d6efce3d9"
+      "name": "CATH-Wallet-1.0.22-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 83005484,
+      "sha256": "d7740e83cb21cbcbb93d0d732d16cd2e6384e9f40b5464490728d543c855136b"
     },
     {
-      "name": "CATH-Wallet-1.0.21-Linux-Release-Notes.md",
-      "bytes": 2152,
-      "sha256": "db5c3a6693cf6002b15d4227569d65eca3b1e8498144c89cdf184563d0e24072"
+      "name": "CATH-Wallet-1.0.22-Linux-OpenSSL-3.5.10-source.tar.gz",
+      "bytes": 53337293,
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
     },
     {
-      "name": "CATH-Wallet-Android-arm64-1.0.20.apk",
-      "bytes": 36737035,
-      "sha256": "a1d95ff702835ee1aa465b7e767fa131159a464fe458e835f9954fa6b3bf2013"
+      "name": "CATH-Wallet-1.0.22-Linux-source.zip",
+      "bytes": 25561508,
+      "sha256": "f715243a524f3dd7a88ec2e659fe81f8e2aeeb478af90a98c55df9bcbe3048ee"
     },
     {
-      "name": "CATH-Wallet-1.0.20-Windows-x64.zip",
-      "bytes": 127522065,
-      "sha256": "f5dd0fc77f332c9edac0fbad8eb0caa68c48ffbaa357d28f4e76b49b8bb1e3a9"
+      "name": "CATH-Wallet-1.0.22-Linux-x86_64.AppImage",
+      "bytes": 82962936,
+      "sha256": "9ad1f90ebc4815e2239d81fe932d40f268efcac2a54c58a454b529a075085482"
     },
     {
-      "name": "CATH-Wallet-1.0.20-Debian13-amd64.deb",
-      "bytes": 8648588,
-      "sha256": "dcc4eb82537cce20c20e6b078bf2a416431d5453d0b180c3458bd4c24939deda"
+      "name": "CATH-Wallet-1.0.22-Release-Notes.md",
+      "bytes": 3126,
+      "sha256": "75216a14063e9f4fc408aae3fe8892ed1af7e60bd996be11d08678f20e8f58cb"
     },
     {
-      "name": "CATH-Wallet-1.0.20-source.zip",
-      "bytes": 25593813,
-      "sha256": "54bd20eddf3bc29ed43779f81cece428ca8a66b26947c97875f5362173501e85"
+      "name": "CATH-Wallet-1.0.22-SHA256SUMS.txt",
+      "bytes": 1186,
+      "sha256": "e1a2c579643ddd0d171148cd43c8fc58470a8202649f000be9b0e3bc1d127440"
+    },
+    {
+      "name": "CATH-Wallet-1.0.22-Ubuntu22.04-amd64.deb",
+      "bytes": 64699112,
+      "sha256": "5096637b1a7948bbd1021902f3fac06770229952d7f90cf6ae6550d56d4d59f1"
+    },
+    {
+      "name": "CATH-Wallet-1.0.22-Windows-x64.zip",
+      "bytes": 121114790,
+      "sha256": "1277580fa0a917b0ef64098bf8fa7047e6de162cc9471ee2f082f571649d2df8"
+    },
+    {
+      "name": "CATH-Wallet-1.0.22-source.zip",
+      "bytes": 25474986,
+      "sha256": "1c13b64ca39be15f0cca5ab1363c05f6b03837569739836910625089a597bf34"
+    },
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.22.apk",
+      "bytes": 38932578,
+      "sha256": "fc71390a4fed90240544a3005accd0dc0cff78c9f030f71c5a2686ec2be8ce6b"
     }
   ],
   "verified_platforms": [
-    "Debian 11 x86_64 / glibc 2.31",
-    "Ubuntu 22.04 DEB tested in compatible Debian 11 root",
-    "AppImage tested extracted in Debian 11"
+    "Android 15 emulator, ARM64 APK upgrade from official 1.0.20",
+    "Windows x64",
+    "Debian 13 amd64",
+    "Debian 11 x86_64, Ubuntu 22.04 package and extracted AppImage in a compatible Debian 11 root"
   ],
   "limitations": [
-    "Physical speaker and microphone not tested; functional OS audio service/device required",
-    "Android, Windows, Debian 13 stay at 1.0.20"
+    "CATH mainnet post-quantum migration and spending are inactive. Backing up a key or choosing visibility does not migrate any funds.",
+    "Physical Android device and physical Linux audio hardware were not part of this release verification."
   ]
 }
