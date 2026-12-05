@@ -3167,7 +3167,38 @@ Network fee · %3 CATH</translation>
         </message>
     </context>
     <context>
+        <name>PostQuantumProtection</name>
+        <message>
+            <source>Postkvantová ochrana</source>
+            <translation>Post-quantum protection</translation>
+        </message>
+        <message>
+            <source>Postkvantové převody CATH jsou ve vývoji. V této verzi ještě nelze přesunout mince na postkvantovou adresu.</source>
+            <translation>Post-quantum CATH transfers are in development. This version cannot move coins to a post-quantum address yet.</translation>
+        </message>
+        <message>
+            <source>Pokud nabídku odložíš, znovu ji otevřeš v Nastavení.</source>
+            <translation>If you postpone this, you can open it again in Settings.</translation>
+        </message>
+        <message>
+            <source>Teď ne</source>
+            <translation>Not now</translation>
+        </message>
+        <message>
+            <source>Zavřít</source>
+            <translation>Close</translation>
+        </message>
+    </context>
+    <context>
         <name>SettingsPage</name>
+        <message>
+            <source>Postkvantová ochrana</source>
+            <translation>Post-quantum protection</translation>
+        </message>
+        <message>
+            <source>Připomínat při otevření peněženky</source>
+            <translation>Remind me when I open the wallet</translation>
+        </message>
         <message>
             <source>Spustit peněženku se systémem</source>
             <translation>Start wallet at sign-in</translation>
@@ -3692,6 +3723,45 @@ Network fee · %3 CATH</translation>
         <message>
             <source>Zálohu jsem z karty znovu načetla a ověřila.</source>
             <translation>Backup written to the card and verified.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PostQuantumVisibility</name>
+        <message>
+            <source>Viditelnost částky při postkvantovém převodu</source>
+            <translation>Amount visibility for post-quantum transfers</translation>
+        </message>
+        <message>
+            <source>Tato volba platí pro budoucí převody z této peněženky. Jejím uložením se nic neodesílá ani nezveřejňuje.</source>
+            <translation>This choice applies to future transfers from this wallet. Saving it sends no coins and publishes no information.</translation>
+        </message>
+        <message>
+            <source>Zachovat částku soukromou</source>
+            <translation>Keep the amount private</translation>
+        </message>
+        <message>
+            <source>Hodí se pro osobní úspory nebo výplaty. Ostatní částku na řetězci neuvidí. Dokud síť nepodporuje soukromý postkvantový převod, mince zůstanou pod dosavadní ochranou.</source>
+            <translation>Useful for personal savings or wages. Other people cannot see the amount on the blockchain. Until the network supports private post-quantum transfers, your coins keep their current protection.</translation>
+        </message>
+        <message>
+            <source>Povolit veřejnou částku</source>
+            <translation>Allow a public amount</translation>
+        </message>
+        <message>
+            <source>Hodí se pro sbírku nebo veřejný rozpočet. Každý si může ověřit částku a sledovat další pohyb těchto mincí. Před převodem částku ještě potvrdíš. Po zveřejnění ji už nelze skrýt.</source>
+            <translation>Useful for a fundraiser or a public budget. Anyone can verify the amount and follow where these coins go next. You confirm the amount before sending. Once public, it cannot be hidden.</translation>
+        </message>
+        <message>
+            <source>Odložit rozhodnutí</source>
+            <translation>Decide later</translation>
+        </message>
+        <message>
+            <source>Pro změnu volby odemkni peněženku.</source>
+            <translation>Unlock the wallet to change this choice.</translation>
+        </message>
+        <message>
+            <source>Volbu se nepodařilo uložit.</source>
+            <translation>Could not save your choice.</translation>
         </message>
     </context>
 </TS>

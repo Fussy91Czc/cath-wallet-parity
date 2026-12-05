@@ -3167,7 +3167,38 @@ Netzwerkgebühr · %3 CATH</translation>
         </message>
     </context>
     <context>
+        <name>PostQuantumProtection</name>
+        <message>
+            <source>Postkvantová ochrana</source>
+            <translation>Post-Quanten-Schutz</translation>
+        </message>
+        <message>
+            <source>Postkvantové převody CATH jsou ve vývoji. V této verzi ještě nelze přesunout mince na postkvantovou adresu.</source>
+            <translation>Post-Quanten-Überweisungen für CATH sind in Entwicklung. Mit dieser Version können noch keine Coins auf eine Post-Quanten-Adresse übertragen werden.</translation>
+        </message>
+        <message>
+            <source>Pokud nabídku odložíš, znovu ji otevřeš v Nastavení.</source>
+            <translation>Wenn du dies aufschiebst, kannst du es in den Einstellungen wieder öffnen.</translation>
+        </message>
+        <message>
+            <source>Teď ne</source>
+            <translation>Jetzt nicht</translation>
+        </message>
+        <message>
+            <source>Zavřít</source>
+            <translation>Schließen</translation>
+        </message>
+    </context>
+    <context>
         <name>SettingsPage</name>
+        <message>
+            <source>Postkvantová ochrana</source>
+            <translation>Post-Quanten-Schutz</translation>
+        </message>
+        <message>
+            <source>Připomínat při otevření peněženky</source>
+            <translation>Beim Öffnen der Wallet erinnern</translation>
+        </message>
         <message>
             <source>Spustit peněženku se systémem</source>
             <translation>Wallet bei Anmeldung starten</translation>
@@ -3692,6 +3723,45 @@ Netzwerkgebühr · %3 CATH</translation>
         <message>
             <source>Zálohu jsem z karty znovu načetla a ověřila.</source>
             <translation>Sicherung auf die Karte geschrieben und überprüft.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PostQuantumVisibility</name>
+        <message>
+            <source>Viditelnost částky při postkvantovém převodu</source>
+            <translation>Sichtbarkeit des Betrags bei Post-Quanten-Überweisungen</translation>
+        </message>
+        <message>
+            <source>Tato volba platí pro budoucí převody z této peněženky. Jejím uložením se nic neodesílá ani nezveřejňuje.</source>
+            <translation>Diese Wahl gilt für künftige Überweisungen aus dieser Wallet. Beim Speichern werden weder Coins versendet noch Daten veröffentlicht.</translation>
+        </message>
+        <message>
+            <source>Zachovat částku soukromou</source>
+            <translation>Betrag privat halten</translation>
+        </message>
+        <message>
+            <source>Hodí se pro osobní úspory nebo výplaty. Ostatní částku na řetězci neuvidí. Dokud síť nepodporuje soukromý postkvantový převod, mince zůstanou pod dosavadní ochranou.</source>
+            <translation>Geeignet für private Ersparnisse oder Gehaltszahlungen. Andere können den Betrag auf der Blockchain nicht sehen. Bis das Netzwerk vertrauliche Post-Quanten-Überweisungen unterstützt, bleibt für deine Coins der bisherige Schutz bestehen.</translation>
+        </message>
+        <message>
+            <source>Povolit veřejnou částku</source>
+            <translation>Öffentlichen Betrag zulassen</translation>
+        </message>
+        <message>
+            <source>Hodí se pro sbírku nebo veřejný rozpočet. Každý si může ověřit částku a sledovat další pohyb těchto mincí. Před převodem částku ještě potvrdíš. Po zveřejnění ji už nelze skrýt.</source>
+            <translation>Geeignet für Spendenaktionen oder öffentliche Haushalte. Jeder kann den Betrag prüfen und den weiteren Weg dieser Coins verfolgen. Vor dem Senden bestätigst du den Betrag nochmals. Ein veröffentlichter Betrag lässt sich nicht wieder verbergen.</translation>
+        </message>
+        <message>
+            <source>Odložit rozhodnutí</source>
+            <translation>Später entscheiden</translation>
+        </message>
+        <message>
+            <source>Pro změnu volby odemkni peněženku.</source>
+            <translation>Entsperre die Wallet, um diese Wahl zu ändern.</translation>
+        </message>
+        <message>
+            <source>Volbu se nepodařilo uložit.</source>
+            <translation>Deine Wahl konnte nicht gespeichert werden.</translation>
         </message>
     </context>
 </TS>
