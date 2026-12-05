@@ -47,6 +47,14 @@ ApplicationWindow {
 
     Component.onCompleted: { coverButton.forceActiveFocus(); walletAds.refresh() }
 
+    PostQuantumProtection {
+        id: protection
+        parent: Overlay.overlay
+        eligible: window.bookOpened && nativeWallet.open && !mobile.locked
+        reminderEnabled: preferences.showProtectionReminder
+        onDismissReminder: preferences.showProtectionReminder = false
+    }
+
     Popup {
         id: privacy
         parent: Overlay.overlay
@@ -68,13 +76,14 @@ ApplicationWindow {
     onClosing: function(event) {
         if (Qt.platform.os === "android" && bookOpened) {
             event.accepted = false
-            closeBook()
+            if (protection.visible) protection.close()
+            else closeBook()
         }
     }
 
     Shortcut {
         sequence: "Back"
-        enabled: Qt.platform.os === "android" && window.bookOpened && !Qt.inputMethod.visible
+        enabled: Qt.platform.os === "android" && window.bookOpened && !Qt.inputMethod.visible && !protection.visible
         onActivated: window.closeBook()
     }
 
@@ -510,7 +519,14 @@ ApplicationWindow {
         BiblePage { onRequestedTop: { pageScroll.cancelFlick(); pageScroll.contentY = 0 } }
     }
     Component { id: miningChapter; MiningPage {} }
-    Component { id: settingsChapter; SettingsPage { onAdsRequested: window.turnTo(11); onNodeRequested: window.turnTo(12) } }
+    Component {
+        id: settingsChapter
+        SettingsPage {
+            onAdsRequested: window.turnTo(11)
+            onNodeRequested: window.turnTo(12)
+            onProtectionRequested: protection.openFromSettings()
+        }
+    }
     Component { id: nodeChapter; NodePage {} }
     Component { id: adsChapter; AdsPage {} }
     Component { id: confessionalChapter; ConfessionalPage {} }

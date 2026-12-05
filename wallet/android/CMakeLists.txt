@@ -37,7 +37,8 @@ qt_add_qml_module(cath-wallet
     URI CathWallet
     VERSION 1.0
     RESOURCE_PREFIX /qt/qml
-    QML_FILES MobileSettings.qml AdsPage.qml Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml NodePage.qml SettingsPage.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
+    QML_FILES MobileSettings.qml AdsPage.qml Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml NodePage.qml SettingsPage.qml PostQuantumProtection.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
+    QML_FILES PostQuantumVisibility.qml
     RESOURCES assets/bible-cover.jpg assets/devnet-summary.json assets/payment-demo.json
 )
 if(NOT ANDROID)
@@ -114,6 +115,20 @@ if(BUILD_TESTING AND NOT ANDROID)
     qt_add_resources(test-dev-wallet devnet_fixture PREFIX "/qt/qml/CathWallet"
         FILES assets/payment-demo.json)
     add_test(NAME dev-wallet COMMAND test-dev-wallet)
+    qt_add_executable(test-amount-visibility tests/test_amountvisibility.cpp preferences.cpp preferences.h)
+    target_include_directories(test-amount-visibility PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_definitions(test-amount-visibility PRIVATE CATH_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(test-amount-visibility PRIVATE Qt6::Quick Qt6::Test)
+    qt_add_resources(test-amount-visibility visibility_languages PREFIX "/i18n" BASE translations FILES translations/cath_en.qm translations/cath_de.qm)
+    add_test(NAME amount-visibility-choices COMMAND test-amount-visibility)
+    set_tests_properties(amount-visibility-choices PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
+    qt_add_executable(test-protection tests/test_protection.cpp preferences.cpp preferences.h)
+    target_include_directories(test-protection PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_definitions(test-protection PRIVATE CATH_QML_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(test-protection PRIVATE Qt6::Quick Qt6::Test)
+    add_test(NAME protection-reminder-restart COMMAND test-protection)
+    set_tests_properties(protection-reminder-restart PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software" TIMEOUT 35)
     foreach(width 320 390 1180)
         add_test(NAME layout-${width} COMMAND cath-wallet --layout-test ${width})
         set_tests_properties(layout-${width} PROPERTIES

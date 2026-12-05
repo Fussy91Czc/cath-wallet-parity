@@ -5,7 +5,28 @@ import QtQuick.Layouts
 ColumnLayout {
     signal adsRequested()
     signal nodeRequested()
+    signal protectionRequested()
     spacing: 12
+    BookButton {
+        objectName: "openPostQuantumProtection"
+        Layout.fillWidth: true
+        text: qsTr("Postkvantová ochrana")
+        Accessible.name: text
+        onClicked: protectionRequested()
+    }
+    CheckBox {
+        objectName: "postQuantumReminder"
+        Layout.fillWidth: true
+        text: qsTr("Připomínat při otevření peněženky")
+        Accessible.name: text
+        checked: preferences.showProtectionReminder
+        onToggled: preferences.showProtectionReminder = checked
+    }
+    PostQuantumVisibility {
+        Layout.fillWidth: true
+        walletAddress: nativeWallet.open && !mobile.locked ? nativeWallet.address : ""
+        preferenceStore: preferences
+    }
     Text {
         text: qsTr("Aktualizace peněženky")
         color: "#30221b"

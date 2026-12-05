@@ -95,6 +95,15 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
     ok &= require(window->findChild<QQuickItem *>("automaticWalletUpdates"),
                   "settings includes automatic wallet update checks");
     ok &= require(window->findChild<QQuickItem *>("mineAtWalletStart"), "settings offers starting mining at launch");
+    auto *protectionEntry = window->findChild<QQuickItem *>("openPostQuantumProtection");
+    auto *protection = window->findChild<QObject *>("postQuantumProtection");
+    ok &= require(protectionEntry && protectionEntry->isVisible() && protection,
+                  "settings always exposes post-quantum protection");
+    if (protectionEntry && protection) {
+        QMetaObject::invokeMethod(protectionEntry, "clicked");
+        ok &= require(protection->property("visible").toBool(), "settings opens protection manually");
+        QMetaObject::invokeMethod(protection, "close");
+    }
     if (window->findChild<QQuickItem *>("walletStartAtLogin") && QSysInfo::productType() == QStringLiteral("debian"))
         ok &= require(window->findChild<QQuickItem *>("walletStartAtLogin")->isVisible(), "desktop startup switch visible");
     auto *adsSettings = window->findChild<QQuickItem *>("openAdsSettings");
