@@ -1,17 +1,14 @@
-# CATH Wallet 1.0.20
+# CATH Wallet 1.0.21 – Linux audio compatibility
 
 ## Česky
-- Společné vydání pro Android ARM64, Windows x64, Debian 13, Debian 11 Legacy, Ubuntu 22.04 a Linux AppImage.
-- Celá dostupná historie transakcí, vyhledávání a filtry, příjemci odchozích plateb, vlastní přijímací adresa, poplatky, potvrzení, QR kódy a kopírování TXID.
-- Povinná nativní kontrola adresy a sítě před přípravou platby. Neznámé údaje starých transakcí nebo veřejná adresa odesílatele stealth platby se nedoplňují odhadem.
-- Desktop podporuje import adresy z QR obrázku, vizuální oznámení a vlastní zvuky.
-- Android zachovává podpis verze 1.0.19 (stejný certifikát, schéma v2/v3). Windows a Debian 13: 9/9 cílených testů; Debian 11: 10/10. Ubuntu a AppImage byly ověřeny v kompatibilním Debian 11 prostředí.
-- Aktualizace na fyzickém telefonu a skutečné přehrávání zvuku nebyly ověřeny. Starší Linux vyžaduje kompatibilní GStreamer pluginy. Jádro blockchainu, těžba a výplatní služby nebyly změněny.
+Debian 11 x64 (glibc 2.31), Ubuntu 22.04 DEB a AppImage mají vlastní GStreamer 1.18.4, plugin scanner, audio kodeky a jejich knihovny. Systémový GStreamer se nemusí doinstalovávat. Používají privátní registr a pluginy, aby se nemíchaly nekompatibilní verze. Testy: 10/10 regresí Debian 11, WAV/MP3/Vorbis/FLAC/M4A/Opus dekódování, ALSA null výstup, Opus encode/decode, QMediaPlayer s vestavěným zvukem a pěti dalšími soubory přes izolovaný PulseAudio null sink. Všechny tři distribuční balíčky prošly kontrolou závislostí a rozložení 320/390/1180. Fyzický reproduktor a mikrofon uživatele nebyly testovány. Skutečný zvuk vyžaduje funkční audio službu nebo zařízení OS. Android, Windows a Debian 13 zůstávají na 1.0.20. Profil peněženky, nativní RPC, konsenzus a výplaty jsou nezměněny. Starší verze zůstávají dostupné. Závislosti mají odpovídající licenční a zdrojové archivy.
 
 ## English
-Unified wallet release with expanded transaction history, search/filter, known recipient addresses, native checksum/network validation, recipient QR, desktop QR image import and in-app notification sounds. All six distribution channels were built. Windows and Debian 13 passed 9/9 targeted tests, Debian 11 passed 10/10. Android retains its existing signing certificate; a physical-device upgrade has not been tested. Legacy Linux audio requires compatible GStreamer plugins; physical playback was not verified. No changes to chain consensus, mining or payouts.
+Bundled, Debian 11-compatible GStreamer 1.18.4, scanner, plugins and codec libraries for Debian 11 legacy, Ubuntu 22.04 DEB and AppImage. No system GStreamer installation is required. Debian 11: 10/10 wallet regressions, six audio formats decoded, ALSA null output and Opus encoding/decoding passed; Qt player reached end of media using an isolated PulseAudio null sink. All three packages passed layout and dependency checks. Physical speaker and microphone not tested; a working OS audio service or device is necessary. Android, Windows and Debian 13 remain on 1.0.20. Native core and wallet data paths are unchanged.
 
 ## Deutsch
-Gemeinsames Wallet-Release für alle sechs Plattformen mit vollständigem verfügbarem Zahlungsverlauf, Suche, Filtern, bekannten Empfängeradressen, nativer Adress- und Netzwerkprüfung, QR-Codes sowie Desktop-Benachrichtigungen. Windows und Debian 13: 9/9 Tests; Debian 11: 10/10. Android behält die bisherige Signatur. Ein Upgrade auf einem physischen Telefon und die physische Tonwiedergabe wurden nicht geprüft. Älteres Linux benötigt kompatible GStreamer-Module. Keine Konsens-, Mining- oder Auszahlungseingriffe.
+Debian-11-kompatibler GStreamer 1.18.4 mit Scanner, Plugins und Audio-Codecs ist in Debian-11-Legacy, Ubuntu-22.04-DEB und AppImage enthalten. Keine systemweite GStreamer-Installation nötig. Debian 11: 10/10 Regressionstests; sechs Audioformate, ALSA-Nullausgabe, Opus und Qt-Wiedergabe mit isoliertem PulseAudio-Nullausgang geprüft. Physische Lautsprecher und Mikrofone wurden nicht getestet. Ein funktionierendes Audiosystem bleibt notwendig. Android, Windows und Debian 13 bleiben bei 1.0.20.
+
+The current Android, Windows and Debian 13 1.0.20 binaries and matching source are also included unchanged for convenience. Earlier release tags and files are preserved.
 
 Official downloads: https://lajkto.eu/cath/mainnet/#wallet
