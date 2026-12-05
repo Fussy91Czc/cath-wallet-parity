@@ -268,7 +268,7 @@ private slots:
         QTRY_VERIFY(!wallet.m_syncRequest);
         QVERIFY(wallet.syncReady());
         QCOMPARE(wallet.scannedBlocks(),qint64(1495));
-        QCOMPARE(methods,QStringList({"get_height","refresh","get_height","get_balance","get_transfers","incoming_transfers","store"}));
+        QCOMPARE(methods,QStringList({"get_height","refresh","get_height","get_balance","get_transfers","get_attribute","incoming_transfers","store"}));
         QCOMPARE(wallet.m_unlocked,QStringLiteral("0"));
         wallet.syncTimer.stop();
         methods.clear();
@@ -509,6 +509,7 @@ private slots:
         QList<QString> methods;
         QJsonObject requested;
         bool wrongAmounts = false;
+        bool addressValid = true;
         connect(&server, &QTcpServer::newConnection, &server, [&] {
             auto *socket = server.nextPendingConnection();
             connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
@@ -526,7 +527,7 @@ private slots:
                 const auto method = request.value("method").toString();
                 methods.append(method);
                 QJsonObject response;
-                if (method == "validate_address") response.insert("valid", true);
+                if (method == "validate_address") {response.insert("valid",addressValid);response.insert("nettype","mainnet");}
                 if (method == "transfer") {
                     requested = request.value("params").toObject();
                     response = {{"tx_hash", transaction}, {"tx_metadata", "test-only"},
@@ -549,6 +550,14 @@ private slots:
         QVERIFY(wallet.review().isEmpty());
         QVERIFY(methods.isEmpty());
 
+        addressValid=false;
+        wallet.prepare(first,"1.5");
+        QTRY_VERIFY(!wallet.busy());
+        QCOMPARE(methods.count(QStringLiteral("validate_address")),1);
+        QCOMPARE(methods.count(QStringLiteral("transfer")),0);
+        QVERIFY(wallet.review().isEmpty());
+        methods.clear();
+        addressValid=true;
         const QString valid = first + ";1,5\r\n" + second + ",2.75\n";
         wrongAmounts = true;
         wallet.prepareBatch(valid);
@@ -592,7 +601,7 @@ private slots:
         const QJsonObject emptyHeight{{"txid", "pending-out"}, {"timestamp", 79}};
         QJsonObject transfers{{"in", incoming}, {"pool", QJsonArray{pending}}, {"pending", QJsonArray{emptyHeight}}};
         const auto history = NativeWallet::transferHistory(transfers, {owned});
-        QCOMPARE(history.size(), 51);
+        QCOMPARE(history.size(), 64);
         QCOMPARE(history.at(0).toMap()["height"].toLongLong(), -1LL);
         QCOMPARE(history.at(1).toMap()["height"].toLongLong(), -1LL);
         QCOMPARE(history.at(2).toMap()["height"].toLongLong(), 61LL);
@@ -614,6 +623,27 @@ private slots:
         QCOMPARE(verified.at(2).toMap()["confirmations"].toLongLong(),4LL);
         QCOMPARE(verified.at(2).toMap()["maturityRemaining"].toLongLong(),6LL);
         QCOMPARE(verified.last().toMap()["confirmations"].toLongLong(),65LL);
+        const QString sender=QStringLiteral("C")+QString(94,u'A'), receiver=QStringLiteral("C")+QString(94,u'B');
+        const QString txid(64,u'c');
+        QJsonObject sent{{"height",63},{"txid",txid},{"type","out"},{"timestamp",10},{"address",sender},{"amount",700000000},{"fee",12000},
+                         {"destinations",QJsonArray{QJsonObject{{"address",receiver},{"amount",300000000}},
+                                                     QJsonObject{{"address",sender},{"amount",400000000}}}}};
+        QJsonObject received{{"height",63},{"txid",QString(64,u'd')},{"type","in"},{"timestamp",9},{"address",receiver},{"amount",300000000}};
+        auto routes=NativeWallet::transferHistory({{"out",QJsonArray{sent}},{"in",QJsonArray{received}}},{},65);
+        QCOMPARE(routes.at(0).toMap()["sourceAddress"].toString(),sender);
+        const auto recipients=routes.at(0).toMap()["destinations"].toList();
+        QCOMPARE(recipients.size(),2);
+        QCOMPARE(recipients.at(0).toMap()["address"].toString(),receiver);
+        QVERIFY(!routes.at(0).toMap()["fee"].toString().isEmpty());
+        QVERIFY(routes.at(1).toMap()["sourceAddress"].toString().isEmpty());
+        QCOMPARE(routes.at(1).toMap()["destinations"].toList().first().toMap()["address"].toString(),receiver);
+        auto missing=sent;missing.remove("destinations");
+        const QJsonObject saved{{txid,QJsonObject{{"owner",sender},{"destinations",sent.value("destinations")}}}};
+        routes=NativeWallet::transferHistory({{"out",QJsonArray{missing}}},{},65,saved);
+        QCOMPARE(routes.first().toMap()["destinations"].toList().size(),2);
+        QCOMPARE(routes.first().toMap()["destinationSource"].toString(),QStringLiteral("local"));
+        routes=NativeWallet::transferHistory({{"out",QJsonArray{missing}}},{},65);
+        QVERIFY(routes.first().toMap()["destinations"].toList().isEmpty());
         const QJsonObject mining{{"height",64},{"txid","mine"},{"type","block"},{"locked",true}};
         const QJsonObject outgoing{{"height",63},{"txid","sent"},{"type","out"}};
         const QJsonObject failed{{"txid","failed"},{"type","failed"}};

@@ -1,28 +1,35 @@
-# CATH Wallet 1.0.22
+# CATH Wallet 1.0.23 - Android hotfix
 
-## Česky
+## CZ
+- Přehled a Nastavení ukazují černobílý štít a skutečný stav zálohy.
+- Již ověřený klíč z 1.0.22 je zachován. Automatická připomínka se po ověření nevrací.
+- Po novém úspěšném uložení zálohy se zachová veřejný identifikátor; ověření lze dokončit po restartu bez vytváření dalšího klíče.
+- Aktualizace používá původní Android podpis. Instaluj přes stávající aplikaci, neodinstalovávej ji.
+- Pokud byla záloha ve starší verzi pouze uložena bez ověření, její stav nelze zpětně odvodit. Použij Ověřit existující zálohu.
+- Ověřená záloha sama nechrání dosavadní mince. PQ převody na mainnetu nejsou v této verzi aktivní. Nativní RPC, konsenzus a zůstatky zůstávají beze změny.
 
-V Nastavení si každá odemčená peněženka může zvlášť zvolit viditelnost částky při budoucím postkvantovém převodu. Při prvním otevření není vybraná žádná možnost.
+## EN
+The Overview and Settings now show the backup state separately from confirmed PQ funds. A previously verified owner is preserved. New saved-but-unverified backups retain their public commitment across restarts. The reminder no longer opens for a saved or verified backup. Same Android signing identity as 1.0.22. Update in place; do not uninstall. Mainnet PQ transfers are not enabled. Older exported-only backups must still be verified; no funds move in this release.
 
-- **Zachovat částku soukromou** se hodí pro osobní úspory nebo výplaty. Dokud síť nepodporuje soukromý postkvantový převod, mince používají dosavadní ochranu.
-- **Povolit veřejnou částku** se hodí pro sbírku nebo veřejný rozpočet. Každý si bude moci ověřit částku a sledovat další pohyb těchto mincí. Zveřejněný údaj už nelze zpětně skrýt.
+## DE
+Übersicht und Einstellungen zeigen den Sicherungsstatus getrennt vom PQ-Schutz der Mittel. Ein bereits überprüfter Schlüssel bleibt erhalten. Der öffentliche Identifikator einer neu gespeicherten Sicherung bleibt über Neustarts erhalten. Die Erinnerung erscheint bei gespeicherten oder überprüften Sicherungen nicht erneut. Dieselbe Android-Signatur wie 1.0.22. Als Update installieren, nicht deinstallieren. PQ-Überweisungen im Mainnet sind noch nicht aktiv. Eine ältere nur exportierte Sicherung muss noch überprüft werden.
 
-Volbu můžeš změnit nebo zrušit. Její uložení žádné mince neposílá. Průvodce vytváří samostatný klíč, šifrovanou zálohu a obnovovací kód. Před označením zálohy za ověřenou tě vyzve znovu vybrat uložený soubor a zadat kód. Nabídku můžeš zavřít a kdykoli se k ní vrátit v Nastavení. Samotná záloha nemění ochranu stávajícího zůstatku. Tato verze neaktivuje nové platební podmínky na hlavní síti CATH.
+## Internal QA
+Six Linux test suites passed, including durable backup state, previous owner compatibility, reminder and layouts. Android ARM64 signed build verified against the prior certificate and unchanged RPC engine. In-place update on isolated Android 15 emulator preserved the installed wallet; final grayscale shield rendered. Full physical-phone backup restore flow was not rerun for this hotfix. No production wallet data or real coins were accessed.
 
-## English
 
-Each unlocked wallet can choose how much information a future post-quantum transfer reveals in Settings. Neither choice is selected initially.
+# CATH Wallet 1.0.23 - Desktop hotfix
 
-- **Keep the amount private** suits personal savings or wages. Until the network supports confidential post-quantum transfers, the coins keep their existing protection.
-- **Allow a public amount** suits a fundraiser or a public budget. Anyone will be able to verify the amount and follow where those coins go next. Publishing that information is permanent.
+## CZ
+Windows x64, Debian 13, Ubuntu 22.04, Linux AppImage a Debian 11 Legacy nyní obsahují stejnou opravu stavu PQ zálohy jako Android 1.0.23. Zachovávají existující ověřený identifikátor klíče, ukládají rozpracované ověření a neotevírají automatickou výzvu po uložení nebo ověření zálohy. Šedý štít a stav zálohy jsou v Přehledu a Nastavení. Záloha není potvrzením ochrany mincí.
+Aktualizuj celé balení v jeho vlastní instalační složce. Neměň ani nemaž složky s peněženkami. Nativní RPC, produkční konsenzus a dosavadní prostředky se nemění.
 
-You can change or clear the choice. Saving it sends no coins. The setup creates an independent key, an encrypted backup and a recovery code. To verify the backup, select the saved file again and enter the code. You can dismiss the prompt and return through Settings. Creating a backup does not migrate your balance. This wallet release does not activate new spending rules on the CATH mainnet.
+## EN
+All five desktop packages contain the same backup-state fix as Android 1.0.23. Previously verified keys remain registered; newly saved backups can be verified after restarting. The reminder does not reopen for saved or verified backups. The grey shield and separate backup status appear in Overview and Settings. No mainnet PQ migration or spending is enabled. Preserve existing wallet data.
 
-## Deutsch
+## DE
+Alle fünf Desktop-Pakete enthalten dieselbe Korrektur des Sicherungsstatus wie Android 1.0.23. Bereits überprüfte Schlüssel bleiben registriert; neu gespeicherte Sicherungen können nach einem Neustart überprüft werden. Die Erinnerung erscheint bei gespeicherten oder überprüften Sicherungen nicht erneut. Das graue Schild und der separate Sicherungsstatus erscheinen in Übersicht und Einstellungen. Keine PQ-Migration oder PQ-Ausgabe im Mainnet. Wallet-Daten bleiben unverändert.
 
-In den Einstellungen kannst du für jede entsperrte Wallet festlegen, ob der Betrag bei einer künftigen Post-Quanten-Überweisung öffentlich sein darf. Anfangs ist keine Option ausgewählt.
-
-- **Betrag privat halten** eignet sich für private Ersparnisse oder Gehaltszahlungen. Bis das Netzwerk vertrauliche Post-Quanten-Überweisungen unterstützt, behalten die Coins ihren bisherigen Schutz.
-- **Öffentlichen Betrag zulassen** eignet sich für Spendenaktionen oder öffentliche Haushalte. Jeder kann dann den Betrag prüfen und den weiteren Weg dieser Coins verfolgen. Ein veröffentlichter Betrag lässt sich nicht wieder verbergen.
-
-Du kannst die Auswahl ändern oder zurücksetzen. Das Speichern löst keine Überweisung aus. Der Assistent erstellt einen unabhängigen Schlüssel, eine verschlüsselte Sicherung und einen Wiederherstellungscode. Zur Prüfung wählst du die gespeicherte Datei erneut aus und gibst den Code ein. Du kannst den Hinweis schließen und später über die Einstellungen zurückkehren. Die Sicherung allein überträgt kein Guthaben. Diese Wallet-Version aktiviert keine neuen Ausgaberegeln im CATH-Hauptnetz.
+## QA
+Windows 12/12, Debian 13 14/14, Debian 11 compatible runtime 13/13. Extracted desktop packages launched at 390 and 1180 pixels; Windows and Debian 13 also at 320 pixels. The three older Linux distributions retain the existing runtime and native engine. Ubuntu and AppImage were tested inside the compatible Debian 11 environment, not on separate physical installations. AppImage filesystem extraction used its pinned runtime offset because /proc/self/exe was unavailable in the isolated chroot. Existing Windows media codec capability warnings remained, not QML failures.
+The published Android package is signed with the original certificate. Desktop archives are checksum-verified; this is not a hybrid-signed node update. Mainnet activation remains inactive. Native source and unchanged Linux dependency archives remain available under the prior 1.0.22 release.

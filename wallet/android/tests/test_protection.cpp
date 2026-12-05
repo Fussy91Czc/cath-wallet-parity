@@ -14,7 +14,7 @@ int main(int argc, char **argv)
     if (argc == 1) {
         QTemporaryDir config;
         if (!config.isValid()) return 1;
-        for (const auto &stage : {QStringLiteral("first"), QStringLiteral("restart")}) {
+        for (const auto &stage : {QStringLiteral("verified"), QStringLiteral("saved"), QStringLiteral("first"), QStringLiteral("restart")}) {
             if (QProcess::execute(app.applicationFilePath(), {stage, config.path()}) != 0) return 1;
         }
         return 0;
@@ -34,10 +34,12 @@ int main(int argc, char **argv)
         ApplicationWindow {
             visible: true; width: 320; height: 480
             property bool unlocked: false
+            property int registeredBackup: 0
             PostQuantumProtection {
                 parent: Overlay.overlay
                 eligible: unlocked
                 reminderEnabled: prefs.showProtectionReminder
+                backupState: registeredBackup
                 onDismissReminder: prefs.showProtectionReminder = false
             }
         }
@@ -50,6 +52,18 @@ int main(int argc, char **argv)
     const auto visible = [notice] { return notice->property("visible").toBool(); };
     QCoreApplication::processEvents();
     if (visible()) return 1;
+    const auto phase=app.arguments().at(1);
+    if(phase=="verified" || phase=="saved") {
+        window->setProperty("registeredBackup",phase=="verified"?2:1);
+        window->setProperty("unlocked",true);
+        QTest::qWait(250);
+        if(visible()||!prefs.showProtectionReminder())return 1;
+        QMetaObject::invokeMethod(notice,"openFromSettings");
+        if(!QTest::qWaitFor(visible)||notice->property("automaticNotice").toBool())return 1;
+        QMetaObject::invokeMethod(close,"clicked");
+        if(!QTest::qWaitFor([&]{return !visible();})||!prefs.showProtectionReminder())return 1;
+        return 0;
+    }
     const bool first = app.arguments().at(1) == QStringLiteral("first");
     if (prefs.showProtectionReminder() != first) return 1;
     window->setProperty("unlocked", true);

@@ -1,3 +1,16 @@
+## 1.0.22 · Postkvantová záloha a viditelnost částek
+
+- V Nastavení lze vytvořit nezávislý postkvantový klíč, uložit jeho šifrovanou zálohu a ověřit obnovení pomocí kódu uloženého zvlášť. Dosavadní mince zůstávají na svých výstupech.
+- Každá peněženka si samostatně ukládá volbu zveřejnit nebo skrýt částku u budoucího postkvantového převodu. Při prvním spuštění není zvolena žádná možnost.
+- Nabídku lze odložit a kdykoli znovu otevřít v Nastavení.
+
+## 1.0.19 · Android ARM64
+
+- Adresář umožňuje klepnout na jméno i celou adresu. Kontakty lze procházet a filtrovat samostatně, upravit a odstranit přes nabídku řádku.
+- Karta Přijmout zobrazuje QR přímo pod adresou. Adresa s variabilním symbolem má svůj samostatný QR kód. Klepnutím se kód zvětší.
+- Biometrické odemykání lze nastavit také při synchronizaci a ze zamčené peněženky po ověření hesla. Stav čtečky se obnoví po návratu ze systémových nastavení.
+- Upozornění na příchozí platby mají zkušební oznámení, přibalený tón CATH, systémový či vlastní zvuk a možnost tichého režimu.
+
 # CATH Wallet 1.0.18 for Android
 
 - Switch among SHA-256d, Scrypt and RandomX in POOL or SOLO, including during a running session.
@@ -148,3 +161,11 @@ Ověřený převod 1,25 testovacího CATH viděly v historii obě peněženky. N
 - Lokální koncept platby s přesným převodem na osm desetinných míst. Převzat formát částek z LKCT R15.
 - Hlas z mikrofonu lze připojit ke konceptu, přehrát a odstranit v aktuální relaci.
 - Přehled ověřeného snímku CATH devnetu a odkaz do prohlížeče bloků.
+
+
+## 1.0.20 – Transaction history and desktop parity (2026-12-04)
+- Full native transaction history with filters, search and pagination; exact locally known recipients, receiving account, fees and status.
+- Mandatory native checksum and mainnet validation before preparing every payment. No address guessed from blockchain ring members.
+- Store local recipient metadata inside the encrypted native wallet cache, never on a remote service. Old unavailable addresses are explicitly marked unknown.
+- Windows/Linux address QR generation and QR import from an image; Android camera scanner retained. Desktop in-app payment alerts and custom notification sounds.
+- Existing Android biometrics and NFC remain Android-only; no changes to chain consensus, node, or payout services.

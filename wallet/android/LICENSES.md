@@ -13,3 +13,6 @@ The original Catholic Coin software by Jiří Holý (FussyCraft / LAJKTO) is cov
 Consult the license or copyright notice included with other files and distribution packages.
 
 ZXing Core 3.5.3 (Android QR encoding and scanning) is licensed under the Apache License 2.0. See https://github.com/zxing/zxing/blob/zxing-3.5.3/LICENSE.
+
+- Project Nayuki QR Code generator C++: MIT, copyright and license in vendor/qrcodegen/QrCode.cpp and .hpp.
+- ZXing-C++ 2.3.0: Apache-2.0, pinned d6068bcebeb8fd9f0d35a99b00d202be86a14dbe; vendor/zxing-cpp/LICENSE.

@@ -52,8 +52,13 @@ ApplicationWindow {
         parent: Overlay.overlay
         eligible: window.bookOpened && nativeWallet.open && !mobile.locked
         reminderEnabled: preferences.showProtectionReminder
+        setupAvailable: pqSetup.available
+        setupUnlocked: pqSetup.unlocked
+        backupState: pqSetup.backupState
+        onSetupRequested: { protection.close(); setupWizard.open() }
         onDismissReminder: preferences.showProtectionReminder = false
     }
+    PostQuantumSetup { id: setupWizard; parent: Overlay.overlay; controller: pqSetup }
 
     Popup {
         id: privacy
@@ -73,17 +78,40 @@ ApplicationWindow {
         }
         onClosed: resumePass.clear()
     }
+    Popup {
+        id: paymentNoticePopup
+        parent: Overlay.overlay
+        x: Math.max(12,(parent.width-width)/2); y: 12
+        width: Math.min(parent.width-24,440)
+        modal: false; focus: false
+        property string message: ""
+        closePolicy: Popup.NoAutoClose
+        background: Rectangle { color: "#f7edd6"; border.color: "#83694b"; radius: 8 }
+        contentItem: Text { text: paymentNoticePopup.message; color: "#30221b"; wrapMode: Text.Wrap; font.pixelSize: 16 }
+        Timer { id: noticeTimer; interval: 6000; onTriggered: paymentNoticePopup.close() }
+        onClosed: message = ""
+    }
+    Connections {
+        target: mobile
+        function onPaymentNotice(message) {
+            if (mobile.android) return
+            paymentNoticePopup.message = message
+            paymentNoticePopup.open(); noticeTimer.restart()
+        }
+    }
+    Connections { target: nativeWallet; function onClosed() { paymentNoticePopup.close() } }
     onClosing: function(event) {
         if (Qt.platform.os === "android" && bookOpened) {
             event.accepted = false
-            if (protection.visible) protection.close()
+            if (setupWizard.visible) setupWizard.close()
+            else if (protection.visible) protection.close()
             else closeBook()
         }
     }
 
     Shortcut {
         sequence: "Back"
-        enabled: Qt.platform.os === "android" && window.bookOpened && !Qt.inputMethod.visible && !protection.visible
+        enabled: Qt.platform.os === "android" && window.bookOpened && !Qt.inputMethod.visible && !protection.visible && !setupWizard.visible
         onActivated: window.closeBook()
     }
 

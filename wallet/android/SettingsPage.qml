@@ -1,12 +1,14 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
+import QtQuick.Dialogs
 
 ColumnLayout {
     signal adsRequested()
     signal nodeRequested()
     signal protectionRequested()
     spacing: 12
+    PostQuantumBadge {}
     BookButton {
         objectName: "openPostQuantumProtection"
         Layout.fillWidth: true
@@ -113,6 +115,25 @@ ColumnLayout {
             : qsTr("Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.")
     }
     MobileSettings { Layout.fillWidth: true }
+    ColumnLayout {
+        Layout.fillWidth: true
+        visible: !mobile.android
+        Text { text: qsTr("Oznámení a zvuky"); font.bold: true; color: "#30221b" }
+        Switch { Layout.fillWidth: true; text: qsTr("Upozornit na příchozí platbu"); checked: mobile.alerts; onToggled: mobile.alerts = checked }
+        Switch { Layout.fillWidth: true; text: qsTr("Zvuk oznámení"); enabled: mobile.alerts; checked: mobile.sound; onToggled: mobile.sound = checked }
+        BookButton { Layout.fillWidth: true; text: qsTr("Vybrat vlastní zvuk"); enabled: mobile.alerts && mobile.sound; onClicked: desktopSoundFile.open() }
+        Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: "#564538"; visible: mobile.alerts && mobile.sound
+            text: mobile.customSound ? qsTr("Vybraný zvuk: vlastní soubor") : qsTr("Vybraný zvuk: CATH") }
+        BookButton { Layout.fillWidth: true; text: qsTr("Použít zvuk CATH"); visible: mobile.customSound; onClicked: mobile.useBuiltInSound(true) }
+        BookButton { Layout.fillWidth: true; text: qsTr("Vyzkoušet oznámení"); enabled: mobile.alerts; onClicked: mobile.testNotification() }
+        Text { Layout.fillWidth: true; wrapMode: Text.Wrap; color: "#564538"; text: qsTr("Oznámení jsou zobrazena v otevřené desktopové aplikaci. Po ukončení peněženky nejsou doručována.") }
+        Text { Layout.fillWidth: true; wrapMode: Text.Wrap; visible: !!mobile.status; text: mobile.status; color: "#68291f" }
+        FileDialog {
+            id: desktopSoundFile; title: qsTr("Vybrat vlastní zvuk")
+            nameFilters: [qsTr("Zvuk (*.wav *.mp3 *.ogg *.flac *.m4a)")]
+            onAccepted: mobile.setDesktopSound(selectedFile)
+        }
+    }
     Switch {
         objectName: "automaticPaymentVoice"
         Layout.fillWidth: true

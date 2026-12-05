@@ -11,6 +11,7 @@
 #include "walletbooks.h"
 #include "mining.h"
 #include "preferences.h"
+#include "pqsetup.h"
 #include "devwallet.h"
 #include "nativewallet.h"
 #include "cathnode.h"
@@ -102,6 +103,8 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
     if (protectionEntry && protection) {
         QMetaObject::invokeMethod(protectionEntry, "clicked");
         ok &= require(protection->property("visible").toBool(), "settings opens protection manually");
+        auto *backupEntry = window->findChild<QQuickItem *>("openPqBackupWizard");
+        ok &= require(backupEntry && !backupEntry->isEnabled(), "a locked wallet cannot start recovery setup");
         QMetaObject::invokeMethod(protection, "close");
     }
     if (window->findChild<QQuickItem *>("walletStartAtLogin") && QSysInfo::productType() == QStringLiteral("debian"))
@@ -235,6 +238,14 @@ int main(int argc, char **argv)
     Preferences preferences(engine);
     WalletUpdates walletUpdates;
     MobileTools mobile(native,walletBooks);
+    PqSetup pqSetup;
+    const auto updatePqWallet = [&] {
+        pqSetup.setSession(native.isOpen() ? native.property("address").toString() : QString(), mobile.locked());
+    };
+    QObject::connect(&native, &NativeWallet::changed, &pqSetup, updatePqWallet);
+    QObject::connect(&mobile, &MobileTools::changed, &pqSetup, updatePqWallet);
+    engine.rootContext()->setContextProperty(QStringLiteral("pqSetup"), &pqSetup);
+    engine.rootContext()->setContextProperty(QStringLiteral("pqStatusBadge"), QVariant::fromValue<QObject *>(nullptr));
     engine.rootContext()->setContextProperty(QStringLiteral("mobile"),&mobile);
 #ifdef Q_OS_ANDROID
     const auto backgroundSync=[&]{
@@ -302,5 +313,7 @@ int main(int argc, char **argv)
             });
         });
     }
-    return app.exec();
+    const int result = app.exec();
+    qDeleteAll(engine.rootObjects());
+    return result;
 }

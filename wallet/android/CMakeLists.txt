@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.18 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.23 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -12,8 +12,25 @@ find_library(SODIUM_LIBRARY NAMES sodium libsodium REQUIRED)
 qt_add_executable(cath-wallet main.cpp mobiletools.cpp mobiletools.h wallet.cpp wallet.h devwallet.cpp devwallet.h nativewallet.cpp nativewallet.h walletcontacts.cpp paymentvoice.cpp walletads.cpp walletads.h altarcatalog.h nodebridge.cpp nodebridge.h preferences.cpp preferences.h mining.cpp mining.h desktopstartup.cpp desktopstartup.h confessional.cpp confessional.h embedded_miner.cpp embedded_miner.h randomx_mobile.cpp randomx_mobile.h randomx_policy.h biblereader.cpp biblereader.h walletbooks.cpp walletbooks.h walletupdates.cpp walletupdates.h)
 add_subdirectory(vendor/randomx EXCLUDE_FROM_ALL)
 target_sources(cath-wallet PRIVATE cathnode.cpp cathnode.h cathnodemanifest.h cathpeer.cpp cathpeer.h)
+target_sources(cath-wallet PRIVATE pqsetup.cpp pqsetup.h)
 target_include_directories(cath-wallet PRIVATE vendor/randomx/src)
 target_link_libraries(cath-wallet PRIVATE randomx)
+if(NOT ANDROID)
+    set(BUILD_SHARED_LIBS OFF)
+    set(ZXING_READERS ON)
+    set(ZXING_WRITERS OFF)
+    set(ZXING_EXAMPLES OFF)
+    set(ZXING_BLACKBOX_TESTS OFF)
+    set(ZXING_UNIT_TESTS OFF)
+    set(ZXING_C_API OFF)
+    add_subdirectory(vendor/zxing-cpp/core EXCLUDE_FROM_ALL)
+    add_library(cath-address-qr STATIC addressqr.cpp addressqr.h vendor/qrcodegen/QrCode.cpp)
+    target_include_directories(cath-address-qr PUBLIC . PRIVATE vendor/qrcodegen)
+    target_link_libraries(cath-address-qr PUBLIC Qt6::Gui PRIVATE ZXing::ZXing)
+    target_link_libraries(cath-wallet PRIVATE cath-address-qr)
+    qt_add_resources(cath-wallet cath_desktop_sound PREFIX "/cath-sounds" BASE android/res/raw FILES android/res/raw/cath_payment.wav)
+endif()
+qt_add_resources(cath-wallet pq_brand PREFIX "/pq-brand" BASE assets FILES assets/pq-shield-inactive.png assets/pq-shield-confirmed.png)
 qt_add_resources(cath-wallet cath_languages PREFIX "/i18n" BASE translations FILES translations/cath_en.qm translations/cath_de.qm)
 target_include_directories(cath-wallet PRIVATE "${SODIUM_INCLUDE_DIR}")
 target_compile_definitions(cath-wallet PRIVATE SODIUM_STATIC)
@@ -37,8 +54,8 @@ qt_add_qml_module(cath-wallet
     URI CathWallet
     VERSION 1.0
     RESOURCE_PREFIX /qt/qml
-    QML_FILES MobileSettings.qml AdsPage.qml Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml NodePage.qml SettingsPage.qml PostQuantumProtection.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
-    QML_FILES PostQuantumVisibility.qml
+    QML_FILES MobileSettings.qml AdsPage.qml Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml NodePage.qml SettingsPage.qml PostQuantumProtection.qml PostQuantumSetup.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
+    QML_FILES PostQuantumBadge.qml PostQuantumVisibility.qml
     RESOURCES assets/bible-cover.jpg assets/devnet-summary.json assets/payment-demo.json
 )
 if(NOT ANDROID)
@@ -63,15 +80,58 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 118
+        QT_ANDROID_VERSION_CODE 123
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )
 endif()
 
+if(ANDROID)
+    set(CATH_ANDROID_PQ_OPENSSL_ROOT "" CACHE PATH "Private Android arm64 PQ OpenSSL backend")
+    if(CATH_ANDROID_PQ_OPENSSL_ROOT)
+        include(pqsetupandroid.cmake)
+        cath_add_android_pq_setup(cath-wallet)
+        target_compile_definitions(cath-wallet PRIVATE CATH_WALLET_PQ_SETUP_AVAILABLE)
+    endif()
+else()
+    find_package(OpenSSL 3.5 QUIET COMPONENTS Crypto)
+    if(OpenSSL_FOUND)
+        target_sources(cath-wallet PRIVATE pqsetupcrypto.cpp pqbackup.cpp)
+        target_link_libraries(cath-wallet PRIVATE OpenSSL::Crypto)
+        target_compile_definitions(cath-wallet PRIVATE CATH_WALLET_PQ_SETUP_AVAILABLE)
+    endif()
+endif()
+
 include(CTest)
+option(CATH_WALLET_PQ_BACKUP_LAB "Build the offline ML-DSA wallet backup test" OFF)
+if(CATH_WALLET_PQ_BACKUP_LAB)
+    find_package(OpenSSL 3.5 REQUIRED COMPONENTS Crypto)
+    qt_add_executable(test-pq-backup tests/test_pq_backup.cpp pqbackup.cpp pqbackup.h)
+    target_include_directories(test-pq-backup PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(test-pq-backup PRIVATE Qt6::Core OpenSSL::Crypto)
+    qt_add_executable(qt-lab2-backup-fixture tests/qt_lab2_backup_fixture.cpp pqbackup.cpp pqbackup.h)
+    target_include_directories(qt-lab2-backup-fixture PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(qt-lab2-backup-fixture PRIVATE Qt6::Core OpenSSL::Crypto)
+    add_test(NAME offline-pq-backup COMMAND test-pq-backup)
+    if(NOT CMAKE_CROSSCOMPILING)
+        find_program(CATH_PQ_OPENSSL_CLI openssl)
+        if(CATH_PQ_OPENSSL_CLI)
+            add_test(NAME offline-pq-backup-openssl COMMAND test-pq-backup --interop ${CATH_PQ_OPENSSL_CLI})
+        endif()
+    endif()
+endif()
 if(BUILD_TESTING AND NOT ANDROID)
     find_package(Qt6 REQUIRED COMPONENTS Test)
+    add_executable(test-addressqr tests/test_addressqr.cpp)
+    target_link_libraries(test-addressqr PRIVATE cath-address-qr)
+    add_test(NAME desktop-address-qr-roundtrip COMMAND test-addressqr)
+    if(OpenSSL_FOUND)
+        qt_add_executable(test-pq-setup tests/test_pqsetup.cpp pqsetup.cpp pqsetup.h pqsetupcrypto.cpp pqbackup.cpp)
+        target_include_directories(test-pq-setup PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${SODIUM_INCLUDE_DIR}")
+        target_compile_definitions(test-pq-setup PRIVATE CATH_WALLET_PQ_SETUP_AVAILABLE SODIUM_STATIC)
+        target_link_libraries(test-pq-setup PRIVATE Qt6::Test OpenSSL::Crypto "${SODIUM_LIBRARY}")
+        add_test(NAME encrypted-pq-wallet-setup COMMAND test-pq-setup)
+    endif()
     qt_add_executable(test-cathnode tests/test_cathnode.cpp cathnode.cpp cathnode.h cathnodemanifest.h)
     target_include_directories(test-cathnode PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${SODIUM_INCLUDE_DIR}")
     target_compile_definitions(test-cathnode PRIVATE SODIUM_STATIC CATH_NODE_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/cath-node-updates-v1.json")

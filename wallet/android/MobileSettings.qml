@@ -17,37 +17,60 @@ ColumnLayout {
     Switch { text: qsTr("Upozornit na příchozí platbu"); checked: mobile.alerts; onToggled: mobile.alerts = checked }
     Switch { text: qsTr("Zvuk oznámení"); enabled: mobile.alerts; checked: mobile.sound; onToggled: mobile.sound = checked }
     BookButton { Layout.fillWidth: true; text: qsTr("Vybrat vlastní zvuk"); enabled: mobile.alerts && mobile.sound; onClicked: mobile.chooseSound() }
-    BookButton { Layout.fillWidth: true; visible: mobile.customSound; text: qsTr("Obnovit systémový zvuk"); onClicked: mobile.defaultSound() }
+    LabelText {
+        visible: mobile.alerts && mobile.sound
+        text: mobile.customSound ? qsTr("Vybraný zvuk: vlastní soubor")
+             : mobile.bundledSound ? qsTr("Vybraný zvuk: CATH") : qsTr("Vybraný zvuk: systémový")
+    }
+    BookButton { Layout.fillWidth: true; visible: mobile.sound && mobile.alerts && !mobile.bundledSound; text: qsTr("Použít zvuk CATH"); onClicked: mobile.useBuiltInSound(true) }
+    BookButton { Layout.fillWidth: true; visible: mobile.sound && mobile.alerts && (mobile.customSound || mobile.bundledSound); text: qsTr("Obnovit systémový zvuk"); onClicked: mobile.useBuiltInSound(false) }
+    BookButton {
+        Layout.fillWidth: true; visible: mobile.alerts
+        text: mobile.notificationsAllowed ? qsTr("Vyzkoušet oznámení") : qsTr("Povolit oznámení v Androidu")
+        onClicked: { if (mobile.notificationsAllowed) mobile.testNotification(); else mobile.notificationSettings() }
+    }
     LabelText { text: qsTr("Zabezpečení peněženky"); font.bold: true }
-    LabelText { visible: !mobile.biometrics && !mobile.enrolled; text: qsTr("Biometrie vyžaduje zaregistrovaný otisk nebo jinou silnou biometrii telefonu.") }
+    LabelText {
+        visible: !mobile.enrolled && (!nativeWallet.exists || mobile.biometricState !== 0)
+        text: !nativeWallet.exists ? qsTr("Nejdřív vytvoř nebo obnov peněženku.")
+              : mobile.biometricState === 11 ? qsTr("V Androidu nejdřív zaregistruj otisk nebo jinou silnou biometrii.")
+              : mobile.biometricState === 12 ? qsTr("Telefon neposkytuje silnou biometrii pro odemčení peněženky.")
+              : qsTr("Biometrie je dočasně nedostupná. Zkontroluj zabezpečení telefonu.")
+    }
+    BookButton {
+        Layout.fillWidth: true; visible: nativeWallet.exists && !mobile.enrolled && mobile.biometricState !== 0
+        text: qsTr("Otevřít zabezpečení telefonu")
+        onClicked: mobile.openBioSettings()
+    }
     property string action: ""
     property string issue: ""
     function reset() { action = ""; issue = ""; secret.clear(); again.clear(); pass.clear(); repeatPass.clear() }
+    onVisibleChanged: if (!visible && pass && mobile) { reset(); mobile.cancelBioSetup() }
     Connections { target: walletBooks; function onSwitching() { pane.reset() } }
     Connections { target: Qt.application; function onStateChanged() { if (Qt.application.state === Qt.ApplicationHidden || Qt.application.state === Qt.ApplicationSuspended) pane.reset() } }
     BookButton {
-        Layout.fillWidth: true; visible: nativeWallet.open && (mobile.biometrics || mobile.enrolled)
+        Layout.fillWidth: true; visible: nativeWallet.exists && (mobile.biometricState === 0 || mobile.enrolled)
         text: mobile.enrolled ? qsTr("Vypnout biometrický zámek") : qsTr("Zapnout biometrický zámek")
         onClicked: { pane.reset(); pane.action = "bio" }
     }
-    LabelText { visible: mobile.nfc; text: qsTr("Šifrovaná NFC záloha"); font.bold: true }
-    LabelText { visible: mobile.nfc; text: qsTr("K obnově na jiném telefonu potřebuješ kartu a její samostatné heslo. Pro zápis použij prázdnou NDEF kartu.") }
+    LabelText { visible: pane.action !== "bio" && mobile.nfc; text: qsTr("Šifrovaná NFC záloha"); font.bold: true }
+    LabelText { visible: pane.action !== "bio" && mobile.nfc; text: qsTr("K obnově na jiném telefonu potřebuješ kartu a její samostatné heslo. Pro zápis použij prázdnou NDEF kartu.") }
     BookButton {
-        Layout.fillWidth: true; visible: mobile.nfc && nativeWallet.open; text: qsTr("Zálohovat 25 slov na NFC kartu")
+        Layout.fillWidth: true; visible: pane.action !== "bio" && mobile.nfc && nativeWallet.open; text: qsTr("Zálohovat 25 slov na NFC kartu")
         onClicked: { pane.reset(); pane.action = "write" }
     }
     BookButton {
-        Layout.fillWidth: true; visible: mobile.nfc && (nativeWallet.open || !nativeWallet.exists); text: qsTr("Obnovit peněženku z NFC karty")
+        Layout.fillWidth: true; visible: pane.action !== "bio" && mobile.nfc && (nativeWallet.open || !nativeWallet.exists); text: qsTr("Obnovit peněženku z NFC karty")
         onClicked: { pane.reset(); pane.action = "read" }
     }
     ColumnLayout {
         visible: pane.action !== ""; Layout.fillWidth: true
-        Password { id: pass; placeholderText: nativeWallet.exists ? qsTr("Heslo peněženky") : qsTr("Nové heslo peněženky") }
+        Password { id: pass; Accessible.name: placeholderText; placeholderText: nativeWallet.exists ? qsTr("Heslo peněženky") : qsTr("Nové heslo peněženky") }
         Password { id: repeatPass; visible: !nativeWallet.exists && pane.action === "read"; placeholderText: qsTr("Zopakuj nové heslo") }
         Password { id: secret; visible: pane.action !== "bio"; placeholderText: qsTr("Heslo ke kartě (alespoň 12 znaků)") }
         Password { id: again; visible: pane.action === "write"; placeholderText: qsTr("Zopakuj heslo ke kartě") }
         BookButton {
-            Layout.fillWidth: true; text: qsTr("Pokračovat"); enabled: pass.text.length > 0 && !nativeWallet.busy && !walletBooks.busy
+            Layout.fillWidth: true; text: qsTr("Pokračovat"); enabled: pass.text.length > 0 && !walletBooks.busy && (!nativeWallet.busy || (pane.action === "bio" && nativeWallet.open))
             onClicked: {
                 if ((pane.action === "write" && secret.text !== again.text) || (repeatPass.visible && pass.text !== repeatPass.text)) {
                     pane.issue = qsTr("Zadaná hesla se neshodují."); return

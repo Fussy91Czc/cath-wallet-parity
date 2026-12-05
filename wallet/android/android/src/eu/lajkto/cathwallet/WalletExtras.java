@@ -11,6 +11,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
 import android.widget.ImageView;
+import android.util.Base64;
+import java.io.ByteArrayOutputStream;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.common.BitMatrix;
@@ -49,7 +51,27 @@ public final class WalletExtras {
         if(!old.isEmpty())try{a.getContentResolver().releasePersistableUriPermission(Uri.parse(old),Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(RuntimeException ignored){}
         event("settings","","");
     }
-    public static void defaultSound(){CathActivity a=activity();if(a!=null)changeUri(a,null);}
+    public static boolean bundledSound() {
+        CathActivity a = activity();
+        return a != null && !custom() && prefs(a).getBoolean("cathTone", true);
+    }
+    public static void builtInSound(boolean cath) {
+        CathActivity a = activity();
+        if (a == null) return;
+        prefs(a).edit().putBoolean("cathTone", cath).apply();
+        changeUri(a, null);
+        event("settings", "", "");
+    }
+    public static boolean notificationsAllowed() {
+        CathActivity a = activity();
+        return a != null && a.getSystemService(NotificationManager.class).areNotificationsEnabled();
+    }
+    public static void notificationSettings() {
+        CathActivity a = activity();
+        if (a == null) return;
+        a.runOnUiThread(() -> a.startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, a.getPackageName())));
+    }
     static void activityResult(CathActivity a,int request,int result,Intent data){
         if(result!=Activity.RESULT_OK||data==null)return;
         if(request==SOUND&&data.getData()!=null){
@@ -58,37 +80,92 @@ public final class WalletExtras {
             catch(RuntimeException ex){message("Soubor zvuku se nepodařilo zpřístupnit.","Could not access the sound file.","Die Tondatei ist nicht zugänglich.");}
         }else if(request==SCAN){String actual=data.getStringExtra("address");if(valid(actual))event("scan","",actual);}
     }
-    public static void payment(String id){
-        CathActivity a=activity();if(a==null||!alerts()||id==null||!id.matches("[0-9a-fA-F]{64}"))return;
-        NotificationManager manager=a.getSystemService(NotificationManager.class);
-        if(!manager.areNotificationsEnabled())return;
-        String uri=prefs(a).getString("soundUri","");
-        boolean play=sound();
-        String channel=!play?"cath_pay_silent":uri.isEmpty()?"cath_pay_default":"cath_pay_"+Integer.toHexString(uri.hashCode());
-        NotificationChannel ch=new NotificationChannel(channel,text("Příchozí platby","Incoming payments","Zahlungseingänge"),NotificationManager.IMPORTANCE_DEFAULT);
-        ch.setSound(play?(uri.isEmpty()?Settings.System.DEFAULT_NOTIFICATION_URI:Uri.parse(uri)):null,
-            new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build());
-        try{
-            manager.createNotificationChannel(ch);
-            PendingIntent open=PendingIntent.getActivity(a,3,new Intent(a,CathActivity.class).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-            Notification n=new Notification.Builder(a,channel).setSmallIcon(android.R.drawable.stat_notify_more)
-                .setContentTitle("CATH Wallet").setContentText(text("Nová příchozí platba","New incoming payment","Neue eingehende Zahlung"))
-                .setContentIntent(open).setVisibility(Notification.VISIBILITY_PRIVATE).setAutoCancel(true).build();
-            manager.notify(id,7100,n);
-        }catch(RuntimeException ex){message("Oznámení se nepodařilo zobrazit. Zkontroluj zvuk a oprávnění.","Could not show the notification. Check sound and permission.","Benachrichtigung fehlgeschlagen. Ton und Berechtigung prüfen.");}
+    public static void payment(String id) {
+        if (id != null && id.matches("[0-9a-fA-F]{64}")) postPayment(id, false);
+    }
+    public static void testNotification() { postPayment("preview", true); }
+
+    private static void postPayment(String tag, boolean preview) {
+        CathActivity a = activity();
+        if (a == null || !alerts() || !notificationsAllowed()) return;
+        NotificationManager manager = a.getSystemService(NotificationManager.class);
+        String uri = prefs(a).getString("soundUri", "");
+        boolean play = sound();
+        boolean cath = bundledSound();
+        String oldId = !play ? "cath_pay_silent" : uri.isEmpty() ? "cath_pay_default" : "cath_pay_" + Integer.toHexString(uri.hashCode());
+        String channel = oldId + (play && cath ? "_chime_v2" : "_v2");
+        try {
+            // Respect system choices made before the banner-capable channels existed.
+            NotificationChannel previous = manager.getNotificationChannel(oldId);
+            if (previous != null && (previous.getImportance() == NotificationManager.IMPORTANCE_NONE ||
+                (Build.VERSION.SDK_INT >= 29 && previous.hasUserSetImportance()) ||
+                (Build.VERSION.SDK_INT >= 30 && previous.hasUserSetSound()))) channel = oldId;
+            if (manager.getNotificationChannel(channel) == null) {
+                NotificationChannel ch = new NotificationChannel(channel,
+                    text("Příchozí platby", "Incoming payments", "Zahlungseingänge"), NotificationManager.IMPORTANCE_HIGH);
+                Uri audio = null;
+                if (play) {
+                    if (!uri.isEmpty()) audio = Uri.parse(uri);
+                    else if (cath) audio = Uri.parse("android.resource://" + a.getPackageName() + "/raw/cath_payment");
+                    else audio = Settings.System.DEFAULT_NOTIFICATION_URI;
+                }
+                ch.setSound(audio, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build());
+                manager.createNotificationChannel(ch);
+            }
+            if (preview && manager.getNotificationChannel(channel).getImportance() == NotificationManager.IMPORTANCE_NONE) {
+                final String settingsChannel = channel;
+                a.runOnUiThread(() -> a.startActivity(new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, a.getPackageName()).putExtra(Settings.EXTRA_CHANNEL_ID, settingsChannel)));
+                return;
+            }
+            PendingIntent open = PendingIntent.getActivity(a, 3, new Intent(a, CathActivity.class).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+            String body = preview ? text("Zkušební oznámení", "Test notification", "Testbenachrichtigung")
+                                  : text("Nová příchozí platba", "New incoming payment", "Neue eingehende Zahlung");
+            Notification n = new Notification.Builder(a, channel).setSmallIcon(android.R.drawable.stat_notify_more)
+                .setContentTitle("CATH Wallet").setContentText(body).setContentIntent(open)
+                .setVisibility(Notification.VISIBILITY_PRIVATE).setAutoCancel(true).build();
+            manager.notify(tag, 7100, n);
+        } catch (RuntimeException ex) {
+            message("Zkontroluj zvuk a oprávnění k oznámením.", "Check notification sound and permission.", "Ton und Benachrichtigungsberechtigung prüfen.");
+        }
     }
     static boolean valid(String s){return s!=null&&s.matches("C[1-9A-HJ-NP-Za-km-z]{94}(?:[1-9A-HJ-NP-Za-km-z]{11})?");}
-    public static void showQr(String address){
-        CathActivity a=activity();if(a==null||!valid(address))return;
-        a.runOnUiThread(()->{try{
-            int size=Math.min(720,(int)(a.getResources().getDisplayMetrics().widthPixels*0.76));
-            BitMatrix m=new QRCodeWriter().encode(address,BarcodeFormat.QR_CODE,size,size);
-            int[] pixels=new int[size*size];
-            for(int y=0;y<size;y++)for(int x=0;x<size;x++)pixels[y*size+x]=m.get(x,y)?Color.BLACK:Color.WHITE;
-            ImageView view=new ImageView(a);view.setImageBitmap(Bitmap.createBitmap(pixels,size,size,Bitmap.Config.ARGB_8888));
-            view.setContentDescription(address);view.setAdjustViewBounds(true);
-            new AlertDialog.Builder(a).setTitle(text("Příjmová adresa CATH","CATH receiving address","CATH-Empfangsadresse")).setView(view).setPositiveButton(android.R.string.ok,null).show();
-        }catch(Exception ex){message("QR kód se nepodařilo vytvořit.","Could not create QR code.","QR-Code konnte nicht erstellt werden.");}});
+    private static Bitmap qrBitmap(String address, int requestedSize) throws com.google.zxing.WriterException {
+        BitMatrix modules = new QRCodeWriter().encode(address, BarcodeFormat.QR_CODE, 0, 0);
+        int count = modules.getWidth(); // Includes the four-module quiet zone.
+        int scale = Math.max(1, requestedSize / count);
+        int size = count * scale;
+        int[] pixels = new int[size * size];
+        for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+                pixels[y * size + x] = modules.get(x / scale, y / scale) ? Color.BLACK : Color.WHITE;
+        return Bitmap.createBitmap(pixels, size, size, Bitmap.Config.ARGB_8888);
+    }
+    public static String qrImage(String address) {
+        if (!valid(address)) return "";
+        try {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            qrBitmap(address, 320).compress(Bitmap.CompressFormat.PNG, 100, out);
+            return "data:image/png;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+        } catch (Exception ex) { return ""; }
+    }
+    public static void showQr(String address) {
+        CathActivity a = activity();
+        if (a == null || !valid(address)) return;
+        a.runOnUiThread(() -> {
+            try {
+                int size = Math.min(900, (int)(a.getResources().getDisplayMetrics().widthPixels * 0.86));
+                ImageView view = new ImageView(a);
+                view.setImageBitmap(qrBitmap(address, size));
+                view.setContentDescription(address);
+                view.setAdjustViewBounds(true);
+                new AlertDialog.Builder(a).setTitle(text("Příjmová adresa CATH", "CATH receiving address", "CATH-Empfangsadresse"))
+                    .setView(view).setPositiveButton(android.R.string.ok, null).show();
+            } catch (Exception ex) {
+                message("QR kód se nepodařilo vytvořit.", "Could not create QR code.", "QR-Code konnte nicht erstellt werden.");
+            }
+        });
     }
     public static void scan(){
         CathActivity a=activity();if(a==null)return;

@@ -1,0 +1,4 @@
+{
+    global: _ZN13cath_pq_setup*;
+    local: *;
+};

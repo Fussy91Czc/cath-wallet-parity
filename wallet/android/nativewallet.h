@@ -46,6 +46,8 @@ class NativeWallet final : public QObject {
     Q_PROPERTY(QString manaSignature MEMBER m_manaSignature NOTIFY changed)
     Q_PROPERTY(QString invoiceAddress MEMBER m_invoiceAddress NOTIFY changed)
     Q_PROPERTY(QVariantList history MEMBER m_history NOTIFY changed)
+    Q_PROPERTY(QVariantMap recipientValidation MEMBER m_recipientValidation NOTIFY changed)
+    Q_PROPERTY(QString historyReceiptWarning MEMBER m_historyReceiptWarning NOTIFY changed)
     Q_PROPERTY(QVariantList contacts MEMBER m_contacts NOTIFY contactsChanged)
     Q_PROPERTY(QString contactsStatus MEMBER m_contactsStatus NOTIFY contactsChanged)
     Q_PROPERTY(bool contactsBusy MEMBER m_contactsBusy NOTIFY contactsChanged)
@@ -67,7 +69,7 @@ public:
     void setLocalNodeEndpoint(const QString &endpoint);
     Q_INVOKABLE int altarPrice(const QString &offering) const;
     Q_INVOKABLE void prepareAltar(const QString &offering);
-    static QVariantList transferHistory(const QJsonObject &transfers, const QJsonArray &outputs, qint64 scannedBlocks = -1);
+    static QVariantList transferHistory(const QJsonObject &transfers, const QJsonArray &outputs, qint64 scannedBlocks = -1, const QJsonObject &receipts = {});
     Q_INVOKABLE void access(const QString &password, const QString &restoreWords = {});
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void repairHistory();
@@ -91,6 +93,8 @@ public:
     Q_INVOKABLE void retryContactsStore();
     Q_INVOKABLE void checkPendingPayment();
     Q_INVOKABLE void copyTransactionId(const QString &id);
+    Q_INVOKABLE void copyHistoryAddress(const QString &address);
+    Q_INVOKABLE void checkRecipient(const QString &address);
     Q_INVOKABLE void registerVoice();
     Q_INVOKABLE void receiveVoice(const QString &id);
     QStringList voiceIds() const { return m_voiceIds.values(); }
@@ -142,6 +146,9 @@ private:
     bool stakingSynchronized() const;
     void prepareStakingTransaction(const QString &method, const QJsonObject &params, QJsonObject details);
     void balances();
+    void readHistoryReceipts(std::function<void()> next, OnError failed);
+    void mergeHistoryReceipts(const QJsonObject &transfers, std::function<void()> next);
+    void saveAcceptedHistory(std::function<void()> next);
     void finishSync(bool loaded);
     void validateBatch(const QJsonArray &destinations, const QJsonArray &recipients, qint64 total, qsizetype index);
     void prepareTransfer(const QJsonArray &destinations, qint64 total, QJsonObject details);
@@ -227,6 +234,9 @@ private:
     QVariantMap m_parishStatus;
     QJsonObject pending;
     QVariantList m_history, m_stakes;
+    QVariantMap m_recipientValidation;
+    QJsonObject m_historyReceipts;
+    QString m_historyReceiptWarning;
     bool m_stakingReady = false;
     bool m_busy = false, committed = false;
     quint64 epoch = 0, secretEpoch = 0;

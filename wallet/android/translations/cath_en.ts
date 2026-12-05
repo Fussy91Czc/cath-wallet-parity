@@ -1850,9 +1850,193 @@ Network fee · %3 CATH</translation>
             <source>Otevřít zprávu / zvuk</source>
             <translation>Open message / audio</translation>
         </message>
-    <message><source>Odesílám část %1 z %2.</source><translation>Sending part %1 of %2.</translation></message><message><source>Platba se odešle jako %1 transakcí. Částka i poplatek výše jsou součtem všech částí.</source><translation>The payment will be sent in %1 transactions. The amount and fee above cover all parts.</translation></message><message><source>ID poslední odeslané transakce
-%1</source><translation>Last sent transaction ID
-%1</translation></message></context>
+        <message>
+            <source>Odesílám část %1 z %2.</source>
+            <translation>Sending part %1 of %2.</translation>
+        </message>
+        <message>
+            <source>Platba se odešle jako %1 transakcí. Částka i poplatek výše jsou součtem všech částí.</source>
+            <translation>The payment will be sent in %1 transactions. The amount and fee above cover all parts.</translation>
+        </message>
+        <message>
+            <source>ID poslední odeslané transakce
+%1</source>
+            <translation>Last sent transaction ID
+%1</translation>
+        </message>
+        <message>
+            <source>Těžební odměna</source>
+            <translation>Mining reward</translation>
+        </message>
+        <message>
+            <source>Hledat adresu, TXID, částku nebo poznámku</source>
+            <translation>Search address, TXID, amount or note</translation>
+        </message>
+        <message>
+            <source>Veřejná adresa odesílatele není ve stealth transakci dostupná.</source>
+            <translation>The sender's public address is not available in a stealth transaction.</translation>
+        </message>
+        <message>
+            <source>Zobrazit dalších 30 plateb</source>
+            <translation>Show 30 more payments</translation>
+        </message>
+        <message>
+            <source>Adresa příjemce není v místní historii dostupná. Nelze ji odvodit z blockchainu.</source>
+            <translation>Recipient address is not available in local history. It cannot be derived from the blockchain.</translation>
+        </message>
+        <message>
+            <source>Neplatná adresa nebo nesprávná síť.</source>
+            <translation>Invalid address or wrong network.</translation>
+        </message>
+        <message>
+            <source>Z účtu (adresa účtu)</source>
+            <translation>From account (account address)</translation>
+        </message>
+        <message>
+            <source>Obrázky (*.png *.jpg *.jpeg *.bmp *.webp)</source>
+            <translation>Images (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
+        </message>
+        <message>
+            <source>Místní poznámka: %1</source>
+            <translation>Local note: %1</translation>
+        </message>
+        <message>
+            <source>Čekající a neúspěšné</source>
+            <translation>Pending and failed</translation>
+        </message>
+        <message>
+            <source>Odchozí</source>
+            <translation>Outgoing</translation>
+        </message>
+        <message>
+            <source>Na vlastní přijímací adresu</source>
+            <translation>To own receiving address</translation>
+        </message>
+        <message>
+            <source>Žádná odpovídající platba.</source>
+            <translation>No matching payment.</translation>
+        </message>
+        <message>
+            <source>Načíst adresu z QR kódu</source>
+            <translation>Scan address from QR code</translation>
+        </message>
+        <message>
+            <source>Detail platby</source>
+            <translation>Payment details</translation>
+        </message>
+        <message>
+            <source>Načíst adresu z obrázku QR kódu</source>
+            <translation>Read address from a QR image</translation>
+        </message>
+        <message>
+            <source>Příjemci</source>
+            <translation>Recipients</translation>
+        </message>
+        <message>
+            <source>Skrýt detail platby</source>
+            <translation>Hide payment details</translation>
+        </message>
+        <message>
+            <source>Žádný odpovídající kontakt.</source>
+            <translation>No matching contact.</translation>
+        </message>
+        <message>
+            <source>Příjemce z dříve uloženého místního záznamu.</source>
+            <translation>Recipient from a previously saved local record.</translation>
+        </message>
+        <message>
+            <source>Zkopírovat zdrojovou adresu</source>
+            <translation>Copy source address</translation>
+        </message>
+        <message>
+            <source>Adresu se nepodařilo ověřit.</source>
+            <translation>Unable to verify the address.</translation>
+        </message>
+        <message>
+            <source>Odměna protokolu, bez odesílající peněženky.</source>
+            <translation>Protocol reward, without a sending wallet.</translation>
+        </message>
+        <message>
+            <source>Všechny platby</source>
+            <translation>All payments</translation>
+        </message>
+        <message>
+            <source>Zdroj neznámý</source>
+            <translation>Source unknown</translation>
+        </message>
+        <message>
+            <source>Odesílatel skrytý</source>
+            <translation>Sender hidden</translation>
+        </message>
+        <message>
+            <source>%1 příjemců</source>
+            <translation>%1 recipients</translation>
+        </message>
+        <message>
+            <source>QR kód adresy</source>
+            <translation>Address QR code</translation>
+        </message>
+        <message>
+            <source>Adresa CATH je platná. Ověř, že patří správnému příjemci.</source>
+            <translation>The CATH address is valid. Check that it belongs to the intended recipient.</translation>
+        </message>
+        <message>
+            <source>Zkopírovat adresu</source>
+            <translation>Copy address</translation>
+        </message>
+        <message>
+            <source>Příchozí</source>
+            <translation>Incoming</translation>
+        </message>
+        <message>
+            <source>Ověřit adresu (checksum)</source>
+            <translation>Verify address (checksum)</translation>
+        </message>
+        <message>
+            <source>Odesílatel</source>
+            <translation>Sender</translation>
+        </message>
+        <message>
+            <source>Z vlastního účtu</source>
+            <translation>From own account</translation>
+        </message>
+        <message>
+            <source>Ověřuji adresu…</source>
+            <translation>Verifying address…</translation>
+        </message>
+        <message>
+            <source>QR kód příjemce</source>
+            <translation>Recipient QR code</translation>
+        </message>
+        <message>
+            <source>Příjemce neznámý</source>
+            <translation>Recipient unknown</translation>
+        </message>
+        <message>
+            <source>Záznamů: %1 z %2</source>
+            <translation>Records: %1 of %2</translation>
+        </message>
+        <message>
+            <source>Síťový poplatek · %1 CATH</source>
+            <translation>Network fee · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Možnosti kontaktu %1</source>
+            <translation>Options for %1</translation>
+        </message>
+        <message>
+            <source>Odemknout biometrií</source>
+            <translation>Unlock with biometrics</translation>
+        </message>
+        <message>
+            <source>Uzel hlásí možný dvojí výdaj. Platba není bezpečně potvrzena.</source>
+            <translation>The node reports a possible double spend. Payment is not safely confirmed.</translation>
+        </message>
+        <message>
+            <source>Zdrojová adresa se v místním záznamu nezachovala.</source>
+            <translation>The source address was not retained locally.</translation>
+        </message>
+    </context>
     <context>
         <name>NativeWallet</name>
         <message>
@@ -2507,7 +2691,27 @@ Network fee · %3 CATH</translation>
             <source>Kniha je zavřená. Peněženka je zamčená.</source>
             <translation>Book closed. Wallet locked.</translation>
         </message>
-    <message><source>Připravuji části velké platby a počítám celkový poplatek…</source><translation>Preparing the payment parts and calculating the total fee…</translation></message><message><source>Platba je pro místní záznam příliš velká. Zkus menší částku.</source><translation>The payment is too large to save locally. Try a smaller amount.</translation></message><message><source>Velkou platbu se nepodařilo připravit.</source><translation>Could not prepare the large payment.</translation></message></context>
+        <message>
+            <source>Připravuji části velké platby a počítám celkový poplatek…</source>
+            <translation>Preparing the payment parts and calculating the total fee…</translation>
+        </message>
+        <message>
+            <source>Platba je pro místní záznam příliš velká. Zkus menší částku.</source>
+            <translation>The payment is too large to save locally. Try a smaller amount.</translation>
+        </message>
+        <message>
+            <source>Velkou platbu se nepodařilo připravit.</source>
+            <translation>Could not prepare the large payment.</translation>
+        </message>
+        <message>
+            <source>Těžební odměna</source>
+            <translation>Mining reward</translation>
+        </message>
+        <message>
+            <source>Záložní záznam příjemce nelze uložit. Historie používá údaje nativního jádra.</source>
+            <translation>The backup recipient record could not be saved. History uses native wallet data.</translation>
+        </message>
+    </context>
     <context>
         <name>NodePage</name>
         <message>
@@ -2585,6 +2789,18 @@ Network fee · %3 CATH</translation>
         <message>
             <source>Zobrazit QR kód adresy</source>
             <translation>Show address QR code</translation>
+        </message>
+        <message>
+            <source>Možnosti kontaktu %1</source>
+            <translation>Options for %1</translation>
+        </message>
+        <message>
+            <source>Žádný odpovídající kontakt.</source>
+            <translation>No matching contact.</translation>
+        </message>
+        <message>
+            <source>QR kód adresy</source>
+            <translation>Address QR code</translation>
         </message>
     </context>
     <context>
@@ -3165,9 +3381,25 @@ Network fee · %3 CATH</translation>
             <source>Nedostatek paměti pro těžbu.</source>
             <translation>Not enough memory for mining.</translation>
         </message>
+        <message>
+            <source>Těžební odměna</source>
+            <translation>Mining reward</translation>
+        </message>
     </context>
     <context>
         <name>PostQuantumProtection</name>
+        <message>
+            <source>Připravit nebo ověřit zálohu</source>
+            <translation>Set up or verify a backup</translation>
+        </message>
+        <message>
+            <source>Pro přípravu zálohy odemkni peněženku.</source>
+            <translation>Unlock the wallet to set up a backup.</translation>
+        </message>
+        <message>
+            <source>Toto sestavení nepodporuje přípravu postkvantové zálohy.</source>
+            <translation>This build does not support post-quantum backup setup.</translation>
+        </message>
         <message>
             <source>Postkvantová ochrana</source>
             <translation>Post-quantum protection</translation>
@@ -3188,7 +3420,9 @@ Network fee · %3 CATH</translation>
             <source>Zavřít</source>
             <translation>Close</translation>
         </message>
-    </context>
+            <message><source>Znovu ověřit existující zálohu</source><translation>Verify the existing backup again</translation></message>
+        <message><source>Dokončit ověření uložené zálohy</source><translation>Finish verifying the saved backup</translation></message>
+</context>
     <context>
         <name>SettingsPage</name>
         <message>
@@ -3270,6 +3504,46 @@ Network fee · %3 CATH</translation>
         <message>
             <source>Vlastní CATH uzel</source>
             <translation>Own CATH node</translation>
+        </message>
+        <message>
+            <source>Oznámení a zvuky</source>
+            <translation>Notifications and sounds</translation>
+        </message>
+        <message>
+            <source>Zvuk oznámení</source>
+            <translation>Notification sound</translation>
+        </message>
+        <message>
+            <source>Upozornit na příchozí platbu</source>
+            <translation>Notify me of incoming payments</translation>
+        </message>
+        <message>
+            <source>Vybrat vlastní zvuk</source>
+            <translation>Choose a sound file</translation>
+        </message>
+        <message>
+            <source>Vybraný zvuk: vlastní soubor</source>
+            <translation>Selected sound: custom file</translation>
+        </message>
+        <message>
+            <source>Vybraný zvuk: CATH</source>
+            <translation>Selected sound: CATH</translation>
+        </message>
+        <message>
+            <source>Použít zvuk CATH</source>
+            <translation>Use CATH sound</translation>
+        </message>
+        <message>
+            <source>Vyzkoušet oznámení</source>
+            <translation>Test notification</translation>
+        </message>
+        <message>
+            <source>Zvuk (*.wav *.mp3 *.ogg *.flac *.m4a)</source>
+            <translation>Audio (*.wav *.mp3 *.ogg *.flac *.m4a)</translation>
+        </message>
+        <message>
+            <source>Oznámení jsou zobrazena v otevřené desktopové aplikaci. Po ukončení peněženky nejsou doručována.</source>
+            <translation>Notifications appear in the running desktop app. They are not delivered after the wallet is closed.</translation>
         </message>
     </context>
     <context>
@@ -3697,6 +3971,50 @@ Network fee · %3 CATH</translation>
             <source>Šifrovaná NFC záloha</source>
             <translation>Encrypted NFC backup</translation>
         </message>
+        <message>
+            <source>Vybraný zvuk: vlastní soubor</source>
+            <translation>Selected sound: custom file</translation>
+        </message>
+        <message>
+            <source>Vybraný zvuk: CATH</source>
+            <translation>Selected sound: CATH</translation>
+        </message>
+        <message>
+            <source>Vybraný zvuk: systémový</source>
+            <translation>Selected sound: system default</translation>
+        </message>
+        <message>
+            <source>Použít zvuk CATH</source>
+            <translation>Use CATH sound</translation>
+        </message>
+        <message>
+            <source>Vyzkoušet oznámení</source>
+            <translation>Test notification</translation>
+        </message>
+        <message>
+            <source>Povolit oznámení v Androidu</source>
+            <translation>Allow notifications in Android</translation>
+        </message>
+        <message>
+            <source>Nejdřív vytvoř nebo obnov peněženku.</source>
+            <translation>Create or restore a wallet first.</translation>
+        </message>
+        <message>
+            <source>V Androidu nejdřív zaregistruj otisk nebo jinou silnou biometrii.</source>
+            <translation>First register a fingerprint or another strong biometric in Android.</translation>
+        </message>
+        <message>
+            <source>Telefon neposkytuje silnou biometrii pro odemčení peněženky.</source>
+            <translation>This phone has no strong biometric available for wallet unlock.</translation>
+        </message>
+        <message>
+            <source>Biometrie je dočasně nedostupná. Zkontroluj zabezpečení telefonu.</source>
+            <translation>Biometrics are temporarily unavailable. Check your phone security settings.</translation>
+        </message>
+        <message>
+            <source>Otevřít zabezpečení telefonu</source>
+            <translation>Open phone security settings</translation>
+        </message>
     </context>
     <context>
         <name>MobileTools</name>
@@ -3724,7 +4042,128 @@ Network fee · %3 CATH</translation>
             <source>Zálohu jsem z karty znovu načetla a ověřila.</source>
             <translation>Backup written to the card and verified.</translation>
         </message>
+        <message>
+            <source>Biometrické odemykání je zapnuté.</source>
+            <translation>Biometric unlock is enabled.</translation>
+        </message>
+        <message>
+            <source>Vybraný zvuk oznámení se nepodařilo přehrát.</source>
+            <translation>Unable to play the selected notification sound.</translation>
+        </message>
+        <message>
+            <source>Zvol podporovaný místní zvukový soubor do 20 MB.</source>
+            <translation>Choose a supported local audio file up to 20 MB.</translation>
+        </message>
+        <message>
+            <source>CATH: zkušební oznámení platby</source>
+            <translation>CATH: test payment notification</translation>
+        </message>
+        <message>
+            <source>Obrázek neobsahuje jediný čitelný QR kód adresy CATH.</source>
+            <translation>The image does not contain exactly one readable CATH address QR code.</translation>
+        </message>
+        <message>
+            <source>CATH: nová příchozí platba</source>
+            <translation>CATH: new incoming payment</translation>
+        </message>
     </context>
+    <context>
+        <name>PostQuantumSetup</name>
+        <message>
+            <source>Uložit novou šifrovanou zálohu</source>
+            <translation>Save new encrypted backup</translation>
+        </message>
+        <message>
+            <source>Postkvantová záloha CATH (*.cathpq)</source>
+            <translation>CATH post-quantum backup (*.cathpq)</translation>
+        </message>
+        <message>
+            <source>Otevřít postkvantovou zálohu</source>
+            <translation>Open post-quantum backup</translation>
+        </message>
+        <message>
+            <source>Postkvantová záloha</source>
+            <translation>Post-quantum backup</translation>
+        </message>
+        <message>
+            <source>Tato peněženka už má ověřenou zálohu. Můžeš znovu zkontrolovat soubor a kód.</source>
+            <translation>This wallet already has a verified backup. You can check the file and recovery code again.</translation>
+        </message>
+        <message>
+            <source>Vytvoř samostatný klíč pro budoucí platby. K jeho obnovení budeš potřebovat šifrovaný soubor a zvlášť uložený obnovovací kód.</source>
+            <translation>Create an independent key for future payments. To restore it, you will need the encrypted file and a recovery code stored separately.</translation>
+        </message>
+        <message>
+            <source>Vytvořit novou zálohu</source>
+            <translation>Create a new backup</translation>
+        </message>
+        <message>
+            <source>Ověřit existující zálohu</source>
+            <translation>Verify an existing backup</translation>
+        </message>
+        <message>
+            <source>Zapiš si celý obnovovací kód a ulož ho odděleně od souboru. Každý, kdo má obojí, může klíč obnovit.</source>
+            <translation>Record the entire recovery code and keep it separate from the file. Anyone with both can restore the key.</translation>
+        </message>
+        <message>
+            <source>Obnovovací kód</source>
+            <translation>Recovery code</translation>
+        </message>
+        <message>
+            <source>Uložil jsem si kód zvlášť.</source>
+            <translation>I have stored the code separately.</translation>
+        </message>
+        <message>
+            <source>Uložit šifrovaný soubor</source>
+            <translation>Save encrypted file</translation>
+        </message>
+        <message>
+            <source>Pro ověření obnovy vyber uložený soubor a zadej svůj kód.</source>
+            <translation>Select the saved file and enter your code to test recovery.</translation>
+        </message>
+        <message>
+            <source>Vybrat jiný soubor</source>
+            <translation>Choose another file</translation>
+        </message>
+        <message>
+            <source>Vybrat záložní soubor</source>
+            <translation>Choose backup file</translation>
+        </message>
+        <message>
+            <source>Ověřit obnovení klíče</source>
+            <translation>Verify key recovery</translation>
+        </message>
+        <message>
+            <source>Záloha ověřena. Obnovený klíč podepsal kontrolní zprávu. Tvoje dosavadní mince jsou stále na původních výstupech.</source>
+            <translation>Backup verified. The restored key signed a test message. Your existing coins are still held in their original outputs.</translation>
+        </message>
+        <message>
+            <source>Identifikátor obnoveného klíče</source>
+            <translation>Restored key identifier</translation>
+        </message>
+        <message>
+            <source>Vytvoření klíče se nezdařilo.</source>
+            <translation>The key could not be created.</translation>
+        </message>
+        <message>
+            <source>Soubor se nepodařilo bezpečně uložit. Vyber nové prázdné umístění.</source>
+            <translation>The file could not be saved safely. Choose a new, empty destination.</translation>
+        </message>
+        <message>
+            <source>Ověření se nepodařilo uložit do této peněženky.</source>
+            <translation>The verification result could not be saved for this wallet.</translation>
+        </message>
+        <message>
+            <source>Obnova se nezdařila. Zkontroluj soubor, kód a vybranou peněženku.</source>
+            <translation>Recovery failed. Check the file, code and selected wallet.</translation>
+        </message>
+        <message>
+            <source>Zavřít</source>
+            <translation>Close</translation>
+        </message>
+            <message><source>Uložený stav zálohy nelze bezpečně načíst. Nevytvářej nový klíč.</source><translation>The saved backup state cannot be safely read. Do not create a new key.</translation></message>
+        <message><source>Soubor je uložený, ale místní stav se nepodařilo zapsat. Nezakládej další klíč; ověř právě uloženou zálohu.</source><translation>The file is saved, but its local status could not be stored. Do not create another key; verify the backup you just saved.</translation></message>
+</context>
     <context>
         <name>PostQuantumVisibility</name>
         <message>
@@ -3764,4 +4203,15 @@ Network fee · %3 CATH</translation>
             <translation>Could not save your choice.</translation>
         </message>
     </context>
+    <context>
+        <name>PostQuantumBadge</name>
+        <message><source>PQ prostředky potvrzeny</source><translation>PQ funds confirmed</translation></message>
+        <message><source>Postkvantová ochrana neaktivní nebo neověřená</source><translation>Post-quantum protection inactive or unverified</translation></message>
+        <message><source>Vlastním uzlem ověřeno: %1 CATH v PQ výstupech. Nejde o potvrzení ochrany celého zůstatku.</source><translation>Verified by your own node: %1 CATH in PQ outputs. This does not certify protection of the entire balance.</translation></message>
+        <message><source>Barevný štít se objeví až po ověření potvrzených prostředků na postkvantovém klíči.</source><translation>The coloured shield appears only after confirmed funds on the post-quantum key are verified.</translation></message>
+            <message><source>Záloha ověřena</source><translation>Backup verified</translation></message>
+        <message><source>Záloha uložena · čeká na ověření</source><translation>Backup saved · verification pending</translation></message>
+        <message><source>Stav zálohy nelze ověřit</source><translation>Backup status cannot be verified</translation></message>
+        <message><source>Záloha zatím neověřena</source><translation>Backup not yet verified</translation></message>
+</context>
 </TS>

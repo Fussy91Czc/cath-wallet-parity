@@ -10,9 +10,13 @@ Popup {
     property bool shownThisSession: false
     property bool automaticNotice: false
     signal dismissReminder()
+    property bool setupAvailable: false
+    property bool setupUnlocked: false
+    property int backupState: 0
+    signal setupRequested()
 
     function showIfEligible() {
-        if (eligible && reminderEnabled && !shownThisSession) {
+        if (eligible && reminderEnabled && !shownThisSession && backupState === 0) {
             shownThisSession = true
             automaticNotice = true
             open()
@@ -27,9 +31,13 @@ Popup {
         if (eligible) Qt.callLater(showIfEligible)
         else if (visible) close()
     }
+    onBackupStateChanged: {
+        if (automaticNotice && backupState !== 0) { automaticNotice = false; close() }
+        else if (backupState === 0) Qt.callLater(showIfEligible)
+    }
     Component.onCompleted: Qt.callLater(showIfEligible)
     onClosed: {
-        if (automaticNotice && eligible && reminderEnabled) dismissReminder()
+        if (automaticNotice && eligible && reminderEnabled && backupState === 0) dismissReminder()
         automaticNotice = false
     }
 
@@ -50,6 +58,7 @@ Popup {
             id: details
             width: notice.availableWidth
             spacing: 10
+            PostQuantumBadge {}
             Text {
                 Layout.fillWidth: true
                 text: qsTr("Postkvantová ochrana")
@@ -70,6 +79,25 @@ Popup {
                 text: qsTr("Pokud nabídku odložíš, znovu ji otevřeš v Nastavení.")
                 wrapMode: Text.Wrap
                 color: "#49392f"
+            }
+            BookButton {
+                objectName: "openPqBackupWizard"
+                Layout.fillWidth: true
+                visible: notice.setupAvailable
+                enabled: notice.setupUnlocked
+                text: notice.backupState === 2 ? qsTr("Znovu ověřit existující zálohu")
+                    : notice.backupState === 1 ? qsTr("Dokončit ověření uložené zálohy")
+                    : qsTr("Připravit nebo ověřit zálohu")
+                Accessible.name: text
+                onClicked: { notice.automaticNotice = false; notice.setupRequested() }
+            }
+            Text {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                color: "#49392f"
+                visible: !notice.setupAvailable || !notice.setupUnlocked
+                text: notice.setupAvailable ? qsTr("Pro přípravu zálohy odemkni peněženku.")
+                                            : qsTr("Toto sestavení nepodporuje přípravu postkvantové zálohy.")
             }
             BookButton {
                 objectName: "closeProtection"
