@@ -1,104 +1,59 @@
 {
   "schema": "lajkto-wallet-release-v1",
   "coin": "CATH",
-  "tag": "cath-wallet-v1.0.23",
-  "title": "CATH Wallet 1.0.23 - verified backup status and shield",
+  "tag": "cath-wallet-v1.0.26",
+  "title": "CATH Wallet 1.0.26 / Public PQ mainnet",
+  "prerelease": false,
   "assets": [
     {
-      "name": "CATH-Wallet-1.0.22-Linux-Audio-Dependency-Sources.tar.gz",
-      "bytes": 35581247,
-      "sha256": "a9880102fccbea1103d2e972588d8893216231b9d555e10fea26459020577f8e"
+      "name": "CATH-Wallet-Android-arm64-1.0.26.apk",
+      "bytes": 56303793,
+      "sha256": "16da69c354762ffc949a8bd53f961578fcad9cabc7e8aeb7ff27a6a6f9c9d71f"
     },
     {
-      "name": "CATH-Wallet-1.0.22-Linux-OpenSSL-3.5.10-source.tar.gz",
-      "bytes": 53337293,
-      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+      "name": "CATH-Wallet-1.0.26-Windows-x64.zip",
+      "bytes": 120456797,
+      "sha256": "3879f143a21c8c00fee56f5b3b0a882e9daf7eedafbc14a2640e73c0c35327df"
     },
     {
-      "name": "CATH-Wallet-1.0.22-Linux-source.zip",
-      "bytes": 25561508,
-      "sha256": "f715243a524f3dd7a88ec2e659fe81f8e2aeeb478af90a98c55df9bcbe3048ee"
+      "name": "CATH-Wallet-1.0.26-Debian13-amd64.deb",
+      "bytes": 8571292,
+      "sha256": "71ba962c73f7af15dec87adfef0902cf425c90d86d3da740eb32ac0f0673ec30"
     },
     {
-      "name": "CATH-Wallet-1.0.22-source.zip",
-      "bytes": 25474986,
-      "sha256": "1c13b64ca39be15f0cca5ab1363c05f6b03837569739836910625089a597bf34"
+      "name": "CATH-Wallet-1.0.26-Ubuntu22.04-amd64.deb",
+      "bytes": 68710924,
+      "sha256": "a2dddaf6e0aa3151d91a97f481fbedf664109b13a4c9e51e63a7f16876b22ddd"
     },
     {
-      "name": "CATH-Wallet-1.0.23-Debian13-amd64.deb",
-      "bytes": 8951492,
-      "sha256": "164356387f0fddea913ca5dd42c19c81711a1a63f2632fc2d7df5553687b0ddb"
+      "name": "CATH-Wallet-1.0.26-Linux-x86_64.AppImage",
+      "bytes": 87894520,
+      "sha256": "e084a35095c2c87d5a3f7c60b39dbdee408cecb1fb2300386a18543f0f9c8c43"
     },
     {
-      "name": "CATH-Wallet-1.0.23-Desktop-Release-Notes.md",
-      "bytes": 2410,
-      "sha256": "6b03a67602de2b90526595258edb37acd45db8dfe8d6b0d7d83459af1ac3e2ce"
+      "name": "CATH-Wallet-1.0.26-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88780716,
+      "sha256": "7a0cb3ac11b694c1e0dcd434917ee1fd1e860067bb89b671e70d17ddf968a75b"
     },
     {
-      "name": "CATH-Wallet-1.0.23-Desktop-SHA256SUMS.txt",
-      "bytes": 765,
-      "sha256": "7bb64e6991c279a86e4c36f73bf222489e6bac2c08c38f39db76ac71a4612f91"
+      "name": "CATH-Wallet-1.0.26-source.zip",
+      "bytes": 4823770,
+      "sha256": "213153c37d094a9a5576797517d497ab9e891da4535c789f7902e75d7e8ab0cc"
     },
     {
-      "name": "CATH-Wallet-1.0.23-Desktop-release-manifest.json",
-      "bytes": 1198,
-      "sha256": "e556355b99bae2df54cd1fff9d85a457bae8d0fc882e5735de1577f429c20b77"
+      "name": "CATH-Native-1.2.0-source.zip",
+      "bytes": 10890196,
+      "sha256": "d74fa92f937cce4743b476356c5c7527027616b83f18b3e8dd5d1c681fe3680b"
     },
     {
-      "name": "CATH-Wallet-1.0.23-Linux-Legacy-Debian11-x86_64.tar.gz",
-      "bytes": 83184811,
-      "sha256": "8c96261a4cde89ee777fbaf3ac4c335df3171424496440ed5430f5680a32f3f3"
+      "name": "CATH-Wallet-1.0.26-Release-Notes.md",
+      "bytes": 4170,
+      "sha256": "2558463803e1a95e0114856fdf8f3b28e785a999fd390d0bbf8f220b74bc449d"
     },
     {
-      "name": "CATH-Wallet-1.0.23-Linux-x86_64.AppImage",
-      "bytes": 83139064,
-      "sha256": "e441dc17959d7ba77f01892f16c8f424a0aeaad50bb05dde98e2195d2ba1dcc3"
-    },
-    {
-      "name": "CATH-Wallet-1.0.23-Release-Notes.md",
-      "bytes": 2289,
-      "sha256": "f39ad36567bea9dbe370cdfa7edd2672f5ca882e8c7077dc0c40f7cdcbc94d38"
-    },
-    {
-      "name": "CATH-Wallet-1.0.23-SHA256SUMS.txt",
-      "bytes": 408,
-      "sha256": "91fa01a5de0c87c975930833a2984f4e32e7610038c57f32e19976153859b450"
-    },
-    {
-      "name": "CATH-Wallet-1.0.23-Ubuntu22.04-amd64.deb",
-      "bytes": 64864564,
-      "sha256": "e2a2808483af9f38b91dbc21dbdc8461d78d7f7b49791a5d0ffab771278d02a4"
-    },
-    {
-      "name": "CATH-Wallet-1.0.23-Windows-x64.zip",
-      "bytes": 121440212,
-      "sha256": "8ef525f7185c6c2fd5a6ad2734b7f10ca4e4fde6946cd63d01442d96a9d93782"
-    },
-    {
-      "name": "CATH-Wallet-1.0.23-release-manifest.json",
-      "bytes": 878,
-      "sha256": "63c1636b1af06668204d04c01a3e4b90c23200272af25c8a226e04d0bf3c4732"
-    },
-    {
-      "name": "CATH-Wallet-1.0.23-source.zip",
-      "bytes": 4720303,
-      "sha256": "9de9cc1dbf5d628326cf984724841fdc75aa301a1cefcd63f9960602aa0f42e0"
-    },
-    {
-      "name": "CATH-Wallet-Android-arm64-1.0.23.apk",
-      "bytes": 39108706,
-      "sha256": "e86a9d3de1a5020a2284f86645ef0dabf1f29366eef01922bd23647747549208"
+      "name": "CATH-Wallet-1.0.26-SHA256SUMS.txt",
+      "bytes": 936,
+      "sha256": "f776ab0798d4aad7bb4c231efd83bd5f292dfe352d40e0ca07722d80008e6987"
     }
-  ],
-  "verified_platforms": [
-    "Android 15 offline emulator, same certificate upgrade from 1.0.22",
-    "Windows x64: 12/12 suites and extracted package",
-    "Debian 13: 14/14 suites and extracted package",
-    "Debian 11 compatible runtime: 13/13 suites; extracted legacy, Ubuntu and AppImage"
-  ],
-  "limitations": [
-    "Mainnet post-quantum migration and spending are inactive. Wallet backup state is distinct from protected funds.",
-    "No physical Android restore test in this hotfix; older Linux packages exercised in Debian 11 compatible environment.",
-    "Desktop packages are checksum-verified, not hybrid-signed node updates."
   ]
 }

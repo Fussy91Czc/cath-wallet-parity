@@ -1,0 +1,59 @@
+{
+  "schema": "lajkto-wallet-release-v1",
+  "coin": "CATH",
+  "tag": "cath-wallet-v1.0.26",
+  "title": "CATH Wallet 1.0.26 / Public PQ mainnet",
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.26.apk",
+      "bytes": 56303793,
+      "sha256": "16da69c354762ffc949a8bd53f961578fcad9cabc7e8aeb7ff27a6a6f9c9d71f"
+    },
+    {
+      "name": "CATH-Wallet-1.0.26-Windows-x64.zip",
+      "bytes": 120456797,
+      "sha256": "3879f143a21c8c00fee56f5b3b0a882e9daf7eedafbc14a2640e73c0c35327df"
+    },
+    {
+      "name": "CATH-Wallet-1.0.26-Debian13-amd64.deb",
+      "bytes": 8571292,
+      "sha256": "71ba962c73f7af15dec87adfef0902cf425c90d86d3da740eb32ac0f0673ec30"
+    },
+    {
+      "name": "CATH-Wallet-1.0.26-Ubuntu22.04-amd64.deb",
+      "bytes": 68710924,
+      "sha256": "a2dddaf6e0aa3151d91a97f481fbedf664109b13a4c9e51e63a7f16876b22ddd"
+    },
+    {
+      "name": "CATH-Wallet-1.0.26-Linux-x86_64.AppImage",
+      "bytes": 87894520,
+      "sha256": "e084a35095c2c87d5a3f7c60b39dbdee408cecb1fb2300386a18543f0f9c8c43"
+    },
+    {
+      "name": "CATH-Wallet-1.0.26-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88780716,
+      "sha256": "7a0cb3ac11b694c1e0dcd434917ee1fd1e860067bb89b671e70d17ddf968a75b"
+    },
+    {
+      "name": "CATH-Wallet-1.0.26-source.zip",
+      "bytes": 4823770,
+      "sha256": "213153c37d094a9a5576797517d497ab9e891da4535c789f7902e75d7e8ab0cc"
+    },
+    {
+      "name": "CATH-Native-1.2.0-source.zip",
+      "bytes": 10890196,
+      "sha256": "d74fa92f937cce4743b476356c5c7527027616b83f18b3e8dd5d1c681fe3680b"
+    },
+    {
+      "name": "CATH-Wallet-1.0.26-Release-Notes.md",
+      "bytes": 4170,
+      "sha256": "2558463803e1a95e0114856fdf8f3b28e785a999fd390d0bbf8f220b74bc449d"
+    },
+    {
+      "name": "CATH-Wallet-1.0.26-SHA256SUMS.txt",
+      "bytes": 936,
+      "sha256": "f776ab0798d4aad7bb4c231efd83bd5f292dfe352d40e0ca07722d80008e6987"
+    }
+  ]
+}
