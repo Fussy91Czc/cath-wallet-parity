@@ -1,13 +1,24 @@
 {
   "runtime": "~/.local/share/cath-pool",
   "public_feed": "../web/pool-data/status.json",
-  "wallet_cli": "../build/bin/cath-wallet-cli",
-  "wallet_cli_sha256": "faf70aa6071e9657e0058f965bbfbf638c9ab4b32e60c3f2c07823c1a03496d0",
-  "node_libraries": "../CATH-Node-1.1.0/lib",
-  "randomx_library": "../build-randomx/librandomx.so",
-  "node_ports": [39471, 39474],
+  "wallet_cli": "../operator-tools-node-1.2.0/cath-wallet-cli",
+  "wallet_cli_sha256": "53019022713aa892ea814d608b9e90cad7a2328f92452584d1e6f9205c041033",
+  "node_libraries": "../operator-tools-node-1.2.0/CATH-Node-1.2.0/lib",
+  "randomx_library": "../operator-tools-node-1.2.0/librandomx.so",
+  "node_ports": [
+    39471,
+    39474
+  ],
   "reserved_wallet_port": 39481,
   "bind": "127.0.0.1",
-  "stratum_ports": [43433, 43434, 43435],
-  "commission_recipient": "C46Lpc1JLGgizomj3pQxaKjB7yUL2j3fKTZMmBME5m4uHAr9Mteo4ca8jNoxSwx8p9MsygNY5yfnhfBnuEGvJmfyBZU5444"
+  "stratum_ports": [
+    43433,
+    43434,
+    43435
+  ],
+  "commission_recipient": "C46Lpc1JLGgizomj3pQxaKjB7yUL2j3fKTZMmBME5m4uHAr9Mteo4ca8jNoxSwx8p9MsygNY5yfnhfBnuEGvJmfyBZU5444",
+  "node_data_dirs": [
+    "~/.local/share/cath-mainnet",
+    "~/.local/share/cath-mainnet-b"
+  ]
 }

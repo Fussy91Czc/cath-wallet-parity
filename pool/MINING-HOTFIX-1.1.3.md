@@ -1,3 +1,5 @@
+> Historical overlay for Native 1.1.0 only. For new deployment use [Easy Pool 1.2.0](README.md). Do not apply this overlay to 1.2.0.
+
 # CATH pool mining hotfix 1.1.3
 
 This is a **mining source overlay** for the existing CATH operator kit. It repairs share difficulty handling for SHA-256d, Scrypt and RandomX in POOL and SOLO modes, and brings the pool-side job handling into line with the already released CATH Node 1.1.0.

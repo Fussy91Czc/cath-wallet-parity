@@ -12,6 +12,17 @@ from payout_batches import prepare_payout, settle_native
 
 ALGORITHMS = ("sha256d", "scrypt", "randomx")
 MINER_PAYOUT_ATOMS = 20 * 100_000_000
+MAX_GROUP_ROUNDS = 32
+GROUP_MEMBER_FORMAT = "cath-native-round-member-v1"
+ADAPTIVE_BUDGET_SECONDS = 240
+
+
+class UnsignedGroupTooLarge(RuntimeError):
+    """Only raised before a group journal has been committed."""
+    def __init__(self, cause):
+        super().__init__("Native unsigned group input selection failed")
+        self.cause = cause
+
 
 SCALE = 1 << 32
 WINDOWS = {900: 60, 3600:60, 21600:180, 86400:600, 604800:3600,
@@ -58,6 +69,9 @@ class Accounting:
               payout_round TEXT, PRIMARY KEY(earned_round,address));
           CREATE INDEX IF NOT EXISTS unpaid_miner_credits ON miner_credits(address,earned_round)
               WHERE payout_round IS NULL;
+          CREATE TABLE IF NOT EXISTS payout_group_members(
+              anchor TEXT PRIMARY KEY, payout_anchor TEXT NOT NULL);
+          CREATE INDEX IF NOT EXISTS payout_group_leaders ON payout_group_members(payout_anchor);
         """)
         self.last_tick = None
 
@@ -189,12 +203,16 @@ def local_allocation(book, anchor, height, details, commission, header_hash):
 
 def process_local_round(book, port, wallet, commission, validate, record):
     anchor,height,last_hash,packed,state,txdata = record
-    lock_query = "SELECT 1 FROM rounds WHERE state IN ('signed','broadcast') LIMIT 1"
+    lock_query = "SELECT 1 FROM rounds WHERE state IN ('signed','broadcast','grouped') LIMIT 1"
     if state == "confirmed" and book.db.execute(lock_query).fetchone():
         return None
     details = json.loads(packed)
+    members = book.db.execute("""SELECT r.anchor,r.height,r.last_hash,r.details
+        FROM payout_group_members g JOIN rounds r ON r.anchor=g.anchor
+        WHERE g.payout_anchor=? ORDER BY r.height""", (anchor,)).fetchall()
     if validate:
-        validate(anchor,height,last_hash,details)
+        for a,h,tail,packed_details in members or [(anchor,height,last_hash,packed)]:
+            validate(a,h,tail,json.loads(packed_details))
     if state == "confirmed":
         if commission is None:
             raise ValueError("Missing local settlement commission")
@@ -228,29 +246,172 @@ def process_local_round(book, port, wallet, commission, validate, record):
         saved=json.loads(txdata)
     confirmed = settle_native(book,anchor,wallet,saved)
     state = "paid" if confirmed else "broadcast"
-    book.db.execute("UPDATE rounds SET state=? WHERE anchor=? AND state IN ('signed','broadcast')",(state,anchor))
+    with book.write():
+        book.db.execute("UPDATE rounds SET state=? WHERE anchor=? AND state IN ('signed','broadcast')",(state,anchor))
+        if confirmed:
+            book.db.execute("""UPDATE rounds SET state='paid' WHERE state='grouped' AND anchor IN
+                (SELECT anchor FROM payout_group_members WHERE payout_anchor=?)""", (anchor,))
     return state
 
 
-def settle(book, port, wallet, maturity=60, validate_round=None, commission=None,local_wallet=False):
+def group_allocation(book, records, commission, header_hash):
+    """Accrue every source once, then apply the minimum to their combined balance."""
+    if not book.db.in_transaction:
+        raise RuntimeError("Group allocation requires a ledger transaction")
+    gross = 0
+    for anchor,height,last_hash,packed,state,txdata in records:
+        amounts,charges = commission.distribute(book,anchor,json.loads(packed),allocate)
+        book.db.executemany("INSERT INTO commission_charges VALUES(?,?,?,?,?,?,?)",charges)
+        fee = sum(row[5] for row in charges)
+        amounts[commission.recipient] = amounts.get(commission.recipient,0)-fee
+        book.db.executemany("INSERT INTO miner_credits(earned_round,address,atoms) VALUES(?,?,?)",
+                           [(anchor,a,n) for a,n in amounts.items() if n])
+        gross += fee
+    leader,height,*_ = records[-1]
+    payments = book.payable_miners(leader,height,{},header_hash)
+    if gross:
+        payments[commission.recipient] = payments.get(commission.recipient,0)+gross
+    return payments,gross
+
+
+def process_local_group(book,port,wallet,commission,validate,records,split_on=()):
+    """One durable payment group covers many mature rounds without parallel input reuse."""
+    if not 1 < len(records) <= MAX_GROUP_ROUNDS or commission is None:
+        raise ValueError("Invalid native round group")
+    leader,height,last_hash,packed,_,_ = records[-1]
+    lock_query = "SELECT 1 FROM rounds WHERE state IN ('signed','broadcast','grouped') LIMIT 1"
+    def unchanged():
+        if book.db.execute(lock_query).fetchone():
+            return False
+        return all(book.db.execute("SELECT height,last_hash,details,state,txs FROM rounds WHERE anchor=?",
+            (row[0],)).fetchone() == row[1:] for row in records)
+    def header_hash(h):
+        return rpc(port,"get_block_header_by_height",{"height":h})["block_header"]["hash"]
+    def validate_sources():
+        for a,h,tail,details,state,txdata in records:
+            if state != "confirmed" or header_hash(h) != tail:
+                raise ValueError("Native payout source changed")
+            if validate:
+                validate(a,h,tail,json.loads(details))
+    validate_sources()
+    with book.write():
+        if not unchanged():
+            return None
+        book.db.execute("SAVEPOINT preview_group")
+        amounts,gross = group_allocation(book,records,commission,header_hash)
+        book.db.execute("ROLLBACK TO preview_group")
+        book.db.execute("RELEASE preview_group")
+    try:
+        saved = prepare_payout(wallet,amounts,commission.recipient,gross)
+    except split_on as exc:
+        # The preview was rolled back and no signed journal exists here.
+        # Errors after the journal commit must NEVER enter this branch.
+        raise UnsignedGroupTooLarge(exc) from exc
+    # Signing can take time. Recheck all chain/ownership/maturity invariants before journal commit.
+    validate_sources()
+    with book.write():
+        if not unchanged():
+            return None
+        if group_allocation(book,records,commission,header_hash) != (amounts,gross):
+            raise RuntimeError("Native group allocation changed before commit")
+        for a,*_ in records:
+            book.db.execute("INSERT INTO payout_group_members VALUES(?,?)",(a,leader))
+            if a == leader:
+                book.db.execute("UPDATE rounds SET state='signed',txs=? WHERE anchor=?",(json.dumps(saved),a))
+            else:
+                reference=json.dumps(dict(format=GROUP_MEMBER_FORMAT,leader=leader))
+                book.db.execute("UPDATE rounds SET state='grouped',txs=? WHERE anchor=?",(reference,a))
+    # Reuse the original journal and the existing per-part before-relay persistence.
+    record=book.db.execute("SELECT anchor,height,last_hash,details,state,txs FROM rounds WHERE anchor=?",(leader,)).fetchone()
+    return process_local_round(book,port,wallet,commission,None,record)
+
+
+def settle(book, port, wallet, maturity=60, validate_round=None, commission=None,local_wallet=False,
+           group_rounds=1, max_height=None, split_on=(), adaptive=None):
     """Persist signed metadata before relay. Repeated submission carries the same transaction hash."""
     tip = rpc(port, "get_info")["height"] - 1
+    if type(group_rounds) is not int or not 1 <= group_rounds <= MAX_GROUP_ROUNDS:
+        raise ValueError("Invalid native round group limit")
     results = []
+    adaptive = adaptive if adaptive is not None else {}
     pending = """SELECT anchor,height,last_hash,details,state,txs FROM rounds
                  WHERE state IN ('confirmed','signed','broadcast')
                  ORDER BY CASE WHEN ? AND state IN ('signed','broadcast') THEN 0 ELSE 1 END, height"""
-    for anchor,height,last_hash,packed,state,txdata in book.db.execute(pending,(local_wallet,)).fetchall():
+    records=book.db.execute(pending,(local_wallet,)).fetchall()
+    for anchor,height,last_hash,packed,state,txdata in records:
+        if state=='confirmed' and max_height is not None and height>max_height:
+            continue
         if tip - height + 1 < maturity:
             continue
         if rpc(port,"get_block_header_by_height",{"height":height})["block_header"]["hash"] != last_hash:
             # A deep reorg can be reversed. A changed block never authorizes a replacement payment.
             continue
         if local_wallet:
+            # A grouping journal always blocks other signing, even if its canonical source reorged.
+            if state == 'confirmed' and group_rounds > 1:
+                if book.db.execute("SELECT 1 FROM rounds WHERE state IN ('signed','broadcast','grouped') LIMIT 1").fetchone():
+                    break
+                candidates=book.db.execute("""SELECT anchor,height,last_hash,details,state,txs FROM rounds
+                    WHERE state='confirmed' AND height<=? ORDER BY height LIMIT ?""",
+                    (min(tip-maturity+1,max_height) if max_height is not None else tip-maturity+1,
+                     group_rounds)).fetchall()
+                eligible=[]
+                for row in candidates:
+                    if rpc(port,"get_block_header_by_height",{"height":row[1]})["block_header"]["hash"] == row[2]:
+                        eligible.append(row)
+                if len(eligible)>1:
+                    first_anchor=eligible[0][0]
+                    prior=adaptive.pop("prior_retry_hint",None)
+                    if (split_on and isinstance(prior,dict)
+                            and prior.get("anchor")==first_anchor
+                            and type(prior.get("limit")) is int
+                            and 1<=prior["limit"]<len(eligible)):
+                        eligible=eligible[:prior["limit"]]
+                    adaptive["candidate_count"]=len(eligible)
+                    adaptive["attempts"]=[]
+                    started=time.monotonic()
+                    while len(eligible)>1:
+                        size=len(eligible)
+                        adaptive["attempts"].append({"rounds":size,"phase":"unsigned_prepare"})
+                        try:
+                            new_state=process_local_group(book,port,wallet,commission,validate_round,eligible,split_on)
+                        except UnsignedGroupTooLarge as exc:
+                            reason=getattr(exc.cause,"reason_code","input_selection_failed")
+                            adaptive["attempts"][-1].update(result="insufficient_spendable_outputs",reason=reason)
+                            limit=max(1,size//2)
+                            adaptive["retry_hint"]={"anchor":first_anchor,"limit":limit}
+                            eligible=eligible[:limit]
+                            # Bound each cycle. The next cycle can resume with the smaller
+                            # prefix; never discard, skip or re-sign a persisted journal.
+                            if time.monotonic()-started>=ADAPTIVE_BUDGET_SECONDS:
+                                raise exc.cause from exc
+                            continue
+                        adaptive["attempts"][-1]["result"]=new_state or "deferred"
+                        if new_state is not None:
+                            adaptive.pop("retry_hint",None)
+                            results.extend((row[1],new_state if row[0]==eligible[-1][0] or new_state=='paid' else 'grouped')
+                                           for row in eligible)
+                        break
+                    else:
+                        # Oldest canonical mature round only, never a later cheaper round.
+                        adaptive["attempts"].append({"rounds":1,"phase":"unsigned_prepare"})
+                        try:
+                            new_state=process_local_round(book,port,wallet,commission,validate_round,eligible[0])
+                        except split_on as exc:
+                            # No further reduction is possible. If a journal was committed
+                            # by the single-round path it remains authoritative on retry.
+                            adaptive["attempts"][-1].update(result="deferred",reason=getattr(exc,"reason_code","input_selection_failed"))
+                            raise
+                        adaptive["attempts"][-1]["result"]=new_state or "deferred"
+                        if new_state is not None:
+                            adaptive.pop("retry_hint",None)
+                            results.append((eligible[0][1],new_state))
+                    break
             new_state=process_local_round(book,port,wallet,commission,validate_round,
                                          (anchor,height,last_hash,packed,state,txdata))
             if new_state is not None:results.append((height,new_state))
-            # Independent RC2 operators process one durable round action per timer tick.
-            break
+            if new_state!="paid":break
+            continue
         with book.write():
             record = book.db.execute("SELECT height,last_hash,details,state,txs FROM rounds WHERE anchor=?",(anchor,)).fetchone()
             if record is None:

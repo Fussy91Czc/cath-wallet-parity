@@ -53,6 +53,7 @@ class NativePool(Pool):
         self.network = network
         self.lanes = tuple(lane for lane in range(3) if mask & (1 << lane))
         self.plan = None
+        self.latest_lane_plan = None
         self.refresh_after = 0.0
         self.last_error = None
         self.tx_count = None
@@ -63,17 +64,19 @@ class NativePool(Pool):
     def randomx_seed(self):
         return self.seed
 
-    def read_plan(self, tip, mana_receipts=()):
+    def read_plan(self, tip, mana_receipts=(), mask=None):
+        mask = self.mask if mask is None else mask
+        lanes = tuple(i for i in range(3) if mask & (1 << i))
         result = rpc(self.daemon_port, "get_cath_mining_job",
-                     {"lane_mask": self.mask, "addresses": self.addresses, **({"mana_receipts": list(mana_receipts)} if mana_receipts else {})}, timeout=6)
+                     {"lane_mask": mask, "addresses": self.addresses, **({"mana_receipts": list(mana_receipts)} if mana_receipts else {})}, timeout=6)
         anchor, stamp = result.get("anchor"), result.get("timestamp")
         if anchor != tip.block_hash or result.get("seed_hash") != self.seed or type(stamp) is not int:
             raise SyncError("The native job does not match the observed daemon tip")
         wire_members = result.get("members")
-        if not isinstance(wire_members, list) or len(wire_members) != len(self.lanes):
+        if not isinstance(wire_members, list) or len(wire_members) != len(lanes):
             raise SyncError("The daemon returned an incomplete mining plan")
         members = {}
-        for offset, (lane, item) in enumerate(zip(self.lanes, wire_members, strict=True)):
+        for offset, (lane, item) in enumerate(zip(lanes, wire_members, strict=True)):
             height, blob, commitment, target = (item[key] for key in ("height", "template_blob", "commitment", "target"))
             if (item.get("lane") != lane or height != tip.height + offset or not HEX.fullmatch(blob)
                     or not HASH.fullmatch(commitment) or not HASH.fullmatch(target) or int(target, 16) == 0):
@@ -109,6 +112,9 @@ class NativePool(Pool):
             plan = MiningPlan(old.anchor, old.timestamp, members, True)
             self.persist_lane_plan(plan)
             self.plan = plan
+            # The durable plan pins winning proofs. Keep the validated live
+            # templates separately for pools that accept work on solved lanes.
+            self.latest_lane_plan = fresh
         except (OSError, SyncError, RuntimeError, ValueError, TypeError, KeyError) as error:
             self.last_error = str(error)
             return
@@ -118,6 +124,7 @@ class NativePool(Pool):
 
     def invalidate(self):
         self.plan = None
+        self.latest_lane_plan = None
         self.pending.clear()
         self.submitted.clear()
         for session in tuple(self.sessions):
@@ -151,11 +158,13 @@ class NativePool(Pool):
             if session.worker is not None and not session.writer.is_closing():
                 self.send_job(session)
 
-    def make_job(self, session):
-        if self.plan is None or session.algorithm not in self.plan.members:
+    def make_job(self, session, plan=None):
+        if plan is None:
+            plan = self.plan
+        if plan is None or session.algorithm not in plan.members:
             raise ShareError(21, "no native job for this algorithm")
-        member = self.plan.members[session.algorithm]
-        template = Candidate(session.algorithm, self.plan.anchor, member.timestamp if member.timestamp is not None else self.plan.timestamp, 0,
+        member = plan.members[session.algorithm]
+        template = Candidate(session.algorithm, plan.anchor, member.timestamp if member.timestamp is not None else plan.timestamp, 0,
                              payment=Commitment(member.commitment))
         session.job = Job(f"{next(self.sequence):x}", template, member.target)
         return session.job
@@ -267,24 +276,3 @@ def listen_port(raw):
     return 0 if raw == "0" else port_number(raw)
 
 
-def main():
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--daemon-port", type=port_number, required=True)
-    cli.add_argument("--addresses", nargs=3, required=True, metavar=("SHA256D", "SCRYPT", "RANDOMX"))
-    cli.add_argument("--ports", nargs=3, type=listen_port, default=PORTS)
-    cli.add_argument("--lane-mask", type=int, choices=(3, 5, 6, 7), default=7)
-    cli.add_argument("--randomx-lib", type=Path, required=True)
-    cli.add_argument("--status-json", type=Path)
-    args = cli.parse_args()
-    try:
-        asyncio.run(serve(args))
-    except KeyboardInterrupt:
-        return 0
-    except (OSError, SyncError, ValueError) as error:
-        print(f"CATH pool: {error}", file=sys.stderr)
-        return 1
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

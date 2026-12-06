@@ -219,11 +219,18 @@ class Compatibility(unittest.TestCase):
              for i,(algo,member) in enumerate(self.pool.plan.members.items())},True)
         s.shared_difficulty.started -= 61
         self.pool.next_lane_refresh = 0
-        with patch.object(self.pool,"fresh_lane_plan",return_value=fresh):
+        with patch.object(self.pool,"fresh_lane_plan",return_value=fresh), patch("public_pool.rpc",return_value={"block_header":{"hash":ANCHOR,"timestamp":int(__import__("time").time())}}):
             self.pool.refresh_lane_jobs(Tip(300,ANCHOR))
         self.assertIs(self.pool.plan.members["sha256d"],original)
-        self.assertEqual(s.job.template,job.template)
+        # Production 1.2.0 serves fresh classic ordinary-share templates
+        # while the durable winning proof is still pinned to the old member.
+        self.assertEqual(s.job.template.timestamp,200)
         self.assertEqual(s.job.target,job.target)
+        self.assertIs(self.pool.require_job(s,job.id),job)
+        winner=self.pool.proofs(ANCHOR)["sha256d"].copy()
+        self.submit(s,5,TARGET)
+        self.assertEqual(self.pool.proofs(ANCHOR)["sha256d"],winner)
+        self.assertIs(self.pool.plan.members["sha256d"],original)
         self.assertEqual(self.pool.plan.members["randomx"].timestamp,202)
         self.assertEqual(self.book.db.execute("SELECT count(*) FROM proofs").fetchone()[0],1)
         stored=json.loads(self.book.db.execute("SELECT plan FROM plans").fetchone()[0])

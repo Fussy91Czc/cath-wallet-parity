@@ -101,77 +101,10 @@ def stop_candidate(process, port):
         process.wait()
 
 
-def update_on_start(bundle, base, data, ports):
-    from updates import NodeUpdates
-
-    env = runtime_environment(bundle)
-    updater = NodeUpdates(data / ".node-updates", env)
-    # The bundled 1.1.0 release is signed feed serial 2. Never fall back
-    # to an older cached daemon when upgrading the base bundle.
-    serial, previous = updater.current()
-    previous = previous if previous is not None and serial >= 2 else base
-    try:
-        candidate = updater.check(max(2, serial))
-    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
-        print(f"CATH update deferred: {error}", file=sys.stderr, flush=True)
-        return previous
-
-    if candidate is None:
-        return previous
-    revision, executable, checksum = candidate
-    try:
-        with tempfile.TemporaryDirectory(prefix="cath-node-preflight-") as work:
-            test_ports = free_local_ports()
-            process = subprocess.Popen(daemon_command(executable, Path(work), test_ports),
-                                       env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            try:
-                wait_for_node(process, test_ports[1])
-            finally:
-                stop_candidate(process, test_ports[1])
-    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
-        print(f"CATH update {revision} failed preflight: {error}", file=sys.stderr, flush=True)
-        return previous
-
-    try:
-        process = subprocess.Popen(daemon_command(executable, data, ports), env=env)
-    except OSError as error:
-        print(f"CATH update {revision} could not start: {error}", file=sys.stderr, flush=True)
-        return previous
-    accepted = False
-    shutdown = False
-
-    def request_shutdown(*_):
-        nonlocal shutdown
-        shutdown = True
-        stop_candidate(process, ports[1])
-
-    handlers = {name: signal.signal(name, request_shutdown) for name in (signal.SIGINT, signal.SIGTERM)}
-    try:
-        wait_for_node(process, ports[1])
-        if not shutdown:
-            updater.commit(revision, checksum)
-            print(f"CATH node release {revision} is active.", flush=True)
-            accepted = True
-            return process.wait()
-        return process.wait()
-    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
-        if shutdown:
-            return process.wait()
-        print(f"CATH update {revision} stopped before acceptance: {error}", file=sys.stderr, flush=True)
-        return previous
-    finally:
-        try:
-            if not accepted:
-                stop_candidate(process, ports[1])
-        finally:
-            for name, handler in handlers.items():
-                signal.signal(name, handler)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("run", "check", "sync", "follow"))
-    parser.add_argument("--bundle", type=Path, default=Path("CATH-Node-1.1.0"))
+    parser.add_argument("--bundle", type=Path, default=Path("CATH-Node-1.2.0"))
     default_data = (Path(os.environ["LOCALAPPDATA"]) / "Catholic-Coin-CATH" / "mainnet-node"
                     if os.name == "nt" else Path.home() / ".local/share/cath-mainnet")
     parser.add_argument("--data", type=Path, default=default_data)
@@ -183,8 +116,8 @@ def main():
     parser.add_argument("--auto-update", action="store_true",
                         help="Check and install compatible signed daemon updates when starting a replica")
     opt = parser.parse_args()
-    if opt.auto_update and opt.action != "run":
-        parser.error("--auto-update is available only with run")
+    if opt.auto_update:
+        parser.error("Use a verified complete runtime bundle; daemon-only updates are disabled")
     ports = (opt.p2p, opt.rpc, opt.zmq)
     if len(set(ports)) != 3 or any(not 0 < port < 65536 for port in ports):
         parser.error("Choose three distinct ports from 1 to 65535")
@@ -203,8 +136,8 @@ def main():
         os.execv(sys.executable, cmd)
     launcher = bundle / "bin/cathd.exe" if os.name == "nt" else bundle / "cath-node"
     version = subprocess.check_output([str(launcher), "--version"], text=True)
-    if "CATH Native 1.1.0 (mainnet)" not in version:
-        raise ValueError("This launcher requires the CATH Native 1.1.0 (mainnet) bundle")
+    if version.strip() != "CATH Native 1.2.0 (mainnet)":
+        raise ValueError("This launcher requires the CATH Native 1.2.0 (mainnet) bundle")
     os.umask(0o077)
     data = opt.data.expanduser().resolve()
     data.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -216,11 +149,6 @@ def main():
             f.write(GENESIS + "\n")
     elif marker.read_text().strip() != GENESIS:
         raise ValueError("Data directory belongs to a different chain")
-    if opt.auto_update:
-        selected = update_on_start(bundle, launcher, data, ports)
-        if isinstance(selected, int):
-            return selected
-        launcher = selected
     args = daemon_command(launcher, data, ports)
     env = runtime_environment(bundle) if launcher.parent != bundle else os.environ
     if os.name == "nt":

@@ -1,0 +1,56 @@
+{
+  "scope": "isolated QA; no production wallet or payment",
+  "installation": {
+    "scope": "isolated loopback; disposable wallet; copied public ledger",
+    "checks_passed": 15,
+    "checks": [
+      "clean install creates configuration and exact complete runtime",
+      "repeat install preserves config byte-for-byte",
+      "upgrade creates separate config without modifying original",
+      "original replica paths and public fee recipient preserved",
+      "actual bundled node 0 activates correct PQ schedule",
+      "actual bundled node 1 activates correct PQ schedule",
+      "both nodes retain identical canonical public ledger",
+      "native 1.2.0 disposable wallet provision and reopen",
+      "public ownership proof, fees and both PQ replicas checked",
+      "real generic mempool worker accepts both exact offline nodes",
+      "new native payout CLI refreshes copied mainnet; zero spendable funds",
+      "real empty payout ledger remains ready and threshold unchanged",
+      "real Stratum engine builds native job and three algorithm feeds",
+      "all three real local Stratum ports listen",
+      "no production assets or payments used"
+    ],
+    "private_state_published": false,
+    "funded_payments": false
+  },
+  "public_mempool": {
+    "checks_passed": 18,
+    "checks": [
+      "isolated a genesis",
+      "isolated b genesis",
+      "original mismatch reproduced",
+      "native public classification excludes do-not-relay",
+      "both directions use native signed transaction admission",
+      "both public transactions present on both nodes",
+      "private transaction not present on B",
+      "repeated sync sends no duplicates",
+      "exact signed bytes on a 985eef86",
+      "exact signed bytes on a f8107c95",
+      "exact signed bytes on b 985eef86",
+      "exact signed bytes on b f8107c95",
+      "disposable private TX removed only from isolated test pool",
+      "both public transactions eligible for mining",
+      "both relayed public tx confirmed on both independent nodes",
+      "both mempools clear after confirmation",
+      "different chain tips defer all sends",
+      "confirmed payments survive restart and sync stays idle"
+    ],
+    "isolated": true,
+    "production_assets_used": false,
+    "helper_sha256": "a2f405743dd2ef058b774c0448feaa1c18e92da150fb419284ec89bd13b7ffcd"
+  },
+  "mining_fixture_tests": 12,
+  "adaptive_and_partial_round_tests": 11,
+  "native_randomx_vectors": 2,
+  "legacy_payout_regression_suites": 2
+}

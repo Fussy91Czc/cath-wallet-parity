@@ -1,0 +1,34 @@
+{
+  "schema": "lajkto-wallet-release-v1",
+  "coin": "CATH",
+  "tag": "cath-pool-v1.2.0",
+  "title": "CATH Easy Pool 1.2.0 / full Linux operator kit",
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "CATH-Operator-1.2.0-Easy-Pool-linux-x86_64.zip",
+      "bytes": 44309380,
+      "sha256": "533ebf74beec8422e45190995b6bf405b1505de03225406780681c846fa47a9c"
+    },
+    {
+      "name": "CATH-Pool-Runtime-1.2.0-linux-x86_64.tar.gz",
+      "bytes": 44127546,
+      "sha256": "a08c7dca2e21d7e864a50c5101b901259656c940f93c97b9497ceacae3c40699"
+    },
+    {
+      "name": "CATH-Pool-1.2.0-Release-Notes.md",
+      "bytes": 9804,
+      "sha256": "cb82ba771ddc1967c66d360c780efa9732df2edbc298ffc9f0262c624e6f7a01"
+    },
+    {
+      "name": "CATH-Pool-1.2.0-signed-manifest.json",
+      "bytes": 1144,
+      "sha256": "0f5b6199a99a45559321859674f846a3b6f2068b1c2fa4b83d4fd597a742de2f"
+    },
+    {
+      "name": "CATH-Pool-1.2.0-SHA256SUMS.txt",
+      "bytes": 425,
+      "sha256": "2335037862e51b3e7cec83f472ffc7540179a7c39947dd79f1bfceca3a631e82"
+    }
+  ]
+}

@@ -15,10 +15,10 @@
   },
   {
     "id": "node",
-    "name": "CATH-Node-1.1.0-linux-x86_64.tar.gz",
-    "bytes": 7484058,
-    "sha256": "7cd624c18d35a7f9daff1f06433a2e6b21d85e19610b14155021f5a538192d5d",
-    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.1.0-linux-x86_64.tar.gz"
+    "name": "CATH-Node-1.2.0-linux-x86_64.tar.gz",
+    "bytes": 27342139,
+    "sha256": "1c30ad5be6919fa07a9523f84fb1abaea01398053d1a57d0431d8fd954a2884f",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.2.0-linux-x86_64.tar.gz"
   },
   {
     "id": "linux-deb",
@@ -74,17 +74,17 @@
   },
   {
     "id": "pool-easy-setup",
-    "name": "CATH-Operator-1.0.0-rc2-payout-1.1.2.zip",
-    "sha256": "f43e7937b6a935c2c0b01586b71d5b4cc88fc7d1505ae1950d6955f3c80725dd",
-    "url": "https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip",
-    "bytes": 4270919
+    "name": "CATH-Operator-1.2.0-Easy-Pool-linux-x86_64.zip",
+    "sha256": "533ebf74beec8422e45190995b6bf405b1505de03225406780681c846fa47a9c",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Operator-1.2.0-Easy-Pool-linux-x86_64.zip",
+    "bytes": 44309380
   },
   {
     "id": "node-windows",
-    "name": "CATH-Node-1.1.0-Windows-x64.zip",
-    "sha256": "1aa403a101d7aff734d32f8476c21e852db8d26548267e2eb7a5f03b93bd8b33",
-    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.1.0-Windows-x64.zip",
-    "bytes": 10281260
+    "name": "CATH-Node-1.2.0-Windows-x64.zip",
+    "sha256": "2e9ec5dfcd5d2b70a969376651a41547ebf70ca77e2dcf5181637b2591d2f9f8",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Node-1.2.0-Windows-x64.zip",
+    "bytes": 11228380
   },
   {
     "id": "android-1.0.2",
@@ -294,5 +294,12 @@
     "bytes": 256082,
     "sha256": "6e94e82029c412deb08333af1823d427499efaf9e11ae92a3c84ba4ac5b8db3a",
     "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.7-Windows-source-changes.zip"
+  },
+  {
+    "id": "pool-runtime-1.2.0",
+    "name": "CATH-Pool-Runtime-1.2.0-linux-x86_64.tar.gz",
+    "bytes": 44127546,
+    "sha256": "a08c7dca2e21d7e864a50c5101b901259656c940f93c97b9497ceacae3c40699",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Pool-Runtime-1.2.0-linux-x86_64.tar.gz"
   }
 ]

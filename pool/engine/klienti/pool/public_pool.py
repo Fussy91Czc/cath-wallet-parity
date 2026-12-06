@@ -2,9 +2,10 @@
 import argparse
 import asyncio
 from contextlib import nullcontext
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from functools import lru_cache
 import json
+from http.client import HTTPException
 import os
 from pathlib import Path
 import re
@@ -19,7 +20,8 @@ from accounting import Accounting, settle
 from epiphany import confirmed_epiphany
 from cath_networks import NETWORKS
 from cath_peer import GENESIS
-from htp import ALGORITHMS, CLASSIC_ALGORITHMS
+from htp import ALGORITHMS, CLASSIC_ALGORITHMS, ROUND_TIMEOUT
+from timeout_rounds import TimeoutRounds, PAIRS, lanes
 from mana import DAY, Gate, Parish
 from native_pool import NativePool, MiningPlan, Member
 from receipts import ManaJob, Receipts, bind_job, receipt_matches_address
@@ -29,6 +31,7 @@ from private_wallet import wallet_session
 from sync_cath import genesis, rpc, SyncError
 
 PORTS = (43333, 43334, 43335)
+CLASSIC_INFLIGHT_SECONDS = 10
 
 
 def share_target(target):
@@ -38,11 +41,15 @@ def share_target(target):
 @dataclass(frozen=True)
 class SharedPoolJob(Job):
     share_limit: int
+    mask: int = 7
+    member: Member | None = None
 
 
 @dataclass(frozen=True)
 class SharedManaJob(ManaJob):
     pool_share_limit: int
+    mask: int = 7
+    member: Member | None = None
 
 
 # Expected work per share. Separate state for each authenticated mining session.
@@ -94,11 +101,11 @@ def varint(number):
     return bytes([(number & 127) | 128]) + varint(number >> 7)
 
 
-def member_matches(row, anchor, member, lane, proof, stamp):
+def member_matches(row, anchor, member, lane, proof, stamp, mask=7):
     block = json.loads(row["json"])
     extra = block["miner_tx"]["extra"]
     extra = bytes.fromhex(extra) if isinstance(extra,str) else bytes(extra)
-    witness = b"CHTP\x02" + bytes([7, lane]) + struct.pack("<QI",stamp,proof["nonce"]) + bytes.fromhex(proof["extra_nonce"])
+    witness = b"CHTP\x02" + bytes([mask, lane]) + struct.pack("<QI",stamp,proof["nonce"]) + bytes.fromhex(proof["extra_nonce"])
     suffix = bytes([2,len(witness)]) + witness
     if not extra.endswith(suffix): return False
     full = varint(len(extra)) + extra
@@ -136,6 +143,7 @@ class PublicPool(NativePool):
     def __init__(self, port, address, proof, book, wallet, parish_book=None, mana_units=None, seed=GENESIS, gate_threshold=None, network=NETWORKS["regtest"], commission=None):
         super().__init__(port,[address]*3,7,proof,seed,network)
         self.book,self.wallet=book,wallet
+        self.timeout=TimeoutRounds(book.db)
         self.commission=commission
         self.parish_book=parish_book or book
         self.parish = Parish(self.parish_book.db)
@@ -148,6 +156,12 @@ class PublicPool(NativePool):
         self.gate = None
         self.holiday_event = None
         self.cached_address=lru_cache(maxsize=1024)(self.is_native_address)
+        self._proof_submission=None
+        self._proof_retry_anchor=None
+        self._proof_retry_after=0.0
+        self._proof_failed_mask=None
+        self._proof_started_at=0.0
+        self._proof_metrics={"attempts":0,"acks":0,"failures":0,"retries":0,"completion_ms_total":0.0,"last_completion_ms":None,"last_error_type":None,"closing_stale":0}
 
     def is_native_address(self, value):
         if not re.fullmatch(r"[1-9A-HJ-NP-Za-km-z]{95,106}",value): return False
@@ -322,16 +336,46 @@ class PublicPool(NativePool):
             return set()
         return set(self.proofs(self.plan.anchor))
 
-    def fresh_lane_plan(self,tip):
+    def fresh_lane_plan(self,tip,mask=7):
         claims=self.receipts.eligible(self.daemon_port,tip.height) if self.receipt_capable else []
         while True:
             try:
-                return super().read_plan(tip,claims)
+                return super().read_plan(tip,claims,mask)
             except SyncError:
                 if not claims: raise
                 claims.pop()
 
+    def refresh_timeout_plan(self,tip):
+        timing=self.timeout
+        if self.plan is None or not self.plan.independent_lane_timing:
+            return False
+        now=time.monotonic()
+        if now < timing.next_refresh: return False
+        timing.next_refresh=now+10
+        old=timing.plan
+        try:
+            if timing.anchor!=tip.block_hash:
+                parent=rpc(self.daemon_port,"get_block_header_by_hash",{"hash":tip.block_hash},timeout=5)["block_header"]
+                if parent["hash"]!=tip.block_hash: raise SyncError("Timeout anchor changed")
+                timing.eligible_at=parent["timestamp"]+ROUND_TIMEOUT
+                timing.anchor=tip.block_hash
+            stamp=int(time.time())
+            if stamp < timing.eligible_at: return False
+            mask=timing.select(self.plan,stamp)
+            if mask==7:
+                timing.mask,timing.plan=7,None
+            else:
+                fresh=self.fresh_lane_plan(tip,mask)
+                if (not fresh.independent_lane_timing or fresh.timestamp<timing.eligible_at or
+                        any(member.target!=self.plan.members[name].target for name,member in fresh.members.items())):
+                    raise SyncError("Timeout job violates parent timing or lane target")
+                timing.mask,timing.plan=mask,fresh
+        except (OSError,SyncError,ValueError,KeyError,TypeError):
+            timing.mask,timing.plan=7,None
+        return old!=timing.plan
+
     def refresh_lane_jobs(self, tip):
+        changed = self.refresh_timeout_plan(tip)
         super().refresh_lane_jobs(tip)
         # Native templates for solved lanes are frozen until the round closes.
         # Their per-session share targets still need to adapt during that wait.
@@ -346,7 +390,7 @@ class PublicPool(NativePool):
                     or session.writer.is_closing() or difficulty is None
                     or difficulty.started is None):
                 continue
-            if now - difficulty.started >= 60 or difficulty.samples >= 8:
+            if changed or now - difficulty.started >= 60 or difficulty.samples >= 8:
                 self.send_job(session)
 
     def persist_lane_plan(self,plan):
@@ -361,24 +405,40 @@ class PublicPool(NativePool):
 
     def invalidate(self):
         super().invalidate()
+        self.timeout.reset()
         self.gate = None
         self.holiday_event = None
 
     def make_job(self,session):
-        job=super().make_job(session)
+        previous = session.job
+        classic = session.algorithm in CLASSIC_ALGORITHMS
+        source=(self.latest_lane_plan if classic else None) or self.plan
+        mask=7
+        pair=self.timeout.plan
+        if pair and pair.anchor==self.plan.anchor and session.algorithm in pair.members:
+            if session.algorithm not in self.timeout.solutions(pair.anchor,self.timeout.mask):
+                source,mask=pair,self.timeout.mask
+        job=super().make_job(session,source)
+        member=source.members[session.algorithm]
+        if (classic and previous is not None and previous.template == job.template
+                and previous.target == job.target and getattr(previous,"mask",7)==mask):
+            # Some Stratum miners compare the header and keep its original ID.
+            # Change the share difficulty only when real new work is available.
+            session.job = previous
+            return previous
         if session.algorithm in SHARE_WORK:
             if not hasattr(session, "shared_difficulty"):
                 session.shared_difficulty = SharedDifficulty(*SHARE_WORK[session.algorithm])
             limit = session.shared_difficulty.limit(job.target, time.monotonic())
-            job = SharedPoolJob(job.id, job.template, job.target, limit)
+            job = SharedPoolJob(job.id, job.template, job.target, limit, mask, member)
         if session.algorithm=='randomx' and self.receipt_capable and getattr(session,'mana_authenticated',False):
             try:
-                bound=bind_job(self,session,job)
+                bound=bind_job(self,session,job,member)
                 if isinstance(bound, ManaJob) and isinstance(job, SharedPoolJob):
                     # Receipt validation retains its native work requirement.
                     # Ordinary pool accounting uses the separately assigned work.
                     job=SharedManaJob(bound.id,bound.template,bound.target,
-                                      bound.share_limit,bound.prefix,bound.member_blob,job.share_limit)
+                                      bound.share_limit,bound.prefix,bound.member_blob,job.share_limit,mask,member)
                 else:
                     job=bound
             except (OSError,SyncError,ValueError):
@@ -388,14 +448,35 @@ class PublicPool(NativePool):
 
     def send_job(self,session):
         if session.algorithm in CLASSIC_ALGORITHMS and self.plan:
+            previous = session.job
             job=self.make_job(session)
+            if job is previous:
+                return
+            session.previous_classic_job = None
+            if previous is not None and previous.template.parent == job.template.parent:
+                session.previous_classic_job = (previous, time.monotonic() + CLASSIC_INFLIGHT_SECONDS)
             limit = assigned_share_target(job)
             self.send(session,dict(id=None,method="mining.set_difficulty",params=[DIFF1[session.algorithm]/limit]))
             self.send(session,dict(id=None,method="mining.notify",params=notify(job.id,job.template,job.target)))
         else: super().send_job(session)
 
+    def require_job(self, session, job_id):
+        pending = getattr(session, "previous_classic_job", None)
+        if pending is not None and session.worker is not None and session.job is not None:
+            previous, expires = pending
+            if (previous.id == job_id and time.monotonic() <= expires and self.plan
+                    and previous.template.parent == self.plan.anchor
+                    and (session.algorithm in self.completed_lanes() or getattr(previous,"mask",7)!=7
+                         or getattr(session.job,"mask",7)!=7)):
+                # Its winner is already durable. Late work is checked at the
+                # originally assigned difficulty and deduplicated in the book.
+                return previous
+        return super().require_job(session, job_id)
+
     def xmrig_job(self,job):
         result=super().xmrig_job(job)
+        if getattr(job,"member",None) is not None:
+            result["height"]=job.member.height
         target=assigned_share_target(job)
         limit=min((target+1)>>192,(1<<64)-1)
         result["target"]=limit.to_bytes(8,"little").hex()
@@ -405,21 +486,110 @@ class PublicPool(NativePool):
         return {name:dict(nonce=n,extra_nonce=x) for name,n,x in self.book.db.execute(
             "SELECT lane,nonce,extra FROM proofs WHERE anchor=?",(anchor,))}
 
+    def candidate_rounds(self, anchor, full):
+        proofs = self.proofs(anchor)
+        if all(k in proofs for k in ALGORITHMS):
+            members = {name: dict(full["members"][name]) for name in ALGORITHMS}
+            mana = self.book.db.execute("SELECT blob FROM mana_winning_member WHERE anchor=?",(anchor,)).fetchone()
+            if mana:
+                members["randomx"]["template_blob"] = mana[0]
+            yield 7, members, proofs, {}
+        for mask in PAIRS:
+            winners = self.timeout.solutions(anchor,mask)
+            included = lanes(mask)
+            if all(name in winners for name in included):
+                yield (mask, {name:winners[name][1] for name in included},
+                       {name:winners[name][2] for name in included},
+                       {name:winners[name][0] for name in included})
+
+    def processing_status(self):
+        metrics=getattr(self,"_proof_metrics",None)
+        if metrics is None:
+            metrics=self._proof_metrics={"attempts":0,"acks":0,"failures":0,"retries":0,"completion_ms_total":0.0,"last_completion_ms":None,"last_error_type":None,"closing_stale":0}
+        pending=self._proof_submission
+        return dict(metrics,in_flight=int(pending is not None),
+                    in_flight_ms=round((time.monotonic()-getattr(self,"_proof_started_at",time.monotonic()))*1000.0,3) if pending else 0,
+                    pid=os.getpid(),max_in_flight=1)
+
     def submit_ready(self):
+        # The event loop is still the sole owner of plans, sessions and the
+        # ledger. The worker receives only one immutable snapshot of an
+        # already complete proof set, not any nonce-search job.
+        pending=self._proof_submission
+        if pending is not None:
+            anchor,mask,future=pending
+            if not future.done():return
+            self._proof_submission=None
+            self.processing_status()
+            elapsed=round((time.monotonic()-self._proof_started_at)*1000.0,3)
+            metrics=self._proof_metrics
+            metrics["last_completion_ms"]=elapsed
+            metrics["completion_ms_total"]=round(metrics["completion_ms_total"]+elapsed,3)
+            try:
+                future.result()
+            except (OSError,SyncError,ValueError,TypeError,KeyError,RuntimeError,HTTPException) as error:
+                metrics["failures"]+=1
+                metrics["last_error_type"]=type(error).__name__
+                self._proof_retry_anchor=anchor
+                self._proof_retry_after=time.monotonic()+10.0
+                self._proof_failed_mask=mask
+                self.last_error="Proof processing: "+type(error).__name__
+                if self.plan and self.plan.anchor==anchor:self.refresh_after=0
+                return
+            metrics["acks"]+=1
+            metrics["last_error_type"]=None
+            if self.plan and self.plan.anchor==anchor:
+                self.invalidate()
+                self.refresh_after=0
+            return
         plan=self.plan
-        if not plan: return
-        proofs=self.proofs(plan.anchor)
-        if len(proofs)!=3: return
-        bound=self.book.db.execute("SELECT blob FROM mana_winning_member WHERE anchor=?",(plan.anchor,)).fetchone()
-        templates=[plan.members[k].template_blob for k in ALGORITHMS]
-        if bound: templates[-1]=bound[0]
-        rpc(self.daemon_port,"submit_cath_mining_round",dict(lane_mask=7,
-            templates=templates,
-            proofs=[proofs[k] for k in ALGORITHMS]),timeout=30)
-        self.invalidate()
-        self.refresh_after=0
+        if plan is None:return
+        if self._proof_retry_anchor==plan.anchor and time.monotonic()<self._proof_retry_after:return
+        if len(self.proofs(plan.anchor))<3 and not self.book.db.execute(
+                "SELECT 1 FROM timeout_proofs WHERE anchor=? GROUP BY mask HAVING count(*)=2 LIMIT 1",
+                (plan.anchor,)).fetchone():return
+        candidates=list(self.candidate_rounds(plan.anchor,asdict(plan)))
+        if not candidates:return
+        # After a rejected candidate, rotate only among distinct, complete masks
+        # for this anchor. Never combine proof members of different masks.
+        if self._proof_retry_anchor==plan.anchor:
+            for index,candidate in enumerate(candidates):
+                if candidate[0]==self._proof_failed_mask:
+                    candidates=candidates[index+1:]+candidates[:index+1];break
+        mask,members,proofs,_=candidates[0]
+        order=lanes(mask)
+        payload=dict(lane_mask=mask,templates=[members[k]["template_blob"] for k in order],
+                     proofs=[dict(proofs[k]) for k in order])
+        end=members[order[-1]]["height"]
+        port=self.daemon_port
+        def submit_snapshot():
+            answer=rpc(port,"submit_cath_mining_round",payload,timeout=30)
+            blocks=answer.get("blocks")
+            if (not isinstance(blocks,list) or len(blocks)!=len(order)
+                    or any(not isinstance(h,str) or not re.fullmatch("[0-9a-f]{64}",h) for h in blocks)
+                    or answer.get("height")!=end):
+                raise SyncError("Native submission acknowledgement differs from the submitted round")
+        # No second submission while this future is outstanding, even if a
+        # newer plan appears. Native consensus rejects an obsolete anchor.
+        loop=asyncio.get_running_loop()
+        self.processing_status()
+        future=loop.run_in_executor(None,submit_snapshot)
+        self._proof_started_at=time.monotonic()
+        self._proof_metrics["attempts"]+=1
+        self._proof_metrics["retries"]+=int(self._proof_retry_anchor==plan.anchor)
+        self._proof_submission=(plan.anchor,mask,future)
 
     def check_share(self,session,job,candidate,claimed_hash=None):
+        pending=self._proof_submission
+        if pending is not None and pending[0]==candidate.parent:
+            if pending[2].done():
+                self.submit_ready()
+            else:
+                # A round already being submitted may have closed on the node.
+                # Never credit a new share against that uncertain anchor.
+                self.processing_status()
+                self._proof_metrics["closing_stale"]+=1
+                raise ShareError(21,"Round closing")
         if not self.plan or self.plan.anchor!=candidate.parent: raise ShareError(21,"Stale job")
         identifier = candidate.work_id
         if self.book.db.execute("SELECT 1 FROM shares WHERE id=?", (identifier,)).fetchone():
@@ -438,22 +608,37 @@ class PublicPool(NativePool):
             reason = "RandomX proof differs" if wrong_hash else "Below share difficulty"
             raise ShareError(23,"Návštěva sekty. " + reason)
         raw=None
+        mask=getattr(job,"mask",7)
+        member=getattr(job,"member",None)
+        if isinstance(job,ManaJob) and member is not None:
+            member=replace(member,template_blob=job.member_blob)
+        won_full = None
         def on_accept():
             nonlocal raw
+            if mask!=7 and value<=job.target:
+                self.timeout.store(mask,session.algorithm,candidate,identifier,member)
             if session.algorithm!="randomx": return
             if self.parish_book is self.book: observe(True)
             else:
                 with self.parish_book.write(): observe(True)
             if not isinstance(job,ManaJob) or value > job.share_limit: return
             if self.parish.profile(self.subject(session),address,now//DAY)["karma"]!="purgatory":
-                first=self.plan.members["randomx"].height-2
+                first=min(m.height for m in self.plan.members.values())
                 raw=self.receipts.enqueue(job,candidate.nonce,address,first)
         def on_solution():
+            nonlocal won_full
+            # An in-flight full job can arrive just after a timeout job was issued.
+            # Freeze the exact proof template while accounting for this winner.
+            if member is not None and not isinstance(job,ManaJob) and member!=self.plan.members[session.algorithm]:
+                won_full=replace(self.plan,members={**self.plan.members,session.algorithm:member})
+                self.book.db.execute("UPDATE plans SET plan=? WHERE anchor=?",(json.dumps(asdict(won_full)),candidate.parent))
             if isinstance(job,ManaJob):
                 self.book.db.execute("INSERT INTO mana_winning_member VALUES(?,?)",(candidate.parent,job.member_blob))
         if not self.book.accept(candidate.parent,session.algorithm,address,identifier,target,candidate,
-                                value <= job.target,now,on_accept,on_solution,solo=getattr(session,"solo",False)):
+                                mask==7 and value <= job.target,now,on_accept,on_solution,solo=getattr(session,"solo",False)):
             raise ShareError(22,"Duplicate share")
+        if won_full is not None:
+            self.plan=won_full
         if isinstance(job, (SharedPoolJob, SharedManaJob)):
             session.shared_difficulty.accepted(target)
         if raw is not None:
@@ -467,28 +652,41 @@ class PublicPool(NativePool):
     def reconcile(self):
         height=rpc(self.daemon_port,"get_info")["height"]
         candidates=self.book.db.execute("""SELECT p.anchor,p.height,p.plan FROM plans p
-            WHERE p.height+2 < ? AND NOT EXISTS(SELECT 1 FROM rounds r WHERE r.anchor=p.anchor)
-            AND (SELECT count(*) FROM proofs b WHERE b.anchor=p.anchor)=3""",(height,)).fetchall()
+            WHERE p.height+1 < ? AND NOT EXISTS(SELECT 1 FROM rounds r WHERE r.anchor=p.anchor)
+            AND ((SELECT count(*) FROM proofs b WHERE b.anchor=p.anchor)=3 OR EXISTS(
+                SELECT 1 FROM timeout_proofs t WHERE t.anchor=p.anchor GROUP BY mask HAVING count(*)=2))""",
+            (height,)).fetchall()
         for anchor,start,packed in candidates:
-            plan=json.loads(packed)
-            proofs=self.proofs(anchor)
-            bound=self.book.db.execute("SELECT blob FROM mana_winning_member WHERE anchor=?",(anchor,)).fetchone()
-            if bound:
-                plan["members"]["randomx"]["template_blob"]=bound[0]
-            parent=anchor; details={}
-            for i,lane in enumerate(ALGORITHMS):
-                row=rpc(self.daemon_port,"get_block",dict(height=start+i))
-                header=row["block_header"]
-                if (header["prev_hash"]!=parent or header["htp_algorithm"]!=lane or
-                    not member_matches(row,anchor,plan["members"][lane],i,proofs[lane],plan["members"][lane].get("timestamp") or plan["timestamp"])):break
-                parent=header["hash"]
-                details[lane]=dict(height=start+i,hash=parent,reward=json.loads(row["json"])["miner_tx"]["vout"][0]["amount"])
-            if len(details)==3:
-                added = self.book.db.execute("INSERT OR IGNORE INTO rounds(anchor,height,last_hash,details) VALUES(?,?,?,?)",
-                                   (anchor,start+2,parent,json.dumps(details)))
+            full=json.loads(packed)
+            for mask,members,proofs,winners in self.candidate_rounds(anchor,full):
+                order=lanes(mask)
+                if start+len(order)>height: continue
+                parent=anchor; details={}
+                for offset,lane in enumerate(order):
+                    row=rpc(self.daemon_port,"get_block",dict(height=start+offset))
+                    header=row["block_header"]
+                    member=members[lane]
+                    if (member["height"]!=start+offset or header["prev_hash"]!=parent or
+                        header["htp_algorithm"]!=lane or not member_matches(row,anchor,member,
+                        ALGORITHMS.index(lane),proofs[lane],member.get("timestamp") or full["timestamp"],mask)):
+                        break
+                    parent=header["hash"]
+                    details[lane]=dict(height=start+offset,hash=parent,
+                                       reward=json.loads(row["json"])["miner_tx"]["vout"][0]["amount"])
+                if len(details)!=len(order): continue
+                end=start+len(order)-1
+                with self.book.write():
+                    added=self.book.db.execute("INSERT OR IGNORE INTO rounds(anchor,height,last_hash,details) VALUES(?,?,?,?)",
+                                               (anchor,end,parent,json.dumps(details)))
+                    if added.rowcount:
+                        for lane,ident in winners.items():
+                            self.book.db.execute("""INSERT INTO winning_shares VALUES(?,?,?)
+                                ON CONFLICT(anchor,lane) DO UPDATE SET share_id=excluded.share_id""",
+                                (anchor,lane,ident))
                 if added.rowcount:
-                    self.confirmed_block={"hash":parent,"height":start+2,"message":"Habemus blok! I viděl uzel, že hash je dobrý."}
-                    print("Habemus blok! I viděl uzel, že hash je dobrý. " + parent, flush=True)
+                    self.confirmed_block={"hash":parent,"height":end,"message":"Habemus blok! I viděl uzel, že hash je dobrý."}
+                    print("Habemus blok! I viděl uzel, že hash je dobrý. " + parent,flush=True)
+                break
 
     def write_holiday_feed(self, feed, now):
         if self.network.name == "regtest":
@@ -514,10 +712,12 @@ class PublicPool(NativePool):
                 now=int(time.time())
                 if self.plan:
                     self.book.observe(now)
-                    try: self.submit_ready()
-                    except (SyncError,OSError): self.refresh_after=0
                 else:
                     self.book.last_tick=None
+                # Consume the completed worker result even if the native tip
+                # changed and a replacement plan is not available yet.
+                try: self.submit_ready()
+                except (SyncError,OSError): self.refresh_after=0
                 if now-last>=10:
                     try:
                         self.reconcile()
@@ -527,10 +727,13 @@ class PublicPool(NativePool):
                         print("CATH settlement: "+str(exc)[:150],file=sys.stderr,flush=True)
                     if feed:
                         status=self.status_snapshot(dict(zip(ALGORITHMS,ports,strict=True)))
-                        blocks=self.book.db.execute("SELECT count(*) FROM rounds").fetchone()[0]
+                        block_counts={name:0 for name in ALGORITHMS}
+                        for packed, in self.book.db.execute("SELECT details FROM rounds"):
+                            for name in json.loads(packed):
+                                if name in block_counts: block_counts[name]+=1
                         recent=self.book.history(now)
                         for lane,item in status["algorithms"].items():
-                            item["blocks"]=blocks
+                            item["blocks"]=block_counts[lane]
                             item.pop("history",None)
                             bucket=recent["900"][lane]
                             item["hashrate"]=bucket[-1][2] if bucket else None
@@ -538,60 +741,19 @@ class PublicPool(NativePool):
                         self.write_holiday_feed(feed, now)
                         save_web(feed,dict(mode=mode,network=self.network.wire_name,genesis=self.seed,observed_until=now,
                                  tip=self.plan.anchor if self.plan else None,holiday_event=self.holiday_event if self.plan else None,
-                                 ready=self.plan is not None,windows=recent,algorithms=status["algorithms"]))
+                                 ready=self.plan is not None,windows=recent,algorithms=status["algorithms"],
+                                 processing_worker=self.processing_status()))
+                        if getattr(self, "dashboard", None) and self.plan:
+                            self.dashboard.publish(now,self.plan.members["sha256d"].height-1,self.sessions)
                     self.book.db.execute("DELETE FROM observations WHERE minute<?",((now-31622400)//60,))
                     last=now
                 await asyncio.sleep(2)
         finally:
             for server in servers: server.close(); await server.wait_closed()
+            # Do not cancel an in-flight native submission and start a second
+            # one. The RPC has a bounded timeout; next startup reconciles it.
+            pending=self._proof_submission
+            if pending is not None:
+                await asyncio.gather(pending[2],return_exceptions=True)
 
 
-def main():
-    cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--home",type=Path,required=True);cli.add_argument("--node-port",type=int,default=39171)
-    cli.add_argument("--wallet-port",type=int,default=39221)
-    cli.add_argument("--external-payouts",action="store_true",
-                     help="Let the separate local CATH payout service settle recorded rounds")
-    cli.add_argument("--replica-node-port",type=int,help="Independent local CATH replica for external payouts")
-    cli.add_argument("--bind",default="127.0.0.1");cli.add_argument("--ports",nargs=3,type=int,default=PORTS)
-    cli.add_argument("--feed",type=Path)
-    cli.add_argument("--parish-db",type=Path,help="Shared operator ledger for signed sessions at cooperating pools")
-    cli.add_argument("--mana-units",type=int,help="Assigned work per authenticated RX share")
-    cli.add_argument("--network", choices=NETWORKS, default="regtest")
-    opts=cli.parse_args()
-    if opts.mana_units is not None and not 1<=opts.mana_units<=2**64-1: cli.error("invalid mana work")
-    home=opts.home.resolve()
-    network = NETWORKS[opts.network]
-    if genesis(opts.node_port) != network.genesis or not network.matches_node(rpc(opts.node_port, "get_info")):
-        raise ValueError("Unexpected CATH node network, genesis or staking schedule")
-    # Financial records and wallet files belong to exactly one chain.
-    if network.name != "regtest":
-        home = home / network.name
-        if opts.parish_db:
-            opts.parish_db = opts.parish_db.parent / network.name / opts.parish_db.name
-            opts.parish_db.parent.mkdir(parents=True, exist_ok=True)
-    home.mkdir(parents=True, exist_ok=True)
-
-    if opts.external_payouts:
-        if not opts.replica_node_port:
-            cli.error("--external-payouts requires --replica-node-port")
-        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-        from cath_payout import Worker
-        worker = Worker(home, network, (opts.node_port, opts.replica_node_port), opts.wallet_port)
-        worker.chain_tip()
-        api = worker.public_validator()
-        if api is None:
-            cli.error("The local payout wallet and pinned pool address must be provisioned first")
-        session = nullcontext(api)
-    else:
-        session = wallet_session(home,"pool",opts.node_port,opts.wallet_port, binary_dir=opts.home.resolve()/"bin")
-    with session as wallet:
-        addr=wallet.call("get_address")["address"]
-        with RandomX(opts.home.resolve()/"lib/librandomx.so",bytes.fromhex(network.genesis)) as rx:
-            pool=PublicPool(opts.node_port,addr,ProofOfWork(rx),Accounting(home/"pool-work.sqlite3"),wallet,
-                            Accounting(opts.parish_db) if opts.parish_db else None,opts.mana_units,seed=network.genesis,
-                            network=network,commission=worker.commission() if opts.external_payouts else None)
-            asyncio.run(pool.serve(opts.bind,opts.ports,opts.feed,external_payouts=opts.external_payouts))
-
-
-if __name__=="__main__": main()

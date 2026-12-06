@@ -39,6 +39,12 @@ class Settings:
         self.feed = here("public_feed")
         self.cli_sha256 = data["wallet_cli_sha256"]
         self.nodes = tuple(data["node_ports"])
+        dirs=data.get("node_data_dirs")
+        if not isinstance(dirs,list) or len(dirs)!=2 or not all(isinstance(d,str) for d in dirs):
+            raise ValueError("Install or prepare the 1.2.0 operator configuration with both replica directories")
+        self.node_data_dirs=tuple((path.resolve().parent / Path(d).expanduser()).resolve() for d in dirs)
+        if len(set(self.node_data_dirs))!=2:raise ValueError("Choose distinct replica directories")
+
         self.ports = tuple(data["stratum_ports"])
         self.bind = str(ipaddress.IPv4Address(data["bind"]))
         ports = self.nodes + self.ports + (data["reserved_wallet_port"],)
@@ -80,12 +86,15 @@ def provision(worker, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("provision", "check", "serve", "payouts"))
+    parser.add_argument("action", choices=("provision", "check", "serve", "payouts", "mempool"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--once", action="store_true", help="One settlement pass")
     args = parser.parse_args()
     os.umask(0o077)
     config = Settings(args.config)
+    if args.action == "mempool":
+        from mempool_sync import serve
+        raise SystemExit(serve(config,args.once))
     worker = Worker(config, config.directory, NET, config.nodes, config.reserved)
     if args.action == "provision":
         print(json.dumps(provision(worker, config)))
@@ -103,7 +112,7 @@ def main():
             result = worker.tick()
             if args.once:
                 print(json.dumps(result))
-                if result.get("state") not in ("ready", "waiting"):
+                if result.get("state") not in ("ready", "waiting", "pending", "another_cycle_running"):
                     raise SystemExit(1)
                 return
             time.sleep(20)

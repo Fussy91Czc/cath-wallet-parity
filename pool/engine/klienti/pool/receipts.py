@@ -143,12 +143,12 @@ class Receipts:
     def counts(self,address):
         return dict(self.db.execute('SELECT state,count(*) FROM mana_receipts WHERE address=? GROUP BY state',(address,)))
 
-def bind_job(pool,session,base):
+def bind_job(pool,session,base,member=None):
     address=session.worker.split('.',1)[0]
     if pool.wallet.call("validate_address",address=address,any_net_type=False,allow_openalias=False).get("subaddress"):
         return base
     requested=pool.mana_units or max(1,(1<<256)//min(1<<256,4*(base.target+1)))
-    member=pool.plan.members['randomx']
+    member=pool.plan.members['randomx'] if member is None else member
     answer=rpc(pool.daemon_port,'cath_mana',dict(action='bind',block_blob=member.template_blob,
                    address=address,units=requested,salt=pool.mana_salt()))
     if answer['state']!='bound' or len(answer['prefix'])!=320 or len(answer['digest'])!=64:

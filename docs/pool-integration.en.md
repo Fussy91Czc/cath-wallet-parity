@@ -4,12 +4,14 @@ CATH is a standalone mainnet operated under the LAJKTO brand. Mother Teresa Bloc
 
 ## Set up an independent parish
 
+Use the full Native 1.2.0 [Easy Pool kit](../pool/OPERATORS.en.md), not the historic operator ZIP. Public PQ height is 4657. Both native replicas must report the committed policy before the pool starts. The runtime is bundled; compilation is not needed.
+
 1. On Ubuntu 24.04 x86_64, install Python 3.12, CA certificates, libzmq5, libunbound8, libboost-thread1.83.0, libusb-1.0-0, libsodium23, libnettle8t64 and libreadline8t64. Install unzip for the ZIP distribution.
 2. Follow the node guide to run two independent native ledgers, their HTTPS followers and the local reciprocal followers. Test a round in both directions with a separate operator. The public HTTPS peer provides downloads to followers. Arrange for an upstream peer to follow your endpoint as well so other pools can import your work.
 3. Configure the pool's own payout wallet with the provision command from the operator guide. Check the signed ownership statement, genesis, fee address and rates. The reference setup places signing keys, wallet password and accounting on the operator's own machine.
 4. Start the Stratum and settlement processes on your host. Compare your tip with the public peers, then test shared and SOLO job delivery on all three ports before advertising them.
 
-[Operator starter kit](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc1.zip) · [Official pool](https://lajkto.eu/cath/mainnet/pool/?lang=en) · [Signed fee policy](https://lajkto.eu/cath/mainnet/pool-payout-owner.json)
+[Operator starter kit](https://lajkto.eu/cath/downloads/CATH-Operator-1.2.0-Easy-Pool-linux-x86_64.zip) · [Official pool](https://lajkto.eu/cath/mainnet/pool/?lang=en) · [Signed fee policy](https://lajkto.eu/cath/mainnet/pool-payout-owner.json)
 
 ## Miner connections
 

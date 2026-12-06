@@ -1,0 +1,39 @@
+name: Publish CATH Easy Pool 1.2.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - release/pool-1.2.0.json
+      - .github/workflows/cath-pool-release-120.yml
+permissions:
+  contents: read
+concurrency:
+  group: cath-pool-release-120
+  cancel-in-progress: false
+jobs:
+  publish-pool:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify complete operator artifacts
+        run: |
+          python3 scripts/mirror-wallet-release.py --manifest release/pool-1.2.0.json --output verified-pool
+          test "$(jq -r '.tag' release/pool-1.2.0.json)" = cath-pool-v1.2.0
+      - name: Publish immutable operator release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=cath-pool-v1.2.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite"
+            exit 1
+          fi
+          gh release create "$tag" verified-pool/* --target "$GITHUB_SHA" --title "CATH Easy Pool 1.2.0" --notes-file verified-pool/CATH-Pool-1.2.0-Release-Notes.md --latest=false
