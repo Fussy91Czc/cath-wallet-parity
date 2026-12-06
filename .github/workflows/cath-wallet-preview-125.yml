@@ -1,0 +1,40 @@
+name: Publish CATH 1.0.25 PQ preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - wallet-releases/1.0.25-pq-preview.json
+      - .github/workflows/cath-wallet-preview-125.yml
+permissions:
+  contents: read
+concurrency:
+  group: cath-wallet-preview-125
+  cancel-in-progress: false
+jobs:
+  publish-preview:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify the exact reviewed preview artifacts
+        run: |
+          python3 scripts/mirror-wallet-release.py --manifest wallet-releases/1.0.25-pq-preview.json --output verified-preview
+          test "$(jq -r '.tag' wallet-releases/1.0.25-pq-preview.json)" = cath-wallet-v1.0.25-pq-preview
+          test "$(jq -r '.prerelease' wallet-releases/1.0.25-pq-preview.json)" = true
+      - name: Publish only this opt-in prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=cath-wallet-v1.0.25-pq-preview
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Preview tag already exists; refusing to replace published assets."
+            exit 1
+          fi
+          gh release create "$tag" verified-preview/* --target "$GITHUB_SHA" --title "CATH Wallet 1.0.25 - PQ preactivation preview (Android ARM64)" --notes-file verified-preview/CATH-Wallet-1.0.25-PQ-preview-Release-Notes.md --prerelease --latest=false
