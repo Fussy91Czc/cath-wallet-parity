@@ -1,0 +1,46 @@
+{
+  "schema": "lajkto-wallet-release-v1",
+  "coin": "CATH",
+  "tag": "cath-wallet-v1.0.24-pq-preview",
+  "title": "CATH Wallet 1.0.24 - PQ preactivation preview (Android ARM64)",
+  "prerelease": true,
+  "assets": [
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.24-PQ-preview.apk",
+      "bytes": 56037553,
+      "sha256": "896434c0fba402d2eda5466b0334a6fa4e4554a106a470f7dad7b467382559ba"
+    },
+    {
+      "name": "CATH-Wallet-1.0.24-PQ-preview-manifest.json",
+      "bytes": 887,
+      "sha256": "2e6dc11a057aca0d068d2705976240fb73897e1cd79d71ba158d03d946d6f93a"
+    },
+    {
+      "name": "CATH-Wallet-1.0.24-PQ-preview-Release-Notes.md",
+      "bytes": 1822,
+      "sha256": "32987193fe8fd9464dc23e193e4612083d718adab8873fd83e9fbfbd88becc77"
+    },
+    {
+      "name": "CATH-Wallet-1.0.24-PQ-preview-source.zip",
+      "bytes": 4817702,
+      "sha256": "0bc621397a671fc04992f388288637ce8e01155df4181c29d5c398b1c0150b1d"
+    },
+    {
+      "name": "CATH-Native-PQ-preview-source.zip",
+      "bytes": 10877742,
+      "sha256": "9b3e7793b0cd0e65dc84c3576ceaf34e69cb5f85ed2798377cfa9347ceb9b915"
+    },
+    {
+      "name": "CATH-Wallet-1.0.24-PQ-preview-SHA256SUMS.txt",
+      "bytes": 544,
+      "sha256": "5ef567ac040135ffbf32aafbddbe1ec3bef96f10d9467e96d6d1170a586ee172"
+    }
+  ],
+  "official_page": "https://lajkto.eu/cath/pq-preview-1.0.24.html",
+  "limitations": [
+    "Mainnet PQ spending and migration are inactive. Opt-in test build only; no automatic stable-channel update.",
+    "The new Android integrated APK is signature and payload verified; device installation and recovery have not been tested.",
+    "Private PQ proofs are research only. Windows and Debian 11 remain on the supported stable release.",
+    "Native source snapshot contains the build tree and three required PQ wire-test compilation units; configure with BUILD_TESTS=OFF. Full QA fixtures are not part of this archive."
+  ]
+}
