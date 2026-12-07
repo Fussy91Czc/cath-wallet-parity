@@ -1,0 +1,69 @@
+{
+  "schema": "lajkto-wallet-release-v1",
+  "coin": "CATH",
+  "tag": "cath-wallet-v1.0.27",
+  "title": "CATH Wallet 1.0.27 / PQ activation repair",
+  "prerelease": false,
+  "patch": "PQ-2026-12-07-01",
+  "platform_versions": {
+    "android-arm64": "1.0.27",
+    "windows-x64": "1.0.27",
+    "debian13-amd64": "1.0.27",
+    "ubuntu22.04-amd64": "1.0.27",
+    "appimage-x86_64": "1.0.27",
+    "debian11-legacy-x86_64": "1.0.27"
+  },
+  "android_1_0_27_status": "verified_emulator_update_and_two_startups",
+  "assets": [
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.27.apk",
+      "bytes": 56316081,
+      "sha256": "32e9d8e9a0a530120ccfb73a91ce693991b88d7e0c7decebb37b04e1e5ece430"
+    },
+    {
+      "name": "CATH-Wallet-1.0.27-Windows-x64.zip",
+      "bytes": 119710208,
+      "sha256": "c08154600543106d93f164d28db5767e9d29a9612f034e096de0f460b5386d97"
+    },
+    {
+      "name": "CATH-Wallet-1.0.27-Debian13-amd64.deb",
+      "bytes": 8580960,
+      "sha256": "093402dc9508dce08b4d91db8373d20e3ebe96c3d008d425ade9d62bacf39090"
+    },
+    {
+      "name": "CATH-Wallet-1.0.27-Ubuntu22.04-amd64.deb",
+      "bytes": 68714024,
+      "sha256": "0c1add4ba51be7bbfdc91e82053a42a7974cb275db2b412c6a3c4b1eda921aaa"
+    },
+    {
+      "name": "CATH-Wallet-1.0.27-Linux-x86_64.AppImage",
+      "bytes": 87906808,
+      "sha256": "21016ed9077a370f8c562dbb6403d55515f154b0cd4e63a1967b9f72aa0cbcb5"
+    },
+    {
+      "name": "CATH-Wallet-1.0.27-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88788430,
+      "sha256": "9f9af7db161c46d933d507e5344015339f71eda011be86f6e5f287bc938f28fc"
+    },
+    {
+      "name": "CATH-Wallet-1.0.27-source.zip",
+      "bytes": 4828687,
+      "sha256": "d1beeb0f4235c7132fdb0168ba6c296bb52fc646bab28dfb1296d86b6dcd7cbf"
+    },
+    {
+      "name": "CATH-Native-1.2.0-source.zip",
+      "bytes": 10890196,
+      "sha256": "d74fa92f937cce4743b476356c5c7527027616b83f18b3e8dd5d1c681fe3680b"
+    },
+    {
+      "name": "CATH-Wallet-1.0.27-Release-Notes.md",
+      "bytes": 2765,
+      "sha256": "e10c656396c0a04fce2c3b71389a5a8dd01e9427046c72699d9ff0a37efe9771"
+    },
+    {
+      "name": "CATH-Wallet-1.0.27-SHA256SUMS.txt",
+      "bytes": 936,
+      "sha256": "31534801f85e6ae51c443a45f25bd8efe43ccce6350bc10fc238ee84d33b934c"
+    }
+  ]
+}

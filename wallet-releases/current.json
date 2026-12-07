@@ -1,24 +1,24 @@
 {
   "schema": "lajkto-wallet-release-v1",
   "coin": "CATH",
-  "tag": "cath-wallet-v1.0.27-desktop",
-  "title": "CATH Wallet 1.0.27 desktop PQ repair / Android 1.0.26",
+  "tag": "cath-wallet-v1.0.27",
+  "title": "CATH Wallet 1.0.27 / PQ activation repair",
   "prerelease": false,
   "patch": "PQ-2026-12-07-01",
   "platform_versions": {
-    "android-arm64": "1.0.26",
+    "android-arm64": "1.0.27",
     "windows-x64": "1.0.27",
     "debian13-amd64": "1.0.27",
     "ubuntu22.04-amd64": "1.0.27",
     "appimage-x86_64": "1.0.27",
     "debian11-legacy-x86_64": "1.0.27"
   },
-  "android_1_0_27_status": "held_pending_runtime_verification",
+  "android_1_0_27_status": "verified_emulator_update_and_two_startups",
   "assets": [
     {
-      "name": "CATH-Wallet-Android-arm64-1.0.26.apk",
-      "bytes": 56303793,
-      "sha256": "16da69c354762ffc949a8bd53f961578fcad9cabc7e8aeb7ff27a6a6f9c9d71f"
+      "name": "CATH-Wallet-Android-arm64-1.0.27.apk",
+      "bytes": 56316081,
+      "sha256": "32e9d8e9a0a530120ccfb73a91ce693991b88d7e0c7decebb37b04e1e5ece430"
     },
     {
       "name": "CATH-Wallet-1.0.27-Windows-x64.zip",
@@ -56,14 +56,14 @@
       "sha256": "d74fa92f937cce4743b476356c5c7527027616b83f18b3e8dd5d1c681fe3680b"
     },
     {
-      "name": "CATH-Wallet-1.0.27-Desktop-Release-Notes.md",
-      "bytes": 3628,
-      "sha256": "76e16aa890526fcdcddb1210175b7051f1d91105a9d5a63330c633a69ceaea1e"
+      "name": "CATH-Wallet-1.0.27-Release-Notes.md",
+      "bytes": 2765,
+      "sha256": "e10c656396c0a04fce2c3b71389a5a8dd01e9427046c72699d9ff0a37efe9771"
     },
     {
-      "name": "CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt",
-      "bytes": 944,
-      "sha256": "026011e5d3f5fcca60e72e630292642fcd8f17660c4c8263b733c165fb716c7e"
+      "name": "CATH-Wallet-1.0.27-SHA256SUMS.txt",
+      "bytes": 936,
+      "sha256": "31534801f85e6ae51c443a45f25bd8efe43ccce6350bc10fc238ee84d33b934c"
     }
   ]
 }

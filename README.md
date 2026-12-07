@@ -12,16 +12,16 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 | **Mining Hotfix 1.1.3** | [Oprava poolu pro stávající sadu (ZIP)](https://lajkto.eu/cath/downloads/CATH-Pool-Mining-Hotfix-1.1.3.zip) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Pool-Mining-Hotfix-1.1.3-SHA256SUMS.txt) | [Postup, kompatibilita a výsledky testů](pool/MINING-HOTFIX-1.1.3.md) |
 | **Pool Easy Setup 1.2.0** | [Úplný ZIP s nativním runtime](https://lajkto.eu/cath/downloads/CATH-Operator-1.2.0-Easy-Pool-linux-x86_64.zip) | [Instalace a konfigurace](#pool-easy-setup) · [Zdroje poolu](pool/) |
 | **Uzel 1.2.0** | [Ověřené vydání pro Linux a Windows na GitHubu](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-node-v1.2.0) | [Spuštění a synchronizace](docs/node.cs.md) · [Podepsaný manifest celého balíku](node-updates/cath-node-updates-v1.json) |
-| **Peněženka Android ARM64 1.0.26** | [Podepsané APK 1.0.26](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.26.apk) | [Manifest a podpis](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-release-manifest.json) |
-| **Peněženka Windows x64 1.0.27** | [ZIP 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Windows-x64.zip) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
-| **Peněženka Debian 13 1.0.27** | [DEB 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Debian13-amd64.deb) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
-| **Peněženka Ubuntu 22.04 1.0.27** | [DEB 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Ubuntu22.04-amd64.deb) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
-| **Peněženka Linux AppImage 1.0.27** | [AppImage 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Linux-x86_64.AppImage) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
-| **Peněženka Debian 11 Legacy 1.0.27** | [TAR.GZ 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Linux-Legacy-Debian11-x86_64.tar.gz) | [Návod](wallet/linux/) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
+| **Peněženka Android ARM64 1.0.27** | [Podepsané APK 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.27.apk) | [Manifest a podpis](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-release-manifest.json) |
+| **Peněženka Windows x64 1.0.27** | [ZIP 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Windows-x64.zip) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-SHA256SUMS.txt) |
+| **Peněženka Debian 13 1.0.27** | [DEB 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Debian13-amd64.deb) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-SHA256SUMS.txt) |
+| **Peněženka Ubuntu 22.04 1.0.27** | [DEB 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Ubuntu22.04-amd64.deb) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-SHA256SUMS.txt) |
+| **Peněženka Linux AppImage 1.0.27** | [AppImage 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Linux-x86_64.AppImage) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-SHA256SUMS.txt) |
+| **Peněženka Debian 11 Legacy 1.0.27** | [TAR.GZ 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Linux-Legacy-Debian11-x86_64.tar.gz) | [Návod](wallet/linux/) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-SHA256SUMS.txt) |
 
-**Aktuální vydání (7. 12. 2026):** pět desktopových peněženek 1.0.27; Android zatím 1.0.26. Veřejná PQ pravidla na produkčních uzlech jsou aktivní od výšky 4657. Potvrzená migrace je nutná pro ochranu konkrétních prostředků. [GitHub vydání desktopových peněženek](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-v1.0.27-desktop) · [Stav PQ ochrany](https://lajkto.eu/postquantum/)
+**Aktuální vydání (7. 12. 2026):** všech šest peněženek 1.0.27. Veřejná PQ pravidla na produkčních uzlech jsou aktivní od výšky 4657. Potvrzená migrace je nutná pro ochranu konkrétních prostředků. [GitHub vydání peněženek](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-v1.0.27) · [Stav PQ ochrany](https://lajkto.eu/postquantum/)
 
-**Důležitý PQ patch (7. 12. 2026):** [PQ-2026-12-07-01 / Wallet 1.0.27](wallet-releases/PQ-PATCH-1.0.27.md). Oprava je dostupná ve všech pěti desktopových balíčcích 1.0.27. Android 1.0.27 je sestaven a podepsán, ale kvůli nedokončené kontrole spuštění zatím není distribuován.
+**Důležitý PQ patch (7. 12. 2026):** [PQ-2026-12-07-01 / Wallet 1.0.27](wallet-releases/PQ-PATCH-1.0.27.md). Oprava je vydaná pro všech šest platforem. Android 1.0.27 prošel opakovaným testem aktualizace a startu na emulátoru Android 15.
 
 ## Pool Easy Setup
 
@@ -42,7 +42,7 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 
 Pokud máš v telefonu CATH Wallet pro hlavní síť, otevři APK a zvol **Aktualizovat**. **Přehled → Moje peněženky** zpřístupní výběr i přidání knihy od první uložené adresy. V části **Těžba → Hlášky těžaře** najdeš zprávy poolu s časem. V **Odeslat** zadáš variabilní symbol. V **Přijmout** vytvoříš adresu s VS pro plátce. Historie zachová i úvodní nuly.
 
-Desktop 1.0.26 zachovává adresář, šifrované zprávy příjemci, skutečné počty potvrzení a vlastní uzel se stažením z GitHubu, automatickým startem a obnovou po pádu. Příjemce zprávy musí nejprve aktualizovat a otevřít svou peněženku. Zachovává Oltář, Bibli, Zpovědnici, společnou těžbu i SOLO. [Aktuální zdroje rozhraní](wallet/android/) · [Aktuální zdrojový balík GUI 1.0.26](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-source.zip) · [Nativní zdroje 1.2.0](https://lajkto.eu/cath/downloads/CATH-Native-1.2.0-source.zip) · [Poznámky k vydání desktop](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-Release-Notes.md)
+Desktop 1.0.27 zachovává adresář, šifrované zprávy příjemci, skutečné počty potvrzení a vlastní uzel se stažením z GitHubu, automatickým startem a obnovou po pádu. Příjemce zprávy musí nejprve aktualizovat a otevřít svou peněženku. Zachovává Oltář, Bibli, Zpovědnici, společnou těžbu i SOLO. [Aktuální zdroje rozhraní](wallet/android/) · [Aktuální zdrojový balík GUI 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-source.zip) · [Nativní zdroje 1.2.0](https://lajkto.eu/cath/downloads/CATH-Native-1.2.0-source.zip) · [Poznámky k vydání desktop](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Release-Notes.md)
 
 ## Těžba na oficiálním poolu
 
