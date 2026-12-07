@@ -21,6 +21,8 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 
 **Aktuální vydání 1.0.26 (6. 12. 2026):** všech šest peněženek je zveřejněných. Veřejná PQ pravidla na produkčních uzlech jsou aktivní od výšky 4657. Potvrzená migrace je nutná pro ochranu konkrétních prostředků. [GitHub vydání peněženek](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-v1.0.26) · [Stav PQ ochrany](https://lajkto.eu/postquantum/)
 
+**Důležitý PQ patch (7. 12. 2026):** [PQ-2026-12-07-01 / Wallet 1.0.27](wallet-releases/PQ-PATCH-1.0.27.md). Oprava opakovaného průvodce zálohou a zablokovaných možností migrace je ve zdrojích; nové balíčky zatím nejsou veřejným vydáním. Aktuální stažení zůstává 1.0.26.
+
 ## Pool Easy Setup
 
 **Aktuální úplná sada 1.2.0** obsahuje nativní uzel i podpisovou peněženku 1.2.0, RandomX, všechny tři Stratum algoritmy, obousměrný veřejný mempool a opravené zpracování zralých kol. Instalátor nekompiluje a nepřepisuje existující konfiguraci. Přenosné minimum zůstává 20 CATH a provize 1 % POOL / 2 % SOLO. Starší 1.1.3 je historický hotfix; stažená 1.1.4 se nesmí nasazovat.
