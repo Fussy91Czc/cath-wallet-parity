@@ -13,15 +13,15 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 | **Pool Easy Setup 1.2.0** | [Úplný ZIP s nativním runtime](https://lajkto.eu/cath/downloads/CATH-Operator-1.2.0-Easy-Pool-linux-x86_64.zip) | [Instalace a konfigurace](#pool-easy-setup) · [Zdroje poolu](pool/) |
 | **Uzel 1.2.0** | [Ověřené vydání pro Linux a Windows na GitHubu](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-node-v1.2.0) | [Spuštění a synchronizace](docs/node.cs.md) · [Podepsaný manifest celého balíku](node-updates/cath-node-updates-v1.json) |
 | **Peněženka Android ARM64 1.0.26** | [Podepsané APK 1.0.26](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.26.apk) | [Manifest a podpis](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-release-manifest.json) |
-| **Peněženka Windows x64 1.0.26** | [ZIP 1.0.26](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-Windows-x64.zip) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-SHA256SUMS.txt) |
-| **Peněženka Debian 13 1.0.26** | [DEB 1.0.26](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-Debian13-amd64.deb) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-SHA256SUMS.txt) |
-| **Peněženka Ubuntu 22.04 1.0.26** | [DEB 1.0.26](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-Ubuntu22.04-amd64.deb) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-SHA256SUMS.txt) |
-| **Peněženka Linux AppImage 1.0.26** | [AppImage 1.0.26](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-Linux-x86_64.AppImage) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-SHA256SUMS.txt) |
-| **Peněženka Debian 11 Legacy 1.0.26** | [TAR.GZ 1.0.26](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-Linux-Legacy-Debian11-x86_64.tar.gz) | [Návod](wallet/linux/) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.26-SHA256SUMS.txt) |
+| **Peněženka Windows x64 1.0.27** | [ZIP 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Windows-x64.zip) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
+| **Peněženka Debian 13 1.0.27** | [DEB 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Debian13-amd64.deb) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
+| **Peněženka Ubuntu 22.04 1.0.27** | [DEB 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Ubuntu22.04-amd64.deb) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
+| **Peněženka Linux AppImage 1.0.27** | [AppImage 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Linux-x86_64.AppImage) | [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
+| **Peněženka Debian 11 Legacy 1.0.27** | [TAR.GZ 1.0.27](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Linux-Legacy-Debian11-x86_64.tar.gz) | [Návod](wallet/linux/) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-Desktop-SHA256SUMS.txt) |
 
-**Aktuální vydání 1.0.26 (6. 12. 2026):** všech šest peněženek je zveřejněných. Veřejná PQ pravidla na produkčních uzlech jsou aktivní od výšky 4657. Potvrzená migrace je nutná pro ochranu konkrétních prostředků. [GitHub vydání peněženek](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-v1.0.26) · [Stav PQ ochrany](https://lajkto.eu/postquantum/)
+**Aktuální vydání (7. 12. 2026):** pět desktopových peněženek 1.0.27; Android zatím 1.0.26. Veřejná PQ pravidla na produkčních uzlech jsou aktivní od výšky 4657. Potvrzená migrace je nutná pro ochranu konkrétních prostředků. [GitHub vydání desktopových peněženek](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-v1.0.27-desktop) · [Stav PQ ochrany](https://lajkto.eu/postquantum/)
 
-**Důležitý PQ patch (7. 12. 2026):** [PQ-2026-12-07-01 / Wallet 1.0.27](wallet-releases/PQ-PATCH-1.0.27.md). Oprava opakovaného průvodce zálohou a zablokovaných možností migrace je ve zdrojích; nové balíčky zatím nejsou veřejným vydáním. Aktuální stažení zůstává 1.0.26.
+**Důležitý PQ patch (7. 12. 2026):** [PQ-2026-12-07-01 / Wallet 1.0.27](wallet-releases/PQ-PATCH-1.0.27.md). Oprava je dostupná ve všech pěti desktopových balíčcích 1.0.27. Android 1.0.27 je sestaven a podepsán, ale kvůli nedokončené kontrole spuštění zatím není distribuován.
 
 ## Pool Easy Setup
 

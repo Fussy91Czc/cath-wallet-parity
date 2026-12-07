@@ -1,6 +1,6 @@
 # CATH PQ-2026-12-07-01 — Wallet 1.0.27
 
-Status: implementation committed; platform release pending. Last verified public wallet version: **1.0.26**, six platforms. Do not treat 1.0.27 as a published download until its platform checks and release publication succeed.
+Status: desktop packages 1.0.27 verified and published on the official download host; GitHub mirror is driven by the reviewed current release manifest. Android remains 1.0.26; Android 1.0.27 is held.
 
 ## CZ — Důležitá oprava postkvantové ochrany
 - Po autentizaci existující šifrované zálohy lze přímo pokračovat k ochraně mincí. Tlačítko Zabezpečit ve stejné otevřené peněžence znovu nevyžaduje již ověřený soubor.
@@ -25,7 +25,7 @@ Status: implementation committed; platform release pending. Last verified public
 - Linux production-profile regression: 34/34 suites passed.
 - Separate isolated early-activation network: 94 GUI + 15 native harness checks passed, including original encrypted backup, repeat Protect, exact localized balance, explicit approval, crash recovery, canonical confirmation, coloured shield, and reopening after a reorg. No production funds used.
 - Android 1.0.27 (versionCode 127): signed with the original certificate; all three native modules unchanged from 1.0.26. Install accepted during an emulator test, but startup process was not retained; follow-up emulator readiness checks failed. Not approved for automatic distribution.
-- Other platforms must be rebuilt from the same corrected wallet source and pass their package checks. No false claim of cross-platform release.
+- All five desktop packages rebuilt from the same corrected source. Windows 9/9 suites and final ZIP startup/layout; Debian 13 34/34 suites and final DEB layout checks; Debian 11 10/10 suites and compatibility package dependency/layout/media checks. Ubuntu 22.04 was not independently booted.
 - Production CATH Native 1.2.0 public PQ consensus height 4657; staking remains at 10000. No new genesis, no balance reissuance, no silent migration, no consensus change in this wallet patch. Private PQ remains research.
 
 Official releases: https://lajkto.eu/cath/ and https://github.com/Fussy91Czc/cath-wallet-parity/releases
