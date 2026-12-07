@@ -16,3 +16,13 @@ Der private PQ-Prototyp prüft verdeckte Beträge, verdeckte Zugehörigkeit ausg
 - 16 identities restored after original test root was destroyed; wrong code, context and valid backup of another wallet rejected. No secret values exported. Trusted local fingerprint and secure durable storage remain requirements; complete process-memory erasure is not established.
 - Recipient key privacy, ciphertext correctness within the AIR and end-to-end quantum security have not been independently established. These are isolated research fixtures, not production wallet or security-audit results.
 - No changes to native consensus, existing wallet data, balances, genesis, public PQ activation height 4657 or staking height 10000.
+
+## Subsequent milestone — recovered note spending (7 December 2026)
+
+CZ: Po zničení původních testovacích klíčových objektů obnovený klíč našel 100 testovacích jednotek v ověřených záznamech. Následně utratil 30, poplatek 3 a našel správnou vratku 67. Opakované načtení nevytváří další zůstatek; návrat účetní knihy obnoví původní zůstatek a odstraní osiřelé výstupy. Dvakrát prošlo 18 kontrol a dva skutečné kryptografické důkazy. První běh důkazů prošel, ale vnější kontrolní skript chybně očekával 17 kontrol; opravený skript opakoval zkoušku úspěšně.
+
+EN: After destroying the original test key objects, the recovered wallet locally discovered 100 fixture units from validated records, spent 30 with fee 3 and found change 67. Duplicate records do not inflate balances; rollback and canonical replay restore the exact reference state. Two runs each verified two real proofs and 18 named checks. The first run's outer script incorrectly expected 17 checks; the corrected repeat passed.
+
+DE: Nach Vernichtung der ursprünglichen Test-Schlüsselobjekte fand die wiederhergestellte Wallet lokal 100 Testeinheiten, gab 30 aus, zahlte 3 Gebühr und fand 67 Wechselgeld. Doppelte Datensätze erhöhen das Guthaben nicht; Rollback und erneutes Einlesen stellen den Referenzzustand wieder her. Zwei Läufe mit jeweils zwei verifizierten Beweisen und 18 Prüfungen. Im ersten Lauf erwartete das äußere Skript irrtümlich 17 Prüfungen; korrigierter Wiederholungstest bestanden.
+
+Source commit `678ec76303e2ee1a7858df3262299e20d9df0a5e`. Repeated proof sizes 336,855 / 333,847 B before envelopes and transaction framing; prove times 20.54 / 20.18 s on the development host. These remain above the current native limit. The ledger and note scan are isolated in-memory research fixtures, not a production wallet, persisted blockchain or independent audit. No live funds used; private PQ is still not released.
