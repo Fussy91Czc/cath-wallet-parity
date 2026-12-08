@@ -68,4 +68,13 @@ jobs:
           lipo "$QT_MAC_PREFIX/lib/QtCore.framework/QtCore" -verify_arch arm64
           python3 -m unittest discover -s qa/cath-macos-public-baseline -p test_relocator.py
           CATH_PUBLIC_WALLET_ARCHIVE="$RUNNER_TEMP/CATH-Wallet-1.0.27-source.zip" bash qa/cath-macos-public-baseline/build-macos-public-baseline.sh "$RUNNER_TEMP/cath-public/wallet/android" "$RUNNER_TEMP/CATH-Native-1.2.0-source.zip" "$RUNNER_TEMP/cath-qa"
+      - name: Launch only the audited bundle in offline layout mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          smoke_home=$(mktemp -d)
+          binary="$RUNNER_TEMP/cath-qa/CATH Wallet QA.app/Contents/MacOS/cath-wallet"
+          for width in 320 390 1180; do
+            env -i HOME="$smoke_home" PATH=/usr/bin:/bin TMPDIR="$RUNNER_TEMP" QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software "$binary" --layout-test "$width"
+          done
       # Deliberately no artifact, Release, deployment, Pages, cache, or credentials.

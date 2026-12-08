@@ -28,13 +28,44 @@ class HelpersTest(unittest.TestCase):
             trusted=base/"trusted"
             trusted.mkdir()
             def mock(*args):
-                if args[:2]==("otool","-L"):
+                if args[:4]==("otool","-arch","arm64","-L"):
                     return f"{exe}:\n\t{lib} (compatibility version 1.0.0, current version 1.0.0)\n"
                 return ""
             with patch.object(r,"command",side_effect=mock):
                 with self.assertRaisesRegex(ValueError, "non-pinned SDK"):
                     r.relocate(bundle, "arm64", [trusted])
             self.assertFalse((bundle/"Contents"/"Frameworks"/"dependency.dylib").exists())
+
+    def test_scoped_qt_sdk_rpath_and_local_target(self):
+        for original in ("@loader_path/../../../../lib", "@loader_path/../../../../bad"):
+            with self.subTest(original=original), tempfile.TemporaryDirectory() as d:
+                bundle = Path(d) / "QA.app"
+                exe = bundle / "Contents" / "MacOS" / "wallet"
+                lib = bundle / "Contents" / "Frameworks" / "libqt.dylib"
+                for p in (exe, lib):
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(b"\xfe\xed\xfa\xcf" + b"example")
+                commands = []
+                state = {"dep": "@rpath/libqt.dylib", "rpath": original}
+                def mock(*args):
+                    commands.append(args)
+                    if args[:4] == ("otool", "-arch", "arm64", "-L") and args[-1] == str(exe):
+                        return f"{exe}:\n\t{state['dep']} (compatibility version 1.0.0, current version 1.0.0)\n"
+                    if args[:4] == ("otool", "-arch", "arm64", "-l") and args[-1] == str(exe):
+                        return f" path {state['rpath']} (offset 12)\n" if state["rpath"] else ""
+                    if args[:2] == ("install_name_tool", "-change"):
+                        state["dep"] = args[3]
+                    if args[:2] == ("install_name_tool", "-delete_rpath"):
+                        state["rpath"] = None
+                    return ""
+                with patch.object(r, "command", side_effect=mock):
+                    if original.endswith("/lib"):
+                        r.relocate(bundle, "arm64", [])
+                        self.assertEqual(state["dep"], "@loader_path/../Frameworks/libqt.dylib")
+                        self.assertIsNone(state["rpath"])
+                    else:
+                        with self.assertRaisesRegex(ValueError, "RPATH escapes bundle"):
+                            r.relocate(bundle, "arm64", [])
 
 if __name__=="__main__":
     unittest.main()

@@ -41,6 +41,18 @@ def mach_files(bundle):
                 if f.read(4) in MAGICS:
                     yield path
 
+def find_payload(bundle, *paths):
+    for p in paths:
+        if under(p, bundle) and p.is_file():
+            with p.open("rb") as f:
+                if f.read(4) in MAGICS:
+                    return p
+    return None
+
+def dylib_id(path, arch):
+    ids = command("otool", "-arch", arch, "-D", str(path)).splitlines()
+    return ids[1].strip() if len(ids) == 2 else None
+
 def relocate(bundle, arch, roots):
     frameworks = bundle / "Contents" / "Frameworks"
     executables = bundle / "Contents" / "MacOS"
@@ -55,16 +67,19 @@ def relocate(bundle, arch, roots):
         if path in verified:
             continue
         command("lipo", str(path), "-verify_arch", arch)
-        names = deps(command("otool", "-L", str(path)))
-        image_id = None
-        if path.name.endswith(".dylib"):
-            ids = command("otool", "-D", str(path)).splitlines()
-            if len(ids) == 2:
-                image_id = ids[1].strip()
+        names = deps(command("otool", "-arch", arch, "-L", str(path)))
+        image_id = dylib_id(path, arch)
         for name in names:
             if name == image_id:
                 continue
             if system_dep(name):
+                continue
+            if name.startswith("@rpath/"):
+                suffix = name.removeprefix("@rpath/")
+                target = find_payload(bundle, frameworks / suffix, executables / suffix)
+                if target is None:
+                    raise ValueError(f"{path.relative_to(bundle)}: unresolved load path {name}")
+                command("install_name_tool", "-change", name, replacement_for(path, target), str(path))
                 continue
             if name.startswith("@"):
                 continue
@@ -91,34 +106,45 @@ def relocate(bundle, arch, roots):
                 command("install_name_tool", "-id", "@rpath/" + p.name, str(target))
                 queue.append(target)
             command("install_name_tool", "-change", name, replacement_for(path, target), str(path))
-        for rp in rpaths(command("otool", "-l", str(path))):
+        for rp in rpaths(command("otool", "-arch", arch, "-l", str(path))):
             if rp.startswith(("@loader_path", "@executable_path")):
                 resolved = (path.parent / rp.partition("/")[2]) if rp.startswith("@loader_path") else (executables / rp.partition("/")[2])
                 if not under(resolved, bundle):
-                    raise ValueError(f"RPATH escapes bundle: {rp}")
+                    if rp != "@loader_path/../../../../lib":
+                        raise ValueError(f"{path.relative_to(bundle)}: RPATH escapes bundle: {rp}")
+                    print(f"Removing Qt SDK RPATH from {path.relative_to(bundle)}: {rp}")
+                    command("install_name_tool", "-delete_rpath", rp, str(path))
             elif Path(rp).is_absolute() and any(under(Path(rp), root) for root in roots):
                 command("install_name_tool", "-delete_rpath", rp, str(path))
             elif not system_dep(rp):
                 raise ValueError(f"Unsupported RPATH {rp}")
         verified.add(path)
 
-    # Reaudit the edited load commands. @rpath uses deployed Frameworks (Qt's
-    # macdeployqt adds this to the main executable) or the executable's own dir.
+    # Reaudit with no implicit inherited @rpath and no escape exceptions.
     for path in sorted(verified):
-        names = deps(command("otool", "-L", str(path)))
-        for name in names:
-            if system_dep(name):
+        for rp in rpaths(command("otool", "-arch", arch, "-l", str(path))):
+            if rp.startswith("@loader_path/"):
+                destination = path.parent / rp.removeprefix("@loader_path/")
+            elif rp.startswith("@executable_path/"):
+                destination = executables / rp.removeprefix("@executable_path/")
+            elif system_dep(rp):
                 continue
-            candidates = []
+            else:
+                raise ValueError(f"{path.relative_to(bundle)}: residual RPATH {rp}")
+            if not under(destination, bundle):
+                raise ValueError(f"{path.relative_to(bundle)}: residual escaping RPATH {rp}")
+        image_id = dylib_id(path, arch)
+        for name in deps(command("otool", "-arch", arch, "-L", str(path))):
+            if system_dep(name) or name == image_id:
+                continue
             if name.startswith("@loader_path/"):
-                candidates = [path.parent / name.removeprefix("@loader_path/")]
+                target = path.parent / name.removeprefix("@loader_path/")
             elif name.startswith("@executable_path/"):
-                candidates = [executables / name.removeprefix("@executable_path/")]
-            elif name.startswith("@rpath/"):
-                rel = name.removeprefix("@rpath/")
-                candidates = [frameworks / rel, executables / rel]
-            if not any(p.is_file() and under(p, bundle) for p in candidates):
-                raise ValueError(f"{path.name}: unresolved load path {name}")
+                target = executables / name.removeprefix("@executable_path/")
+            else:
+                raise ValueError(f"{path.relative_to(bundle)}: residual load path {name}")
+            if find_payload(bundle, target) is None or target.resolve() not in verified:
+                raise ValueError(f"{path.relative_to(bundle)}: unresolved load path {name}")
     print(f"Audited {len(verified)} Mach-O objects ({arch}); relocated {len(copied)} SDK dylibs.")
 
 if __name__ == "__main__":

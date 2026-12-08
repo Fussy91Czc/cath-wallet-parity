@@ -73,7 +73,19 @@ mkdir -p "$app/Contents/Resources"
 for license in LICENSE LICENSES.md LICENSE-UPSTREAM.txt; do
   test -r "$wallet/$license"; install -m 644 "$wallet/$license" "$app/Contents/Resources/$license"
 done
+# The verified wallet has no QtSql linkage or QML LocalStorage. Omit unused
+# drivers only from this job's disposable Qt SDK before macdeployqt scans it.
+if otool -arch "$arch" -L "$app/Contents/MacOS/cath-wallet" | grep 'QtSql'; then
+  die "QtSql is required; cannot omit the SQL drivers"
+fi
+if grep -R -En 'QtQuick[.]LocalStorage|Qt6::Sql|QtSql|QSql(Database|Query)' --include='*.cpp' --include='*.h' --include='*.qml' --include='CMakeLists.txt' "$wallet"; then
+  die "Wallet source appears to use SQL drivers; review packaging policy"
+fi
+if [[ -d "$QT_MAC_PREFIX/plugins/sqldrivers" ]]; then
+  mv "$QT_MAC_PREFIX/plugins/sqldrivers" "$output/unused-qt-sqldrivers"
+fi
 "$QT_MAC_PREFIX/bin/macdeployqt" "$app" "-qmldir=$wallet" "-executable=$app/Contents/MacOS/cath-wallet-rpc" -always-overwrite
+[[ ! -e "$app/Contents/PlugIns/sqldrivers" ]] || die "Unexpected packaged SQL drivers"
 python3 "$tool_dir/relocate_deps.py" "$app" "$arch" "$brew_prefix" "$QT_MAC_PREFIX" | tee "$output/mach-o-audit.log"
 # Ad-hoc nested signing is suitable for disposable local QA only, NOT release signing.
 codesign --force --deep --sign - "$app"
