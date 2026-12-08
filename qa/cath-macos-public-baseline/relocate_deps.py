@@ -53,7 +53,35 @@ def dylib_id(path, arch):
     ids = command("otool", "-arch", arch, "-D", str(path)).splitlines()
     return ids[1].strip() if len(ids) == 2 else None
 
-def relocate(bundle, arch, roots):
+def known_qt_sdk_quick_rpath(binary, rp, bundle, qt_root, arch):
+    # The standalone Qt SDK locates sibling Qt libraries via a bounded
+    # number of parent traversals. macdeployqt flattens Quick plugins, so
+    # that path is stale after deployment. Match the exact source copy
+    # by LC_UUID, its declared rpath, and its original destination.
+    if qt_root is None or binary.parent != bundle / "Contents" / "PlugIns" / "quick":
+        return False
+    if not re.fullmatch(r"lib[A-Za-z0-9_]+plugin[.]dylib", binary.name):
+        return False
+    match = re.fullmatch(r"@loader_path/((?:[.][.]/){4,8})lib", rp)
+    if not match:
+        return False
+    suffix = match.group(1) + "lib"
+    uuid_pattern = r"^\s*uuid ([0-9A-Fa-f-]{36})\s*$"
+    options = ("otool", "-arch", arch, "-l")
+    found = re.findall(uuid_pattern, command(*options, str(binary)), re.MULTILINE)
+    if len(found) != 1:
+        return False
+    qml = qt_root / "qml"
+    lib = (qt_root / "lib").resolve(strict=True)
+    for sdk in sorted(qml.rglob(binary.name)):
+        if not sdk.is_file() or not under(sdk, qml) or (sdk.parent / suffix).resolve() != lib:
+            continue
+        load = command(*options, str(sdk))
+        if rp in rpaths(load) and re.findall(uuid_pattern, load, re.MULTILINE) == found:
+            return True
+    return False
+
+def relocate(bundle, arch, roots, qt_root=None):
     # macOS temp roots commonly arrive via /var -> /private/var;
     # every item in the audited set must use the same canonical root
     # as the strict-resolved dependency paths used in the final check.
@@ -114,7 +142,7 @@ def relocate(bundle, arch, roots):
             if rp.startswith(("@loader_path", "@executable_path")):
                 resolved = (path.parent / rp.partition("/")[2]) if rp.startswith("@loader_path") else (executables / rp.partition("/")[2])
                 if not under(resolved, bundle):
-                    if rp != "@loader_path/../../../../lib":
+                    if not known_qt_sdk_quick_rpath(path, rp, bundle, qt_root, arch):
                         raise ValueError(f"{path.relative_to(bundle)}: RPATH escapes bundle: {rp}")
                     print(f"Removing Qt SDK RPATH from {path.relative_to(bundle)}: {rp}")
                     command("install_name_tool", "-delete_rpath", rp, str(path))
@@ -156,7 +184,8 @@ if __name__ == "__main__":
         if len(sys.argv) != 5 or sys.argv[2] not in ("arm64", "x86_64"):
             raise ValueError("Usage: relocate-deps.py <bundle> <arch> <brew-prefix> <Qt-prefix>")
         relocate(Path(sys.argv[1]).resolve(strict=True), sys.argv[2],
-                 [Path(p).resolve(strict=True) for p in sys.argv[3:]])
+                 [Path(p).resolve(strict=True) for p in sys.argv[3:]],
+                 Path(sys.argv[4]).resolve(strict=True))
     except (ValueError, OSError, subprocess.SubprocessError) as err:
         print(f"Mach-O QA audit failed: {err}", file=sys.stderr)
         raise SystemExit(1)

@@ -37,13 +37,14 @@ class HelpersTest(unittest.TestCase):
             self.assertFalse((bundle/"Contents"/"Frameworks"/"dependency.dylib").exists())
 
     def test_scoped_qt_sdk_rpath_and_local_target(self):
-        for original, via_alias in (
-            ("@loader_path/../../../../lib", False),
-            ("@loader_path/../../../../lib", True),
-            ("@loader_path/../../../../bad", False),
-            ("@loader_path/../../../../bad", True),
+        for depth, via_alias, kind, expected in (
+            (4, False, "good", True), (5, True, "good", True),
+            (6, False, "good", True), (9, False, "good", False),
+            (4, True, "wrong_suffix", False), (5, False, "wrong_kind", False),
+            (5, False, "wrong_uuid", False), (5, False, "wrong_sdk_target", False),
         ):
-            with self.subTest(original=original, via_alias=via_alias), tempfile.TemporaryDirectory() as d:
+            with self.subTest(depth=depth, via_alias=via_alias, kind=kind), tempfile.TemporaryDirectory() as d:
+                original = "@loader_path/" + "../" * depth + ("bad" if kind == "wrong_suffix" else "lib")
                 actual = Path(d).resolve() / "actual"
                 actual.mkdir()
                 alias = Path(d) / "alias"
@@ -51,9 +52,16 @@ class HelpersTest(unittest.TestCase):
                 root = alias if via_alias else actual
                 supplied_bundle = root / "QA.app"
                 bundle = actual / "QA.app"
-                exe = bundle / "Contents" / "MacOS" / "wallet"
+                plugin_dir = "platforms" if kind == "wrong_kind" else "quick"
+                exe = bundle / "Contents" / "PlugIns" / plugin_dir / "libqtgoodplugin.dylib"
                 lib = bundle / "Contents" / "Frameworks" / "libqt.dylib"
-                for p in (exe, lib):
+                qt = actual / "qt"
+                (qt / "lib").mkdir(parents=True)
+                source = qt / "qml"
+                for n in range(depth - (1 if kind != "wrong_sdk_target" else 2)):
+                    source /= f"module{n}"
+                sdk = source / exe.name
+                for p in (exe, lib, sdk):
                     p.parent.mkdir(parents=True, exist_ok=True)
                     p.write_bytes(b"\xfe\xed\xfa\xcf" + b"example")
                 commands = []
@@ -63,16 +71,20 @@ class HelpersTest(unittest.TestCase):
                     if args[:4] == ("otool", "-arch", "arm64", "-L") and args[-1] == str(exe):
                         return f"{exe}:\n\t{state['dep']} (compatibility version 1.0.0, current version 1.0.0)\n"
                     if args[:4] == ("otool", "-arch", "arm64", "-l") and args[-1] == str(exe):
-                        return f" path {state['rpath']} (offset 12)\n" if state["rpath"] else ""
+                        text = " uuid 5C2D935A-2564-447C-A444-49E504C62D28\n"
+                        return text + (f" path {state['rpath']} (offset 12)\n" if state["rpath"] else "")
+                    if args[:4] == ("otool", "-arch", "arm64", "-l") and args[-1] == str(sdk):
+                        ident = "F" if kind == "wrong_uuid" else "5"
+                        return f" uuid {ident}C2D935A-2564-447C-A444-49E504C62D28\n path {original} (offset 12)\n"
                     if args[:2] == ("install_name_tool", "-change"):
                         state["dep"] = args[3]
                     if args[:2] == ("install_name_tool", "-delete_rpath"):
                         state["rpath"] = None
                     return ""
                 with patch.object(r, "command", side_effect=mock):
-                    if original.endswith("/lib"):
-                        r.relocate(supplied_bundle, "arm64", [])
-                        self.assertEqual(state["dep"], "@loader_path/../Frameworks/libqt.dylib")
+                    if expected:
+                        r.relocate(supplied_bundle, "arm64", [], qt)
+                        self.assertEqual(state["dep"], "@loader_path/../../Frameworks/libqt.dylib")
                         self.assertIsNone(state["rpath"])
                     else:
                         with self.assertRaisesRegex(ValueError, "RPATH escapes bundle"):
