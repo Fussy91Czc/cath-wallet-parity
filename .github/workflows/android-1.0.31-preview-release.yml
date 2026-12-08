@@ -1,0 +1,45 @@
+name: Publish Android 1.0.31 preview
+on:
+  push:
+    branches: [android-1.0.31-preview-release]
+    paths: [.github/workflows/android-1.0.31-preview-release.yml]
+permissions:
+  contents: read
+concurrency:
+  group: android-1.0.31-preview-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity' && github.ref == 'refs/heads/android-1.0.31-preview-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fetch and verify exact preview asset
+        env:
+          MIRROR: https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.31.apk
+        run: |
+          set -euo pipefail
+          apk=CATH-Wallet-Android-arm64-1.0.31.apk
+          curl --fail --silent --show-error --proto '=https' --max-time 120 --max-filesize 47018161 "$MIRROR" --output "$apk"
+          test "$(stat -c '%s' "$apk")" = 47018161
+          printf '%s  %s\n' 154e8cb5a6c3c21c9e9223fe288ff5b44367e52be315d31418406141eb47e62f "$apk" > CATH-Wallet-Android-1.0.31-SHA256SUMS.txt
+          sha256sum -c CATH-Wallet-Android-1.0.31-SHA256SUMS.txt
+      - name: Publish preview without replacing stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Fussy91Czc/cath-wallet-parity
+          NOTES_COMMIT: fa2181e61a7ca8af2c3881474ec064a2aa734624
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/latest --jq .tag_name)" = cath-wallet-v1.0.27
+          cp LICENSE CATH-Wallet-LICENSE.txt
+          gh release create cath-wallet-android-v1.0.31-preview CATH-Wallet-Android-arm64-1.0.31.apk CATH-Wallet-Android-1.0.31-SHA256SUMS.txt CATH-Wallet-LICENSE.txt \
+            --target "$NOTES_COMMIT" --title 'CATH Wallet Android 1.0.31 (Preview)' \
+            --notes-file Android-1.0.31-Preview-Release-Notes.md --prerelease --latest=false
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/latest --jq .tag_name)" = cath-wallet-v1.0.27
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/tags/cath-wallet-android-v1.0.31-preview --jq .prerelease)" = true
