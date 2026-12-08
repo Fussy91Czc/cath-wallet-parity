@@ -1,0 +1,67 @@
+name: CATH public baseline macOS smoke (no release)
+on:
+  push:
+    branches: [qa/cath-macos-public-20261208]
+    paths: [.github/workflows/cath-macos-public-baseline.yml]
+permissions:
+  contents: read
+jobs:
+  public-baseline:
+    runs-on: macos-15
+    timeout-minutes: 100
+    env:
+      CATH_DISPOSABLE_QA_ACCOUNT: YES
+      CATH_MACOS_DEPLOYMENT_TARGET: "15.0"
+      CATH_BUILD_JOBS: "2"
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: Check out QA recipe only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Confirm native cloud architecture and SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          sw_vers
+          xcodebuild -version
+          test "$(xcrun --sdk macosx --show-sdk-version | cut -d. -f1)" = 15
+          ninja --version
+          cmake --version
+      - name: Obtain public sources and verify exact official hashes before extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          u=https://github.com/Fussy91Czc/cath-wallet-parity/releases/download/cath-wallet-v1.0.27
+          for n in CATH-Wallet-1.0.27-source.zip CATH-Native-1.2.0-source.zip; do
+            curl --fail --silent --show-error --location --retry 2 --proto '=https' --proto-redir '=https' "$u/$n" --output "$n"
+          done
+          shasum -a 256 -c <<'HASHES'
+          d1beeb0f4235c7132fdb0168ba6c296bb52fc646bab28dfb1296d86b6dcd7cbf  CATH-Wallet-1.0.27-source.zip
+          d74fa92f937cce4743b476356c5c7527027616b83f18b3e8dd5d1c681fe3680b  CATH-Native-1.2.0-source.zip
+          HASHES
+          mkdir cath-public
+          unzip -q CATH-Wallet-1.0.27-source.zip -d cath-public
+          test -f cath-public/wallet/android/CMakeLists.txt
+      - name: Prepare Xcode, Qt and native dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew install boost libsodium openssl@3 zeromq
+          brew list --versions boost libsodium openssl@3 zeromq
+          python3 -m venv "$RUNNER_TEMP/cath-qt-venv"
+          "$RUNNER_TEMP/cath-qt-venv/bin/python" -m pip install 'aqtinstall==3.3.0'
+          "$RUNNER_TEMP/cath-qt-venv/bin/python" -m aqt install-qt mac desktop 6.8.2 clang_64 --outputdir "$RUNNER_TEMP/cath-qt" --modules qtmultimedia --base https://download.qt.io
+          echo "QT_MAC_PREFIX=$RUNNER_TEMP/cath-qt/6.8.2/macos" >> "$GITHUB_ENV"
+      - name: Compile stable public network profile and verify local bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$("$QT_MAC_PREFIX/bin/qmake" -query QT_VERSION)" = 6.8.2
+          lipo -verify_arch arm64 "$QT_MAC_PREFIX/lib/QtCore.framework/QtCore"
+          python3 -m unittest discover -s qa/cath-macos-public-baseline -p test_relocator.py
+          CATH_PUBLIC_WALLET_ARCHIVE="$RUNNER_TEMP/CATH-Wallet-1.0.27-source.zip" bash qa/cath-macos-public-baseline/build-macos-public-baseline.sh "$RUNNER_TEMP/cath-public/wallet/android" "$RUNNER_TEMP/CATH-Native-1.2.0-source.zip" "$RUNNER_TEMP/cath-qa"
+      # Deliberately no artifact, Release, deployment, Pages, cache, or credentials.
