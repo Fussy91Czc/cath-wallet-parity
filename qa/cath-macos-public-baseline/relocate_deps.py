@@ -81,7 +81,25 @@ def known_qt_sdk_quick_rpath(binary, rp, bundle, qt_root, arch):
             return True
     return False
 
-def relocate(bundle, arch, roots, qt_root=None):
+def macho_uuid(path, arch):
+    raw = command("otool", "-arch", arch, "-l", str(path))
+    values = re.findall(r"^\s*uuid ([0-9A-Fa-f-]{36})\s*$", raw, re.MULTILINE)
+    return values[0].upper() if len(values) == 1 else None
+
+def matched_boost_origin(binary, arch, brew_root):
+    if brew_root is None or not re.fullmatch(r"libboost_[A-Za-z0-9_.]+[.]dylib", binary.name):
+        return None
+    root = brew_root / "opt" / "boost" / "lib"
+    candidate = root / binary.name
+    if not candidate.is_file() or not under(candidate, root) or not under(candidate, brew_root / "Cellar" / "boost"):
+        return None
+    source = candidate.resolve(strict=True)
+    identity = macho_uuid(binary, arch)
+    if identity is None or macho_uuid(source, arch) != identity:
+        return None
+    return source
+
+def relocate(bundle, arch, roots, qt_root=None, brew_root=None):
     # macOS temp roots commonly arrive via /var -> /private/var;
     # every item in the audited set must use the same canonical root
     # as the strict-resolved dependency paths used in the final check.
@@ -94,6 +112,25 @@ def relocate(bundle, arch, roots, qt_root=None):
         raise ValueError("No Mach-O files found")
     verified = set()
     copied = {}
+    origins = {}
+
+    def stage_dependency(source, basename):
+        if not source.is_file() or source.stat().st_size > 200 * 1024 * 1024:
+            raise ValueError(f"Invalid source dylib {source}")
+        command("lipo", str(source), "-verify_arch", arch)
+        target = frameworks / basename
+        if target.is_symlink():
+            raise ValueError(f"Refusing symbolic-link destination {target.name}")
+        if target.exists() and copied.get(basename) != source:
+            raise ValueError(f"Conflicting dylib basename {basename}")
+        if not target.exists():
+            shutil.copy2(source, target)
+            copied[basename] = source
+            origins[target] = source
+            command("install_name_tool", "-id", "@rpath/" + basename, str(target))
+            queue.append(target)
+        return target
+
     while queue:
         path = queue.pop(0)
         if path in verified:
@@ -106,12 +143,28 @@ def relocate(bundle, arch, roots, qt_root=None):
                 continue
             if system_dep(name):
                 continue
-            if name.startswith("@rpath/"):
-                suffix = name.removeprefix("@rpath/")
-                target = find_payload(bundle, frameworks / suffix, executables / suffix)
-                if target is None:
-                    raise ValueError(f"{path.relative_to(bundle)}: unresolved load path {name}")
-                command("install_name_tool", "-change", name, replacement_for(path, target), str(path))
+            if name.startswith(("@rpath/", "@loader_path/")):
+                tag, _, basename = name.partition("/")
+                if tag == "@rpath":
+                    local = find_payload(bundle, frameworks / basename, executables / basename)
+                else:
+                    local = find_payload(bundle, path.parent / basename)
+                if local is None:
+                    if not re.fullmatch(r"lib[A-Za-z0-9_.+-]+[.]dylib", basename):
+                        raise ValueError(f"{path.relative_to(bundle)}: unresolved load path {name}")
+                    origin = origins.get(path) or matched_boost_origin(path, arch, brew_root)
+                    if origin is None:
+                        raise ValueError(f"{path.relative_to(bundle)}: no verified source for {name}")
+                    source_names = deps(command("otool", "-arch", arch, "-L", str(origin)))
+                    if not any(n in source_names for n in ("@loader_path/" + basename, "@rpath/" + basename)):
+                        raise ValueError(f"{path.relative_to(bundle)}: source never linked {name}")
+                    sibling = (origin.parent / basename).resolve(strict=True)
+                    if not under(sibling, origin.parent) or not any(under(sibling, root) for root in roots):
+                        raise ValueError(f"{path.relative_to(bundle)}: source sibling escapes approved roots for {name}")
+                    local = stage_dependency(sibling, basename)
+                resolved = replacement_for(path, local)
+                if resolved != name:
+                    command("install_name_tool", "-change", name, resolved, str(path))
                 continue
             if name.startswith("@"):
                 continue
@@ -125,18 +178,7 @@ def relocate(bundle, arch, roots, qt_root=None):
             # macdeployqt; flatten only unambiguous ordinary dylibs.
             if ".framework/" in str(source):
                 raise ValueError(f"Undeployed external framework {source}")
-            target = frameworks / p.name
-            if target.is_symlink():
-                raise ValueError(f"Refusing symbolic-link destination {target.name}")
-            if target.exists() and copied.get(p.name) != source:
-                raise ValueError(f"Conflicting dylib basename {p.name}")
-            if not target.exists():
-                if not source.is_file() or source.stat().st_size > 200 * 1024 * 1024:
-                    raise ValueError(f"Invalid source dylib {source}")
-                shutil.copy2(source, target)
-                copied[p.name] = source
-                command("install_name_tool", "-id", "@rpath/" + p.name, str(target))
-                queue.append(target)
+            target = stage_dependency(source, p.name)
             command("install_name_tool", "-change", name, replacement_for(path, target), str(path))
         for rp in rpaths(command("otool", "-arch", arch, "-l", str(path))):
             if rp.startswith(("@loader_path", "@executable_path")):
@@ -185,7 +227,7 @@ if __name__ == "__main__":
             raise ValueError("Usage: relocate-deps.py <bundle> <arch> <brew-prefix> <Qt-prefix>")
         relocate(Path(sys.argv[1]).resolve(strict=True), sys.argv[2],
                  [Path(p).resolve(strict=True) for p in sys.argv[3:]],
-                 Path(sys.argv[4]).resolve(strict=True))
+                 Path(sys.argv[4]).resolve(strict=True), Path(sys.argv[3]).resolve(strict=True))
     except (ValueError, OSError, subprocess.SubprocessError) as err:
         print(f"Mach-O QA audit failed: {err}", file=sys.stderr)
         raise SystemExit(1)

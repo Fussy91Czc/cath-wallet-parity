@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import tempfile
+import uuid
 import unittest
 from unittest.mock import patch
 import relocate_deps as r
@@ -89,6 +90,55 @@ class HelpersTest(unittest.TestCase):
                     else:
                         with self.assertRaisesRegex(ValueError, "RPATH escapes bundle"):
                             r.relocate(bundle, "arm64", [])
+
+    def test_recursive_loader_siblings_only_from_verified_homebrew_origin(self):
+        for kind in ("good", "wrong_uuid", "alien_sibling"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as d:
+                base = Path(d).resolve()
+                bundle = base / "QA.app"
+                frameworks = bundle / "Contents" / "Frameworks"
+                frameworks.mkdir(parents=True)
+                brew = base / "brew"
+                cellar = brew / "Cellar" / "boost" / "1.92.0_1"
+                libs = cellar / "lib"
+                libs.mkdir(parents=True)
+                (brew / "opt").mkdir()
+                (brew / "opt" / "boost").symlink_to(cellar, target_is_directory=True)
+                names = ["libboost_date_time.dylib", "libboost_container.dylib", "libboost_atomic.dylib"]
+                identities = {n: str(uuid.uuid5(uuid.NAMESPACE_DNS, n)) for n in names}
+                for n in names:
+                    (libs / n).write_bytes(b"\xfe\xed\xfa\xcf" + b"example")
+                (frameworks / names[0]).write_bytes(b"\xfe\xed\xfa\xcf" + b"example")
+                if kind == "alien_sibling":
+                    alien = base / names[1]
+                    alien.write_bytes((libs / names[1]).read_bytes())
+                    (libs / names[1]).unlink()
+                    (libs / names[1]).symlink_to(alien)
+                changed = {}
+                def mock(*args):
+                    obj = Path(args[-1])
+                    if args[:2] == ("install_name_tool", "-change"):
+                        changed[obj] = args[3]
+                    if args[:4] == ("otool", "-arch", "arm64", "-l"):
+                        value = identities[obj.name]
+                        if kind == "wrong_uuid" and obj == frameworks / names[0]:
+                            value = "d0000000-0000-0000-0000-000000000000"
+                        return f" uuid {value}\n"
+                    if args[:4] == ("otool", "-arch", "arm64", "-L"):
+                        child = names.index(obj.name) + 1
+                        if child < len(names):
+                            tag = "@rpath" if child == 2 else "@loader_path"
+                            dep = changed.get(obj, f"{tag}/{names[child]}")
+                            return f"{obj}:\n\t{dep} (compatibility version 1.0.0, current version 1.0.0)\n"
+                    return ""
+                with patch.object(r, "command", side_effect=mock):
+                    if kind == "good":
+                        r.relocate(bundle, "arm64", [brew], brew_root=brew)
+                        self.assertTrue(all((frameworks / n).is_file() for n in names))
+                    else:
+                        with self.assertRaisesRegex(ValueError, "no verified source|escapes approved roots"):
+                            r.relocate(bundle, "arm64", [brew], brew_root=brew)
+                        self.assertFalse((frameworks / names[1]).exists())
 
 if __name__=="__main__":
     unittest.main()
