@@ -37,9 +37,20 @@ class HelpersTest(unittest.TestCase):
             self.assertFalse((bundle/"Contents"/"Frameworks"/"dependency.dylib").exists())
 
     def test_scoped_qt_sdk_rpath_and_local_target(self):
-        for original in ("@loader_path/../../../../lib", "@loader_path/../../../../bad"):
-            with self.subTest(original=original), tempfile.TemporaryDirectory() as d:
-                bundle = Path(d) / "QA.app"
+        for original, via_alias in (
+            ("@loader_path/../../../../lib", False),
+            ("@loader_path/../../../../lib", True),
+            ("@loader_path/../../../../bad", False),
+            ("@loader_path/../../../../bad", True),
+        ):
+            with self.subTest(original=original, via_alias=via_alias), tempfile.TemporaryDirectory() as d:
+                actual = Path(d).resolve() / "actual"
+                actual.mkdir()
+                alias = Path(d) / "alias"
+                alias.symlink_to(actual, target_is_directory=True)
+                root = alias if via_alias else actual
+                supplied_bundle = root / "QA.app"
+                bundle = actual / "QA.app"
                 exe = bundle / "Contents" / "MacOS" / "wallet"
                 lib = bundle / "Contents" / "Frameworks" / "libqt.dylib"
                 for p in (exe, lib):
@@ -60,7 +71,7 @@ class HelpersTest(unittest.TestCase):
                     return ""
                 with patch.object(r, "command", side_effect=mock):
                     if original.endswith("/lib"):
-                        r.relocate(bundle, "arm64", [])
+                        r.relocate(supplied_bundle, "arm64", [])
                         self.assertEqual(state["dep"], "@loader_path/../Frameworks/libqt.dylib")
                         self.assertIsNone(state["rpath"])
                     else:

@@ -2,7 +2,9 @@ name: CATH public baseline macOS smoke (no release)
 on:
   push:
     branches: [qa/cath-macos-public-20261208]
-    paths: [.github/workflows/cath-macos-public-baseline.yml]
+    paths:
+      - .github/workflows/cath-macos-public-baseline.yml
+      - qa/cath-macos-public-baseline/**
 permissions:
   contents: read
 jobs:

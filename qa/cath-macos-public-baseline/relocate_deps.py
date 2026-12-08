@@ -54,6 +54,10 @@ def dylib_id(path, arch):
     return ids[1].strip() if len(ids) == 2 else None
 
 def relocate(bundle, arch, roots):
+    # macOS temp roots commonly arrive via /var -> /private/var;
+    # every item in the audited set must use the same canonical root
+    # as the strict-resolved dependency paths used in the final check.
+    bundle = bundle.resolve(strict=True)
     frameworks = bundle / "Contents" / "Frameworks"
     executables = bundle / "Contents" / "MacOS"
     frameworks.mkdir(exist_ok=True)
