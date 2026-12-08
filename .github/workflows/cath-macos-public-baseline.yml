@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$("$QT_MAC_PREFIX/bin/qmake" -query QT_VERSION)" = 6.8.2
-          lipo -verify_arch arm64 "$QT_MAC_PREFIX/lib/QtCore.framework/QtCore"
+          lipo "$QT_MAC_PREFIX/lib/QtCore.framework/QtCore" -verify_arch arm64
           python3 -m unittest discover -s qa/cath-macos-public-baseline -p test_relocator.py
           CATH_PUBLIC_WALLET_ARCHIVE="$RUNNER_TEMP/CATH-Wallet-1.0.27-source.zip" bash qa/cath-macos-public-baseline/build-macos-public-baseline.sh "$RUNNER_TEMP/cath-public/wallet/android" "$RUNNER_TEMP/CATH-Native-1.2.0-source.zip" "$RUNNER_TEMP/cath-qa"
       # Deliberately no artifact, Release, deployment, Pages, cache, or credentials.

@@ -49,7 +49,7 @@ cmake --build "$output/native-build" --target wallet_rpc_server daemon --paralle
 rpc="$(find "$output/native-build" -type f -name cath-wallet-rpc-regtest -print -quit)"
 daemon="$(find "$output/native-build" -type f -name cathd-regtest -print -quit)"
 [[ -x "$rpc" && -x "$daemon" ]] || die "Expected native build targets not found"
-for exe in "$rpc" "$daemon"; do lipo -verify_arch "$arch" "$exe"; done
+for exe in "$rpc" "$daemon"; do lipo "$exe" -verify_arch "$arch"; done
 [[ "$("$daemon" --version)" == "CATH Native 1.2.0 (mainnet)" ]] || die "Native daemon version/network mismatch"
 cmake -S "$wallet" -B "$output/wallet-build" "${common[@]}" \
   "-DCMAKE_PREFIX_PATH=$QT_MAC_PREFIX;$brew_prefix" "-DSODIUM_INCLUDE_DIR=$sodium_prefix/include" "-DSODIUM_LIBRARY=$sodium_prefix/lib/libsodium.a" \
@@ -77,7 +77,7 @@ python3 "$tool_dir/relocate_deps.py" "$app" "$arch" "$brew_prefix" "$QT_MAC_PREF
 # Ad-hoc nested signing is suitable for disposable local QA only, NOT release signing.
 codesign --force --deep --sign - "$app"
 codesign --verify --strict --deep --verbose=2 "$app"
-for exe in "$app/Contents/MacOS/cath-wallet" "$app/Contents/MacOS/cath-wallet-rpc"; do lipo -verify_arch "$arch" "$exe"; done
+for exe in "$app/Contents/MacOS/cath-wallet" "$app/Contents/MacOS/cath-wallet-rpc"; do lipo "$exe" -verify_arch "$arch"; done
 # --version exits before opening a wallet; use a throwaway macOS account for GUI QA.
 "$app/Contents/MacOS/cath-wallet" --version | tee "$output/wallet-version.txt"
 grep -qF 1.0.27 "$output/wallet-version.txt" || die "Unexpected wallet version"

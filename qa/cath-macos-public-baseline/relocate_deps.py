@@ -54,7 +54,7 @@ def relocate(bundle, arch, roots):
         path = queue.pop(0)
         if path in verified:
             continue
-        command("lipo", "-verify_arch", arch, str(path))
+        command("lipo", str(path), "-verify_arch", arch)
         names = deps(command("otool", "-L", str(path)))
         image_id = None
         if path.name.endswith(".dylib"):
