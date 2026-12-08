@@ -4,6 +4,8 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 
 [Oficiální logo Catholic Coin · PNG, SVG a ICO](https://lajkto.eu/cath/logo/)
 
+**Komunitní milník (8. 12. 2026):** [Vlastní nativní CATH uzel na telefonu Android – plná synchronizace 5 243 bloků (CZ/EN/DE)](docs/news/2026-12-08-android-community-node.md).
+
 ## Stažení pro hlavní síť
 
 | Součást | Stažení | Návod nebo zdroj |
