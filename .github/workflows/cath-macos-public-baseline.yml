@@ -50,8 +50,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          brew install boost libsodium openssl@3 zeromq
-          brew list --versions boost libsodium openssl@3 zeromq
+          brew install boost libsodium openssl@3 unbound zeromq
+          brew list --versions boost libsodium openssl@3 unbound zeromq
+          ub="$(brew --prefix unbound)"
+          test -f "$ub/include/unbound.h"
+          lipo "$ub/lib/libunbound.dylib" -verify_arch arm64
+          echo "CATH_UNBOUND_PREFIX=$ub" >> "$GITHUB_ENV"
           python3 -m venv "$RUNNER_TEMP/cath-qt-venv"
           "$RUNNER_TEMP/cath-qt-venv/bin/python" -m pip install 'aqtinstall==3.3.0'
           "$RUNNER_TEMP/cath-qt-venv/bin/python" -m aqt install-qt mac desktop 6.8.2 clang_64 --outputdir "$RUNNER_TEMP/cath-qt" --modules qtmultimedia --base https://download.qt.io

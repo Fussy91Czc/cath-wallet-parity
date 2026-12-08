@@ -44,6 +44,7 @@ jobs="${CATH_BUILD_JOBS:-2}"; [[ "$jobs" =~ ^[1-9][0-9]?$ ]] || die "Invalid com
 common=(-G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=$arch" "-DCMAKE_OSX_DEPLOYMENT_TARGET=$CATH_MACOS_DEPLOYMENT_TARGET" "-DOPENSSL_ROOT_DIR=$openssl_prefix" "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-headerpad_max_install_names" "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-headerpad_max_install_names")
 cmake -S "$output/native-src" -B "$output/native-build" "${common[@]}" \
   -DCATH_NETWORK=mainnet -DCATH_PQ_PREACTIVATION=ON -DCATH_PQ_MAINNET_RELEASE=ON -DCATH_PQ_RELEASE_HEIGHT=4657 \
+  "-DUNBOUND_INCLUDE_DIR=${CATH_UNBOUND_PREFIX:?Set verified Unbound prefix}/include" "-DUNBOUND_LIBRARIES=$CATH_UNBOUND_PREFIX/lib/libunbound.dylib" \
   -DARCH=default -DBUILD_TESTS=OFF -DSTATIC=OFF "-DCMAKE_PREFIX_PATH=$brew_prefix"
 cmake --build "$output/native-build" --target wallet_rpc_server daemon --parallel "$jobs"
 rpc="$(find "$output/native-build" -type f -name cath-wallet-rpc-regtest -print -quit)"
