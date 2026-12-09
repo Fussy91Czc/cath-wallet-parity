@@ -1,0 +1,27 @@
+{
+  "source_commit": "73125de579112b732b949075f512d4de8e80f4fe",
+  "source_commit_url": "https://github.com/Fussy91Czc/cath-wallet-parity/commit/73125de579112b732b949075f512d4de8e80f4fe",
+  "source_tree_sha": "7b9153f40785aa6f6c42fb8899699f499a022e65",
+  "source_manifest_blob": "d98e20efe05724a2a9559e4ab3d716bbfff47ec0",
+  "source_manifest_sha256": "1c062b807bc502a95e6828a2625e763399ec376e433c226727616b717ad1fe47",
+  "public_tree_check": {
+    "commit": "73125de579112b732b949075f512d4de8e80f4fe",
+    "manifest_blob": "d98e20efe05724a2a9559e4ab3d716bbfff47ec0",
+    "manifest_count": 615,
+    "total_bytes": 9364655,
+    "tree_count": 615,
+    "mismatches": [],
+    "extra": []
+  },
+  "baseline_release": {
+    "id": 473990143,
+    "tag": "cath-wallet-desktop-v1.0.31-preview",
+    "url": "https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-desktop-v1.0.31-preview",
+    "asset": {
+      "name": "CATH-Wallet-1.0.31-Windows-x64.zip",
+      "size": 123369653,
+      "digest": "sha256:bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+      "url": "https://github.com/Fussy91Czc/cath-wallet-parity/releases/download/cath-wallet-desktop-v1.0.31-preview/CATH-Wallet-1.0.31-Windows-x64.zip"
+    }
+  }
+}

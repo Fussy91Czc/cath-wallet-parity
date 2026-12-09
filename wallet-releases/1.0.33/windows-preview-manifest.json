@@ -1,0 +1,90 @@
+{
+  "schema": "cath-windows-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "tag": "cath-wallet-windows-v1.0.33-preview",
+  "prerelease": true,
+  "make_latest": false,
+  "latest_stable_must_remain": "cath-wallet-v1.0.27",
+  "artifact": {
+    "name": "CATH-Wallet-1.0.33-Windows-x64.zip",
+    "bytes": 119607585,
+    "sha256": "89bdcdcf3007f2abe8e25f21eec205c4d274429f6e5834ebf02c114f7739be40",
+    "gui_sha256": "a2835a3a39dce7b3608e5934807a29b8d99ea3bda13fa1b4d785e00811cf31dd",
+    "checksums_name": "CATH-Wallet-1.0.33-Windows-SHA256SUMS.txt",
+    "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.33-Windows-x64.zip"
+  },
+  "source": {
+    "commit": "73125de579112b732b949075f512d4de8e80f4fe",
+    "archive_sha256": "8bd50a99e0951f749c678416cd71955c0d5c752e89c9cc9d044a98a5fba7f64f",
+    "manifest_sha256": "1c062b807bc502a95e6828a2625e763399ec376e433c226727616b717ad1fe47",
+    "build_evidence_path": "wallet-releases/1.0.33/windows-public-build.json",
+    "build_evidence_sha256": "3e7ba12291ba7ff884d60047fb201c94561f130fd5e7294d69719b0e3acd8ff1"
+  },
+  "runtime_qa": {
+    "status": "pending",
+    "automation_exit_code": null,
+    "old_version": "1.0.31",
+    "new_version": "1.0.33",
+    "old_zip_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+    "evidence_path": "wallet-releases/1.0.33/windows-normal-gui-qa/normal-gui-upgrade.json",
+    "evidence_sha256": null,
+    "delivery_path": "wallet-releases/1.0.33/windows-normal-gui-qa/private-delivery.json",
+    "delivery_sha256": null,
+    "actions": {
+      "run_id": null,
+      "attempt": null,
+      "head_sha": null,
+      "workflow_path": ".github/workflows/cath-windows-normal-133.yml",
+      "results_artifact_id": null,
+      "results_artifact_sha256": null
+    }
+  },
+  "qualification": {
+    "decision": "pending",
+    "source_artifact_review": "pending",
+    "reviewer": null,
+    "screenshots_reviewed": {
+      "01-old-receive.png": false,
+      "02-old-update-offer.png": false,
+      "03-new-receive.png": false
+    }
+  },
+  "historical_candidate": {
+    "sha256": "9d275eeec1a980d0c876152a2e355d3652e92be574b2360be9d70957bb52e6bb",
+    "claims_inherited": false,
+    "evidence_path": "wallet-releases/1.0.33/Windows-upgrade-evidence.json",
+    "evidence_sha256": "e75e721015ed3d8d660f3b9f0f90aad10e01117cdd08657c1614e7df031e74cc"
+  },
+  "license": {
+    "repository_path": "LICENSE",
+    "asset_name": "CATH-Wallet-LICENSE.txt",
+    "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b"
+  },
+  "distribution": {
+    "mode": "windows_preview",
+    "feed_changed_by_mirror_workflow": false,
+    "feed_promotion": "separate_root_deployment_after_qa",
+    "android_133_preserved": true,
+    "debian13_hold_retained": true
+  },
+  "release_notes": {
+    "path": "Windows-1.0.33-Release-Notes.md",
+    "status": "draft"
+  },
+  "blocking_preflight": {
+    "status": "smartscreen_reputation_block_during_unsigned_public_1.0.31_startup",
+    "run_id": 48284744084,
+    "attempt": 1,
+    "head_sha": "239ab9e107532631ae0af8aa42852efa0bc247f5",
+    "tested_old_zip_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+    "evidence_path": "qa/windows/results/48284744084-1/README.md",
+    "preflight_sha256": "b2382605dd98957731196943f7bb0dc8a1fa5ef69428a2d953e0bc9e5f3ffeae",
+    "desktop_sha256": "2908d7ab5a5ae6fdb0a790fe73c06ea840db2a5c880d6d24bea1b6e53801bcf8",
+    "independent_raw_png_review": "windows_qa_agent_and_coordinating_agent_root",
+    "malware_verdict": false,
+    "security_override_performed": false,
+    "candidate_133_gui_tested": false,
+    "candidate_133_published": false,
+    "windows_feed_promoted": false
+  }
+}

@@ -1,0 +1,1178 @@
+{
+  "schema": "cath-windows-public-build-peer-v1",
+  "date": "2026-12-09",
+  "run_id": "windows-public-rebuild-133-ql3zy_7x",
+  "result": "PASS_SOURCE_AND_PACKAGE_INTEGRITY",
+  "source_commit": "73125de579112b732b949075f512d4de8e80f4fe",
+  "source_manifest_sha256": "1c062b807bc502a95e6828a2625e763399ec376e433c226727616b717ad1fe47",
+  "source_files_rehashed": 615,
+  "source_bytes_rehashed": 9364655,
+  "source_extra_or_missing_paths": [],
+  "public_baseline_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+  "candidate": {
+    "filename": "CATH-Wallet-1.0.33-Windows-x64.zip",
+    "bytes": 119607585,
+    "sha256": "89bdcdcf3007f2abe8e25f21eec205c4d274429f6e5834ebf02c114f7739be40"
+  },
+  "new_gui_sha256": "a2835a3a39dce7b3608e5934807a29b8d99ea3bda13fa1b4d785e00811cf31dd",
+  "package_changed_paths": [
+    "CATH-Wallet/cath-wallet.exe"
+  ],
+  "unchanged_package_entries": 1755,
+  "native_executables": [
+    {
+      "path": "CATH-Wallet/cath-wallet-rpc.exe",
+      "bytes": 24747486,
+      "sha256": "aff701de6878c6197d124e51abb7bba518f0df778242ef77f5516165a5fd1321",
+      "unchanged": true
+    }
+  ],
+  "licenses": [
+    {
+      "path": "CATH-Wallet/licenses/aom/LICENSE",
+      "bytes": 1316,
+      "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/aom/PATENTS",
+      "bytes": 5701,
+      "sha256": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/brotli/LICENSE",
+      "bytes": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/bzip2/LICENSE",
+      "bytes": 1896,
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/cairo/COPYING",
+      "bytes": 1576,
+      "sha256": "67228a9f7c5f9b67c58f556f1be178f62da4d9e2e6285318d8c74d567255abdf",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/cairo/COPYING-LGPL-2.1",
+      "bytes": 26533,
+      "sha256": "9e9e8608c4cdda51a78cc3a385f4ec9a2e4c96d5ecad74ac8bca5fca3e563b7d",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/cairo/COPYING-MPL-1.1",
+      "bytes": 25755,
+      "sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/dav1d/COPYING",
+      "bytes": 1317,
+      "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/dav1d/PATENTS",
+      "bytes": 5730,
+      "sha256": "335eca574598bf4ca181b12f708d6669e5a5e78c8e1513e5b35fa1f03901484b",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/double-conversion/LICENSE",
+      "bytes": 1527,
+      "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/expat/COPYING",
+      "bytes": 1144,
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/fontconfig/COPYING",
+      "bytes": 8616,
+      "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/freetype/FTL.TXT",
+      "bytes": 6743,
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/freetype/GPLv2.TXT",
+      "bytes": 17994,
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/fribidi/COPYING",
+      "bytes": 26440,
+      "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gcc-libs/COPYING.LIB",
+      "bytes": 26527,
+      "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gcc-libs/COPYING.RUNTIME",
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gcc-libs/COPYING3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gcc-libs/README",
+      "bytes": 236,
+      "sha256": "33400d067fa3e2bd670a0868dcdb60c9486e8f559b675cf9ff1ff55d4e0d06ab",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gdk-pixbuf2/COPYING",
+      "bytes": 26530,
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gettext-runtime/COPYING",
+      "bytes": 495,
+      "sha256": "7ef2cdfe58e0c0460657b6598b49af29d4e03c1e41cbaf0e1da1eb8ad74b95d0",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gettext-runtime/intl/COPYING.LIB",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gettext-runtime/libasprintf/COPYING",
+      "bytes": 65,
+      "sha256": "03133addae5b99a6148c538300e6d97074453089be1423b741bd081f18e2b298",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gettext-runtime/libasprintf/COPYING.LIB",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/glib2/COPYING",
+      "bytes": 25967,
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/graphite2/COPYING",
+      "bytes": 1235,
+      "sha256": "2c272829ff23f182c8bf7ea12fedea69b0ae148663123ed5240c117cb129c9c1",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/graphite2/LICENSE",
+      "bytes": 29228,
+      "sha256": "cab46cd45adbfea4b1d0f14b033c70062c73074fa0b56532c2f351576ddf455e",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/gsm/license.txt",
+      "bytes": 1450,
+      "sha256": "81c68a3374937ed9b5e4929c709e81a2c4b35b5d1f450ecf8c473e2daea46ff6",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/harfbuzz/COPYING",
+      "bytes": 1971,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/highway/LICENSE",
+      "bytes": 20785,
+      "sha256": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/jasper/LICENSE",
+      "bytes": 2744,
+      "sha256": "4ad1bb42aff888c4403d792e6e2c5f1716d6c279fea70b296333c9d577d30b81",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/jbigkit/COPYING",
+      "bytes": 17982,
+      "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/lcms2/LICENSE",
+      "bytes": 1080,
+      "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/lcms2/LICENSE-fast_float",
+      "bytes": 35146,
+      "sha256": "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/lerc/LICENSE",
+      "bytes": 9198,
+      "sha256": "77a8b761727c75e2167b15bfdf61b2c0bcf8792271228bebe80779106ad00671",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libb2/LICENSE",
+      "bytes": 6556,
+      "sha256": "6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libbluray/COPYING",
+      "bytes": 24478,
+      "sha256": "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libdatrie/COPYING",
+      "bytes": 26527,
+      "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libdeflate/COPYING",
+      "bytes": 1078,
+      "sha256": "4ad69099cb4374836fd27583d9991e2838cd86b6e4666ab26b2d32582c91e73a",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libffi/LICENSE",
+      "bytes": 1132,
+      "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libgme/license.txt",
+      "bytes": 26938,
+      "sha256": "d2efc89fbb7533572a472d34e07964951810a3a4f8d3159ecc2dcaa1452c5c26",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libiconv/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libiconv/COPYING.LIB",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libiconv/libcharset/COPYING.LIB",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libiconv/README",
+      "bytes": 5741,
+      "sha256": "4ae66e61d1c6593c84c47105b368d579bcee1af566dbb959ec63a0c48425dcf4",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libjpeg-turbo/LICENSE.md",
+      "bytes": 6077,
+      "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libjpeg-turbo/README.ijg",
+      "bytes": 12799,
+      "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libjpeg-turbo/README.md",
+      "bytes": 17722,
+      "sha256": "a44ba17ac66c57edaf0ea7c6e4b31358f08322c780e4e6af092082abb3e20793",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libjpeg-turbo/simd/jsimdext.inc",
+      "bytes": 15563,
+      "sha256": "68c5d236785edf75344cebe8b9bec36568bd35c96eb72cc67ffecd66c17dbd74",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libjxl/LICENSE",
+      "bytes": 1508,
+      "sha256": "8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/liblc3/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libmodplug/LICENSE",
+      "bytes": 57,
+      "sha256": "49942e7b3b175f549e751feb08b5270ca6f6c5fb7a1be9f9517db275ec32c92e",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libogg/COPYING",
+      "bytes": 1466,
+      "sha256": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libpng/LICENSE",
+      "bytes": 5345,
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/librsvg/COPYING.LIB",
+      "bytes": 26530,
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libsodium/LICENSE",
+      "bytes": 823,
+      "sha256": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libsoxr/COPYING.LGPL",
+      "bytes": 26432,
+      "sha256": "f2f118b9029ec1871b953639ecc46651b2fc7b62e295e6cf3ef2ac4c9a058b33",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libsoxr/LICENSE",
+      "bytes": 1024,
+      "sha256": "dc98676341fdcd29d9f279c9679d6a75288785b174ded8d1b2e316c366166135",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libsoxr/LICENSE-PFFFT",
+      "bytes": 2122,
+      "sha256": "a9f3d236f3c14a41a1293f176d4c7c46d85404403417fcb8df6d6c9707104e42",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libtasn1/COPYING",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libtasn1/COPYING.LESSERv2",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libthai/COPYING",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libtiff/LICENSE.md",
+      "bytes": 2416,
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libunistring/LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libunistring/LICENSE.LIB",
+      "bytes": 7639,
+      "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libva/COPYING",
+      "bytes": 1130,
+      "sha256": "c86a782ee845b52472dae9b9d79fb915d333628ac0efe49cdce63644814931de",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libvpl/LICENSE",
+      "bytes": 1074,
+      "sha256": "bf1cfac2e2792b6e1e995ce103d70796aecaf2ec7e4c5fe5474f7acec7b4a677",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libwebp/COPYING",
+      "bytes": 1496,
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libwinpthread/COPYING",
+      "bytes": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/libxml2/COPYING",
+      "bytes": 1314,
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/LICENSE",
+      "bytes": 1497,
+      "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/LICENSE-LIBSODIUM.txt",
+      "bytes": 823,
+      "sha256": "dea1855c9809f3faf22aa4a1fba20ec8af5a5587f23115012e5b98279cedc4af",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/LICENSE-LKCT.txt",
+      "bytes": 2729,
+      "sha256": "271a86f102ea65c0170d35ea15ffe728dc382763441ea25700f3582b5e907972",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/LICENSE-OPENSSL.txt",
+      "bytes": 10141,
+      "sha256": "657443fd2340ed2d45d44ceb57df718bc810abcc060a9032f93759c4afab9fa2",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/LICENSE-RANDOMX.txt",
+      "bytes": 1561,
+      "sha256": "7d85758a95990168395d0940b2a103b6be0c2eba3995f00cbb59d23a86c2214e",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/LICENSE-UPSTREAM.txt",
+      "bytes": 2729,
+      "sha256": "271a86f102ea65c0170d35ea15ffe728dc382763441ea25700f3582b5e907972",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/LICENSES.md",
+      "bytes": 1591,
+      "sha256": "28ccc6a77f244f2f1a96f452a9b8adcdf4cb914a00162c452abc53d07133e8b0",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/md4c/LICENSE.md",
+      "bytes": 1096,
+      "sha256": "d30937367d5413e7eaa218b1640b8946ff76fd34d97152f6979fd96169d5d0fc",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/openjpeg/LICENSE",
+      "bytes": 2112,
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/openssl/LICENSE",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/opus/COPYING",
+      "bytes": 1945,
+      "sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/pango/COPYING",
+      "bytes": 25292,
+      "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/pcre2/COPYING",
+      "bytes": 97,
+      "sha256": "99272c55f3dcfa07a8a7e15a5c1a33096e4727de74241d65fa049fccfdd59507",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/pcre2/LICENCE.md",
+      "bytes": 4011,
+      "sha256": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/pixman/COPYING",
+      "bytes": 2087,
+      "sha256": "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/QR-Code-generator-LICENSE",
+      "bytes": 1229,
+      "sha256": "7abccb120340ddbdb165cdafd58022e0137bafc2e359a2a24eb40ad239def132",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/AFL-2.1.txt",
+      "bytes": 8948,
+      "sha256": "93bb4f7417aa775bab9026cc3d0af28aeb64451fc5a8ec651876785edd8eaf9b",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Apache-2.0.txt",
+      "bytes": 10398,
+      "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Bitstream-Vera.txt",
+      "bytes": 8816,
+      "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/blessing.txt",
+      "bytes": 244,
+      "sha256": "592db1199aab67aafe4515db9808b420db122083807c5329b2f061951e79acbe",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/BSD-2-Clause.txt",
+      "bytes": 1276,
+      "sha256": "8fda146749ca071ac9cdce2e24d25444676ea48d1f9dccc2b7c15c054b717db8",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/BSD-3-Clause.txt",
+      "bytes": 1469,
+      "sha256": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/BSD-4-Clause.txt",
+      "bytes": 1672,
+      "sha256": "83faa0d205c316ce3efeafee465b6a165914fb29595968c08dc6437021b7b6fd",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/BSL-1.0.txt",
+      "bytes": 1340,
+      "sha256": "3abd6471b9a9a08d65ce771143f8e278bb4c1aeb10c1c2d476935a6b049653f5",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/FTL.txt",
+      "bytes": 6743,
+      "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/GFDL-1.3-no-invariants-only.txt",
+      "bytes": 22955,
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/GPL-2.0-only.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/GPL-2.0-or-later.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/GPL-3.0-only.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/HPND.txt",
+      "bytes": 1188,
+      "sha256": "67ac968431270291f5e9cd3ed76705e1169f57082ee102093b2543b28cef63cf",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/IJG.txt",
+      "bytes": 1815,
+      "sha256": "1cb448f5e2e6d3aca60943f4eee1a04675628dc0266a074a42bc1560ebc28d61",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Imlib2.txt",
+      "bytes": 1986,
+      "sha256": "8846f2baba1a7f4c36f7ca19a923a000d8a21afa37cf0fe006f6ce88a6058a89",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/IPL-1.0.txt",
+      "bytes": 11789,
+      "sha256": "d5328e672fb1bff47ee18e890784541453380081cf3771bb7b3c06fc19c7d503",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/LGPL-2.1-or-later.txt",
+      "bytes": 25906,
+      "sha256": "1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/LGPL-3.0-only.txt",
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/libpng-2.0.txt",
+      "bytes": 5345,
+      "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Libpng.txt",
+      "bytes": 4120,
+      "sha256": "58fe669792f9b4e0740bf75ecfe90b5326128bb2ce7e27e1c342abd9db4d8ea6",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception.txt",
+      "bytes": 1852,
+      "sha256": "0526625fcc746a42d3f19a0ab357d3dc8479fdbe3bfd168825498f50215c7a63",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/LicenseRef-ICC-License.txt",
+      "bytes": 463,
+      "sha256": "9e34ff47b3a44814e183342e7e198d127a6740e29d20e8381fba7688dafc79dd",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/LicenseRef-Lcs-Telegraphics.txt",
+      "bytes": 139,
+      "sha256": "c10225ebbd5191bfdd761b0d7752c785f2453ab665d6c454473fb12d254668aa",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/LicenseRef-Qt-Commercial.txt",
+      "bytes": 462,
+      "sha256": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/LicenseRef-SHA1-Public-Domain.txt",
+      "bytes": 144,
+      "sha256": "65d86b8ec6b1cd8b8f6e64fd8710274ba00d6a3c520e00dfdcd1c3d2071f3305",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Linux-syscall-note.txt",
+      "bytes": 624,
+      "sha256": "3f9e477523febab58de8b716ccfbcf02e6ef1c8e7728953905e8558637abe2a9",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/MIT-Khronos-old.txt",
+      "bytes": 1306,
+      "sha256": "3c58021633974f9ed3c3d445a374240a5244fd039628f4d7f6f3e674bc8e6694",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/MIT-open-group.txt",
+      "bytes": 897,
+      "sha256": "c55d2ab72d8a4f9e9cd8fbd1379268e575e8cfa16874affa5899b75a6d754514",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/MIT.txt",
+      "bytes": 1111,
+      "sha256": "d040359701c01996a017d5c515678929cd1b0625e64cb86db44025fbb6cdf1fc",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/MPL-2.0.txt",
+      "bytes": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Qt-GPL-exception-1.0.txt",
+      "bytes": 965,
+      "sha256": "40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/SPL-1.0.txt",
+      "bytes": 23547,
+      "sha256": "f58f2f30909982445f97f1a61667261920a7caeab21ef5bea1b740f5b144d141",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Unicode-3.0.txt",
+      "bytes": 1995,
+      "sha256": "80bb6294022d8764adb36a9d65ebb6bd94efb1865918a71e31e6c247607d7634",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/X11.txt",
+      "bytes": 1338,
+      "sha256": "e2936c6509784b4f0ec27bac74182393866fad9422b29a70e085ff14aba87193",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Xerox.txt",
+      "bytes": 965,
+      "sha256": "b6bc52205d01e10cf43dbb7b8aec06dcaa3b21d1486e7c9c0bec329ee8244d8d",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-base/Zlib.txt",
+      "bytes": 1465,
+      "sha256": "d7e3139972874dc8abdbbfce27ec1e6f942b28279dd7d27453630a8b4610e080",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/Apache-2.0.txt",
+      "bytes": 10398,
+      "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/BSD-2-Clause.txt",
+      "bytes": 1276,
+      "sha256": "8fda146749ca071ac9cdce2e24d25444676ea48d1f9dccc2b7c15c054b717db8",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/BSD-3-Clause.txt",
+      "bytes": 1469,
+      "sha256": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/CC-BY-3.0.txt",
+      "bytes": 19467,
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/GFDL-1.3-no-invariants-only.txt",
+      "bytes": 22955,
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/GPL-2.0-only.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/GPL-3.0-only.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/LGPL-3.0-only.txt",
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/LicenseRef-Qt-Commercial.txt",
+      "bytes": 462,
+      "sha256": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/MIT.txt",
+      "bytes": 1111,
+      "sha256": "d040359701c01996a017d5c515678929cd1b0625e64cb86db44025fbb6cdf1fc",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/OFL-1.1.txt",
+      "bytes": 4599,
+      "sha256": "1d361a8f8e8ce6e68457dcd93fb56e162e6baa3bbb7e7573a290d44399f6b57e",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/Qt-GPL-exception-1.0.txt",
+      "bytes": 965,
+      "sha256": "40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-declarative/Unlicense.txt",
+      "bytes": 1148,
+      "sha256": "ffc5ee3c1dca43a6aa11ec05d67358dadc66bcf47e0196823ea754c8dfdb1229",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-imageformats/BSD-3-Clause.txt",
+      "bytes": 1469,
+      "sha256": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-imageformats/GFDL-1.3-no-invariants-only.txt",
+      "bytes": 22955,
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-imageformats/GPL-2.0-only.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-imageformats/GPL-3.0-only.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-imageformats/LGPL-3.0-only.txt",
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-imageformats/libtiff.txt",
+      "bytes": 1146,
+      "sha256": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-imageformats/LicenseRef-Qt-Commercial.txt",
+      "bytes": 462,
+      "sha256": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/Apache-2.0.txt",
+      "bytes": 10398,
+      "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/BSD-3-Clause.txt",
+      "bytes": 1469,
+      "sha256": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/GFDL-1.3-no-invariants-only.txt",
+      "bytes": 22955,
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/GPL-2.0-only.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/GPL-3.0-only.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/LGPL-3.0-only.txt",
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/LicenseRef-Qt-Commercial.txt",
+      "bytes": 462,
+      "sha256": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/MIT-0.txt",
+      "bytes": 922,
+      "sha256": "7d307b02b2d9365030747bded6dde5763208de9758c4173526ff033f655e7fe1",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/MIT.txt",
+      "bytes": 1111,
+      "sha256": "d040359701c01996a017d5c515678929cd1b0625e64cb86db44025fbb6cdf1fc",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/MPL-2.0.txt",
+      "bytes": 16727,
+      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-multimedia/Qt-GPL-exception-1.0.txt",
+      "bytes": 965,
+      "sha256": "40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-svg/BSD-3-Clause.txt",
+      "bytes": 1469,
+      "sha256": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-svg/GFDL-1.3-no-invariants-only.txt",
+      "bytes": 22955,
+      "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-svg/GPL-2.0-only.txt",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-svg/GPL-3.0-only.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-svg/HPND-sell-variant.txt",
+      "bytes": 1185,
+      "sha256": "3a946598a9f674d44df764279ca0b85b5d6faba08f3bc75d8e0fcf6cd729a9bd",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-svg/LGPL-3.0-only.txt",
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/qt6-svg/LicenseRef-Qt-Commercial.txt",
+      "bytes": 462,
+      "sha256": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/rav1e/LICENSE",
+      "bytes": 1332,
+      "sha256": "2dd0a109751e939dec3f80ddcfbc1ba91553f18c574399e85c159632182a2c0a",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/rav1e/PATENTS",
+      "bytes": 5702,
+      "sha256": "7b14a70c194b19dbd0625e7eac839a63200f67484521ce5e8d8244b127e8907a",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/speex/LICENSE",
+      "bytes": 1773,
+      "sha256": "2654a4264b2bfe298dedc508748d140111840c315cc8eb646a3a68c13fa75b01",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/srt/LICENSE",
+      "bytes": 16726,
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/svt-av1/LICENSE",
+      "bytes": 1709,
+      "sha256": "0acc2fcb27472bdc9aaf8b71f37055bbdac4f54671b7d922f241bd7fcd0dd3e6",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/svt-av1/PATENTS.md",
+      "bytes": 5767,
+      "sha256": "20678ab10402659106dc4c147c97b2a6e94b5c0695415e15a8f195ebc3547922",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/xz/COPYING",
+      "bytes": 3119,
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/xz/COPYING.0BSD",
+      "bytes": 607,
+      "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/xz/COPYING.GPLv2",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/xz/COPYING.GPLv3",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/xz/COPYING.LGPLv2.1",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/zlib/LICENSE",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/zstd/LICENSE",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/zvbi/COPYING.md",
+      "bytes": 78695,
+      "sha256": "6d679539253897582d38fcd1eabfa670c01c0ece73d8cd3dc97869fcf723f106",
+      "unchanged": true
+    },
+    {
+      "path": "CATH-Wallet/licenses/ZXing-C++-LICENSE",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "unchanged": true
+    }
+  ],
+  "cmake_production_flags": {
+    "CATH_WALLET_PQ_MAINNET_CANDIDATE": "ON",
+    "CATH_WALLET_PQ_MAINNET_RELEASE": "ON",
+    "CATH_PQ_RELEASE_HEIGHT": "4657",
+    "CATH_WALLET_PQ_MIGRATION_LAB": "OFF",
+    "CATH_WALLET_PQ_STAKE_LAB": "OFF",
+    "CATH_WALLET_PQ_BACKUP_LAB": "OFF",
+    "CATH_EXPERIMENTAL_CHAIN_SNAPSHOT": "OFF",
+    "CMAKE_BUILD_TYPE": "Release"
+  },
+  "compiled_linked_public_pq_height": 4657,
+  "staking_height": 10000,
+  "new_gui_direct_imports": [
+    "advapi32.dll",
+    "kernel32.dll",
+    "libcrypto-3-x64.dll",
+    "libgcc_s_seh-1.dll",
+    "libsodium-26.dll",
+    "libstdc++-6.dll",
+    "libwinpthread-1.dll",
+    "msvcrt.dll",
+    "qt6core.dll",
+    "qt6gui.dll",
+    "qt6multimedia.dll",
+    "qt6network.dll",
+    "qt6qml.dll",
+    "qt6quick.dll",
+    "shell32.dll"
+  ],
+  "added_direct_imports": [],
+  "added_direct_imports_not_bundled": [],
+  "build_and_test_exits": {
+    "configure": 0,
+    "build": 0,
+    "targeted-tests": 0
+  },
+  "policy_test_count": 5,
+  "scope": {
+    "read_only_peer_audit": true,
+    "second_build_started": false,
+    "new_executable_run_by_peer": false,
+    "old_gui_binary_reproducibility_proven": false,
+    "normal_gui_test_covered_by_this_receipt": false,
+    "native_rebuilt": false,
+    "github_modified": false,
+    "production_modified": false
+  },
+  "test_suites": {
+    "pq-migration-journal": "passed",
+    "pq-migration-scan": "passed",
+    "pq-profile-policy": "passed",
+    "pq-profile-signatures": "passed",
+    "wallet-release-channels": "passed"
+  },
+  "test_elapsed_seconds": 3.71,
+  "toolchain_recorded_by_build": {
+    "cmake.exe": {
+      "version": "cmake version 4.4.3",
+      "sha256": "88341b7c3fec0c8c71b1eb67c6859759d1d043ccedcf8a15740ee83840c24dbf"
+    },
+    "ninja.exe": {
+      "version": "1.13.2",
+      "sha256": "51c23d2b9fb6dfffbe36dd22d5b31a78ef8b957943d9380be91da92ad8730fe0"
+    },
+    "g++.exe": {
+      "version": "g++.exe (Rev3, Built by MSYS2 project) 16.2.0",
+      "sha256": "fe03455c28ab0c69f1adb0ccde202124091f01d02b0c0ede8578f606063cc894"
+    },
+    "qmake6.exe": {
+      "version": "6.11.2",
+      "sha256": "a3db9f014d80bc3c24b8d318faf586310364f8d6501ebc4584db6c15d6f5077e"
+    },
+    "openssl.exe": {
+      "version": "OpenSSL 3.6.4 25 Aug 2026 (Library: OpenSSL 3.6.4 25 Aug 2026)",
+      "sha256": "317dc7f3165d5d3d06390d8f54c439bdaa35dc2941720083d7607c5eb1bb9355"
+    }
+  },
+  "public_reference_verification": "public-reference-verification.json"
+}

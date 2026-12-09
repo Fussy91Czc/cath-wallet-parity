@@ -1,0 +1,24 @@
+{
+  "scope": "Exact Windows normal-mode GUI upgrade in disposable GitHub runner",
+  "status": "failed",
+  "passed": [
+    "hosted-desktop-preflight-and-defender-baseline-recorded",
+    "exact-package-provenance",
+    "old-offline-synthetic-wallet-created"
+  ],
+  "public_release": false,
+  "phase": "disposable-https-fixture",
+  "defender_before": {
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": false,
+    "AMServiceEnabled": true
+  },
+  "antivirus_clearance_claimed": false,
+  "failure_type": "TimeoutExpired",
+  "defender_after": {
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": false,
+    "AMServiceEnabled": true
+  },
+  "defender_unchanged": true
+}
