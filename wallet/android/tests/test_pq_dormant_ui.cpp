@@ -95,13 +95,25 @@ int main(int argc,char **argv){
             if(!QTest::qWaitFor([&]{return enabled(migration)&&enabled(payment)&&content(migrationStatus).contains("205")&&!paymentStatus->property("visible").toBool();}))return 1;
             auto *readiness=find("pqMigrationReadiness"),*verify=find("pqMigrationVerifyBackup");
             if(!readiness||!verify)return 1;
-            for(const QString reason:{"locked","inactive","backup_error","backup","visibility","node","sync","verify","other_payment","busy","no_funds"}) {
+            for(const QString reason:{"locked","inactive","backup_error","backup","visibility","node","sync","verify","history","other_payment","busy","no_funds"}) {
                 model.v["readiness"]=reason;
                 model.v["canPreview"]=false;
                 emit model.changed();
                 if(!QTest::qWaitFor([&]{return !enabled(migration)&&!content(readiness).isEmpty()
                     && verify->property("visible").toBool()==(reason=="backup"||reason=="verify");}))return 1;
+                if(reason=="history") {
+                    if(language=="en"&&!content(readiness).startsWith("First I will verify"))return 1;
+                    if(language=="de"&&!content(readiness).startsWith(QString::fromUtf8("Zuerst prüfe ich")))return 1;
+                }
             }
+            model.v["state"]="owner_proof";model.v["readiness"]="verify";
+            emit model.changed();
+            auto *ownerProofStatus=find("pqMigrationStatus");
+            if(!ownerProofStatus||!verify->property("visible").toBool())return 1;
+            if(language=="en"&&!content(ownerProofStatus).startsWith("The original signature"))return 1;
+            if(language=="de"&&!content(ownerProofStatus).startsWith(QString::fromUtf8("Die ursprüngliche Signatur")))return 1;
+            if(model.approveClicks!=0||model.previewClicks!=0)return 1;
+            model.v["state"]="ready";
             model.v["readiness"]="";
             model.v["canPreview"]=true;
             emit model.changed();

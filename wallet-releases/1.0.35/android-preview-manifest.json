@@ -1,0 +1,71 @@
+{
+  "schema": "cath-android-135-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "version": "1.0.35",
+  "tag": "cath-wallet-android-v1.0.35-preview",
+  "prerelease": true,
+  "make_latest": false,
+  "latest_stable_must_remain": "cath-wallet-v1.0.27",
+  "artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.35.apk",
+    "bytes": 47059121,
+    "sha256": "0ab0b45e18bf3f1f00691d79b20c745f6589e0a0cc192c64522337836cf96d07",
+    "checksums_name": "CATH-Wallet-Android-arm64-1.0.35-SHA256SUMS.txt",
+    "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.35.apk"
+  },
+  "android": {
+    "package": "eu.lajkto.cathwallet",
+    "version_name": "1.0.35",
+    "version_code": 135,
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "source": {
+    "commit": "92f862ff266f7f64adf64ef01789e1788aa99c95",
+    "files": 621,
+    "manifest_sha256": "43ba1604accecb03e1ce1f84e591920b1a4b0eb6da1c2def423018d9bd70d5c0"
+  },
+  "evidence": {
+    "build": {
+      "path": "wallet-releases/1.0.35/android-build.json",
+      "sha256": "1d5227cde6ad419fb2b5cdca5d0e1ce0d8b683a5f06e2240734412713281a6f6"
+    },
+    "regression": {
+      "path": "wallet-releases/1.0.35/regression-tests.json",
+      "sha256": "42389e3afa9f7cef5869aa3fdf8fcf3b47436e43485ac3c5cf3b9640da1c4f16"
+    },
+    "upgrade": {
+      "path": "wallet-releases/1.0.35/android-direct-update-qa.json",
+      "sha256": "db8351eed7be45da8b61364646c61bea730e20a66625f03aaf3399bc5bd2eeb8"
+    }
+  },
+  "qualification": {
+    "status": "passed",
+    "build_review": "passed",
+    "regression_review": "passed",
+    "upgrade_review": "passed",
+    "reviewer": "ChatGPT /root",
+    "screenshots_reviewed": {
+      "old34-verified-update-ready.png": true,
+      "system-update-confirmation.png": true,
+      "system-update-result.png": true,
+      "new35-unlocked-overview.png": true
+    }
+  },
+  "license": {
+    "path": "LICENSE",
+    "asset_name": "CATH-Wallet-LICENSE.txt",
+    "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b"
+  },
+  "distribution": {
+    "mode": "android_preview",
+    "feed_changed_by_mirror_workflow": false,
+    "feed_promotion": "separate_root_deployment_after_qa",
+    "windows_channel": "1.0.31",
+    "linux_channels": "1.0.34",
+    "debian13_hold_retained": true
+  },
+  "release_notes": {
+    "path": "Android-1.0.35-Release-Notes.md",
+    "status": "ready"
+  }
+}

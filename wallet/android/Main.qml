@@ -65,13 +65,19 @@ ApplicationWindow {
                 cathNodeHost.supported && !cathNodeHost.running && !cathNodeHost.busy)
             cathNodeHost.installAndStart()
     }
-    function requestProtection() {
+    function requestProtection(verifyBackup) {
         if (!pqSetup.available || !pqSetup.unlocked) {
             protection.openFromSettings()
-        } else if (!pqSetup.verifiedThisSession) {
+        } else if (verifyBackup === true) {
             setupWizard.open()
-        } else {
+        } else if (pqSetup.verifiedThisSession ||
+                   (pqSetup.backupState === 2 && pqMigration !== null && pqMigration.view.approved)) {
+            // Opening the migration page grants no spending permission. The
+            // controller authenticates the existing owner again for every
+            // preview and approval; explicit backup verification remains separate.
             continueProtection()
+        } else {
+            setupWizard.open()
         }
     }
     PostQuantumSetup {
@@ -586,7 +592,8 @@ ApplicationWindow {
         SettingsPage {
             onAdsRequested: window.turnTo(11)
             onNodeRequested: window.turnTo(12)
-            onProtectionRequested: window.requestProtection()
+            onProtectionRequested: window.requestProtection(false)
+            onBackupRequested: window.requestProtection(true)
         }
     }
     Component { id: nodeChapter; NodePage {} }

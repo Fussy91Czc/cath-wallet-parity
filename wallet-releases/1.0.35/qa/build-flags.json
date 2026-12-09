@@ -1,0 +1,15 @@
+{
+  "source_commit": "92f862ff266f7f64adf64ef01789e1788aa99c95",
+  "observed_cache": [
+    {
+      "cache": "/mnt/d/LajkTo/Dev/CATH-Android-135-QA-886fvh46/build-android/CMakeCache.txt",
+      "flags": {
+        "CATH_PQ_RELEASE_HEIGHT:STRING": "4657",
+        "CATH_WALLET_PQ_MAINNET_CANDIDATE:BOOL": "ON",
+        "CATH_WALLET_PQ_MAINNET_RELEASE:BOOL": "ON",
+        "CATH_WALLET_PQ_MIGRATION_LAB:BOOL": "OFF",
+        "CATH_WALLET_PQ_STAKE_LAB:BOOL": "OFF"
+      }
+    }
+  ]
+}

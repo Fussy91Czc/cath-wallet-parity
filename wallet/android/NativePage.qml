@@ -367,8 +367,18 @@ ColumnLayout {
         Layout.fillWidth: true
         readonly property var pq: typeof pqStatusBadge === "undefined" ? null : pqStatusBadge
         readonly property bool pqVerified: nativeWallet.open && nativeWallet.syncReady && pq !== null
-            && pq.confirmed && typeof pq.amount === "string" && pq.amount.length > 0
+            && pq.balanceVerified && typeof pq.amount === "string" && pq.amount.length > 0
+        readonly property string combined: pq !== null && typeof pq.combinedAmount === "string" ? pq.combinedAmount : ""
         Paragraph { text: qsTr("Zůstatky peněženky"); font.bold: true }
+        Paragraph {
+            objectName: "combinedBalanceLine"
+            text: balanceOverview.combined.length > 0
+                ? qsTr("Celkem v peněžence · %1 CATH").arg(balanceOverview.combined)
+                : qsTr("Celkem v peněžence · ověřuje se")
+            font.bold: true
+            font.pixelSize: 20
+            color: "#68291f"
+        }
         Paragraph {
             objectName: "classicBalanceLine"
             text: nativeWallet.syncReady && nativeWallet.balance
@@ -386,11 +396,13 @@ ColumnLayout {
             objectName: "protectedBalanceLine"
             text: balanceOverview.pqVerified
                 ? qsTr("Postkvantové prostředky · %1 CATH ověřeno").arg(balanceOverview.pq.amount)
-                : qsTr("Postkvantové prostředky · zatím neověřeno (neznamená nulu)")
+                : balanceOverview.pq !== null && balanceOverview.pq.lastKnownAmount
+                    ? qsTr("Postkvantové prostředky · naposledy ověřeno %1 CATH (aktualizuji)").arg(balanceOverview.pq.lastKnownAmount)
+                    : qsTr("Postkvantové prostředky · zatím neověřeno (neznamená nulu)")
         }
         Paragraph {
-            objectName: "combinedBalanceLine"
-            text: qsTr("Součet zatím nezobrazujeme. Tato verze neumí použít oba zůstatky na jednu platbu. Rozdělení samo o sobě nevyžaduje obnovu ani další migraci.")
+            objectName: "combinedBalanceHint"
+            text: qsTr("Součet tvoří potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při odesílání se oba druhy prostředků používají samostatně.")
         }
         PostQuantumBadge { visible: sheet.page === 0 }
         Paragraph {

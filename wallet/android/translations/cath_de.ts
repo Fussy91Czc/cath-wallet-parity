@@ -2171,6 +2171,22 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Zdrojová adresa se v místním záznamu nezachovala.</source>
             <translation>Die Quelladresse wurde lokal nicht gespeichert.</translation>
         </message>
+        <message>
+            <source>Celkem v peněžence · %1 CATH</source>
+            <translation>Gesamt in der Wallet · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Celkem v peněžence · ověřuje se</source>
+            <translation>Gesamt in der Wallet · wird geprüft</translation>
+        </message>
+        <message>
+            <source>Postkvantové prostředky · naposledy ověřeno %1 CATH (aktualizuji)</source>
+            <translation>Post-Quanten-Mittel · zuletzt %1 CATH verifiziert (wird aktualisiert)</translation>
+        </message>
+        <message>
+            <source>Součet tvoří potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při odesílání se oba druhy prostředků používají samostatně.</source>
+            <translation>Die Summe umfasst bestätigte reguläre und PQ-Mittel, einschließlich noch gesperrter Mittel. Beim Senden werden beide Arten von Guthaben getrennt verwendet.</translation>
+        </message>
     </context>
     <context>
         <name>NativeWallet</name>
@@ -4728,6 +4744,14 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Strop vstupů musí být vyšší než strop poplatků. Zkontroluj oba stropy pro tuto dávku.</source>
             <translation>Das Eingabelimit muss über dem Gebührenlimit liegen. Prüfe beide Limits für diese Übertragung.</translation>
         </message>
+        <message>
+            <source>Nejprve ověřím dříve schválené převody. Záloha zůstává ověřená.</source>
+            <translation>Zuerst prüfe ich die zuvor genehmigten Übertragungen. Die Sicherung bleibt verifiziert.</translation>
+        </message>
+        <message>
+            <source>Nelze ověřit původní podpis k tomuto PQ klíči. Ověř existující zálohu; žádný nový převod nebyl odeslán.</source>
+            <translation>Die ursprüngliche Signatur für diesen PQ-Schlüssel konnte nicht geprüft werden. Prüfe die vorhandene Sicherung; es wurde keine neue Übertragung gesendet.</translation>
+        </message>
     </context>
     <context>
         <name>PostQuantumPayment</name>
@@ -5060,6 +5084,22 @@ PQ-Eigentümer: %2</translation>
         <message>
             <source>Záloha zatím neověřena</source>
             <translation>Sicherung noch nicht überprüft</translation>
+        </message>
+        <message>
+            <source>PQ zůstatek ověřen</source>
+            <translation>PQ-Guthaben verifiziert</translation>
+        </message>
+        <message>
+            <source>Ověřuji aktuální stav PQ prostředků</source>
+            <translation>Aktueller Stand der PQ-Mittel wird geprüft</translation>
+        </message>
+        <message>
+            <source>Na tomto PQ klíči nejsou potvrzené prostředky.</source>
+            <translation>Auf diesem PQ-Schlüssel gibt es keine bestätigten Mittel.</translation>
+        </message>
+        <message>
+            <source>Naposledy ověřeno: %1 CATH. Aktualizuji stav podle uzlu; šedý štít během ověřování neznamená ztrátu prostředků.</source>
+            <translation>Zuletzt verifiziert: %1 CATH. Der Stand wird anhand des Knotens aktualisiert; ein graues Schild während der Prüfung bedeutet keinen Verlust von Mitteln.</translation>
         </message>
     </context>
 </TS>

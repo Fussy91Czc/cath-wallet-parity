@@ -1,0 +1,106 @@
+Internal ctest changing into directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests
+UpdateCTestConfiguration  from :/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests/DartConfiguration.tcl
+Parse Config file:/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests/DartConfiguration.tcl
+Parse Config file:/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests/DartConfiguration.tcl
+Test project /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 3
+    Start  3: pq-recovery-file-selection-and-privacy-lock
+
+3: Test command: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests/test-pq-recovery-ui
+3: Working Directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests
+3: Environment variables: 
+3:  QT_QPA_PLATFORM=offscreen
+3:  QT_QUICK_BACKEND=software
+3: Test timeout computed to be: 30
+3: ********* Start testing of RecoveryUiTest *********
+3: Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+3: PASS   : RecoveryUiTest::initTestCase()
+3: PASS   : RecoveryUiTest::newWalletOnboarding()
+3: PASS   : RecoveryUiTest::fileSelectionAcrossPrivacyLock()
+3: PASS   : RecoveryUiTest::cleanupTestCase()
+3: Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 655ms
+3: ********* Finished testing of RecoveryUiTest *********
+1/4 Test  #3: pq-recovery-file-selection-and-privacy-lock ...   Passed    0.69 sec
+test 4
+    Start  4: pq-migration-journal
+
+4: Test command: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests/test-pq-migration-journal
+4: Working Directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests
+4: Test timeout computed to be: 1500
+4: ********* Start testing of JournalTest *********
+4: Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+4: PASS   : JournalTest::initTestCase()
+4: PASS   : JournalTest::budgetAndApproval()
+4: PASS   : JournalTest::isolatedAndAtomic()
+4: PASS   : JournalTest::canonicalProgressAndStop()
+4: PASS   : JournalTest::processDeathBeforeAndDuringQueue()
+4: PASS   : JournalTest::separateConsentPreservesOriginalBudget(active-exhausted)
+4: PASS   : JournalTest::separateConsentPreservesOriginalBudget(paused)
+4: PASS   : JournalTest::separateConsentPreservesOriginalBudget(stopped)
+4: PASS   : JournalTest::newConsentRejectsStopRaceAndInvalidLimits()
+4: PASS   : JournalTest::newConsentRejectsAggregateOverflow()
+4: PASS   : JournalTest::replacementConsentNeverRevivesHistoricalWireOrUnusedAllowance()
+4: PASS   : JournalTest::malformedV2ConsentFailsClosed()
+4: SKIP   : JournalTest::fullFilesystemKeepsOriginal() Supply an isolated small test filesystem for the ENOSPC regression
+4:    Loc: [/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/source/wallet/android/tests/test_pqjournal.cpp(374)]
+4: PASS   : JournalTest::cleanupTestCase()
+4: Totals: 13 passed, 0 failed, 1 skipped, 0 blacklisted, 599ms
+4: ********* Finished testing of JournalTest *********
+2/4 Test  #4: pq-migration-journal ..........................   Passed    0.61 sec
+test 5
+    Start  5: pq-migration-scan
+
+5: Test command: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests/test-pq-migration-scan
+5: Working Directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests
+5: Test timeout computed to be: 1500
+5: ********* Start testing of ScanTest *********
+5: Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+5: PASS   : ScanTest::initTestCase()
+5: PASS   : ScanTest::suffix(ok)
+5: PASS   : ScanTest::suffix(not-active)
+5: PASS   : ScanTest::suffix(foreign-genesis)
+5: PASS   : ScanTest::suffix(orphan-anchor)
+5: PASS   : ScanTest::suffix(broken-anchor)
+5: PASS   : ScanTest::suffix(changed-tip)
+5: PASS   : ScanTest::scan(ok)
+5: PASS   : ScanTest::scan(changed-tip)
+5: PASS   : ScanTest::scan(orphan)
+5: PASS   : ScanTest::scan(missing-tx)
+5: PASS   : ScanTest::scan(foreign-genesis)
+5: PASS   : ScanTest::scan(broken-link)
+5: PASS   : ScanTest::scan(unsupported)
+5: PASS   : ScanTest::scan(truncated-lock)
+5: PASS   : ScanTest::cleanupTestCase()
+5: Totals: 16 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+5: ********* Finished testing of ScanTest *********
+3/4 Test  #5: pq-migration-scan .............................   Passed    0.01 sec
+test 21
+    Start 21: pq-dormant-ui-three-languages
+
+21: Test command: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests/test-pq-dormant-ui
+21: Working Directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/ui-tests
+21: Environment variables: 
+21:  QT_QPA_PLATFORM=offscreen
+21:  QT_QUICK_BACKEND=software
+21: Test timeout computed to be: 20
+21: Dormant/review, read-only refresh and explicit new-batch QML gates passed "cs"
+21: Dormant/review, read-only refresh and explicit new-batch QML gates passed "en"
+21: Dormant/review, read-only refresh and explicit new-batch QML gates passed "de"
+4/4 Test #21: pq-dormant-ui-three-languages .................   Passed    0.17 sec
+
+The following tests passed:
+	pq-recovery-file-selection-and-privacy-lock
+	pq-migration-journal
+	pq-migration-scan
+	pq-dormant-ui-three-languages
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   1.48 sec

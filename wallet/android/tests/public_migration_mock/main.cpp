@@ -4,6 +4,7 @@
 #include <QJsonArray>
 #include <QTemporaryDir>
 #include <QFile>
+#include <QCryptographicHash>
 #include <QtTest>
 namespace j=cath_pq_journal;
 const QString GEN=cath_mainnet::genesis, OLD(64,'a'), NEW(64,'c'), BLOCK(64,'d'), TIP(64,'e');
@@ -16,7 +17,11 @@ struct Fixture {
     PqSetup setup;
     Preferences prefs;
     enum Seen {Missing, Pool, Confirmed} seen=Missing;
-    bool changedTip=false, invalidAmount=false;
+    bool changedTip=false, invalidAmount=false, invalidHistoricalConsent=false, missingHistoricalConsent=false;
+    QString originalConsent() const {
+        return QStringList{QString::fromLatin1(cath_mainnet::pq_consent_domain),GEN,wallet.m_address,setup.owner(),
+            "public","account=0","100000000","10000000",OLD}.join(u'\n');
+    }
     Fixture() {
         wallet.dir=QDir(tmp.path());wallet.bridge.mock=&rpc;
         rpc.answer=[this](QString m,QJsonObject p)->QJsonObject {
@@ -35,7 +40,18 @@ struct Fixture {
             if(m=="cath_prepare_pq_sweep" || m=="cath_inspect_pq_migration")return {{"genesis",GEN},{"owner",setup.owner()},{"tx_hash",NEW},
                 {"principal_atoms",invalidAmount?"0":"90000000"},{"fee_atoms","10000000"},{"source_atoms","100000000"},{"change_atoms","0"},{"tx_blob",QString::fromLatin1(NEW_WIRE.toHex())}};
             if(m=="sign")return {{"signature","synthetic-not-an-actual-signature"}};
-            if(m=="verify")return {{"good",true},{"version",2},{"signature_type","spend"}};
+            if(m=="get_attribute") {
+                const auto key=QStringLiteral("cath/pq/sweep-consent/v1/")+
+                    QString::fromLatin1(QCryptographicHash::hash(originalConsent().toUtf8(),QCryptographicHash::Sha256).toHex());
+                return {{"value",!missingHistoricalConsent && p["key"].toString()==key?
+                    QString("synthetic-original-consent-signature"):QString()}};
+            }
+            if(m=="verify") {
+                const bool historical=p["signature"].toString()=="synthetic-original-consent-signature";
+                return {{"good",historical? !invalidHistoricalConsent && p["data"].toString()==originalConsent() &&
+                    p["address"].toString()==wallet.m_address : p["signature"].toString()=="synthetic-not-an-actual-signature"},
+                    {"version",2},{"signature_type","spend"}};
+            }
             if(m=="send_raw_transaction")return {{"status","OK"}};
             if(m=="set_attribute"||m=="store")return {};
             qFatal("Unexpected synthetic method %s",qPrintable(m));
@@ -216,6 +232,151 @@ void changedTipAndStopCancelNewPreparation() {
     c.refreshStatus();f.rpc.drain();c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();c.approve();c.stop();f.rpc.drain();
     QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),original);
 }
+void reopenedWalletCanContinueWithSignedHistoricalOwner() {
+    Fixture f;f.seen=Fixture::Confirmed;f.setup.proof=false;
+    QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    const auto before=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+    QVERIFY(c.view()["canStartNewBatch"].toBool());QVERIFY(f.noSpend());
+    c.startNewBatch();f.rpc.drain();QVERIFY(c.view()["canPreview"].toBool());QVERIFY(f.noSpend());
+    c.preview("2","0.20",true);f.rpc.drain();
+    QVERIFY(c.view()["hasDraft"].toBool());QCOMPARE(f.rpc.calls.count("get_attribute"),1);
+    QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));
+    QCOMPARE(f.bytes(),before);
+    c.approve();f.rpc.drain();
+    QCOMPARE(f.rpc.calls.count("get_attribute"),2);QCOMPARE(f.rpc.calls.count("send_raw_transaction"),1);
+    QCOMPARE(c.view()["lastTxid"].toString(),NEW);
+}
+void missingOrInvalidHistoricalConsentCannotPrepareOrSend() {
+    for(int failure:{0,1,2}) {
+        Fixture f;f.seen=Fixture::Confirmed;f.setup.proof=false;
+        f.missingHistoricalConsent=failure==1;f.invalidHistoricalConsent=failure==0;
+        if(failure==2)f.rpc.walletErrorMethod="get_attribute";
+        QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+        const auto before=f.bytes();
+        PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+        c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();
+        QCOMPARE(c.view()["state"].toString(),QString("owner_proof"));
+        QCOMPARE(c.view()["readiness"].toString(),QString("verify"));
+        QVERIFY(!c.view()["hasDraft"].toBool());
+        c.approve();f.rpc.drain();
+        QVERIFY(!f.rpc.calls.contains("cath_prepare_pq_sweep"));QVERIFY(!f.rpc.calls.contains("sign"));
+        QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),before);
+    }
+}
+void historicalConsentMustStillVerifyAtApproval() {
+    Fixture f;f.seen=Fixture::Confirmed;f.setup.proof=false;
+    QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    const auto before=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+    c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();
+    QVERIFY(c.view()["hasDraft"].toBool());f.invalidHistoricalConsent=true;
+    c.approve();f.rpc.drain();
+    QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));
+    QCOMPARE(c.view()["state"].toString(),QString("owner_proof"));QCOMPARE(f.bytes(),before);
+}
+void historicalConsentCannotAuthenticateAlteredOriginalBudget() {
+    Fixture f;f.seen=Fixture::Confirmed;f.setup.proof=false;
+    // The stored native signature belongs to the original 1 CATH / 0.1 CATH
+    // consent. A different valid journal budget must not retrieve that proof.
+    QCOMPARE(f.journal().approve({200000000,10000000},old),j::Result::Ok);
+    const auto before=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+    c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();
+    QCOMPARE(c.view()["state"].toString(),QString("owner_proof"));
+    QVERIFY(!f.rpc.calls.contains("cath_prepare_pq_sweep"));
+    QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));
+    QCOMPARE(f.bytes(),before);
+}
+void tipChangeAfterConsentLeavesHistoricalJournalUntouched() {
+    Fixture f;f.seen=Fixture::Confirmed;f.setup.proof=false;
+    QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    const auto before=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+    c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();
+    c.approve();
+    for(int i=0;i<80 && !f.rpc.calls.contains("store");++i) {
+        QVERIFY(!f.rpc.queue.empty());auto cb=std::move(f.rpc.queue.front());f.rpc.queue.pop_front();cb();
+    }
+    QVERIFY(f.rpc.calls.contains("store"));f.changedTip=true;f.rpc.drain();
+    QCOMPARE(c.view()["state"].toString(),QString("waiting"));
+    QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),before);
+}
+void nativeStateChangeDuringConsentCannotCommitAnUnsentBatch_data() {
+    QTest::addColumn<int>("change");
+    QTest::newRow("native-sync")<<0;QTest::newRow("native-busy")<<1;
+    QTest::newRow("other-payment")<<2;QTest::newRow("pq-stake")<<3;
+}
+void nativeStateChangeDuringConsentCannotCommitAnUnsentBatch() {
+    QFETCH(int,change);
+    Fixture f;f.seen=Fixture::Confirmed;f.setup.proof=false;
+    QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    const auto before=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+    c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();
+    c.approve();
+    for(int i=0;i<80 && !f.rpc.calls.contains("store");++i) {
+        QVERIFY(!f.rpc.queue.empty());auto cb=std::move(f.rpc.queue.front());f.rpc.queue.pop_front();cb();
+    }
+    QVERIFY(f.rpc.calls.contains("store"));
+    if(change==0)f.wallet.ready=false;
+    if(change==1)f.wallet.working=true;
+    if(change==2)f.wallet.pending.append("unrelated-payment");
+    if(change==3)f.wallet.staking=true;
+    emit f.wallet.syncChanged();emit f.wallet.changed();f.rpc.drain();
+    QCOMPARE(c.view()["state"].toString(),QString("waiting"));
+    QVERIFY(!c.view()["hasDraft"].toBool());QVERIFY(c.view()["newBatch"].toBool());
+    QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),before);
+    // A fresh preparation can be requested once the native wallet
+    // is ready, without leaving an unbroadcast signed batch in the journal.
+    f.wallet.ready=true;f.wallet.working=f.wallet.staking=false;f.wallet.pending.clear();
+    emit f.wallet.syncChanged();emit f.wallet.changed();
+    QVERIFY(c.view()["canPreview"].toBool());
+    c.preview("2","0.20",true);f.rpc.drain();QVERIFY(c.view()["hasDraft"].toBool());
+    c.approve();f.rpc.drain();
+    QCOMPARE(f.rpc.calls.count("send_raw_transaction"),1);
+    QCOMPARE(c.view()["lastTxid"].toString(),NEW);
+}
+void replacementBudgetWhileApprovingCannotChangeTheSavedPlan() {
+    Fixture f;f.seen=Fixture::Confirmed;f.setup.proof=false;
+    QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+    c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();
+    c.approve();
+    for(int i=0;i<80 && !f.rpc.calls.contains("store");++i) {
+        QVERIFY(!f.rpc.queue.empty());auto cb=std::move(f.rpc.queue.front());f.rpc.queue.pop_front();cb();
+    }
+    QVERIFY(f.rpc.calls.contains("store"));
+    QVERIFY(QFile::remove(QDir(f.tmp.path()).filePath("pq-migration-v1.journal")));
+    QCOMPARE(f.journal().approve({200000000,10000000},old),j::Result::Ok);
+    const auto replacement=f.bytes();f.rpc.drain();
+    QCOMPARE(c.view()["state"].toString(),QString("journal"));
+    QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),replacement);
+}
+void lockingDuringHistoricalAuthenticationCancelsPreparation() {
+    Fixture f;f.seen=Fixture::Confirmed;f.setup.proof=false;
+    QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    const auto before=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+    c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);
+    for(int i=0;i<60 && !f.rpc.calls.contains("get_attribute");++i) {
+        QVERIFY(!f.rpc.queue.empty());auto cb=std::move(f.rpc.queue.front());f.rpc.queue.pop_front();cb();
+    }
+    QVERIFY(f.rpc.calls.contains("get_attribute"));
+    f.setup.visible=false;emit f.setup.changed();f.rpc.drain();
+    QCOMPARE(c.view()["readiness"].toString(),QString("locked"));
+    QVERIFY(!c.view()["newBatch"].toBool());QVERIFY(!c.view()["hasDraft"].toBool());
+    QVERIFY(!f.rpc.calls.contains("cath_prepare_pq_sweep"));
+    QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));
+    QCOMPARE(f.bytes(),before);
+}
+void firstMigrationStillRequiresLiveBackupProof() {
+    Fixture f;f.setup.proof=false;
+    PqMigration c(f.wallet,f.setup,f.prefs);
+    QCOMPARE(c.view()["readiness"].toString(),QString("verify"));
+    c.preview("2","0.20",true);c.approve();f.rpc.drain();
+    QVERIFY(f.noSpend());QVERIFY(f.bytes().isEmpty());
+}
 void proofRevocationCancelsNewPreparation() {
     Fixture f;f.seen=Fixture::Confirmed;QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
     QCOMPARE(f.journal().stop(),j::Result::Ok);const auto original=f.bytes();
@@ -223,6 +384,12 @@ void proofRevocationCancelsNewPreparation() {
     c.preview("2","0.20",true);f.setup.proof=false;emit f.setup.changed();f.rpc.drain();
     QVERIFY(!c.view()["newBatch"].toBool());QVERIFY(!c.view()["hasDraft"].toBool());QVERIFY(!c.view()["canStartNewBatch"].toBool());
     QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),original);
+    // A later read-only history refresh may offer explicit continuation, but
+    // must not resume the cancelled preparation or reactivate the old budget.
+    QCoreApplication::processEvents();f.rpc.drain();
+    QVERIFY(c.view()["canStartNewBatch"].toBool());QVERIFY(!c.view()["newBatch"].toBool());
+    QVERIFY(!c.view()["hasDraft"].toBool());QCOMPARE(f.bytes(),original);
+    QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));
 }
 };
 QTEST_GUILESS_MAIN(Tests)

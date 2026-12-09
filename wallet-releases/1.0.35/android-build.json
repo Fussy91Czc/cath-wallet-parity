@@ -1,0 +1,158 @@
+{
+  "schema": "cath-android-build-v1",
+  "source": {
+    "commit": "92f862ff266f7f64adf64ef01789e1788aa99c95",
+    "files": 621,
+    "manifest_sha256": "43ba1604accecb03e1ce1f84e591920b1a4b0eb6da1c2def423018d9bd70d5c0",
+    "unchanged_during_build": true,
+    "manifest_sha256_at_build_start": "3fb0fdc42a100d615ddbd4b2794d833cbc0b12d33552a965375bd71e6166d6dc",
+    "commit_at_build_start": null,
+    "source_fingerprint": "995fae2d41a0a594935bb71c0f41838ebdc71278f6c0cf4c979a386c3e03043e",
+    "commit_bound_after_build_by_all_file_git_blob_comparison": true,
+    "unchanged_after_signing": true
+  },
+  "stages": [
+    {
+      "step": "configure",
+      "exit_code": 0,
+      "seconds": 5.813,
+      "log_sha256": "56ee43a71fa0d46296e1fff0616a0f7c2006412968354bbc419bb3de7ec68c04",
+      "log_file": "android-configure.log"
+    },
+    {
+      "step": "build",
+      "exit_code": 0,
+      "seconds": 76.031,
+      "log_sha256": "d26e9bb21a1874581c204c0e7da57cf0a3c84fda8d23ed8a253dca12abfd2b0a",
+      "log_file": "android-build.log"
+    },
+    {
+      "step": "prepare-apk",
+      "exit_code": 0,
+      "seconds": 0.625,
+      "log_sha256": "30ebe00aba0fcd23466a52aadc7b1193dcea0a3b4c8d6e6c84d3201f2bf5cfc7",
+      "log_file": "android-prepare-apk.log"
+    },
+    {
+      "step": "package",
+      "exit_code": 0,
+      "seconds": 31.25,
+      "log_sha256": "33917a1ead35540a6f9d037b5de58f0b2ed5fabb44f5e359472cb9abb645ea49",
+      "log_file": "android-package.log"
+    },
+    {
+      "step": "baseline-signature-verification",
+      "exit_code": 0,
+      "seconds": 1.22,
+      "log_file": "android-baseline-signature-verification.log",
+      "log_sha256": "a703ef36fb92ac538f450315a23ef62fdc6b145e15fe92e7220a721416ec74d4"
+    },
+    {
+      "step": "package-metadata",
+      "exit_code": 0,
+      "seconds": 0.067,
+      "log_file": "android-package-metadata.log",
+      "log_sha256": "aff290cd53d9649d2c2235e9b913fc622c0d33505e692f86d0cd9f184883fd33"
+    },
+    {
+      "step": "zipalign",
+      "exit_code": 0,
+      "seconds": 2.323,
+      "log_file": "android-zipalign.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "sign",
+      "exit_code": 0,
+      "seconds": 2.925,
+      "log_file": "android-sign.log",
+      "log_sha256": "e9f52d528a1a161c309210daf36ac26c7bb39c2e97b40b72e1fb9465b1a1d56b"
+    },
+    {
+      "step": "signature-verification",
+      "exit_code": 0,
+      "seconds": 1.069,
+      "log_file": "android-signature-verification.log",
+      "log_sha256": "a703ef36fb92ac538f450315a23ef62fdc6b145e15fe92e7220a721416ec74d4"
+    },
+    {
+      "step": "zipalign-verification",
+      "exit_code": 0,
+      "seconds": 0.118,
+      "log_file": "android-zipalign-verification.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "signed-package-metadata",
+      "exit_code": 0,
+      "seconds": 0.067,
+      "log_file": "android-signed-package-metadata.log",
+      "log_sha256": "aff290cd53d9649d2c2235e9b913fc622c0d33505e692f86d0cd9f184883fd33"
+    }
+  ],
+  "status": "signed-and-verified",
+  "published": false,
+  "regression_receipt": {
+    "file": "regression-tests.json",
+    "sha256": "42389e3afa9f7cef5869aa3fdf8fcf3b47436e43485ac3c5cf3b9640da1c4f16"
+  },
+  "aligned_unsigned_sha256": "ec0d9e9e1bd5664a8453c043a4a5184ece4373e542ef2f1b9535660feb5020bb",
+  "artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.35.apk",
+    "bytes": 47059121,
+    "sha256": "0ab0b45e18bf3f1f00691d79b20c745f6589e0a0cc192c64522337836cf96d07",
+    "package": "eu.lajkto.cathwallet",
+    "version_code": 135,
+    "version_name": "1.0.35",
+    "min_sdk": 26,
+    "target_sdk": 34,
+    "abi": "arm64-v8a",
+    "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "signatures": {
+    "v2": true,
+    "v3": true,
+    "same_publisher_as_public_134": true,
+    "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "baseline": {
+    "name": "CATH-Wallet-Android-arm64-1.0.34.apk",
+    "bytes": 47046833,
+    "sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92",
+    "version_name": "1.0.34",
+    "version_code": 134,
+    "package": "eu.lajkto.cathwallet",
+    "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "native_payload_preserved": {
+    "libcathd_mainnet.so": {
+      "sha256": "64207256ab4fdb49ca057ed4703e10d0d4818346cd1b40fe40991f058919d87d",
+      "bytes": 16615920,
+      "unchanged": true
+    },
+    "libcathwallet_rpc.so": {
+      "sha256": "d53db39964ab0f92a1ef6e4e3d4b619a866d1e8767d7f592abc9ad59539c3520",
+      "bytes": 15485864,
+      "unchanged": true
+    },
+    "libcrypto_3.so": {
+      "sha256": "f424590beeeff5860b4e8204fe476d3a38297c1017b7fcfc4954a93adbd22070",
+      "bytes": 4109088,
+      "unchanged": true
+    },
+    "libssl_3.so": {
+      "sha256": "ffb3f4d22941b43a6bb9da63d3c39795645699c9d1f2cbf88f361e614be06ee1",
+      "bytes": 662520,
+      "unchanged": true
+    }
+  },
+  "apk_payload_unchanged_by_signing": {
+    "entries": 199,
+    "all_equal": true
+  },
+  "unsigned_artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.35-UNSIGNED.apk",
+    "bytes": 47035286,
+    "sha256": "ec0d9e9e1bd5664a8453c043a4a5184ece4373e542ef2f1b9535660feb5020bb"
+  }
+}

@@ -293,7 +293,11 @@ int main(int argc, char **argv)
 #ifdef CATH_WALLET_PQ_TRANSFER_SUPPORT
     PqMigration pqMigration(native,pqSetup,preferences);
     PqPayment pqPayment(native,pqSetup,preferences);
-    PqStatusBadge pqStatusBadge(native,pqSetup);
+    PqStatusBadge pqStatusBadge(native,pqSetup,[&pqMigration,&pqPayment]{
+        const auto migration=pqMigration.view(),payment=pqPayment.view();
+        return migration.value("busy").toBool()||migration.value("hasDraft").toBool()||
+            payment.value("busy").toBool()||payment.value("reviewing").toBool()||payment.value("pending").toBool();
+    });
     engine.rootContext()->setContextProperty(QStringLiteral("pqStatusBadge"),&pqStatusBadge);
     engine.rootContext()->setContextProperty(QStringLiteral("pqPayment"), &pqPayment);
     engine.rootContext()->setContextProperty(QStringLiteral("pqMigration"), &pqMigration);
