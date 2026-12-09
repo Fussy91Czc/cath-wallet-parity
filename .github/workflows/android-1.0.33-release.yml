@@ -1,0 +1,93 @@
+name: Mirror verified CATH Android 1.0.33 preview
+on:
+  push:
+    branches: [android-1.0.33-release]
+    paths:
+      - .github/workflows/android-1.0.33-release.yml
+      - Android-1.0.33-Release-Notes.md
+      - wallet-releases/1.0.33/android-preview-manifest.json
+      - wallet-releases/1.0.33/android-runtime-qa.json
+permissions:
+  contents: read
+concurrency:
+  group: android-1.0.33-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity' && github.ref == 'refs/heads/android-1.0.33-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Require completed exact signed upgrade qualification
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          m = json.loads(Path('wallet-releases/1.0.33/android-preview-manifest.json').read_text())
+          assert m['repository'] == 'Fussy91Czc/cath-wallet-parity'
+          assert m['tag'] == 'cath-wallet-android-v1.0.33-preview'
+          assert m['prerelease'] is True and m['make_latest'] is False
+          assert m['artifact']['name'] == 'CATH-Wallet-Android-arm64-1.0.33.apk'
+          assert m['artifact']['bytes'] == 47038641
+          assert m['artifact']['sha256'] == '05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486'
+          assert m['android']['package'] == 'eu.lajkto.cathwallet'
+          assert m['android']['version_name'] == '1.0.33' and m['android']['version_code'] == 133
+          assert m['android']['publisher_certificate_sha256'] == 'd5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb'
+          qa = m['runtime_qa']
+          assert qa['status'] == 'qualified_with_limits', 'Reviewed preview qualification is required'
+          assert m['distribution']['mode'] == 'opt_in_preview'
+          assert m['distribution']['default_feed_promoted_by_this_release'] is False
+          assert qa['old_version'] == '1.0.32'
+          assert qa['evidence_path'] == 'wallet-releases/1.0.33/android-runtime-qa.json'
+          evidence = Path(qa['evidence_path']).read_bytes()
+          assert hashlib.sha256(evidence).hexdigest() == qa['evidence_sha256'], 'Runtime evidence changed'
+          result = json.loads(evidence)
+          assert result['artifact']['sha256'] == m['artifact']['sha256']
+          assert result['artifact']['same_signer_as_public_132'] is True
+          assert result['installation']['byte_exact_public_baseline'] is True
+          assert result['installation']['byte_exact_publisher_signed_candidate'] is True
+          assert all(value is True for value in result['passed'].values())
+          assert result['visual_review']['final_exact_signed_candidate']['independently_reviewed_by_release_coordinator'] is True
+          assert result['release_qualification']['decision'] == 'preview_qualified_with_limits'
+          assert result['automation']['exit_code'] == 1
+          assert result['automation']['gui_rpc_probe_status'] == 'inconclusive_authentication'
+          assert result['release_qualification']['full_automation_passed'] is False
+          assert result['installation']['old_app_in_app_download_and_system_installer_ui_executed'] is False
+          print('Publishing only an opt-in preview. Original full harness exit 1 and auxiliary HTTP 401 remain recorded; the default in-app feed is not promoted.')
+          PY
+      - name: Fetch and verify exact published Android package
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --proto '=https' --max-time 180 --max-filesize 47038641 'https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.33.apk' --output 'CATH-Wallet-Android-arm64-1.0.33.apk'
+          test "$(stat -c '%s' 'CATH-Wallet-Android-arm64-1.0.33.apk')" = 47038641
+          printf '%s  %s\n' '05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486' 'CATH-Wallet-Android-arm64-1.0.33.apk' > 'CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt'
+          sha256sum -c 'CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt'
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1024 'https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt' --output official-sums.txt
+          cmp 'CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt' official-sums.txt
+          cp LICENSE CATH-Wallet-LICENSE.txt
+      - name: Mirror Android preview without replacing stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Fussy91Czc/cath-wallet-parity
+        run: |
+          set -euo pipefail
+          before="$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/latest --jq .tag_name)"
+          test "$before" = cath-wallet-v1.0.27
+          tag='cath-wallet-android-v1.0.33-preview'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Refusing to overwrite an existing release.'
+            exit 1
+          fi
+          gh release create "$tag" 'CATH-Wallet-Android-arm64-1.0.33.apk' 'CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt' CATH-Wallet-LICENSE.txt --target "$GITHUB_SHA" --title 'CATH Wallet 1.0.33 – Android ARM64 preview' --notes-file Android-1.0.33-Release-Notes.md --prerelease --latest=false
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/latest --jq .tag_name)" = "$before"
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/tags/$tag --jq .prerelease)" = true
+          gh api "repos/Fussy91Czc/cath-wallet-parity/releases/tags/$tag" --jq '.assets[] | select(.name == "CATH-Wallet-Android-arm64-1.0.33.apk") | [.size, .digest] | @tsv' > mirrored-apk.tsv
+          python3 - <<'PY'
+          from pathlib import Path
+          assert Path('mirrored-apk.tsv').read_text().strip() == '47038641\tsha256:05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486'
+          PY

@@ -1,0 +1,37 @@
+{
+  "schema": "cath-wallet-android-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "version": "1.0.33",
+  "tag": "cath-wallet-android-v1.0.33-preview",
+  "prerelease": true,
+  "make_latest": false,
+  "expected_stable_tag": "cath-wallet-v1.0.27",
+  "artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.33.apk",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.33.apk",
+    "bytes": 47038641,
+    "sha256": "05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486"
+  },
+  "checksums": {
+    "name": "CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt"
+  },
+  "android": {
+    "package": "eu.lajkto.cathwallet",
+    "version_name": "1.0.33",
+    "version_code": 133,
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "runtime_qa": {
+    "status": "qualified_with_limits",
+    "old_version": "1.0.32",
+    "evidence_path": "wallet-releases/1.0.33/android-runtime-qa.json",
+    "evidence_sha256": "0e586849454704a4b51c8f80ffc3baed284b376b48202eb484772e07feb4e4a6",
+    "full_automation_exit_code": 1
+  },
+  "distribution": {
+    "mode": "opt_in_preview",
+    "default_in_app_feed_at_initial_publication": "1.0.32",
+    "default_feed_promoted_by_this_release": false
+  }
+}
