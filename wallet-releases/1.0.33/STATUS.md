@@ -10,7 +10,7 @@ ověřené kroky aktualizace a zbývající podmínky vydání.
 | Ubuntu 22.04 | **1.0.33** | Skutečný aktualizátor 1.0.31, správný DEB, instalace přes `dpkg`, zachování testovací peněženky, otevření GUI | Zde uvedené testy nepokrývají každý historický spouštěč |
 | Debian 11 Legacy | **1.0.33** | Skutečný aktualizátor 1.0.31, správný archiv, zachování testovací peněženky a GUI | Další jiné distribuce nejsou tímto testem kvalifikované |
 | Linux AppImage | **1.0.33** | Skutečný aktualizátor 1.0.31, správný AppImage, zachování dat a GUI v extract-and-run | FUSE mounting nebyl ověřen |
-| Windows x64 | **1.0.31 preview**; nový .33 zatím nezveřejněn | Nový build z veřejného zdroje .33 a původního runtime .31; změnil se pouze GUI payload | **Runtime pending:** běžné odemčení, skutečný aktualizátor/prohlížeč, výměna programu a tři nezávisle zkontrolované GUI snímky |
+| Windows x64 | **1.0.31 preview**; nový .33 zatím nezveřejněn | Nový build z veřejného zdroje .33 a původního runtime .31; změnil se pouze GUI payload | **Runtime pending:** SmartScreen zastavil start nepodepsané veřejné .31; nové .33 zbývá celý běžný GUI upgrade a tři nezávisle zkontrolované wallet snímky |
 | Android ARM64 | **1.0.33 preview v aktualizátoru i na GitHubu** | Skutečná .32: tlačítko kontroly, DownloadManager, původní podpis, systémový instalátor, zachování testovacích dat a vizuální odemčení .33; řízené HTTPS s obsluhou | Fyzické telefony a čisté vykreslení, runtime přechod .27 → .33; původní oddělený install-r harness nadále exit 1 / RPC HTTP 401 |
 | Debian 13 | **Kanál pozastaven** | Statická shoda prověřovaného RPC v archivech .27/.31/.33 a přesný rozsah nálezu Defenderu | Bezpečnostní rozhodnutí k analyzovanému souboru, potom izolovaný upgrade a GUI |
 | macOS / iOS | Bez vydaného balíčku | Tato sada je nekvalifikuje | Platformní sestavení, podpisy a instalační/upgrade testy |
@@ -30,6 +30,15 @@ nebo doručení balíčku nenahrazují konečný runtime výsledek a kontrolu t�
 Veřejná Windows nabídka zůstává na .31. Historický soukromý kandidát `9d275ee…`
 a jeho [původní RPC/layout evidence](Windows-upgrade-evidence.json) zůstávají oddělené;
 jejich výsledky se na nový ZIP nepřenášejí.
+
+**Konkrétní zbývající blok:** [run 48284744084 a původní snímek](../../qa/windows/results/48284744084-1/README.md)
+prokázaly reputační upozornění Microsoft Defender SmartScreen při normálním startu
+přesné nepodepsané veřejné .31. Systémový kontrolní program se ve stejném prostředí otevřel.
+Koordinující agent/root i Windows QA agent původní PNG nezávisle prohlédli. Dřívější
+záporné příznaky detektoru okna byly jeho chybějícím zachycením, nikoli důkazem absence UI.
+Nejde o verdikt malwaru. Žádné varování nebylo obejito, žádný nový Windows balíček
+nebyl zveřejněn a kanál se neposunul. Dokončený fresh build je oddělený od dosud
+nekvalifikovaného běžného odemčení a aktualizace. [Podmínky obnovení testu bez změny ochran](../../qa/windows/results/48284744084-1/README.md#conditions-to-resume).
 
 ## Aktualizace ze staré peněženky
 

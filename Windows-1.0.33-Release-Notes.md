@@ -18,6 +18,8 @@ The Windows updater opens the official download in the browser. After downloadin
 
 ## Qualification to complete before publication
 
+The latest isolated preflight was blocked by a visually confirmed Microsoft Defender SmartScreen reputation warning while starting the exact unsigned public .31 baseline. The generic installed-OS GUI control passed. This is not a malware verdict, and it does not qualify or diagnose the new .33 GUI. No security warning was accepted, no new Windows ZIP was published and no feed promotion occurred. [Original JSON/PNG, independent root visual review and conditions to resume](qa/windows/results/48284744084-1/README.md).
+
 PENDING: insert the actual completed Actions run/attempt and evidence links. Record the original final exit status, successful normal-mode .31 updater/browser flow and .33 unlock, the preserved synthetic address/contact/zero balance/key bytes, and independent review of all three actual wallet-window PNGs. Do not infer this result from build tests, `--version`, layout/offscreen smoke tests or the historical private candidate.
 
 The workflow uses an empty synthetic wallet in a disposable Windows runner. Its updater feed is a local TLS fixture; the production feed/certificate is outside that GUI test. Defender's initial state must remain unchanged, Internet-origin markers are preserved, and security warnings are not bypassed. A functional QA result is not antivirus or SmartScreen clearance.

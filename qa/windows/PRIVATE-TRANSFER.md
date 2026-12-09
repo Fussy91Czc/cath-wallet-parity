@@ -1,6 +1,6 @@
 # Exact private Windows candidate: normal GUI QA handoff
 
-## Current status: new candidate built, normal GUI QA pending
+## Current status: fresh build complete; normal GUI qualification blocked
 
 The new unpublished Windows .33 ZIP was built from the published immutable GUI source and the exact public Windows .31 runtime. An earlier private candidate is not the tested artifact of this build or the subsequent runner test. The complete package identity and sanitized build receipt are in `PUBLIC-BUILD.json`.
 
@@ -8,7 +8,7 @@ Configuration and compilation passed, five selected policy/release/journal suite
 
 Before generating a receiving run, complete the final pin/provenance consistency review. Before generating a receiving key, the workflow checks the real desktop and Defender baseline, then completes a small disposable HTTPS setup, a request with default trust and hostname verification, and teardown. An installed OS Notepad control must pass the same normal shell path before the exact public .31 package is tested. The latter requires a visible, controllable wallet window followed by clean closure. This early probe enters no password and creates no wallet keys; it cleans its own temporary profile and settings before RSA generation. If the public wallet's shell call remains pending, one desktop diagnostic PNG may be captured before private handoff and retained separately. The preflight is not a GUI-upgrade PASS.
 
-Run `48282688783` demonstrated the installed OS control, but the public .31 shell call remained pending after a bounded 120-second wait. Its unchanged receipt and limits are in `results/48282688783-1/README.md`. This is not a confirmed AV block or wallet-code defect; normal unlock and upgrade qualification remain pending.
+Run `48284744084` supplied the decisive original desktop image: Microsoft Defender SmartScreen showed an unrecognized-app reputation warning during the unsigned public .31 startup probe. The Windows QA agent and coordinating agent/root independently inspected that same raw PNG. The fixed-name window detector missed this UI; its false flags do not establish absence. The original JSON/PNG and remaining distribution prerequisites are in [the final startup-hold record](results/48284744084-1/README.md). No malware verdict or successful old/new GUI upgrade is claimed. Further runtime attempts stopped, and the .33 candidate remains unpublished with qualification pending. Resume this handoff only after the documented prerequisite is resolved without a security override.
 
 The final set contains one Windows x64 hosted job with **`contents: read` only**. It generates an ephemeral recipient, receives the encrypted exact candidate ZIP, and runs the normal GUI upgrade in the same disposable VM. There is no release creation/upload, explicit GitHub API token, publishing switch, or GUI job with write permission. The plaintext candidate is restricted to its authorized build host, authorized private publication staging on the project's VPS outside the web root, and the disposable QA VM. The private staging copy has the same verified candidate size and SHA; it is not a public download.
 

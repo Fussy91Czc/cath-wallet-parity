@@ -1,0 +1,59 @@
+{
+  "schema": "cath-windows-public-startup-visual-review-v1",
+  "run_id": 48284744084,
+  "attempt": 1,
+  "head_sha": "239ab9e107532631ae0af8aa42852efa0bc247f5",
+  "job_id": 148236287977,
+  "tested_public_version": "1.0.31",
+  "tested_public_zip_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+  "outcome": "smartscreen_reputation_block_during_unsigned_public_baseline_startup",
+  "unsigned_status_from_exact_file_diagnostic": "NotSigned",
+  "image": {
+    "file": "startup-desktop.png",
+    "bytes": 149667,
+    "sha256": "2908d7ab5a5ae6fdb0a790fe73c06ea840db2a5c880d6d24bea1b6e53801bcf8",
+    "width": 1024,
+    "height": 768,
+    "modified": false
+  },
+  "preflight": {
+    "file": "preflight.json",
+    "bytes": 5275,
+    "sha256": "b2382605dd98957731196943f7bb0dc8a1fa5ef69428a2d953e0bc9e5f3ffeae"
+  },
+  "artifacts": {
+    "preflight": {
+      "id": 16274625634,
+      "bytes": 1858,
+      "sha256": "5d992106ff74ff2a6076c64cf4ac95efb3531061be7166f6bf8728f58e2dfe4c"
+    },
+    "desktop": {
+      "id": 16274196945,
+      "bytes": 146572,
+      "sha256": "6ffac200b368a09ef972e61459dd1b3bb8af2308430ea2610ff275ff5307d61d"
+    }
+  },
+  "independent_visual_reviews": [
+    {
+      "role": "windows-qa-agent",
+      "method": "direct inspection of original PNG",
+      "finding": "visible Microsoft Defender SmartScreen unrecognized-app warning"
+    },
+    {
+      "role": "coordinating-agent/root",
+      "method": "independent original-artifact digest verification and direct inspection of original PNG",
+      "finding": "same visible Microsoft Defender SmartScreen unrecognized-app warning"
+    }
+  ],
+  "fixed_title_flags": "detector miss; false values do not establish absence of security UI",
+  "malware_detection_claimed": false,
+  "security_override_performed": false,
+  "before_private_handoff": true,
+  "wallet_password_entered": false,
+  "wallet_keys_created": false,
+  "candidate_133_gui_tested": false,
+  "candidate_133_qualified": false,
+  "candidate_133_published": false,
+  "normal_upgrade_status": "pending",
+  "further_runtime_attempts": "stopped after confirmed SmartScreen warning"
+}
