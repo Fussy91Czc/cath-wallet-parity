@@ -1,0 +1,282 @@
+{
+  "build_network_required": false,
+  "build_options": {
+    "ARCH": "x86-64",
+    "BUILD_DOCUMENTATION": "OFF",
+    "BUILD_GUI_DEPS": "OFF",
+    "BUILD_LAJKTO_GUI": "OFF",
+    "BUILD_TAG": "linux-x64",
+    "BUILD_TESTS": "OFF",
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_SKIP_RPATH": "ON",
+    "MANUAL_SUBMODULES": "ON",
+    "STATIC": "OFF",
+    "USE_CCACHE": "OFF",
+    "USE_DEVICE_TREZOR": "OFF"
+  },
+  "dpkg_local_metadata_verification": {
+    "bytes": 0,
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "network_namespace_isolation": false,
+  "new_rpc_executed": false,
+  "old_rpc_executed": false,
+  "profile": {
+    "CATH_FOUNDER_CANDIDATE": "OFF",
+    "CATH_NETWORK": "mainnet",
+    "CATH_PQ_CHANGE_LAB": "OFF",
+    "CATH_PQ_EARLY_REHEARSAL": "OFF",
+    "CATH_PQ_LAB": "OFF",
+    "CATH_PQ_LEDGER_LAB": "OFF",
+    "CATH_PQ_MAINNET_RELEASE": "ON",
+    "CATH_PQ_MIGRATION_LAB": "OFF",
+    "CATH_PQ_PREACTIVATION": "ON",
+    "CATH_PQ_RELEASE_HEIGHT": "4657",
+    "CATH_PQ_SCHEDULED_MAINNET": "OFF",
+    "CATH_PQ_STAKE_LAB": "OFF",
+    "CATH_STAKING_DEVNET": "OFF",
+    "CATH_STAKING_HEIGHT": "10000"
+  },
+  "public_source_zip_sha256": "d74fa92f937cce4743b476356c5c7527027616b83f18b3e8dd5d1c681fe3680b",
+  "runs": [
+    {
+      "binary": {
+        "bytes": 18569864,
+        "relative_path": "build-a/bin/cath-wallet-rpc-regtest",
+        "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+      },
+      "finished_utc": "2026-12-09T13:39:00.782068+00:00",
+      "label": "a",
+      "stages": [
+        {
+          "argv": [
+            "git",
+            "clone",
+            "--no-hardlinks",
+            "--no-checkout",
+            "/home/sentinelx/lajkto-engine/CATH-PostQuantum/native-production-pq-release",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a"
+          ],
+          "bytes": 94,
+          "exit_code": 0,
+          "finished_utc": "2026-12-09T13:34:06.512708+00:00",
+          "log": "a-clone.log",
+          "name": "clone",
+          "sha256": "f60ce41bffd86357fef3ea6ebcfb85269414adc95d53362aa6da6209d7309d21",
+          "started_utc": "2026-12-09T13:34:05.287173+00:00"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a",
+            "checkout",
+            "--detach",
+            "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03"
+          ],
+          "bytes": 91,
+          "exit_code": 0,
+          "finished_utc": "2026-12-09T13:34:07.516343+00:00",
+          "log": "a-checkout.log",
+          "name": "checkout",
+          "sha256": "eedc868c231a4c0c807b45c1a2e9e7fc68023c453a4a6eb72cb2121f0e55e8d2",
+          "started_utc": "2026-12-09T13:34:06.513012+00:00"
+        },
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a",
+            "-B",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a",
+            "-G",
+            "Ninja",
+            "-DCATH_NETWORK=mainnet",
+            "-DCATH_STAKING_HEIGHT=10000",
+            "-DCATH_PQ_PREACTIVATION=ON",
+            "-DCATH_PQ_MAINNET_RELEASE=ON",
+            "-DCATH_PQ_RELEASE_HEIGHT=4657",
+            "-DCATH_FOUNDER_CANDIDATE=OFF",
+            "-DCATH_STAKING_DEVNET=OFF",
+            "-DCATH_PQ_LAB=OFF",
+            "-DCATH_PQ_LEDGER_LAB=OFF",
+            "-DCATH_PQ_MIGRATION_LAB=OFF",
+            "-DCATH_PQ_CHANGE_LAB=OFF",
+            "-DCATH_PQ_STAKE_LAB=OFF",
+            "-DCATH_PQ_EARLY_REHEARSAL=OFF",
+            "-DCATH_PQ_SCHEDULED_MAINNET=OFF",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DBUILD_TAG=linux-x64",
+            "-DARCH=x86-64",
+            "-DMANUAL_SUBMODULES=ON",
+            "-DSTATIC=OFF",
+            "-DBUILD_TESTS=OFF",
+            "-DUSE_DEVICE_TREZOR=OFF",
+            "-DUSE_CCACHE=OFF",
+            "-DCMAKE_SKIP_RPATH=ON",
+            "-DBUILD_DOCUMENTATION=OFF",
+            "-DBUILD_GUI_DEPS=OFF",
+            "-DBUILD_LAJKTO_GUI=OFF",
+            "-DCMAKE_C_COMPILER=/usr/bin/gcc",
+            "-DCMAKE_CXX_COMPILER=/usr/bin/g++",
+            "-DCMAKE_C_FLAGS=-ffile-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a=/usr/src/cath-native -ffile-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a=/usr/src/cath-native-build -fdebug-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a=/usr/src/cath-native -fdebug-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a=/usr/src/cath-native-build",
+            "-DCMAKE_CXX_FLAGS=-ffile-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a=/usr/src/cath-native -ffile-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a=/usr/src/cath-native-build -fdebug-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a=/usr/src/cath-native -fdebug-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a=/usr/src/cath-native-build"
+          ],
+          "bytes": 10472,
+          "exit_code": 0,
+          "finished_utc": "2026-12-09T13:34:12.566694+00:00",
+          "log": "a-configure.log",
+          "name": "configure",
+          "sha256": "cf8d3255e7060fb096e3e7c2c8df3e01ef74779bb6c520efb45c5668ad8a1f41",
+          "started_utc": "2026-12-09T13:34:07.857938+00:00"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a",
+            "--target",
+            "wallet_rpc_server",
+            "--parallel",
+            "4"
+          ],
+          "bytes": 153226,
+          "exit_code": 0,
+          "finished_utc": "2026-12-09T13:39:00.375671+00:00",
+          "log": "a-build.log",
+          "name": "build",
+          "sha256": "c2b17f664c1d4db002e09773e1b1ba8f14345e8f4dbcaec16c5fd3153b683531",
+          "started_utc": "2026-12-09T13:34:12.585029+00:00"
+        },
+        {
+          "argv": [
+            "readelf",
+            "-W",
+            "-h",
+            "-l",
+            "-d",
+            "-n",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a/bin/cath-wallet-rpc-regtest"
+          ],
+          "bytes": 6453,
+          "exit_code": 0,
+          "finished_utc": "2026-12-09T13:39:00.390738+00:00",
+          "log": "a-readelf.log",
+          "name": "readelf",
+          "sha256": "52e401eb713bafdb6ab5527fd9ad59cc76ed35cc4ac744bea71469a7589b87e0",
+          "started_utc": "2026-12-09T13:39:00.388997+00:00"
+        }
+      ],
+      "started_utc": "2026-12-09T13:34:05.286239+00:00"
+    },
+    {
+      "label": "b",
+      "stages": [
+        {
+          "argv": [
+            "git",
+            "clone",
+            "--no-hardlinks",
+            "--no-checkout",
+            "/home/sentinelx/lajkto-engine/CATH-PostQuantum/native-production-pq-release",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b"
+          ],
+          "bytes": 94,
+          "exit_code": 0,
+          "finished_utc": "2026-12-09T13:39:01.357809+00:00",
+          "log": "b-clone.log",
+          "name": "clone",
+          "sha256": "acc84453278afe9922c9c2770f99e988031860cd7906517672c391c0ddca9649",
+          "started_utc": "2026-12-09T13:39:00.782992+00:00"
+        },
+        {
+          "argv": [
+            "git",
+            "-C",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b",
+            "checkout",
+            "--detach",
+            "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03"
+          ],
+          "bytes": 91,
+          "exit_code": 0,
+          "finished_utc": "2026-12-09T13:39:01.921887+00:00",
+          "log": "b-checkout.log",
+          "name": "checkout",
+          "sha256": "eedc868c231a4c0c807b45c1a2e9e7fc68023c453a4a6eb72cb2121f0e55e8d2",
+          "started_utc": "2026-12-09T13:39:01.358169+00:00"
+        },
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b",
+            "-B",
+            "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-b",
+            "-G",
+            "Ninja",
+            "-DCATH_NETWORK=mainnet",
+            "-DCATH_STAKING_HEIGHT=10000",
+            "-DCATH_PQ_PREACTIVATION=ON",
+            "-DCATH_PQ_MAINNET_RELEASE=ON",
+            "-DCATH_PQ_RELEASE_HEIGHT=4657",
+            "-DCATH_FOUNDER_CANDIDATE=OFF",
+            "-DCATH_STAKING_DEVNET=OFF",
+            "-DCATH_PQ_LAB=OFF",
+            "-DCATH_PQ_LEDGER_LAB=OFF",
+            "-DCATH_PQ_MIGRATION_LAB=OFF",
+            "-DCATH_PQ_CHANGE_LAB=OFF",
+            "-DCATH_PQ_STAKE_LAB=OFF",
+            "-DCATH_PQ_EARLY_REHEARSAL=OFF",
+            "-DCATH_PQ_SCHEDULED_MAINNET=OFF",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DBUILD_TAG=linux-x64",
+            "-DARCH=x86-64",
+            "-DMANUAL_SUBMODULES=ON",
+            "-DSTATIC=OFF",
+            "-DBUILD_TESTS=OFF",
+            "-DUSE_DEVICE_TREZOR=OFF",
+            "-DUSE_CCACHE=OFF",
+            "-DCMAKE_SKIP_RPATH=ON",
+            "-DBUILD_DOCUMENTATION=OFF",
+            "-DBUILD_GUI_DEPS=OFF",
+            "-DBUILD_LAJKTO_GUI=OFF",
+            "-DCMAKE_C_COMPILER=/usr/bin/gcc",
+            "-DCMAKE_CXX_COMPILER=/usr/bin/g++",
+            "-DCMAKE_C_FLAGS=-ffile-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b=/usr/src/cath-native -ffile-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-b=/usr/src/cath-native-build -fdebug-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b=/usr/src/cath-native -fdebug-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-b=/usr/src/cath-native-build",
+            "-DCMAKE_CXX_FLAGS=-ffile-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b=/usr/src/cath-native -ffile-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-b=/usr/src/cath-native-build -fdebug-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b=/usr/src/cath-native -fdebug-prefix-map=/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-b=/usr/src/cath-native-build"
+          ],
+          "bytes": 10472,
+          "exit_code": 0,
+          "finished_utc": "2026-12-09T13:39:06.310350+00:00",
+          "log": "b-configure.log",
+          "name": "configure",
+          "sha256": "c8b66c057edc83ca111cab37b802ba6839e2e2436b57c48b44aa05e790edf9f7",
+          "started_utc": "2026-12-09T13:39:02.351921+00:00"
+        }
+      ],
+      "started_utc": "2026-12-09T13:39:00.782081+00:00"
+    }
+  ],
+  "schema": "cath-debian13-native-rebuild-v1",
+  "scope": "Two fresh source/build directories on the same recorded Debian 13 host; not two independently provisioned hosts",
+  "security_controls_changed": false,
+  "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "source_date_epoch": 1796582407,
+  "source_inventory": {
+    "bytes": 466617,
+    "name": "source-files.json",
+    "sha256": "d4187c433cd9a68693ba7e29e779c126c43fc86618dcebd7f6cfe2c40b84f464"
+  },
+  "source_tree": "132f2f49a5b7c2256827cba7ca98519b46fa48c9",
+  "started_utc": "2026-12-09T13:33:44.022221+00:00",
+  "status": "running",
+  "system_packages_changed": false,
+  "toolchain_before": {
+    "bytes": 14270,
+    "name": "toolchain-before.json",
+    "sha256": "83e9cbc2b7f4a22237345f7194377a1346459237524bd1711fa4cc945719344b"
+  },
+  "wallet_data_accessed": false
+}

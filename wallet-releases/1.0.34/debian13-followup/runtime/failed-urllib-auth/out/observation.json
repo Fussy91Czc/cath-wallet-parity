@@ -1,0 +1,124 @@
+{
+  "schema": "cath-debian13-rpc-offline-observation-v1",
+  "status": "failed",
+  "rpc_sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba",
+  "antivirus_finding_unresolved": true,
+  "release_clearance": false,
+  "synthetic_wallet_only": true,
+  "full_gui_upgrade_verified": false,
+  "raw_traces_public": false,
+  "namespaces": {
+    "user": "user:[4026532216]",
+    "mnt": "mnt:[4026532219]",
+    "pid": "pid:[4026532222]",
+    "net": "net:[4026532223]",
+    "ipc": "ipc:[4026532221]",
+    "uts": "uts:[4026532220]"
+  },
+  "inherited_fds": {
+    "0": "/dev/null",
+    "1": "/home/sentinelx/lajkto-engine/cath-debian13-134-observation-sm8oc31f/namespace.log",
+    "2": "/home/sentinelx/lajkto-engine/cath-debian13-134-observation-sm8oc31f/namespace.log"
+  },
+  "interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": [],
+  "ipv6_routes": [
+    "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+    "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+    "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+  ],
+  "read_only_root": true,
+  "caps_dropped": true,
+  "no_new_privileges": true,
+  "limits": {
+    "address_space_bytes": 2147483648,
+    "cpu_seconds_per_process": 120,
+    "file_bytes": 67108864,
+    "file_descriptors": 128,
+    "process_limit": 256,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "outer_wall_seconds": 120
+  },
+  "command": [
+    "/usr/bin/strace",
+    "-ff",
+    "--kill-on-exit",
+    "-ttt",
+    "-T",
+    "-s",
+    "128",
+    "-yy",
+    "-e",
+    "trace=%process,%network,%file,write,pwrite64,writev,pwritev,fsync,fdatasync,ftruncate",
+    "-o",
+    "/qa-out/private-trace",
+    "/opt/cath-wallet-rpc",
+    "--wallet-dir",
+    "/work/wallets",
+    "--rpc-bind-port",
+    "18083",
+    "--daemon-address",
+    "127.0.0.1:18081",
+    "--rpc-ssl",
+    "disabled",
+    "--daemon-ssl",
+    "disabled",
+    "--no-initial-sync",
+    "--max-concurrency",
+    "2",
+    "--log-file",
+    "/work/rpc.log",
+    "--log-level",
+    "1"
+  ],
+  "login_mode": "0400",
+  "unauthenticated_status": 401,
+  "error": {
+    "type": "HTTPError",
+    "message": "HTTP Error 401: digest auth failed"
+  },
+  "tracer_exit_code": -9,
+  "artifacts": [
+    {
+      "name": "interfaces-before-pivot.json",
+      "bytes": 541,
+      "sha256": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+      "public": true
+    },
+    {
+      "name": "mountinfo.txt",
+      "bytes": 1275,
+      "sha256": "b887a95a997615dd0246b897c8955e71d0f38a8c528a2c1d043a2101874c7a35",
+      "public": true
+    },
+    {
+      "name": "private-process.log",
+      "bytes": 596,
+      "sha256": "7ad1794b7ba148da3ad7f8eca72f02b2a137d3296e3e8b65aad97ff9590207e5",
+      "public": false
+    },
+    {
+      "name": "private-trace.30",
+      "bytes": 19113,
+      "sha256": "8d06134999b482c6236f274c5b4a639a78c046e6bd43fbbe217671141164afdc",
+      "public": false
+    },
+    {
+      "name": "private-trace.31",
+      "bytes": 13128,
+      "sha256": "b725963c7dd59c337620716960b7e302ced7c3c373e017730fd8d10a1238844d",
+      "public": false
+    },
+    {
+      "name": "routes-before-pivot.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "public": true
+    }
+  ]
+}

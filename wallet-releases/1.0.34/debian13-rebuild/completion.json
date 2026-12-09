@@ -1,0 +1,116 @@
+{
+  "continuation_reason": "Execution tool time limit interrupted the second fresh build; continue its remaining target with unchanged configured source and flags.",
+  "existing_objects_from_other_build_reused": false,
+  "finished_utc": "2026-12-09T13:47:33.657655+00:00",
+  "historical_home_override_repeated": false,
+  "initial_job": {
+    "exit_code": -1,
+    "id": "job_f68e1b473cb5",
+    "status": "timeout",
+    "timeout_seconds": 600
+  },
+  "initial_receipt": {
+    "bytes": 11762,
+    "name": "rebuild.json",
+    "sha256": "b8d398d4e4baf6f80a6196006404b47bb9e1c60e79deb0db15145eddc00f38e7"
+  },
+  "new_rpc_executed": false,
+  "old_rpc_executed": false,
+  "original_configure_reused": true,
+  "profile": {
+    "CATH_FOUNDER_CANDIDATE": "OFF",
+    "CATH_NETWORK": "mainnet",
+    "CATH_PQ_CHANGE_LAB": "OFF",
+    "CATH_PQ_EARLY_REHEARSAL": "OFF",
+    "CATH_PQ_LAB": "OFF",
+    "CATH_PQ_LEDGER_LAB": "OFF",
+    "CATH_PQ_MAINNET_RELEASE": "ON",
+    "CATH_PQ_MIGRATION_LAB": "OFF",
+    "CATH_PQ_PREACTIVATION": "ON",
+    "CATH_PQ_RELEASE_HEIGHT": "4657",
+    "CATH_PQ_SCHEDULED_MAINNET": "OFF",
+    "CATH_PQ_STAKE_LAB": "OFF",
+    "CATH_STAKING_DEVNET": "OFF",
+    "CATH_STAKING_HEIGHT": "10000"
+  },
+  "reproducible_same_host_two_builddirs": true,
+  "retained_source_unchanged": true,
+  "runs": [
+    {
+      "bytes": 18569864,
+      "label": "a",
+      "relative_path": "build-a/bin/cath-wallet-rpc-regtest",
+      "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+    },
+    {
+      "bytes": 18569864,
+      "label": "b",
+      "relative_path": "build-b/bin/cath-wallet-rpc-regtest",
+      "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+    }
+  ],
+  "schema": "cath-debian13-native-rebuild-completion-v1",
+  "security_controls_changed": false,
+  "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "source_tree": "132f2f49a5b7c2256827cba7ca98519b46fa48c9",
+  "started_utc": "2026-12-09T13:45:35.975023+00:00",
+  "status": "passed",
+  "steps": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-b",
+        "--target",
+        "wallet_rpc_server",
+        "--parallel",
+        "4"
+      ],
+      "bytes": 75776,
+      "exit_code": 0,
+      "finished_utc": "2026-12-09T13:47:33.089428+00:00",
+      "log": "b-build-continuation.log",
+      "name": "b-build-continuation",
+      "sha256": "a9ab3a14257810dc8c11e6262d3e78e410565e187be8a144ebefe223ef64ee4e",
+      "started_utc": "2026-12-09T13:45:36.182157+00:00"
+    },
+    {
+      "argv": [
+        "readelf",
+        "-W",
+        "-h",
+        "-l",
+        "-d",
+        "-n",
+        "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a/bin/cath-wallet-rpc-regtest"
+      ],
+      "bytes": 6453,
+      "exit_code": 0,
+      "finished_utc": "2026-12-09T13:47:33.248641+00:00",
+      "log": "a-readelf-final.log",
+      "name": "a-readelf-final",
+      "sha256": "52e401eb713bafdb6ab5527fd9ad59cc76ed35cc4ac744bea71469a7589b87e0",
+      "started_utc": "2026-12-09T13:47:33.246673+00:00"
+    },
+    {
+      "argv": [
+        "readelf",
+        "-W",
+        "-h",
+        "-l",
+        "-d",
+        "-n",
+        "/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-b/bin/cath-wallet-rpc-regtest"
+      ],
+      "bytes": 6453,
+      "exit_code": 0,
+      "finished_utc": "2026-12-09T13:47:33.414624+00:00",
+      "log": "b-readelf-final.log",
+      "name": "b-readelf-final",
+      "sha256": "52e401eb713bafdb6ab5527fd9ad59cc76ed35cc4ac744bea71469a7589b87e0",
+      "started_utc": "2026-12-09T13:47:33.412880+00:00"
+    }
+  ],
+  "toolchain_unchanged": true,
+  "wallet_data_accessed": false
+}

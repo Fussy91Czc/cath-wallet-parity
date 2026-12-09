@@ -1,0 +1,28 @@
+{
+  "schema": "cath-debian13-134-gui-version-probe-v1",
+  "stage": "/home/sentinelx/lajkto-engine/cath-debian13-134-gui-probe-w_gg2hah",
+  "command": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "--net",
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "QT_QPA_PLATFORM=offscreen",
+    "TMPDIR=/home/sentinelx/lajkto-engine/cath-debian13-134-gui-probe-w_gg2hah/tmp",
+    "XDG_CONFIG_HOME=/home/sentinelx/lajkto-engine/cath-debian13-134-gui-probe-w_gg2hah/config",
+    "XDG_CACHE_HOME=/home/sentinelx/lajkto-engine/cath-debian13-134-gui-probe-w_gg2hah/cache",
+    "XDG_DATA_HOME=/home/sentinelx/lajkto-engine/cath-debian13-134-gui-probe-w_gg2hah/data",
+    "XDG_RUNTIME_DIR=/home/sentinelx/lajkto-engine/cath-debian13-134-gui-probe-w_gg2hah/runtime",
+    "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/build-portable/cath-wallet",
+    "--version"
+  ],
+  "exit_code": 0,
+  "stdout": "CATH Wallet 1.0.34\n",
+  "stderr": "Detected locale \"C\" with character encoding \"ANSI_X3.4-1968\", which is not UTF-8.\nQt depends on a UTF-8 locale, and has switched to \"C.UTF-8\" instead.\nIf this causes problems, reconfigure your locale. See the locale(1) manual\nfor more information.\n",
+  "gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+  "rpc_execution": false,
+  "user_wallet_access": false,
+  "only_version_argument": true
+}

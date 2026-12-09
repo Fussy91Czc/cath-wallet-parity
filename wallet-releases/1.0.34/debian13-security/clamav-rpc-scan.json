@@ -1,0 +1,61 @@
+{
+  "schema": "cath-debian13-clamav-scan-v1",
+  "status": "no-detection",
+  "started_at_utc": "2026-12-09T13:40:15.873567+00:00",
+  "artifact": {
+    "name": "cath-wallet-rpc-regtest",
+    "bytes": 18569864,
+    "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+  },
+  "payload_executed": false,
+  "sample_submitted": false,
+  "protection_settings_changed": false,
+  "scanner_sha256": "2ae0ce44826596dad84e1b7d19f856a99b742888ff31682a7739b408c4d78858",
+  "sigtool_sha256": "4276ba0c4729349b87de2dcd679344e7f684382f8c753e8902273c693331f785",
+  "databases": [
+    {
+      "name": "main.cvd",
+      "bytes": 89072577,
+      "sha256": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365",
+      "signature_verified": true,
+      "Build time": "16 Dec 2025 23:18 +0000",
+      "Version": "63",
+      "Signatures": "3287027",
+      "Functionality level": "90"
+    },
+    {
+      "name": "daily.cvd",
+      "bytes": 23445549,
+      "sha256": "3dc6b8e27db1675ab05fb7dbe8a1b4fabf66486cff365a40189a0927836a49b8",
+      "signature_verified": true,
+      "Build time": "09 Dec 2026 06:24 +0000",
+      "Version": "28206",
+      "Signatures": "355835",
+      "Functionality level": "90"
+    },
+    {
+      "name": "bytecode.cvd",
+      "bytes": 281702,
+      "sha256": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb",
+      "signature_verified": true,
+      "Build time": "11 Sep 2025 08:29 -0400",
+      "Version": "339",
+      "Signatures": "80",
+      "Functionality level": "90"
+    }
+  ],
+  "engine_version": "ClamAV 1.4.6/28206/Wed Dec  9 07:24:59 2026",
+  "exit_code": 0,
+  "log_sha256": "4c2edb067fa7367d4fed7c3dfa7edc106b75f9ed9e221c441209177d79fc8c96",
+  "scan_options": [
+    "--allmatch=yes",
+    "--scan-elf=yes",
+    "--scan-archive=yes",
+    "--heuristic-alerts=yes",
+    "--alert-exceeds-max=yes",
+    "--max-filesize=256M",
+    "--max-scansize=512M"
+  ],
+  "artifact_unchanged": true,
+  "finished_at_utc": "2026-12-09T13:40:31.316819+00:00"
+}

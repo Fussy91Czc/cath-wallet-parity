@@ -9,7 +9,7 @@
 | Debian 11 Legacy x86_64 | **1.0.34 TAR.GZ vydáno**, ověřená výměna programu z .33 se zachováním testovacích dat. |
 | Linux AppImage x86_64 | **1.0.34 vydáno**, ověřený přechod z .33 rozbalením a spuštěním; FUSE nebylo testované. |
 | Windows x64 | Veřejný kanál **1.0.31**. Nový kandidát **1.0.34** je sestavený; úplné běžné runtime ověření zůstává nedokončené. |
-| Debian 13 | Vydání zůstává pozastavené kvůli neuzavřenému bezpečnostnímu nálezu. |
+| Debian 13 | Kandidát **1.0.34** je sestavený; dva nové native buildy jsou bitově shodné a omezený offline RPC test prošel. Nový nález Defenderu trvá; balíček není vydaný a plný GUI upgrade není kvalifikovaný. Na neodeslané podání Microsoftu se nečeká. |
 
 ## Stažení
 
@@ -58,6 +58,6 @@ Nezměněný parser používaný veřejnou starší peněženkou prošel **21 ko
 
 **Windows:** [Kandidát 1.0.34](Windows-candidate-status.md) prošel sestavením, osmi cílenými sadami a porovnáním skutečného ZIP. Úplný běžný přechod z veřejné .31 zůstává nedokončený kvůli dříve zaznamenanému reputačnímu upozornění SmartScreen při spuštění nepodepsané .31. V kontrolovaných Windows certifikátových úložištích nebyl nalezen použitelný certifikát pro podepisování kódu. Ochrana nebyla potlačená a kandidát nebyl vydaný.
 
-**Debian 13:** [Bezpečnostní pozastavení](../1.0.33/Debian13-security-hold.md) trvá. [Nové doklady původu](Debian13-provenance-followup.md) propojují uchovaný RPC a zdrojový archiv, ale nenahrazují bezpečnostní verdikt ani nezávislý reprodukovatelný build. Podání Microsoftu ani výsledek jeho analýzy nejsou dokončené.
+**Debian 13:** [Vlastní prověření bez čekání na Microsoft](Debian13-independent-review.md) doložilo dvě bitově shodná nová native sestavení, cílený source/ELF audit a 29,84sekundový izolovaný běh. Prázdná syntetická peněženka se znovu otevřela stejným heslem se stejnou adresou a šifrovanými klíči; byly zaznamenané procesy, zápisy a pouze loopback spojení. RPC i výsledný DEB prošly ClamAV bez nálezu, avšak Defender nový RPC znovu označil a svou testovací kopii odstranil. Nový nález je svázaný s přesným SHA-256. Balíček se nezveřejnil; úplný běžný GUI upgrade ani bezpečnostní vyřešení nálezu nejsou hotové. Microsoftu se nic neodeslalo a žádná jeho odpověď nečeká na vyřízení. [Původní záznam](../1.0.33/Debian13-security-hold.md) a [doklady původu](Debian13-provenance-followup.md) zůstávají zachované.
 
 **Funkce a skutečné prostředky:** Soukromá PQ migrace a společná platba z běžného a PQ zůstatku nejsou součástí dokončené opravy. Uživatelské klíče, hesla, adresy a skutečné prostředky nebyly těmito testy otevřené ani převedené. Stav skutečné migrace potvrdí až samostatně schválené dávky a síťová potvrzení v uživatelově peněžence.

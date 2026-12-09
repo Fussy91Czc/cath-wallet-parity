@@ -1,0 +1,54 @@
+{
+  "artifacts": {
+    "Debian13-native-static-review.md": {
+      "bytes": 19507,
+      "sha256": "5eae52326748a5e58214183675f5d17035c7be793009df0bb9dcc957efee58d6"
+    },
+    "Debian13-native-static-review/collection-notes.json": {
+      "bytes": 1254,
+      "sha256": "c6c59e98088220b79aedfe0a373df005be2c3aebb613eec39260b9a7499112d7"
+    },
+    "Debian13-native-static-review/entry-guard.json": {
+      "bytes": 12211,
+      "sha256": "ca94df895c65690ee75044d221e238ef4aa458477565673970278c4fd13993fd"
+    },
+    "Debian13-native-static-review/fresh-rpc-elf.json": {
+      "bytes": 18659,
+      "sha256": "b760fe20ddaa25c89f4aaa159ac822063be51338b552855f36223a64bec3ac82"
+    },
+    "Debian13-native-static-review/rpc-peer-review.json": {
+      "bytes": 4731,
+      "sha256": "d62abd4f9eacbd0d6d10df2998646d905345a7b0681a26ab752402db270c9610"
+    },
+    "Debian13-native-static-review/source-excerpts.json": {
+      "bytes": 155748,
+      "sha256": "d90fc0f9154f674798847299997d51ede303127ec5069c6a8be033d88751095a"
+    },
+    "Debian13-native-static-review/source-inventory.json": {
+      "bytes": 96232,
+      "sha256": "2dfbfac6f501f243322a9ff80502203de914e0114e54b214a3063e062f60d186"
+    },
+    "Debian13-native-static-review/targeted-searches.json": {
+      "bytes": 13391,
+      "sha256": "59219888eb904a99b4771a7d3fc2724a7fae6e7f118e49b91e572c18d546578c"
+    },
+    "Debian13-native-static-review/upstream-comparison.json": {
+      "bytes": 443630,
+      "sha256": "65056be648231e07d1be3c682adfad60ba39dd0bc8fb4d1b82ec5f509ef52362"
+    },
+    "Debian13-native-static-review/upstream-small-diffs.json": {
+      "bytes": 3944,
+      "sha256": "8852497c5fb55f0154f7a3cf4bffc1db107e5aaa39208c933a7436a376ea974a"
+    }
+  },
+  "audit_result": "bounded-static-review-complete-defender-detection-unresolved",
+  "external_evidence": [
+    "debian13-security/defender-rpc-scan.json",
+    "debian13-security/clamav-rpc-scan.json",
+    "debian13-rebuild/README.md",
+    "Debian13-provenance-followup.md"
+  ],
+  "new_rpc_sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba",
+  "schema": "cath-native-static-review-evidence-index-v1",
+  "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03"
+}

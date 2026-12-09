@@ -1,0 +1,67 @@
+{
+  "schema": "cath-debian13-defender-scan-v1",
+  "status": "detected-and-remediated",
+  "platform_version": "4.18.26100.4",
+  "platform_version_provenance": "Get-MpComputerStatus AMProductVersion in the saved preflight at 2026-12-09T13:38:04.571287+00:00; SentinelX script_job_b4fd73eb463b4ed3a825d439ce8ac81f, exit 0. The independent preceding MpCmdRun file-version read also returned 4.18.26100.4.",
+  "artifact": {
+    "name": "cath-wallet-rpc",
+    "bytes": 18569864,
+    "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+  },
+  "started_at_utc": "2026-12-09T13:40:18.786587+00:00",
+  "finished_at_utc": "2026-12-09T13:40:37.930325+00:00",
+  "scan_exit_code": 0,
+  "scan_summary": "Scan finished; found 1 threats; cleaning finished. Exit 0 represents successful remediation, not absence of detection.",
+  "test_copy_exists_after": false,
+  "before": {
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": false,
+    "AMServiceEnabled": true,
+    "AntivirusSignatureVersion": "1.465.15.0"
+  },
+  "after": {
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": false,
+    "AMServiceEnabled": true,
+    "AntivirusSignatureVersion": "1.465.15.0"
+  },
+  "detections": [
+    {
+      "DetectionID": "{9291B51B-0223-4E61-A033-2AF33F109BC4}",
+      "ThreatID": 2147983715,
+      "InitialDetectionTime": "/Date(1796823619877)/",
+      "LastThreatStatusChangeTime": "/Date(1796823637793)/",
+      "RemediationTime": "/Date(1796823637793)/",
+      "ActionSuccess": true,
+      "ThreatStatusID": 3,
+      "CurrentThreatExecutionStatusID": 0,
+      "Resources": [
+        "file:<isolated-Windows-scan-copy>/cath-wallet-rpc"
+      ]
+    }
+  ],
+  "threats": [
+    {
+      "ThreatID": 2147983715,
+      "ThreatName": "Trojan:Linux/CoinMiner.MK!MTB",
+      "SeverityID": 5,
+      "CategoryID": 8,
+      "IsActive": false,
+      "DidThreatExecute": false,
+      "Resources": null
+    }
+  ],
+  "payload_executed": false,
+  "quarantine_restored": false,
+  "protection_settings_changed": false,
+  "external_submission": false,
+  "exclusion_check": {
+    "status": "access-denied",
+    "hresult": "0x80070005"
+  },
+  "sample_submission_preferences": {
+    "MAPSReporting": 0,
+    "SubmitSamplesConsent": 0
+  },
+  "limits": "Real-time protection was already disabled at the first read. This review did not change it. The on-demand scan nevertheless detected and removed its test copy. Original historical quarantined bytes remain unavailable."
+}

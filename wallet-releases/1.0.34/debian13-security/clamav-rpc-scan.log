@@ -1,0 +1,13 @@
+cath-wallet-rpc-regtest: OK
+
+----------- SCAN SUMMARY -----------
+Known viruses: 3628211
+Engine version: 1.4.6
+Scanned directories: 0
+Scanned files: 1
+Infected files: 0
+Data scanned: 18.85 MB
+Data read: 17.71 MB (ratio 1.06:1)
+Time: 13.979 sec (0 m 13 s)
+Start Date: 2026:12:09 14:40:17
+End Date:   2026:12:09 14:40:31

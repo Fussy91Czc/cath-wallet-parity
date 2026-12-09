@@ -1,0 +1,140 @@
+{
+  "schema": "cath-debian13-rpc-offline-observation-v1",
+  "status": "bounded_observation_completed",
+  "rpc_sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba",
+  "antivirus_finding_unresolved": true,
+  "release_clearance": false,
+  "synthetic_wallet_only": true,
+  "full_gui_upgrade_verified": false,
+  "raw_traces_public": false,
+  "namespaces": {
+    "user": "user:[4026532216]",
+    "mnt": "mnt:[4026532219]",
+    "pid": "pid:[4026532222]",
+    "net": "net:[4026532223]",
+    "ipc": "ipc:[4026532221]",
+    "uts": "uts:[4026532220]"
+  },
+  "inherited_fds": {
+    "0": "/dev/null",
+    "1": "/home/sentinelx/lajkto-engine/cath-debian13-134-observation-jych4ryz/namespace.log",
+    "2": "/home/sentinelx/lajkto-engine/cath-debian13-134-observation-jych4ryz/namespace.log"
+  },
+  "interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": [],
+  "ipv6_routes": [
+    "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+    "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+    "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+  ],
+  "read_only_root": true,
+  "caps_dropped": true,
+  "no_new_privileges": true,
+  "limits": {
+    "address_space_bytes": 2147483648,
+    "cpu_seconds_per_process": 120,
+    "file_bytes": 67108864,
+    "file_descriptors": 128,
+    "process_limit": 256,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "outer_wall_seconds": 120
+  },
+  "command": [
+    "/usr/bin/strace",
+    "-ff",
+    "--kill-on-exit",
+    "-ttt",
+    "-T",
+    "-s",
+    "128",
+    "-yy",
+    "-e",
+    "trace=%process,%network,%file,write,pwrite64,writev,pwritev,fsync,fdatasync,ftruncate",
+    "-o",
+    "/qa-out/private-trace",
+    "/opt/cath-wallet-rpc",
+    "--wallet-dir",
+    "/work/wallets",
+    "--rpc-bind-port",
+    "18083",
+    "--daemon-address",
+    "127.0.0.1:18081",
+    "--rpc-ssl",
+    "disabled",
+    "--daemon-ssl",
+    "disabled",
+    "--no-initial-sync",
+    "--max-concurrency",
+    "2",
+    "--log-file",
+    "/work/rpc.log",
+    "--log-level",
+    "1"
+  ],
+  "login_mode": "0400",
+  "unauthenticated_status": 401,
+  "authentication_client": "Digest challenge and authenticated request on the same HTTP connection",
+  "rpc_version": {
+    "release": false,
+    "version": 65567
+  },
+  "synthetic_wallet": {
+    "created": true,
+    "same_password_reopened": true,
+    "address_sha256": "411f40e2aa31a8580a9c4325d4665c7344902f0ef3101d7249bfeea5247bb1b7",
+    "encrypted_keys_sha256_before": "2684bb2b93a72d5b44b677d9a8c64b37cc4a288e9cd45e64fe6b8cab1e4f375c",
+    "encrypted_keys_sha256_after": "2684bb2b93a72d5b44b677d9a8c64b37cc4a288e9cd45e64fe6b8cab1e4f375c",
+    "balance": 0,
+    "idle_observation_seconds": 20
+  },
+  "tracer_exit_code": -9,
+  "artifacts": [
+    {
+      "name": "interfaces-before-pivot.json",
+      "bytes": 541,
+      "sha256": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b",
+      "public": true
+    },
+    {
+      "name": "mountinfo.txt",
+      "bytes": 1275,
+      "sha256": "5a2c6d60e234b2f0c043e79e33ed2acf5c07f816ac1881b9d2623e5cae3a4919",
+      "public": true
+    },
+    {
+      "name": "private-process.log",
+      "bytes": 6591,
+      "sha256": "eba0fb8e4e317d8fbce4d0704c50f2313735f58b8cb0a78c92859862f2254410",
+      "public": false
+    },
+    {
+      "name": "private-trace.30",
+      "bytes": 19113,
+      "sha256": "987435596ded56f2b1de95072fc4aaf712f860fa6854c854d9cdfd45b08bb33e",
+      "public": false
+    },
+    {
+      "name": "private-trace.31",
+      "bytes": 91391,
+      "sha256": "5db1a1fb6c6cfd33248ab52e0f740b3885c1ea03d486392dc373472e5002b4ee",
+      "public": false
+    },
+    {
+      "name": "process-samples.json",
+      "bytes": 10063,
+      "sha256": "3bcf6098fed313587b1d7e16a21079db022a8af7c05b00e70b19e79a484849fa",
+      "public": true
+    },
+    {
+      "name": "routes-before-pivot.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "public": true
+    }
+  ]
+}

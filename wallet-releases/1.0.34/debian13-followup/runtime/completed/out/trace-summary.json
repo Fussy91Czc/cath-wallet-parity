@@ -1,0 +1,331 @@
+{
+  "schema": "cath-debian13-rpc-trace-summary-v1",
+  "observation_sha256": "6b1dd19667110ad4a9f60e89206b17b0a920d161d38110f78ae0b97649e4131f",
+  "execution_sha256": "598b422a83a9d473eb094a9eb04460485ced23ff08ecf45dfea9f73a30d8349c",
+  "rpc_sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba",
+  "trace_files": [
+    {
+      "name": "private-trace.30",
+      "bytes": 19113,
+      "sha256": "987435596ded56f2b1de95072fc4aaf712f860fa6854c854d9cdfd45b08bb33e"
+    },
+    {
+      "name": "private-trace.31",
+      "bytes": 91391,
+      "sha256": "5db1a1fb6c6cfd33248ab52e0f740b3885c1ea03d486392dc373472e5002b4ee"
+    }
+  ],
+  "syscall_counts": {
+    "accept": 25,
+    "access": 1,
+    "bind": 1,
+    "clone3": 1,
+    "connect": 3,
+    "execve": 1,
+    "fdatasync": 1,
+    "ftruncate": 2,
+    "getpeername": 24,
+    "getsockname": 1,
+    "getsockopt": 3,
+    "listen": 1,
+    "mkdir": 2,
+    "newfstatat": 88,
+    "openat": 54,
+    "pwrite64": 3,
+    "recvfrom": 56,
+    "rename": 5,
+    "sendto": 23,
+    "setsockopt": 37,
+    "shutdown": 13,
+    "socket": 4,
+    "socketpair": 2,
+    "statx": 17,
+    "write": 279,
+    "writev": 4
+  },
+  "executions": [
+    {
+      "trace": "private-trace.30",
+      "executable": "/opt/cath-wallet-rpc",
+      "success": true
+    }
+  ],
+  "network_calls": [
+    {
+      "call": "bind",
+      "family": [
+        "AF_INET"
+      ],
+      "ipv4": [
+        "127.0.0.1"
+      ],
+      "port": [
+        "18083"
+      ],
+      "result": "0"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "514"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "265"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "connect",
+      "family": [
+        "AF_INET"
+      ],
+      "ipv4": [
+        "127.0.0.1"
+      ],
+      "port": [
+        "18081"
+      ],
+      "result": "-1 EINPROGRESS (Operation now in progress)"
+    },
+    {
+      "call": "connect",
+      "family": [
+        "AF_INET"
+      ],
+      "ipv4": [
+        "127.0.0.1"
+      ],
+      "port": [
+        "18081"
+      ],
+      "result": "-1 EINPROGRESS (Operation now in progress)"
+    },
+    {
+      "call": "connect",
+      "family": [
+        "AF_INET"
+      ],
+      "ipv4": [
+        "127.0.0.1"
+      ],
+      "port": [
+        "18081"
+      ],
+      "result": "-1 EINPROGRESS (Operation now in progress)"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "219"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "219"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "564"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "358"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "219"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "219"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "219"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "219"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "564"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "495"
+    },
+    {
+      "call": "sendto",
+      "family": [],
+      "ipv4": [],
+      "port": [],
+      "result": "219"
+    }
+  ],
+  "write_open_or_write_fd_paths": [
+    ".shared-ringdb/data.mdb",
+    ".shared-ringdb/lock.mdb",
+    "/qa-out/private-process.log",
+    "/work/.shared-ringdb/data.mdb",
+    "/work/monero-wallet-rpc.18083.login",
+    "/work/rpc.log",
+    "/work/wallets/synthetic.keys",
+    "/work/wallets/synthetic.keys.new",
+    "/work/wallets/synthetic.new",
+    "monero-wallet-rpc.18083.login"
+  ],
+  "filesystem_mutation_counts": {
+    "mkdir": 2,
+    "ftruncate": 2,
+    "rename": 5
+  },
+  "observed_process_names": [
+    "cath-wallet-rpc",
+    "python3",
+    "strace"
+  ],
+  "clock_ticks_per_second": 100,
+  "idle_cpu": [
+    {
+      "phase": "idle_without_wallet",
+      "sample_count": 10,
+      "sample_interval_seconds": 1,
+      "rpc_cpu": [
+        {
+          "pid": 30,
+          "comm": "cath-wallet-rpc",
+          "user_tick_delta": 0,
+          "system_tick_delta": 1,
+          "threads_start": 2,
+          "threads_end": 2
+        }
+      ]
+    },
+    {
+      "phase": "idle_reopened_wallet",
+      "sample_count": 10,
+      "sample_interval_seconds": 1,
+      "rpc_cpu": [
+        {
+          "pid": 30,
+          "comm": "cath-wallet-rpc",
+          "user_tick_delta": 0,
+          "system_tick_delta": 0,
+          "threads_start": 2,
+          "threads_end": 2
+        }
+      ]
+    }
+  ],
+  "start_mining_text_observed": false,
+  "limitations": [
+    "Only a short offline case with no listening daemon; delayed or other code paths are not excluded.",
+    "RLIMIT values apply per process or UID, not as cgroup aggregate quotas.",
+    "Payload and tracing controller share a mapped host UID; writable trace output is not tamper-proof against an actively hostile payload.",
+    "Unpacked Debian packages are not a configured clean-install dpkg environment.",
+    "The Microsoft Defender finding remains unresolved; no antivirus or release clearance is claimed."
+  ]
+}

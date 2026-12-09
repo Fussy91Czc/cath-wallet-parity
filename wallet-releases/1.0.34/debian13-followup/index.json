@@ -1,0 +1,217 @@
+{
+  "schema": "cath-debian13-followup-public-evidence-index-v1",
+  "raw_private_credentials_or_keys_included": false,
+  "release_clearance": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 10256,
+      "sha256": "bb7c00e03419207774cc2963ba6fa5fab87cd44ed98c56d38b38d03569958a3d"
+    },
+    {
+      "path": "gui-version-probe/version-probe.json",
+      "bytes": 1422,
+      "sha256": "ea0010a8ff8b6ca2a06101c8369203301ae1a774972b823d9aea9d306f247e5e"
+    },
+    {
+      "path": "packaging/CATH-Wallet-1.0.31-Debian13-amd64-QA-rebuilt-rpc.deb.inventory.json",
+      "bytes": 47954,
+      "sha256": "a15637b90888f2963fcbb6f2dd8dfd532b6e209f59e0cf0705d485a14aae0595"
+    },
+    {
+      "path": "packaging/CATH-Wallet-1.0.34-Debian13-amd64.deb.inventory.json",
+      "bytes": 47955,
+      "sha256": "f4325bbacdda66fa6b820f9addf97125ab8e0f8c912857e993224ddb52de9957"
+    },
+    {
+      "path": "packaging/baseline-inventory.json",
+      "bytes": 47954,
+      "sha256": "2625b020059ac6755be6340e38ef27f6df32117bc3912e6a064dfa786ebc3872"
+    },
+    {
+      "path": "packaging/gui-dynamic.txt",
+      "bytes": 2393,
+      "sha256": "6e58b88075b20fbd43789eca0192aa1f21695b8905bb7d24128133dbafd55347"
+    },
+    {
+      "path": "packaging/package_debian13_134.py",
+      "bytes": 7137,
+      "sha256": "94b13dcbba116ce9ec2ddd390c8e5bb9de881538d90d63f9f2ce408d0d15d752"
+    },
+    {
+      "path": "packaging/receipt.json",
+      "bytes": 2304,
+      "sha256": "c0522e53f3b548dcc287afa0acfc939fea3a6861cfbb418d62a699f5902cd317"
+    },
+    {
+      "path": "packaging/rpc-dynamic.txt",
+      "bytes": 2663,
+      "sha256": "c4613bba82e0d4ba77d7b6da1817124fe73e4dd55731609f318878a49e244f35"
+    },
+    {
+      "path": "root-preparation/failed-debootstrap/baseline-control.txt",
+      "bytes": 1052,
+      "sha256": "2404ecddc0127fa3f0e6bdcd249d9c1e1d2119f235ab3d0010cd626fbe83fb83"
+    },
+    {
+      "path": "root-preparation/failed-debootstrap/debootstrap.log",
+      "bytes": 28767,
+      "sha256": "17a734dd97829addad6905bf616b2baca8bc800d8d6278d202d90c04c3b03dae"
+    },
+    {
+      "path": "root-preparation/failed-debootstrap/prepare_debian13_134.py",
+      "bytes": 5300,
+      "sha256": "cc1969cfdf6b66330f42792937bc68f072b22caa8860d9ab974ecebee0a3a95e"
+    },
+    {
+      "path": "root-preparation/failed-debootstrap/receipt.json",
+      "bytes": 3328,
+      "sha256": "893fea1bf42873ffab6f9f0a7de302b34d5ca05a19fab92e2bd9f75f95d8982c"
+    },
+    {
+      "path": "root-preparation/failed-debootstrap/trixie/debootstrap/debootstrap.log",
+      "bytes": 93912,
+      "sha256": "fdb939f791619cbae6edcb3093ecba96ec073154aac8001e10bc10d9e75a1118"
+    },
+    {
+      "path": "root-preparation/failed-gpgv/unpack_debian13_134.py",
+      "bytes": 6781,
+      "sha256": "ba600d0c599891f69065d8c0ef7cf608e8106be5bb6328f3ba4fd4354d6c4fa2"
+    },
+    {
+      "path": "root-preparation/unpacked/packages.json",
+      "bytes": 60701,
+      "sha256": "ec638d5cf65c093f80fc1c99291d869374f2bcc50585a351e80714d29a639452"
+    },
+    {
+      "path": "root-preparation/unpacked/receipt.json",
+      "bytes": 992,
+      "sha256": "67eb08de7d89015b02f8be7c6d9742a45b16b8f727882cf19e86b9d615ba35c2"
+    },
+    {
+      "path": "root-preparation/unpacked/signature.log",
+      "bytes": 123,
+      "sha256": "9fb1e564bc75479f3a55496684b8d72b3c91d182d32a8bba3324354de4ae04c0"
+    },
+    {
+      "path": "root-preparation/unpacked/unpack_debian13_134.py",
+      "bytes": 6901,
+      "sha256": "4fa6d071b3ec2775a989e2f3383fec37f7c2bdc18082e09efbae0e7a590a42de"
+    },
+    {
+      "path": "runtime/completed/analysis.py",
+      "bytes": 16890,
+      "sha256": "98dc7b58920cdcb7ae866ca32fe887f96226af02ff789282b1fd80e4d8899129"
+    },
+    {
+      "path": "runtime/completed/execution.json",
+      "bytes": 2431,
+      "sha256": "598b422a83a9d473eb094a9eb04460485ced23ff08ecf45dfea9f73a30d8349c"
+    },
+    {
+      "path": "runtime/completed/namespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/completed/out/interfaces-before-pivot.json",
+      "bytes": 541,
+      "sha256": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b"
+    },
+    {
+      "path": "runtime/completed/out/mountinfo.txt",
+      "bytes": 1275,
+      "sha256": "5a2c6d60e234b2f0c043e79e33ed2acf5c07f816ac1881b9d2623e5cae3a4919"
+    },
+    {
+      "path": "runtime/completed/out/observation.json",
+      "bytes": 4248,
+      "sha256": "6b1dd19667110ad4a9f60e89206b17b0a920d161d38110f78ae0b97649e4131f"
+    },
+    {
+      "path": "runtime/completed/out/process-samples.json",
+      "bytes": 10063,
+      "sha256": "3bcf6098fed313587b1d7e16a21079db022a8af7c05b00e70b19e79a484849fa"
+    },
+    {
+      "path": "runtime/completed/out/routes-before-pivot.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "runtime/completed/out/trace-summary.json",
+      "bytes": 6717,
+      "sha256": "d1ac443226f777d07a1f158dda26729434d453bc51bd7de87bc8e8665d251d6a"
+    },
+    {
+      "path": "runtime/failed-url-form/analysis.py",
+      "bytes": 14526,
+      "sha256": "233aa83e336346b11b1cd257b467da7def5bd09963248d3e5a28f91063771aa0"
+    },
+    {
+      "path": "runtime/failed-url-form/execution.json",
+      "bytes": 2431,
+      "sha256": "1509e9e2f6a7752762abf01122fcc0cae00b39fbd8f5396915013bcccbeb8ad9"
+    },
+    {
+      "path": "runtime/failed-url-form/namespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/failed-url-form/out/interfaces-before-pivot.json",
+      "bytes": 541,
+      "sha256": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b"
+    },
+    {
+      "path": "runtime/failed-url-form/out/mountinfo.txt",
+      "bytes": 1275,
+      "sha256": "04f53d75b286b7ebf5f474ffc3637fa5764861363110ebc3fc37386d80890f65"
+    },
+    {
+      "path": "runtime/failed-url-form/out/observation.json",
+      "bytes": 3312,
+      "sha256": "cd893c3f3e3181ee269512e4ebcbb196bd009ad735e09d09d986d2bf62d43a25"
+    },
+    {
+      "path": "runtime/failed-url-form/out/routes-before-pivot.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "runtime/failed-urllib-auth/analysis.py",
+      "bytes": 14624,
+      "sha256": "244d7f2295a9e7bc2293ecd00be22435c88f6f02967b530502daec7f96dc6bac"
+    },
+    {
+      "path": "runtime/failed-urllib-auth/execution.json",
+      "bytes": 2431,
+      "sha256": "90aaf451673469a4ce82fa200ed5ff2679d36d1fcdc5bc713662f7b04e3a5c6d"
+    },
+    {
+      "path": "runtime/failed-urllib-auth/namespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/failed-urllib-auth/out/interfaces-before-pivot.json",
+      "bytes": 541,
+      "sha256": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b"
+    },
+    {
+      "path": "runtime/failed-urllib-auth/out/mountinfo.txt",
+      "bytes": 1275,
+      "sha256": "b887a95a997615dd0246b897c8955e71d0f38a8c528a2c1d043a2101874c7a35"
+    },
+    {
+      "path": "runtime/failed-urllib-auth/out/observation.json",
+      "bytes": 3537,
+      "sha256": "e2917512f331e25044906e014e98fdc2fddb6457a3d702743c3d17cd437bedf6"
+    },
+    {
+      "path": "runtime/failed-urllib-auth/out/routes-before-pivot.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ]
+}

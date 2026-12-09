@@ -1,0 +1,95 @@
+{
+  "schema": "cath-native-rpc-peer-review-v1",
+  "reviewer_workstream": "windows_134",
+  "review_type": "Independent read-only source review reported to release_audit; no old or new RPC execution.",
+  "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "findings": [
+    {
+      "topic": "generic binding helper (stricter CATH main entrypoint follows)",
+      "refs": [
+        "src/rpc/rpc_args.cpp:92-108",
+        "src/rpc/rpc_args.cpp:148-196"
+      ],
+      "finding": "Default loopback 127.0.0.1 and ::1; IPv6 disabled by default; nonloopback requires confirm-external-bind; default CORS list empty."
+    },
+    {
+      "topic": "CATH startup restriction follow-up",
+      "refs": [
+        "src/wallet/wallet_rpc_server.cpp:5399-5415",
+        "src/wallet/wallet_rpc_server.cpp:4983-5057",
+        "src/wallet/wallet2.cpp:1384-1417"
+      ],
+      "finding": "Actual main entrypoint rejects nonliteral-loopback daemon syntax, nonloopback RPC bind, IPv6, test/stagenet, proxy and direct wallet-file/from-json; requires explicit wallet-dir. The later authorized unrestricted set_daemon handler does not reapply this startup guard. This corrects the earlier description limited to generic rpc_args."
+    },
+    {
+      "topic": "authentication",
+      "refs": [
+        "src/wallet/wallet_rpc_server.cpp:141",
+        "src/wallet/wallet_rpc_server.cpp:307-389",
+        "src/wallet/wallet_rpc_server.cpp:414-420"
+      ],
+      "finding": "Authentication enabled unless explicitly disabled; absent supplied login, generates 16 random bytes and records a private local login file."
+    },
+    {
+      "topic": "login file",
+      "refs": [
+        "src/common/util.cpp:215-237",
+        "src/common/util.cpp:246-270"
+      ],
+      "finding": "POSIX owner-only 0400 login file, exclusive creation, inode/device check and lock; deletion at destruction."
+    },
+    {
+      "topic": "authorized sensitive operations",
+      "refs": [
+        "src/wallet/wallet_rpc_server.cpp:1531-1544",
+        "src/wallet/wallet_rpc_server.cpp:2562-2630",
+        "src/wallet/wallet_rpc_server.cpp:2730-2745",
+        "src/wallet/wallet_rpc_server.cpp:3349-3364",
+        "src/wallet/wallet_rpc_server.cpp:3417-3419"
+      ],
+      "finding": "Transfers, query_key (mnemonic, view/spend key), sign and selected exports have restricted guards. An authenticated unrestricted RPC client remains able to request sensitive operations."
+    },
+    {
+      "topic": "restricted limitation",
+      "refs": [
+        "src/wallet/wallet_rpc_server.cpp:3068-3090",
+        "src/wallet/wallet_rpc_server.cpp:3118-3145"
+      ],
+      "finding": "get_spend_proof and get_reserve_proof do not have their own restricted guard. Restricted must not be described as prohibiting every signing/proof operation."
+    },
+    {
+      "topic": "wallet paths",
+      "refs": [
+        "src/wallet/wallet_rpc_server.cpp:3843-3873",
+        "src/wallet/wallet_rpc_server.cpp:3942-3984"
+      ],
+      "finding": "Create/open require wallet-dir and reject path separators (additional Windows separators on Windows). Request passwords are not constructed into OS command argv."
+    },
+    {
+      "topic": "outbound daemon",
+      "refs": [
+        "src/wallet/wallet2.cpp:398-433",
+        "src/wallet/wallet2.cpp:1384-1432",
+        "src/wallet/wallet2.cpp:7741-7760",
+        "src/wallet/wallet_rpc_server.cpp:4983-5057"
+      ],
+      "finding": "Default localhost or explicitly chosen daemon. Set-daemon is restricted-denied but authorized caller can change address/proxy/TLS including explicit allowance of relaxed TLS. No hidden hardcoded exfil endpoint was identified in the reviewed wallet2 flows."
+    },
+    {
+      "topic": "intentional view-key disclosure",
+      "refs": [
+        "src/wallet/wallet2.cpp:1251",
+        "src/wallet/wallet2.cpp:10717-10728",
+        "src/wallet/wallet2.cpp:10746-10753",
+        "src/wallet/api/wallet.cpp:1006"
+      ],
+      "finding": "Light-wallet mode defaults false; opt-in login/import sends private view key to the selected light-wallet server. Setter is used by wallet API, not directly by the reviewed wallet RPC server. Do not claim that keys never leave wallet2."
+    }
+  ],
+  "decision": "No affirmative hidden exfiltration or unsolicited seed submission found in the reviewed auth/export/outbound flows. Supports only bounded isolated dynamic analysis of fresh ee2e0b7f build; does not negate new Defender detection.",
+  "limitations": [
+    "No complete semantic proof of all wallet/RPC paths.",
+    "GUI launch review is outside the native source conclusions recorded here.",
+    "No runtime, production wallet, transfer, quarantine restoration, AV change or submission in this peer review."
+  ]
+}

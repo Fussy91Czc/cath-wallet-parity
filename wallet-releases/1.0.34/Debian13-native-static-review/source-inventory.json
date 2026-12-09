@@ -1,0 +1,2422 @@
+{
+  "schema": "cath-native-static-inventory-v1",
+  "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "source_tree": "132f2f49a5b7c2256827cba7ca98519b46fa48c9",
+  "observed_utc": "2026-12-09T13:43:54.510372+00:00",
+  "git_status_porcelain": "",
+  "files": 2665,
+  "total_bytes": 59881964,
+  "symlinks": [],
+  "binary_heuristic": [
+    {
+      "path": "contrib/depends/sources/ccache-3.3.4.tar.bz2",
+      "mode": "100644",
+      "git_blob": "6a53c7eff8e5f8ada65db5de155821f7deee19fd",
+      "bytes": 349849,
+      "sha256": "fa9d7f38367431bc86b19ad107d709ca7ecf1574fdacca01698bdf0a47cd8567",
+      "magic_hex": "425a6839314159265359331b8a770362"
+    },
+    {
+      "path": "external/randomx/audits/Report-Kudelski.pdf",
+      "mode": "100644",
+      "git_blob": "3b56e40e29f5c3e6dafa124c082b2bdcf169d0c3",
+      "bytes": 455935,
+      "sha256": "6b7d5922e748f27af3686a65dd1c65e427b0e0810efb44add034f5e8ea584f6a",
+      "magic_hex": "255044462d312e350a25d0d4c5d80a31"
+    },
+    {
+      "path": "external/randomx/audits/Report-Quarkslab.pdf",
+      "mode": "100644",
+      "git_blob": "d1e2dd7d5e4b1a5aceff7e380092b93e9f8d8f0f",
+      "bytes": 212183,
+      "sha256": "9f5b97f907c9ada5d15bf30579ec2d7a1a743baee605475d068f6de0b664d259",
+      "magic_hex": "255044462d312e350a25e4f0edf80a37"
+    },
+    {
+      "path": "external/randomx/audits/Report-TrailOfBits.pdf",
+      "mode": "100644",
+      "git_blob": "bc282e5c4ccd1bb207a16630d75dff8b9f18895a",
+      "bytes": 665792,
+      "sha256": "4632c7c498550b593e767c0583d93b8cfd3e057261723508b55813fe754d9352",
+      "magic_hex": "255044462d312e340a25d3ebe9e10a31"
+    },
+    {
+      "path": "external/randomx/audits/Report-X41.pdf",
+      "mode": "100644",
+      "git_blob": "cefb09ad0e3937d3b6c4e97e54a36167134e9daa",
+      "bytes": 390554,
+      "sha256": "15c4a8de8cbba530e1859c16f587798cb5a77c398f72a478ca8dbc8f91c8cf46",
+      "magic_hex": "255044462d312e350a25d0d4c5d80a31"
+    },
+    {
+      "path": "external/rapidjson/bin/encodings/utf16be.json",
+      "mode": "100644",
+      "git_blob": "e46dbfb9ddc489f4e26450bd86626a3a55235533",
+      "bytes": 368,
+      "sha256": "360d0b31e49df1601c809a5881e5781bc58f1affa37cc0b7ce2c3cf954dd15ea",
+      "magic_hex": "007b000d000a000900220065006e0022"
+    },
+    {
+      "path": "external/rapidjson/bin/encodings/utf16bebom.json",
+      "mode": "100644",
+      "git_blob": "0a23ae205cb3354e828cd3c0f3fce322b9618815",
+      "bytes": 370,
+      "sha256": "6ca2fe987c0f37539652a050ebfea9defc85bc643b1cdedfd78cb7740a9691ca",
+      "magic_hex": "feff007b000d000a000900220065006e"
+    },
+    {
+      "path": "external/rapidjson/bin/encodings/utf16le.json",
+      "mode": "100644",
+      "git_blob": "92d504530cda3c0f6c775907f544e5b60fb9dcf8",
+      "bytes": 368,
+      "sha256": "9218c415f17dccafbb91efd65fc740609450e48856eea928237a12fada2c99e3",
+      "magic_hex": "7b000d000a000900220065006e002200"
+    },
+    {
+      "path": "external/rapidjson/bin/encodings/utf16lebom.json",
+      "mode": "100644",
+      "git_blob": "eaba00132cdfbc222ddce1333d0268821d68db0d",
+      "bytes": 370,
+      "sha256": "ed1b89c7ca530975feedef0a20febb4b6c370c5a19803e3643e430e1b8ca3e0e",
+      "magic_hex": "fffe7b000d000a000900220065006e00"
+    },
+    {
+      "path": "external/rapidjson/bin/encodings/utf32be.json",
+      "mode": "100644",
+      "git_blob": "9cbb522279dabfe9bc5c686782219c54e54e242c",
+      "bytes": 736,
+      "sha256": "bd4ced5b15230c8258148639606481842e666405ebeb94f1726ff1c3958ffd18",
+      "magic_hex": "0000007b0000000d0000000a00000009"
+    },
+    {
+      "path": "external/rapidjson/bin/encodings/utf32bebom.json",
+      "mode": "100644",
+      "git_blob": "bde6a99ab431dffb243b5857ca59a2b509520e12",
+      "bytes": 740,
+      "sha256": "8750eb3c597d0c671660a3c98ce51abab108aacf7224eda2e9bdf15a8957a9a3",
+      "magic_hex": "0000feff0000007b0000000d0000000a"
+    },
+    {
+      "path": "external/rapidjson/bin/encodings/utf32le.json",
+      "mode": "100644",
+      "git_blob": "b00f290a64f15e81b260538a10db76c986fd6445",
+      "bytes": 736,
+      "sha256": "2429c609fbc88081814bb840b6f32d086f96b81a90a81eeb4312ef77ff2bc898",
+      "magic_hex": "7b0000000d0000000a00000009000000"
+    },
+    {
+      "path": "external/rapidjson/bin/encodings/utf32lebom.json",
+      "mode": "100644",
+      "git_blob": "d3db39bf732c7055cb6053c23947c89d6859b2e9",
+      "bytes": 740,
+      "sha256": "8ad1126e48ea766df49c03684bfd74a05b90e9cef2e4af24a38a56aaeb45f301",
+      "magic_hex": "fffe00007b0000000d0000000a000000"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/architecture.png",
+      "mode": "100644",
+      "git_blob": "556c7e729148cc37be23f083292e21954c12dd73",
+      "bytes": 16569,
+      "sha256": "12e852f0d30a97444dc053e18111eac66fe1803b102c0a94f2856b3e0381b6dc",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/insituparsing.png",
+      "mode": "100644",
+      "git_blob": "4400c88466a8fb5ec0774b72acd52bf41c670c6e",
+      "bytes": 37281,
+      "sha256": "c3b0ebaf165c522eccc02686cb916e55fa3e2a179b129663c9f2fae11b0cbfd7",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/iterative-parser-states-diagram.png",
+      "mode": "100644",
+      "git_blob": "f315494db1d7b3a91ffef5eb395c0fc67e462d4c",
+      "bytes": 92378,
+      "sha256": "4e16584a39231625e3d9335b23ae297dd9a5b79448d13305df45d9d940bf9d18",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/move1.png",
+      "mode": "100644",
+      "git_blob": "ab322d084bd6d819fdb93a014d19e5fbf6e2b2b0",
+      "bytes": 16081,
+      "sha256": "40e9f2bba4c7f8df962dec7b2b8448e953d9ca431cca760cfff139d3ca862b0e",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/move2.png",
+      "mode": "100644",
+      "git_blob": "8d4fc5bcc2223e127f672666b8eddbce4020e01c",
+      "bytes": 41517,
+      "sha256": "aa33fde0f84e84828efaeb8f6514bf952846cd4cd6fbd447aef8bdfa3f58b13e",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/move3.png",
+      "mode": "100644",
+      "git_blob": "558470f1fab8390faa35fca1ef85c0e7f048d3c4",
+      "bytes": 36371,
+      "sha256": "38e82c1132e8863362ce502180178074fb5e58503b36badf110e7e49b7b0c72c",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/normalparsing.png",
+      "mode": "100644",
+      "git_blob": "702512ca3678f62f4a35100953d2dad02fc84fab",
+      "bytes": 32887,
+      "sha256": "c34f8fc25b7077861dbf8bd67f437afe9f373f0312ae61e9e53ee9d7927e9d32",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/simpledom.png",
+      "mode": "100644",
+      "git_blob": "38d9c5dc126f9f28e799b877cb4737cdfebd787e",
+      "bytes": 43670,
+      "sha256": "ea444cb8a3d83369d804c4ac08cd660891a81d2fb20f956427df38ff13f0cf4d",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/tutorial.png",
+      "mode": "100644",
+      "git_blob": "8a12924acdd72a9c1b99c0a48a201b936f3557f4",
+      "bytes": 44634,
+      "sha256": "ceeb096f1d819ce6474ea2eefa78babc76636d9819e9aaa0274022153b604238",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/diagram/utilityclass.png",
+      "mode": "100644",
+      "git_blob": "ce029a4d0670e0a358e3bdb8c030083f67b1ffcd",
+      "bytes": 99993,
+      "sha256": "7f54dc3c14c16717258fbbbb93dc156d7c6f89ad743e50caee408cc60976a220",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/rapidjson/doc/logo/rapidjson.png",
+      "mode": "100644",
+      "git_blob": "b3b2f80ccb9ce8ce63c13cb3e80dc94d8f165ca3",
+      "bytes": 5259,
+      "sha256": "a7f339c91bc9dee926b8ce6e9cc526f7e25a0c03e2c37ec9af23a4aa6bbf6683",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/actinium.png",
+      "mode": "100644",
+      "git_blob": "07823ace384e316df0ac7678873c29a461326e21",
+      "bytes": 6411,
+      "sha256": "8d0312564613038536ba08349698e6602406aaf7714455c13c7d2850d7a4cf98",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/axe.png",
+      "mode": "100644",
+      "git_blob": "a73e6b96270a0c79497e17b3657b6579c622e46e",
+      "bytes": 11164,
+      "sha256": "bb664617a0c4b4516a49577c63d069bcaa2e0b16d8e712fe3dc09d677d1de460",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bcash.png",
+      "mode": "100644",
+      "git_blob": "e6192b00755a1c2ce5ab92a422710b7441ff1eaa",
+      "bytes": 3975,
+      "sha256": "62dff068d47ecfb609b30db7f792864a04c81cfb715e55c71aee16ef9bb7ff70",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bcash_testnet.png",
+      "mode": "100644",
+      "git_blob": "0da886e85b8e4f3f74ff92a74b9d6bc4f59a8af0",
+      "bytes": 3512,
+      "sha256": "6522cfafc1122cc0b62f1bc53d9e1173cf20594e5db13d093ce34ef82afb5741",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bellcoin.png",
+      "mode": "100644",
+      "git_blob": "4caf5cd6ca47812de1ad94f1f53b0de3446f2544",
+      "bytes": 5755,
+      "sha256": "89b1105708b929cef56eaf371220d5601635aa8cbf77f22abea6600ac063b9f7",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bgold.png",
+      "mode": "100644",
+      "git_blob": "bb13467c79da8cefe96516983feb35e85c1596ca",
+      "bytes": 8508,
+      "sha256": "66696b06fc926ac27f045765d65fd33e3fc6a37df154ea34865f5073f8e7173b",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bgold_testnet.png",
+      "mode": "100644",
+      "git_blob": "272de4d07fae0a506943c04dc888cb94a88f51bf",
+      "bytes": 7421,
+      "sha256": "758ffc8c85f9a02bc8717f6ec777e25b57dced79a83f4ac72bfaed98051ae01b",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bitcoin.png",
+      "mode": "100644",
+      "git_blob": "a2abccbd3f7e063f82d976f534e499bd21700003",
+      "bytes": 3784,
+      "sha256": "63e8c3c1e06db12bdc57953b7586ea28a1035e448defb8139271d24effdc707a",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bitcoin_regtest.png",
+      "mode": "100644",
+      "git_blob": "7a2399f616e263d0fa30dc16cb6ca417f985f334",
+      "bytes": 3650,
+      "sha256": "0ee18441bc65c6ce23f082f03bb9650030f197fde9ab289e865939bb6ac047c7",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bitcoin_testnet.png",
+      "mode": "100644",
+      "git_blob": "7a2399f616e263d0fa30dc16cb6ca417f985f334",
+      "bytes": 3650,
+      "sha256": "0ee18441bc65c6ce23f082f03bb9650030f197fde9ab289e865939bb6ac047c7",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bitcore.png",
+      "mode": "100644",
+      "git_blob": "aebb9f8ab398d6ff61877ef22fde0f700e53736f",
+      "bytes": 25112,
+      "sha256": "8aea8fea886de9efacfba84b56be0138ed0325340971934288fc586c9ea7e8d0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bitzeny.png",
+      "mode": "100644",
+      "git_blob": "4c19006b64de005c13463a5803aed4b8654a6a58",
+      "bytes": 10266,
+      "sha256": "8fc0a9f31452deb00f91d1b0c23c07cb393a1cffb2bcd696c89125dffba6c518",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/bprivate.png",
+      "mode": "100644",
+      "git_blob": "92b3b2e15b617bd80246448f173647f95709b31e",
+      "bytes": 6971,
+      "sha256": "1f10fa1d360fb10a9fa5ac6bdfe98012a5a09de2959d0a771903892dfbcba252",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/brhodium.png",
+      "mode": "100644",
+      "git_blob": "957d7b077ac3a5ab9160d6a4b78f70d55101d951",
+      "bytes": 9420,
+      "sha256": "162dc5081c6f178f74f65e32f83645c73700e9769d2ab23614e1884edb85021f",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/capricoin.png",
+      "mode": "100644",
+      "git_blob": "005e907bc6ce8084ca4101a629d59bee78711c8a",
+      "bytes": 13847,
+      "sha256": "21ec9e1d4c90a1d848ae6d254e6fd50da8645006d29246039ad1fecf08bfbc1d",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/cpuchain.png",
+      "mode": "100644",
+      "git_blob": "a143db7e64a99fed0b8ad72f2ea2ecdc2a59666d",
+      "bytes": 10591,
+      "sha256": "a29ca5e3a864d52795c22eca01d42b8c0f84cfb5848069599189c44511243a65",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/crown.png",
+      "mode": "100644",
+      "git_blob": "c4a847c4f0c3c0809367dd47270299fb05bbf9ab",
+      "bytes": 6938,
+      "sha256": "5fb7f402328b8afed85cc678f5de3d12941a9adc8de7ec30269888d367f9fe9a",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/dash.png",
+      "mode": "100644",
+      "git_blob": "5c3a113db216365954fd11f32b9936d87bb75363",
+      "bytes": 4721,
+      "sha256": "fafede64d5e6eb6dfd2b88a5737edcb766aad229cba3a1214cdaa5c611e8cebd",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/dash_testnet.png",
+      "mode": "100644",
+      "git_blob": "c751c15ff3a97eb8dfc1887312b03e6fa2ff053a",
+      "bytes": 2605,
+      "sha256": "31b4fa137d0d737f8f99bc4fd9128a47038ba4c995af8ae8a6451d6c80b47d94",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/decred.png",
+      "mode": "100644",
+      "git_blob": "3dd325f3d4a4be3745deb5253eb8c70f3c8abe0b",
+      "bytes": 4027,
+      "sha256": "dc67d4624129d47379c4ca663ed45ba6ec6444063d797103a3c2ddd56c02c1e4",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/decred_testnet.png",
+      "mode": "100644",
+      "git_blob": "961d27b1e7dbfb27f717bbfb335e5ff622c2767b",
+      "bytes": 4085,
+      "sha256": "5a64621707873b9f8d5e0c9ea367cf6c6081de3c5c06d5b047bc7be7d7697a27",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/digibyte.png",
+      "mode": "100644",
+      "git_blob": "0045c68521f06503057c4168c7ec3bc3a6b48905",
+      "bytes": 6008,
+      "sha256": "5ae7495e3d2f77065313e1ca46a382f8cb97961cca6d47ff3c96ec54f6693b37",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/dogecoin.png",
+      "mode": "100644",
+      "git_blob": "856d99eefdb85c8ccf8f2cffab814f6bc93545d5",
+      "bytes": 11434,
+      "sha256": "9aac451fc224d579056fec1ac96bf2e1c4a69c83418c8c8f640a0fefd1c74e02",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/elements.png",
+      "mode": "100644",
+      "git_blob": "cd9f2bb33d15ee037427edf432cbeb971e253e92",
+      "bytes": 10516,
+      "sha256": "b02d4a5ac0ad928e47c02ff08fc592c4929e06cecea48c9d1a089a9d8867e6b6",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/etp.png",
+      "mode": "100644",
+      "git_blob": "abea93064e9c2d517591a2a63e80cd575559b003",
+      "bytes": 4593,
+      "sha256": "308d376625a3f30cfb510f725bae501d75aa5f1fca65764fa15bbcde71e34ee5",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/feathercoin.png",
+      "mode": "100644",
+      "git_blob": "8f2ef24dd15acdb87caa55a9e5397e565c3e27ff",
+      "bytes": 10171,
+      "sha256": "c6e3962ab487b00a43603e1c0cd0ce59b2415c1e32e36dcf47f0800e7a7b2a25",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/florincoin.png",
+      "mode": "100644",
+      "git_blob": "bee3dc52cf1f350b93f9d56c35adf782f17b62f5",
+      "bytes": 11994,
+      "sha256": "bdaa47c24df0ccbfbb02f9d033b778adef6c051df0681cd26e1d9f254ac61c67",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/fujicoin.png",
+      "mode": "100644",
+      "git_blob": "d77fcbe5b7250e6b5e510b6304217a6696cff2e9",
+      "bytes": 6552,
+      "sha256": "cc66d7fa82560a34dc8bf26c41224f8c841bcc3a37a2d6c2ba11c209515c1463",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/gamecredits.png",
+      "mode": "100644",
+      "git_blob": "df88f04cacc169a5559f86dc96d0204553f6c3b9",
+      "bytes": 7831,
+      "sha256": "4bc25fccaaefa300729c173d0fb41b8e6179cb029642c0987e003d42cde5cc63",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/gincoin.png",
+      "mode": "100644",
+      "git_blob": "8aa1a30c02f21879869293500b1f0cb202683990",
+      "bytes": 8976,
+      "sha256": "34e1d6e7223f3657c423ba495cc96bb2b1d3ab3bf307324f38a8ec771f454df9",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/groestlcoin.png",
+      "mode": "100644",
+      "git_blob": "97bf6bd69b2d021f76c9d1ada2a30303bacf3020",
+      "bytes": 9636,
+      "sha256": "fc1d49f1ba5e18540b93cbde4f83270017440178ce11fca252aee02530b9b64c",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/groestlcoin_testnet.png",
+      "mode": "100644",
+      "git_blob": "68ffd86e2ea466967daf63111f1afdb1991b7616",
+      "bytes": 5132,
+      "sha256": "0be4cb2918582155d7e9bbc2c5975203a597a6cbd583aa7192390e198ad5ac33",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/hatch.png",
+      "mode": "100644",
+      "git_blob": "60252145eeea14ce9f3ee84ae5c1576c89095f0c",
+      "bytes": 2639,
+      "sha256": "41ca71357a0a9fb646f599fd62f974d48cfd19cd69a4636aae31ad32b435d905",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/hatch_testnet.png",
+      "mode": "100644",
+      "git_blob": "f81ca1824b11ab07d99f94bb14edf1cb9102d9f6",
+      "bytes": 9038,
+      "sha256": "a406088450236a17e3cce287dfaf375960bc5d47004343bbbd9d2cfd0160f1ca",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/horizen.png",
+      "mode": "100644",
+      "git_blob": "53036a457741e96044df2490d913c444835a2722",
+      "bytes": 7883,
+      "sha256": "cd1be04aa5f1ddf8f7f275a3bdd7c5b1c3265c5c0bcbc831178a9ba6891daaa8",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/komodo.png",
+      "mode": "100644",
+      "git_blob": "4e55b520c1b61b74c6120cdf70a14c2fd1dfa66e",
+      "bytes": 3400,
+      "sha256": "cc0640f79cd285fae12a0af3ebd0089e23c1b3a891fb05b2142029bdead6cbb0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/koto.png",
+      "mode": "100644",
+      "git_blob": "a9c1d6d181c9553b9887748a7c1abb57edb79596",
+      "bytes": 14063,
+      "sha256": "fc93ba1d26b33319ef681ff6f6b7c99f9611ee9a7c66a7dab8228de8acf2077a",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/litecoin.png",
+      "mode": "100644",
+      "git_blob": "8c537114c1693aef361c4c97c0e25d7dde94817a",
+      "bytes": 5308,
+      "sha256": "3635a0dce152b0674dc16c056f4c57a8b241c70c69e30709037d7b7d6c1b83e0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/litecoin_testnet.png",
+      "mode": "100644",
+      "git_blob": "8c537114c1693aef361c4c97c0e25d7dde94817a",
+      "bytes": 5308,
+      "sha256": "3635a0dce152b0674dc16c056f4c57a8b241c70c69e30709037d7b7d6c1b83e0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/monacoin.png",
+      "mode": "100644",
+      "git_blob": "e026429d353d852bdd85b872dd83aa26103fec8b",
+      "bytes": 3732,
+      "sha256": "e021f30e97e3381b0d5e9ee1080bb6ad6a147a0485c282b6830f886c94d4fc16",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/monetaryunit.png",
+      "mode": "100644",
+      "git_blob": "19a646b9bf484b4cdc8def9cbda661b758cda0a9",
+      "bytes": 3757,
+      "sha256": "4899119e5bc14f3adb18395388e813acdfd349d824727288c7ee4fbbcd1b5e49",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/namecoin.png",
+      "mode": "100644",
+      "git_blob": "7f99692c692fc530c4c4d802136366476fe5ff6f",
+      "bytes": 4013,
+      "sha256": "49397d9ce4a95a57e80645d544b0678c3533d445e9818f39aee765494c07677f",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/nix.png",
+      "mode": "100644",
+      "git_blob": "132c4062b11ae518eb3fe27590257dc43d5214c5",
+      "bytes": 10177,
+      "sha256": "1c1a0c26988575ad3e912ae0cc49b07f45935007cb287736f5b07666b86be66e",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/particl.png",
+      "mode": "100644",
+      "git_blob": "6394e9dfe2997a21fb7969d2d8bfe9abdb17cde8",
+      "bytes": 4435,
+      "sha256": "ba71842b3bce99ad0963ff044b2f446e477d35ebb48a24d4981064dadd86be6e",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/particl_testnet.png",
+      "mode": "100644",
+      "git_blob": "1ea90a0a812b72bbe5fd845fd1541921a42da5c2",
+      "bytes": 4433,
+      "sha256": "2f95659967f7686c59648b3a099b667e08a98bff1d43a97753c559354f41a478",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/peercoin.png",
+      "mode": "100644",
+      "git_blob": "401805391c99c6bacdd6c164215eaaafdd8840eb",
+      "bytes": 7872,
+      "sha256": "b83b22e61811e2d8d6a5479c36372d2401f1c6309b18fdd18218b132796dfa2c",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/peercoin_testnet.png",
+      "mode": "100644",
+      "git_blob": "0013cfca9062d3bdfef10247a56e6239887ee49e",
+      "bytes": 5351,
+      "sha256": "1d21180bbaf364ffb325ad492de8e5f28deceb6ecc23a8b84162035e99394590",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/pesetacoin.png",
+      "mode": "100644",
+      "git_blob": "3a53fe66a6e2327fcaa00df72b099003046a7aac",
+      "bytes": 19741,
+      "sha256": "bb6bddb244cc4a35ad981077cceb21ee07acf827b1b9832ba17a933f6aab4cf7",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/pivx.png",
+      "mode": "100644",
+      "git_blob": "252fc8d88ff83fa3de4552a631aba312f5296aaf",
+      "bytes": 4811,
+      "sha256": "a624d35cbe5bba947364d55af37fce5f13311feaf9c973681d5aa325a9976f28",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/pivx_testnet.png",
+      "mode": "100644",
+      "git_blob": "314fc8759ce9fda0a8853c8ea517c9bab792dcfc",
+      "bytes": 3852,
+      "sha256": "a9c5c1922fad66ab5d3e01ea16ffa2832177f605d8645037a8f6ecc76972d2e6",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/polis.png",
+      "mode": "100644",
+      "git_blob": "56c8827c8100b89394c5463dac39f5e6e41bcbd4",
+      "bytes": 12890,
+      "sha256": "fcc155a50e04f8e80b489dd871024bbe1e51e7cc95655223301f16f089db0b66",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/primecoin.png",
+      "mode": "100644",
+      "git_blob": "178ee01cfb4bd1e7565d06c649c81353109cc8dd",
+      "bytes": 2558,
+      "sha256": "e67457cbdca72cd10f15072183e4b84ac5e98e1ab8f4d2019f53f5a199b40b05",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/qtum.png",
+      "mode": "100644",
+      "git_blob": "7d6124c1f05b49cc88befb3e5510afbd2858baec",
+      "bytes": 22528,
+      "sha256": "e3c40683d6562df31b3ceda97f5e9110d51eadd6232e8abe8447bb268d4021d6",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/qtum_testnet.png",
+      "mode": "100644",
+      "git_blob": "7d6124c1f05b49cc88befb3e5510afbd2858baec",
+      "bytes": 22528,
+      "sha256": "e3c40683d6562df31b3ceda97f5e9110d51eadd6232e8abe8447bb268d4021d6",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/ravencoin.png",
+      "mode": "100644",
+      "git_blob": "4b012478155023ac5d404a0124f175ca1c2d3c33",
+      "bytes": 3685,
+      "sha256": "4b9f8637bdd056eaaa74bb2cd43bdda80ef5fef040c04e58fcaeadc9866b570c",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/ritocoin.png",
+      "mode": "100644",
+      "git_blob": "0a14e9e84372b8da80d81f80527e2a5b686094fc",
+      "bytes": 11280,
+      "sha256": "8d0ab5201dcbc573e5c777dccf50164bd346cd8fe00d551dbf377b0c5ffa7bf3",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/smartcash.png",
+      "mode": "100644",
+      "git_blob": "e8a974e6ea5b8675c9f22fca175b2e5cd28e02d0",
+      "bytes": 3330,
+      "sha256": "528352cf782eef37aa836aa5c81ca3817fa65c09f77290d0fd59a2be104dd25c",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/smartcash_testnet.png",
+      "mode": "100644",
+      "git_blob": "b6254426f43d219a11ab20747c4dbfcfdb2eb35a",
+      "bytes": 3136,
+      "sha256": "781910c76854ef51b72d6b8cc643c718545987bf80a46eb338714801a334fd75",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/stakenet.png",
+      "mode": "100644",
+      "git_blob": "cfe2658c5f0b745443f60cd3fc2b7b2138a3bc4e",
+      "bytes": 3294,
+      "sha256": "0c4db8e24249f963be05ec1000302882682e84bf854c88f56025c188c3df0c2a",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/syscoin.png",
+      "mode": "100644",
+      "git_blob": "7655c177d3fcddc58f6ee41d95eb2a8958bec3b5",
+      "bytes": 15046,
+      "sha256": "48e739090bd3d5975504196fdd536a33dd9e7cd163c6fb503165bdd869756853",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/terracoin.png",
+      "mode": "100644",
+      "git_blob": "3c4af1c0038f563181eb28a5d3ce72abcb6cfda8",
+      "bytes": 8824,
+      "sha256": "b8e6c1353cbfc42d8ce089de1cd14376d8443b2d0b6a418d5da42c50b7969608",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/unobtanium.png",
+      "mode": "100644",
+      "git_blob": "1e2ae98b7816c947672e6f65019e32fe042447b8",
+      "bytes": 14740,
+      "sha256": "0fbcfe8e9881037bc3a1a6ab291115aecf8af100c98fac190dd392933c62a15e",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/vertcoin.png",
+      "mode": "100644",
+      "git_blob": "22ff022a88ddea75c22ad75572d726d74a64f821",
+      "bytes": 6016,
+      "sha256": "363e6f14e45cf44b9776a8c6bed977d28720eb2fe1544982502c5179a9c4392e",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/viacoin.png",
+      "mode": "100644",
+      "git_blob": "dcb0635da338bb862d6779d921d8d4c7f7de94b4",
+      "bytes": 3828,
+      "sha256": "2b55daad29492f1911d324898b8e85b875d5c3b191b15d183efb98bd26d503eb",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/vipstarcoin.png",
+      "mode": "100644",
+      "git_blob": "d2ddc70ce5bc59d004a3ac623c8e299d812ffcda",
+      "bytes": 20372,
+      "sha256": "d6c05dc6bf776646c57fc815461943961c67267fb2876a564c50f30a0c5c872f",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/zcash.png",
+      "mode": "100644",
+      "git_blob": "213908ae413af23a937ed4a969029b7df973e639",
+      "bytes": 6003,
+      "sha256": "3fcfa5f5b63d26bc3f8a2574369d577a0a3ab14db2484aa1d8b167649a0d24ad",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/zcash_testnet.png",
+      "mode": "100644",
+      "git_blob": "3e833cf67f77a761f265a1d679508ca9f184b4c1",
+      "bytes": 5127,
+      "sha256": "4f790273a1523767d33b917717ac5c262c59aa01695a6387b7b920088bbf6feb",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/zcoin.png",
+      "mode": "100644",
+      "git_blob": "68d20545877d4ed4ef75606e3d457ff5276890c9",
+      "bytes": 1588,
+      "sha256": "80fb674e10bf265d68748414a8c53a98f9e4eeed3eba7c545945d2a67c8092ca",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/zcoin_testnet.png",
+      "mode": "100644",
+      "git_blob": "7eee1674b210ea3657a6ae84d39f6c3a78a80491",
+      "bytes": 1274,
+      "sha256": "cfd6089bb4ce1d73c56ffa03fd9bc70eea19ce1f3e989584ebb69f4c17456e60",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/zcore.png",
+      "mode": "100644",
+      "git_blob": "fcd96f7f890928ef48146257e683ae99564e7cb6",
+      "bytes": 6628,
+      "sha256": "42d5272437297f1ad5d6b452836b59f44ec6968af8495d26adbd457ed6290e4f",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/bitcoin/zelcash.png",
+      "mode": "100644",
+      "git_blob": "bb57c8ceae8a37399774050573f0b16427891607",
+      "bytes": 4427,
+      "sha256": "b5f5ee13db93549e050bdd066f71663db47144deb951feb52e57bae7e3107a51",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/akroma.png",
+      "mode": "100644",
+      "git_blob": "a21f1c64155a952e37762ab4fd4255c2c5f1b07b",
+      "bytes": 34284,
+      "sha256": "e734efdd41bd7cbd88bbc46e911436d84d168873ce12a5291d07ddf890c48952",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/aqua.png",
+      "mode": "100644",
+      "git_blob": "6d23634d381e0a8cb3f75c5aae828eb40519e67a",
+      "bytes": 4758,
+      "sha256": "7ede88b6c8359f630d2f334e571b78a4b5b8a0a5f7257da9fb38515f5747e2cc",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/artis_sigma1.png",
+      "mode": "100644",
+      "git_blob": "6250778d491c2e2b76139ce5adbd7cd0f07860f6",
+      "bytes": 4601,
+      "sha256": "bb698d0480567bb051d7c722a0ed323a31019df0a9288258be1892d5c6f4d73c",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/artis_tau1.png",
+      "mode": "100644",
+      "git_blob": "929f5c9727552c16826d3d2b0270d9071a8392df",
+      "bytes": 4426,
+      "sha256": "895d1f58b87e18465b6c877d53aa3631c5bc02dbc2e31df00e67c70da44acc68",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/ask.png",
+      "mode": "100644",
+      "git_blob": "61103b2b6a8f58cf6f6efa9bda038f52c0422feb",
+      "bytes": 4178,
+      "sha256": "3248b4443ff0b07d8f3040a82e73b0ead2bccf000b7fa8fd2551b6146a727d49",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/ath.png",
+      "mode": "100644",
+      "git_blob": "f4c0fb5405d4e1254ab29abed97c8207126e3447",
+      "bytes": 10668,
+      "sha256": "47fff3e4108308648ca8218867635fd50431a91ec18ed94793f9881dd8da0f61",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/auxi.png",
+      "mode": "100644",
+      "git_blob": "7b1b1425e0f9544dab04efb05be2d7a4a835fbea",
+      "bytes": 13197,
+      "sha256": "fbe9157fc59359c346b21319130ff90c5162990194f83fe9995f618c5a500776",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/clo.png",
+      "mode": "100644",
+      "git_blob": "b711866b2c06a3538ab418ac708b6d2376f730c2",
+      "bytes": 23622,
+      "sha256": "c5ea9d95bbcbc508f835f0eca5525dd8f1ec58583f47839239ae73ddcb8e7d07",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/dxn.png",
+      "mode": "100644",
+      "git_blob": "0ab91973439a4fea1a2bf31802ce50d3609fb82d",
+      "bytes": 8735,
+      "sha256": "a75db543c980c1be698eed1adef7acbc5a322761ea689063e9963ba0610612bf",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/egem.png",
+      "mode": "100644",
+      "git_blob": "1953bb923333d498f272eec4c764a6ab6c6e7bdb",
+      "bytes": 13396,
+      "sha256": "9f89c9549cc78883a8385fdaafc6a5877d8ac3073cd4a4453f0e539eed1b4ded",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/ella.png",
+      "mode": "100644",
+      "git_blob": "3cc159634341e2cb3c1f47351351683a45b52439",
+      "bytes": 18767,
+      "sha256": "eb190ca9a8ecafe6d41eb7ffca432e6031308c422e41a79074735b47ab83bcd7",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/eosc.png",
+      "mode": "100644",
+      "git_blob": "760746344a009a4cf2b660dbb7c6166316a670bc",
+      "bytes": 6560,
+      "sha256": "89f6e5066b0200bf08055cb2998e70b54171d17d0ec7a87114d1cd3f2ca3e1ff",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/ere.png",
+      "mode": "100644",
+      "git_blob": "61bb3c7b8097340e4a82ab27eb65339c0c71f80b",
+      "bytes": 6807,
+      "sha256": "c847491c91c8cd8bd802925a6a7567b41dd0a2292c3bb809433d7cb3bfd18086",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/esn.png",
+      "mode": "100644",
+      "git_blob": "3286f8e1793cba0df2663b617d57d65f18520820",
+      "bytes": 14079,
+      "sha256": "38966f5547df597ec81d26b3dd5c829b543338dd48417f802d18a1d01e872a6f",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/etc.png",
+      "mode": "100644",
+      "git_blob": "fd044a90b73d1986cb25dcfbacdd69572d78de95",
+      "bytes": 13413,
+      "sha256": "415bf3226b7f87b69ea6ab037ad909aa8d1b4861bc7849189d8f4412fbad6c2b",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/eth.png",
+      "mode": "100644",
+      "git_blob": "c5d8de4b6a03c3d80c1d4fca6fc9140013cfcbf3",
+      "bytes": 11711,
+      "sha256": "34be4e897ca8102c192140dc08da11afab76d6ecc1c9525152c50156f8e293a0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/etho.png",
+      "mode": "100644",
+      "git_blob": "31eea1509edc5ec7dddc31485719f4dc773c4ccc",
+      "bytes": 10110,
+      "sha256": "af32fec0b26862af3c4a4bdda947068eefcd5233dea880ef2ecb6ae4442a6063",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/eti.png",
+      "mode": "100644",
+      "git_blob": "b448cd237106083f2e5895bd7b2eb74be511edfc",
+      "bytes": 9956,
+      "sha256": "c38f4ff52f94bcb6c2d7cb6d44f494ebc4563364d4e3b24a19018b9bb73f07b2",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/etsc.png",
+      "mode": "100644",
+      "git_blob": "880e2c9d7f44006d82c95fee78e0bac7cde2b72c",
+      "bytes": 5422,
+      "sha256": "2af0cf1e2c4ae5e581cb4e1fe41b3dd6c3f8d8db514cfc665085f5e9ff89cf9d",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/exp.png",
+      "mode": "100644",
+      "git_blob": "a64fec8aad56a0259101a052463484600a2f62a6",
+      "bytes": 15623,
+      "sha256": "eb46a6385466daddcf03645b0a892519bf1a7a58191f58458df8fa5ffad9f5f6",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/go.png",
+      "mode": "100644",
+      "git_blob": "2fed4e3777ae5dc2a1b7f7f430234ff679d3b5cc",
+      "bytes": 15578,
+      "sha256": "4a1d5fafd61da03bf9ff65f8fcddae9b0881540eae9c9fe51bc12dcff712906b",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/gor.png",
+      "mode": "100644",
+      "git_blob": "c5d8de4b6a03c3d80c1d4fca6fc9140013cfcbf3",
+      "bytes": 11711,
+      "sha256": "34be4e897ca8102c192140dc08da11afab76d6ecc1c9525152c50156f8e293a0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/hpb.png",
+      "mode": "100644",
+      "git_blob": "052099fda341359251153ad20c2da050bbbe4459",
+      "bytes": 18007,
+      "sha256": "548a2ea77e8ecae7914c025f2a64378da4b66fd3fc9b4498c90a09a17702a76e",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/kov.png",
+      "mode": "100644",
+      "git_blob": "c5d8de4b6a03c3d80c1d4fca6fc9140013cfcbf3",
+      "bytes": 11711,
+      "sha256": "34be4e897ca8102c192140dc08da11afab76d6ecc1c9525152c50156f8e293a0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/meta.png",
+      "mode": "100644",
+      "git_blob": "ad8f6d0fab7e4d1c67bbeb1164964e300addbe94",
+      "bytes": 713,
+      "sha256": "c1e24da2223ff66eaf58c69888732287dece58f702d7d2f9f08a2f221424261a",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/mix.png",
+      "mode": "100644",
+      "git_blob": "b09b74351906326c1091944576c76eedd858387f",
+      "bytes": 31443,
+      "sha256": "bab2be7e3ed473014f1716405e187e0f925ef48efed8eb5c913ea125c76c015d",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/music.png",
+      "mode": "100644",
+      "git_blob": "86ef16a19b1db70aab1c3efa16d0e6a36e21a1e6",
+      "bytes": 17577,
+      "sha256": "37559fdb7f989da58b46f59ae18efa60de2df0a3a26eea94e3c08934d570349d",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/pirl.png",
+      "mode": "100644",
+      "git_blob": "290a940867cf8e386d0184f430af3d171cf12558",
+      "bytes": 15420,
+      "sha256": "802da2521a7ab7f8b88f0f35a3e4fa2c81c1ec3dfc9a97a9d74885b5aa76469f",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/reosc.png",
+      "mode": "100644",
+      "git_blob": "bf1d87d243805a729ac2cdf5520f73f5ff592d22",
+      "bytes": 10934,
+      "sha256": "3a9801d0b6ed25422260f6896a426bf3809149258da6036b15d47e9d94e9d90e",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/rin.png",
+      "mode": "100644",
+      "git_blob": "c5d8de4b6a03c3d80c1d4fca6fc9140013cfcbf3",
+      "bytes": 11711,
+      "sha256": "34be4e897ca8102c192140dc08da11afab76d6ecc1c9525152c50156f8e293a0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/rop.png",
+      "mode": "100644",
+      "git_blob": "c5d8de4b6a03c3d80c1d4fca6fc9140013cfcbf3",
+      "bytes": 11711,
+      "sha256": "34be4e897ca8102c192140dc08da11afab76d6ecc1c9525152c50156f8e293a0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/rsk.png",
+      "mode": "100644",
+      "git_blob": "2f186deaa07230eac20fd21f0b2449a2d0ee3d08",
+      "bytes": 6621,
+      "sha256": "5e84e49ced381d6bedf8a78e5fb8c12044d75748cbb6f47c1292029fb56e2660",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/teo.png",
+      "mode": "100644",
+      "git_blob": "585f1006bcbf074d0ea46ca8e3c2bfee8d5ce06b",
+      "bytes": 6483,
+      "sha256": "b6e6f104390b7d6262ff16e9da5333e27988fb052259ba067e05961e32090bab",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/tetc.png",
+      "mode": "100644",
+      "git_blob": "f561edb7251b7ca9b3414072d5f366df6fe15ec7",
+      "bytes": 7365,
+      "sha256": "c7f9535499682184736ebc3f33e71c04906fc94a384b6e006b198bb82fbad65a",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/trsk.png",
+      "mode": "100644",
+      "git_blob": "d6dee614a93c2913b5bc5cccbfe3ea1e41f88f7f",
+      "bytes": 10378,
+      "sha256": "d33dac59a18cbee857eceecf33061a91ca58b40bf013b8b496f52ebf467980a4",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/ethereum/ubq.png",
+      "mode": "100644",
+      "git_blob": "b2730bcddb8662eadec8f76a4852cd4777075797",
+      "bytes": 9888,
+      "sha256": "8893b8ec38c8f2e0186a12b670b05b6dd184090f9e01232e8b964b60dcc76a56",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/binance.png",
+      "mode": "100644",
+      "git_blob": "3b87e3d6d1be639064629be73de60a50ac451d7c",
+      "bytes": 2564,
+      "sha256": "7e5e3312510461272b25554c3c8ea6f2c9876ac13d5b03697063411ffd7d4728",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/bitbucket.png",
+      "mode": "100644",
+      "git_blob": "698eaed0076798bff21cb4049a5a34ce26517198",
+      "bytes": 8892,
+      "sha256": "79a7777de6fce549431937909dfdb82a1fad4efa0d6fe60f033649b2e1e98a4a",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/bitfinex.png",
+      "mode": "100644",
+      "git_blob": "fd3d6f5370687dd1cc5539ab8222cc86d5ed7067",
+      "bytes": 14989,
+      "sha256": "afb035d45052d9bcce559af102927272c60edc764f97194806cdf2dbd59dd6d9",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/bitwarden.png",
+      "mode": "100644",
+      "git_blob": "685206d5801a2d3a5e73512a59c8960d1c540384",
+      "bytes": 3090,
+      "sha256": "e1e84dbdf88c75a38958009c3f0f9d45d32d5bf4f57612b09a574b562ae54d13",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/dashlane.png",
+      "mode": "100644",
+      "git_blob": "7341306df12e56de1e762f41cec00e20bc9b2092",
+      "bytes": 20101,
+      "sha256": "c4666ef5ff224f179259df349c173cd7ef7aea0384e79678972f44b23ed954f9",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/dropbox.png",
+      "mode": "100644",
+      "git_blob": "5e5ece1e333ecea8587f40945a5ee5c2a7ac3ede",
+      "bytes": 11607,
+      "sha256": "a25b0417a9b96e8a26499e343a5c58cffb2cae5b4d05a8403ae153726506b403",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/duo.png",
+      "mode": "100644",
+      "git_blob": "4a3da92a86dadd43fe95c4ca214378798bb8c7ab",
+      "bytes": 6320,
+      "sha256": "d104e5c71839167fa502130a0774aa0c6e3f524658d3a8ea85818604ac123d0a",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/facebook.png",
+      "mode": "100644",
+      "git_blob": "053c9309027ed9d7d63f2c79aaa80e517c86b496",
+      "bytes": 8616,
+      "sha256": "0da274b55e2619e26c205482b3358f2100449d5da23256f7b5cb3a1eccc4ee21",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/fastmail.png",
+      "mode": "100644",
+      "git_blob": "98fc87cf5fdf82be87d4793ae133b39400519e5e",
+      "bytes": 7874,
+      "sha256": "4b65804a9fdda25c63a76a911f48bd145f2841950a39ecabef10883c94ba29b1",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/fedora.png",
+      "mode": "100644",
+      "git_blob": "cbf3a2a96265db748ca93533b151484bbcf5df7a",
+      "bytes": 12518,
+      "sha256": "ff73362f3c2bb3f86accd9b71fde8053e85c1159bee4ccd6d0d2d971027081c9",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/gandi.png",
+      "mode": "100644",
+      "git_blob": "4493c7fba1a35da4cf5ea8b0abd3e9ad26052304",
+      "bytes": 11627,
+      "sha256": "c730da5855b42451b0ee5b8beaaaf57cc480d39477e1a24c6ef08701b291db8d",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/github.png",
+      "mode": "100644",
+      "git_blob": "9182e3bb2bb922856578358aef00b3ab1235175e",
+      "bytes": 16586,
+      "sha256": "5c865f2e00e5a929045c7d13b399f757b842a7bf982b337d9c66ad0e8b16ed47",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/gitlab.png",
+      "mode": "100644",
+      "git_blob": "d21e6b462ee2a68a29a6a37b2f8cac1eb70ab966",
+      "bytes": 7574,
+      "sha256": "5ea6d6ff302a4da1424d46126d89f8156894c698df2a6e9ca0824a9ac5455699",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/google.png",
+      "mode": "100644",
+      "git_blob": "9e32553b30df552ff6bc0961685bca4364c0d8b9",
+      "bytes": 12023,
+      "sha256": "dfda414aa2a32e9afedc8f886bae8dad7d3575629924b265b710e29c2160ca66",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/keeper.png",
+      "mode": "100644",
+      "git_blob": "476205bdb40893615fdfd059a2fc8791821761e9",
+      "bytes": 18578,
+      "sha256": "db0613fa0c90d428ffb1d3ad5f9743beab232c37354bc6c6df0773f3336afba2",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/login.gov.png",
+      "mode": "100644",
+      "git_blob": "517daf91970c1abc7ffbf304e4a0a244877c26f1",
+      "bytes": 7510,
+      "sha256": "818e9e5e894ffe11f9c430cea00c1135977008c04154b8a9d700c6776e82aad5",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/microsoft.png",
+      "mode": "100644",
+      "git_blob": "b0cc39265b980eb908a518f7e4c5636429349aae",
+      "bytes": 830,
+      "sha256": "e3925b29029576a0f747cd0819c6c1c8c1ab3c8d41ad3dcfd7e8c769c44ce673",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/mojeid.png",
+      "mode": "100644",
+      "git_blob": "e9506894ad4f77aef0de0c5978dc54e191b51fd2",
+      "bytes": 13946,
+      "sha256": "873fa2ae6ff9bff86c2bca5169fce98b3e56edc22800b368c383446f1829fa96",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/slushpool.png",
+      "mode": "100644",
+      "git_blob": "e51c2e940d58803b94e536d5bc4e26def65762c7",
+      "bytes": 16522,
+      "sha256": "f96037974e4252a45d8592b60064ce0e4888ed05ecec5d5bea8ea9650d94f608",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/fido/stripe.png",
+      "mode": "100644",
+      "git_blob": "31def860f363df12756396771eb7fd053caa6dd5",
+      "bytes": 8260,
+      "sha256": "147fdd01833783e736d5534e28efa165e52a90d2a28357d10c263cde76823a68",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/ada.png",
+      "mode": "100644",
+      "git_blob": "0feaec433a97e48fbf1868f8510f1a96abe25e09",
+      "bytes": 6050,
+      "sha256": "3f6b2ebfd5ce2b1f0fa4155c54f80d743a758c558168efeacd0ba3d1a0b33232",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/eos.png",
+      "mode": "100644",
+      "git_blob": "08f12fd270a4af39efc50ccc1901fa6b4e276063",
+      "bytes": 10347,
+      "sha256": "355256d5df3a7d501c1de22ba603e659dc9b2bdd996ece7aec9d4b3a04444be9",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/lsk.png",
+      "mode": "100644",
+      "git_blob": "cd82b6537ad8f46c3f49dff1f27aca166af8583f",
+      "bytes": 4999,
+      "sha256": "3327701a1a429866273a4ad04a7e4727b8a346348386b8025054dd679b9ea5bd",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/maid.png",
+      "mode": "100644",
+      "git_blob": "3b38762a7141b36d7a550de1136c1c3f29d8fe42",
+      "bytes": 4794,
+      "sha256": "3102e4c6d4bb881b4135cb4ee724dca3631ae982e28514fcfe2014486b6bb555",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/omni.png",
+      "mode": "100644",
+      "git_blob": "e7918e97d87e901af839a5271b43b60769dcc409",
+      "bytes": 2258,
+      "sha256": "3aff2742cfc95b1a84fb6025601cbc905243990bff12b48f63408b7868738b21",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/ont.png",
+      "mode": "100644",
+      "git_blob": "6ae125eb7d79ded54f62f2f6552a529681886aea",
+      "bytes": 4255,
+      "sha256": "f400f80e41ec8ec7635e57c3c592c19c36f3883981be297712b2479e63f361db",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/usdt.png",
+      "mode": "100644",
+      "git_blob": "8bd76c3440c93a3e525c4765b608bd679e0945d5",
+      "bytes": 1286,
+      "sha256": "e0221f64a662ea4929292c4d9773879bde07524f49baacb5db655b832774279c",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/wan.png",
+      "mode": "100644",
+      "git_blob": "94bf1983f6ce40aa7a17deb244f7ddb253dcd33b",
+      "bytes": 5938,
+      "sha256": "2555e4187fd2a565ebe4ddb0bf5caa73bf07c5add388fe8c2d06b5306c17ede5",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/xlm.png",
+      "mode": "100644",
+      "git_blob": "00b376ad408c599243bfa8a1c8aa4cf8e17cb023",
+      "bytes": 5167,
+      "sha256": "e6302fe2b0a4bb33f67e26b7f93675bc3bbd130df2fbe50e3aa87936b14f1253",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/xmr.png",
+      "mode": "100644",
+      "git_blob": "137746268911fd34baeb24273a7c9e7b09c35278",
+      "bytes": 4016,
+      "sha256": "347e0270a28500c28548d965435db662abba50b98b480faba33f93672f6cee78",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/xrp.png",
+      "mode": "100644",
+      "git_blob": "5e27e68d3ff300cff64488917a5572ae22c94595",
+      "bytes": 2626,
+      "sha256": "a4dacfbad56e50a3eecf60c0189da74eb9b943fa7a13c405393432ac9e025f91",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "external/trezor-common/defs/misc/xtz.png",
+      "mode": "100644",
+      "git_blob": "c4ec0c0376c064b1d4e66e5287febba5e8b69f3f",
+      "bytes": 3859,
+      "sha256": "fb33dfd1e73af8cf8376acb3237127000541011c9781b1d954e5e9dff8324da2",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "src/blocks/checkpoints.dat",
+      "mode": "100644",
+      "git_blob": "0fa7ac00bfef6f075b75b2e10ec8ca2737798e39",
+      "bytes": 463364,
+      "sha256": "2aea941d43024422a63f223c84b9d88d1f58d31e1f508c2d6d43cd637ba32d16",
+      "magic_hex": "481c00001adffbaf832784406018009e"
+    },
+    {
+      "path": "src/wallet_gui/android/res/drawable-nodpi/ic_launcher.png",
+      "mode": "100644",
+      "git_blob": "d2e5710a7edaeb0892f425ccd36abf26c8a249c3",
+      "bytes": 429516,
+      "sha256": "30b9ca393d604de4ce23ac956f3894d02c2453071324541ba4b035f652f364e0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "src/wallet_gui/qml/assets/lkct-coin.png",
+      "mode": "100644",
+      "git_blob": "d2e5710a7edaeb0892f425ccd36abf26c8a249c3",
+      "bytes": 429516,
+      "sha256": "30b9ca393d604de4ce23ac956f3894d02c2453071324541ba4b035f652f364e0",
+      "magic_hex": "89504e470d0a1a0a0000000d49484452"
+    },
+    {
+      "path": "tests/data/account-002bee2f8e16f5de4db0d3b8ce9227c8c0b7f9688348b028e022cb43f210968b40a69cdc8531fd4a2e7c9e144eec48bb477733d70ce5f9b85338a07cb10b849ad8fb",
+      "mode": "100644",
+      "git_blob": "11927eccaa17745a415f3f7b565a08ee1d057fe6",
+      "bytes": 215,
+      "sha256": "267c135e8d4773a8e5f410c4b7ee1f621c29bd766d7ca0517a1f2cbdeccb97ab",
+      "magic_hex": "160000000000000073657269616c697a"
+    },
+    {
+      "path": "tests/data/account-007af2d7c5ffd8f69005debae820207820805e28c7d7a16714591143f56fb51e2b91ad0c1a535567e6292b321773df5e5aaace00fe767c4f09de452838575357ca9f",
+      "mode": "100644",
+      "git_blob": "7a3e6d58c1fa16c794b393006dfe7cabbf6eaf25",
+      "bytes": 216,
+      "sha256": "29e094d00f2edc4d33031431c174fc13d3bc64044d818f25842abbae3e469d4a",
+      "magic_hex": "160000000000000073657269616c697a"
+    },
+    {
+      "path": "tests/data/account-009b82d66dfaaba55a581913fa09d6c5bebe179cd73731781265c96e9e630dcd27fd5d20e7f1d0fa42619de9ca8fe4c0659f6959b2bebb15079cdaed07a442a78486",
+      "mode": "100644",
+      "git_blob": "bee40fa54c7bdbc09697d953d0f2b9cdc7d7e8a2",
+      "bytes": 215,
+      "sha256": "dc0d086b440ed873933a001a0c359743651483c0b17b2397b6a98c2f266a3431",
+      "magic_hex": "160000000000000073657269616c697a"
+    },
+    {
+      "path": "tests/data/account-00aff84db50d6a54dd56051379f6c336fdd330d1cb11e7523bbf71f30b1ae760fa47ace8679b6486f79429980fd2331715a631f5729db284eb1fc6f108aeb7a7f4fe",
+      "mode": "100644",
+      "git_blob": "58afb2e3c2b5fc03c6dec6e2e500e284b075ca2c",
+      "bytes": 216,
+      "sha256": "edc459ef1d08f638c296b21593632f7659987ff7a385f6a62783bea9312dd79a",
+      "magic_hex": "160000000000000073657269616c697a"
+    },
+    {
+      "path": "tests/data/fuzz/block/BLOCK1",
+      "mode": "100644",
+      "git_blob": "1d681ac237cc7f1504aa764732a9bf9f906c676a",
+      "bytes": 205,
+      "sha256": "afc5bbba6c8bd72243696591a7004cde0f0b746314e31b14761196b10a399489",
+      "magic_hex": "01008ee8d3a9054e922d3e6765dde25e"
+    },
+    {
+      "path": "tests/data/fuzz/block/BLOCK2",
+      "mode": "100644",
+      "git_blob": "b9de418a91cd26622a9aa82ad9277df0c12a8097",
+      "bytes": 252,
+      "sha256": "cb31989295112cdd585ffc04933e6b198ba20fc3cd39bb114c9b9f452693428f",
+      "magic_hex": "0100e5cfd2a905d94a43088219880f29"
+    },
+    {
+      "path": "tests/data/fuzz/bulletproof/BP0",
+      "mode": "100644",
+      "git_blob": "17590b770f6a74ccb1e5065fcbfc4b979033cfff",
+      "bytes": 674,
+      "sha256": "65428005a53a72ca76d7c0a4dbff0e26100118c09e9bb7160616e7b187261c3f",
+      "magic_hex": "64b87e7c0abf297d82bc6880fee58b72"
+    },
+    {
+      "path": "tests/data/fuzz/cold-outputs/out-none-6",
+      "mode": "100644",
+      "git_blob": "c5390590cf4bd0548d49722ae931ee318c484165",
+      "bytes": 3,
+      "sha256": "d8de2d0a0e5f715db9c9217d3396c36487bbe2f5e9b24748647f3b3cddbbd0a7",
+      "magic_hex": "020600"
+    },
+    {
+      "path": "tests/data/fuzz/cold-transaction/CTX1",
+      "mode": "100644",
+      "git_blob": "4b9ee45dc48047a0ff841921aea84c3a99c6ad06",
+      "bytes": 4192,
+      "sha256": "bf428ba70818810160988d69332d7e65664835c24756c07a02e67759a66fab3f",
+      "magic_hex": "0001040b0219577e201afe3b0098d493"
+    },
+    {
+      "path": "tests/data/fuzz/levin/LEVIN1",
+      "mode": "100644",
+      "git_blob": "51a640c61e78465080cae06e3b22fcb8967114ba",
+      "bytes": 33,
+      "sha256": "470b608c8bfe6882859dec51ad139aca1664169f8def9a81a0fa3c192d0d9998",
+      "magic_hex": "01210101010101010000000000000000"
+    },
+    {
+      "path": "tests/data/fuzz/load-from-binary/BINARY1",
+      "mode": "100644",
+      "git_blob": "c99d7e7bcf358e6b29e40d4c9090d36dad3be581",
+      "bytes": 10,
+      "sha256": "5bf4e4912957e300f9d7d6fe16dba27b3dff155571af1ab1e592a133ae6a30ec",
+      "magic_hex": "01110101010102010100"
+    },
+    {
+      "path": "tests/data/fuzz/transaction/TX1",
+      "mode": "100644",
+      "git_blob": "706af6acee5e81feec41dac53280ce2e3511a80a",
+      "bytes": 95,
+      "sha256": "156d2660e044d58b45b099c30f5cffc86415368a837b1a96542a17035d95909c",
+      "magic_hex": "02a9d85101ffedd75101e4fadfc1b3d6"
+    },
+    {
+      "path": "tests/data/fuzz/transaction/TX2",
+      "mode": "100644",
+      "git_blob": "f751f97a28235ff8ad67fe505430be5c68f88243",
+      "bytes": 13255,
+      "sha256": "63e99c3a4a8e50d9f7a07c332647109df0cbbc745c743475c5a01029e8bd1f0b",
+      "magic_hex": "020002020003a6a702d8eb03af9501b5"
+    },
+    {
+      "path": "tests/data/fuzz/tx-extra/TXEXTRA1",
+      "mode": "100644",
+      "git_blob": "08852abe326e3728f0e9259ceaddf0150948f46a",
+      "bytes": 44,
+      "sha256": "ef12cfe79f14ca36b1b29a63852a446092cdcbe92d3ae32c5e2b1ca536c02cab",
+      "magic_hex": "014ba5f9b4f79d176849e7a3e5f64e3f"
+    },
+    {
+      "path": "tests/data/fuzz/tx-extra/TXEXTRA2",
+      "mode": "100644",
+      "git_blob": "1703011455164a1fa99753ac053421708d95a0bb",
+      "bytes": 547,
+      "sha256": "e32050c6583100987f98af86be0c9c84b9a856d369e1c1098a6e4d2656827d78",
+      "magic_hex": "01e973d307994eb2942aa1a1ad8c3df1"
+    },
+    {
+      "path": "tests/data/fuzz/utf8/UTF8_2",
+      "mode": "100644",
+      "git_blob": "bb6982c4fb1b94822f4a5f07fbb2398e9546f0ab",
+      "bytes": 742,
+      "sha256": "8506cc33437f66c7a574d9650a71d551a47e17d6c6725aa8064246087ba1601c",
+      "magic_hex": "cebae1bdb9cf83cebcceb500c280e0a0"
+    },
+    {
+      "path": "tests/data/outputs",
+      "mode": "100644",
+      "git_blob": "abb351c29380a2daeb258675886cded6ad96738b",
+      "bytes": 1035,
+      "sha256": "09d163851d28f2572925c5d77aa7b02091c63f8a2df68567ecbf38ad38adb694",
+      "magic_hex": "4d6f6e65726f206f7574707574206578"
+    },
+    {
+      "path": "tests/data/sha256sum/CLSAG.pdf",
+      "mode": "100644",
+      "git_blob": "6d7bb79aedee3fbef5feffa9627bc79923e55f02",
+      "bytes": 374754,
+      "sha256": "c38699c9a235a70285165ff8cce0bf3e48989de8092c15514116ca4c95d41e3f",
+      "magic_hex": "255044462d312e350a25bff7a2fe0a36"
+    },
+    {
+      "path": "tests/data/signed_monero_tx",
+      "mode": "100644",
+      "git_blob": "f1aa1ee8a6c466f253b695fb478e1c05a4df48b8",
+      "bytes": 15284,
+      "sha256": "94d4b8df1469fa357a1a6db17303114d6261d36267ec0b7ebf5ffb870096361a",
+      "magic_hex": "4d6f6e65726f207369676e6564207478"
+    },
+    {
+      "path": "tests/data/txs/bpp_tx_e89415.bin",
+      "mode": "100644",
+      "git_blob": "38f596397b50ec27d53c58dd6234ec393eb3301e",
+      "bytes": 1539,
+      "sha256": "7226a84474fa992cf9e240373df34c67d913ddb7cfb2a719e93ee844b5046c69",
+      "magic_hex": "02000102001096a48a1ab1b9bd01d0dd"
+    },
+    {
+      "path": "tests/data/unsigned_monero_tx",
+      "mode": "100644",
+      "git_blob": "4e644bc450c98a5ef03a99a0cf44742346815cbd",
+      "bytes": 1753,
+      "sha256": "f1a1e519b7f31a38e62b5bb68b323888c44f057cec888e9bf90ce843863e0f6f",
+      "magic_hex": "4d6f6e65726f20756e7369676e656420"
+    },
+    {
+      "path": "tests/data/wallet_00fd416a",
+      "mode": "100644",
+      "git_blob": "a1b7898e63cd7dc62cf0ea45d8bdb0aedc0341a0",
+      "bytes": 2329810,
+      "sha256": "818949085c2e5c0c4c6ced4101f436946b4f51abcf1f4722be28ea5d183aad6a",
+      "magic_hex": "eed5232e84886f4fc6998e014235a10c"
+    },
+    {
+      "path": "tests/data/wallet_9svHk1",
+      "mode": "100644",
+      "git_blob": "a49b6b50ef8766f77da46798cf7c66f8418dd8a0",
+      "bytes": 1971,
+      "sha256": "060c1bb7a29872008b1f654a89d3ca69dc6237d382c899dc09385acbac6db2c7",
+      "magic_hex": "9a9d7339eda2e926a90f5007d3026751"
+    }
+  ],
+  "large_files": [
+    {
+      "path": "contrib/depends/patches/ncurses/fallback.c",
+      "mode": "100644",
+      "git_blob": "fab108c37fa99160f7387a862421847eb1d9d592",
+      "bytes": 259926,
+      "sha256": "5f243281fa683449664ec87198bed7e47abea3a380e2f0d3a73a26232d980b67"
+    },
+    {
+      "path": "contrib/depends/sources/ccache-3.3.4.tar.bz2",
+      "mode": "100644",
+      "git_blob": "6a53c7eff8e5f8ada65db5de155821f7deee19fd",
+      "bytes": 349849,
+      "sha256": "fa9d7f38367431bc86b19ad107d709ca7ecf1574fdacca01698bdf0a47cd8567"
+    },
+    {
+      "path": "external/db_drivers/liblmdb/mdb.c",
+      "mode": "100644",
+      "git_blob": "bf60c70133c61fb5a52a922177a09977548c7d60",
+      "bytes": 319517,
+      "sha256": "644b33e1dce5e4ac3e2e636c2abf1938935fe0cca63a27f4af962933c8d63adc"
+    },
+    {
+      "path": "external/randomx/audits/Report-Kudelski.pdf",
+      "mode": "100644",
+      "git_blob": "3b56e40e29f5c3e6dafa124c082b2bdcf169d0c3",
+      "bytes": 455935,
+      "sha256": "6b7d5922e748f27af3686a65dd1c65e427b0e0810efb44add034f5e8ea584f6a"
+    },
+    {
+      "path": "external/randomx/audits/Report-TrailOfBits.pdf",
+      "mode": "100644",
+      "git_blob": "bc282e5c4ccd1bb207a16630d75dff8b9f18895a",
+      "bytes": 665792,
+      "sha256": "4632c7c498550b593e767c0583d93b8cfd3e057261723508b55813fe754d9352"
+    },
+    {
+      "path": "external/randomx/audits/Report-X41.pdf",
+      "mode": "100644",
+      "git_blob": "cefb09ad0e3937d3b6c4e97e54a36167134e9daa",
+      "bytes": 390554,
+      "sha256": "15c4a8de8cbba530e1859c16f587798cb5a77c398f72a478ca8dbc8f91c8cf46"
+    },
+    {
+      "path": "external/rapidjson/bin/data/sample.json",
+      "mode": "100644",
+      "git_blob": "30930e765dc6e4c110e186a72cb423cf70bc3b2e",
+      "bytes": 687491,
+      "sha256": "9a56aaca1ad7363e1c7852ad12a336980e789db91bd9aabad64eea702320ab6f"
+    },
+    {
+      "path": "external/trezor-common/defs/coins_details.json",
+      "mode": "100644",
+      "git_blob": "8280ce49ad223371b26aabff10307b6fafaf2ca5",
+      "bytes": 886013,
+      "sha256": "72562ecedb67ffdef33eb5b9de84f92825381d40f7856db481e1ce3d5aebeb52"
+    },
+    {
+      "path": "src/blocks/checkpoints.dat",
+      "mode": "100644",
+      "git_blob": "0fa7ac00bfef6f075b75b2e10ec8ca2737798e39",
+      "bytes": 463364,
+      "sha256": "2aea941d43024422a63f223c84b9d88d1f58d31e1f508c2d6d43cd637ba32d16"
+    },
+    {
+      "path": "src/cryptonote_core/blockchain.cpp",
+      "mode": "100644",
+      "git_blob": "d90ed91e6e56f5bdeea58ba280e903e076e69476",
+      "bytes": 255285,
+      "sha256": "ca4848ce97887687075bf7ad80803a12c1456fbdda966379b49a1c23240b13b2"
+    },
+    {
+      "path": "src/simplewallet/simplewallet.cpp",
+      "mode": "100644",
+      "git_blob": "19a4035ee13bdbc88f30a166b4e107b58b932a70",
+      "bytes": 440969,
+      "sha256": "900654a0a42973cd443623b3ee9fdfbb1cf128694f69efffe44e8a5484e92e94"
+    },
+    {
+      "path": "src/wallet/wallet2.cpp",
+      "mode": "100644",
+      "git_blob": "7761f1964a56454f0904f6e2f49c974b2eba21b9",
+      "bytes": 723916,
+      "sha256": "2237994ee274b7366f54f6fb50f5cbf7bbbd161cfc052a64c6c87a08ea1a0b81"
+    },
+    {
+      "path": "src/wallet_gui/android/res/drawable-nodpi/ic_launcher.png",
+      "mode": "100644",
+      "git_blob": "d2e5710a7edaeb0892f425ccd36abf26c8a249c3",
+      "bytes": 429516,
+      "sha256": "30b9ca393d604de4ce23ac956f3894d02c2453071324541ba4b035f652f364e0"
+    },
+    {
+      "path": "src/wallet_gui/qml/assets/lkct-coin.png",
+      "mode": "100644",
+      "git_blob": "d2e5710a7edaeb0892f425ccd36abf26c8a249c3",
+      "bytes": 429516,
+      "sha256": "30b9ca393d604de4ce23ac956f3894d02c2453071324541ba4b035f652f364e0"
+    },
+    {
+      "path": "tests/crypto/tests.txt",
+      "mode": "100644",
+      "git_blob": "32e3b2d090be5d0ee8acc38c6f14a203390938ce",
+      "bytes": 8628734,
+      "sha256": "48e04476d6d0e24565863ed1f7da9d0550427d87a01ed6808f5ac6780f28382b"
+    },
+    {
+      "path": "tests/data/sha256sum/CLSAG.pdf",
+      "mode": "100644",
+      "git_blob": "6d7bb79aedee3fbef5feffa9627bc79923e55f02",
+      "bytes": 374754,
+      "sha256": "c38699c9a235a70285165ff8cce0bf3e48989de8092c15514116ca4c95d41e3f"
+    },
+    {
+      "path": "tests/data/wallet_00fd416a",
+      "mode": "100644",
+      "git_blob": "a1b7898e63cd7dc62cf0ea45d8bdb0aedc0341a0",
+      "bytes": 2329810,
+      "sha256": "818949085c2e5c0c4c6ced4101f436946b4f51abcf1f4722be28ea5d183aad6a"
+    },
+    {
+      "path": "tests/hash/tests-extra-blake.txt",
+      "mode": "100644",
+      "git_blob": "537517c01448779e1195d444bab92eb2e95b4020",
+      "bytes": 381827,
+      "sha256": "66b63508b2a48e7c06a7358569792bf7cc9ba88dbc6e86c17b2f0b764c4c95ec"
+    },
+    {
+      "path": "tests/hash/tests-extra-groestl.txt",
+      "mode": "100644",
+      "git_blob": "1a579c2fe66abae5aefb45066954ee2c840f8745",
+      "bytes": 381827,
+      "sha256": "90f51ab1469b80fb7307b74fecd80acb9be696c33c675fe09525b3d2fd5d1eff"
+    },
+    {
+      "path": "tests/hash/tests-extra-jh.txt",
+      "mode": "100644",
+      "git_blob": "f109bb46d2944e5434c8ec966bd27a455b465870",
+      "bytes": 381827,
+      "sha256": "0945a909d4e25db8837a46639f789254bf850413e6007c8adbfd52fae1664821"
+    },
+    {
+      "path": "tests/hash/tests-extra-skein.txt",
+      "mode": "100644",
+      "git_blob": "edf14cde5ddddc01c6ce3b728809457c3a4bf34b",
+      "bytes": 381827,
+      "sha256": "f99843f2f225ff8d09473cb1e61eddb4cd0e9b865de9c61c32f38818a95786b6"
+    },
+    {
+      "path": "tests/hash/tests-fast.txt",
+      "mode": "100644",
+      "git_blob": "4dbf7e431078971798d772bc1c7dd4c8483bb888",
+      "bytes": 381827,
+      "sha256": "fba8e55eccb015ad47999238cf832e53323275c9f2063f89423a66fe1f00d00b"
+    },
+    {
+      "path": "translations/monero.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_ar.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_bg.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_bn.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_cat.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_cs.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_da.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_de.ts",
+      "mode": "100644",
+      "git_blob": "2dddbecdfe97a3561d7713eabf8ac09e2dc7b52a",
+      "bytes": 307503,
+      "sha256": "0246a560239fd1f960c890aee851821504df0de11063c54ce6c9f0328be7b86b"
+    },
+    {
+      "path": "translations/monero_el.ts",
+      "mode": "100644",
+      "git_blob": "a86be63e8235978dccdf3826ee259bc324082ab4",
+      "bytes": 296834,
+      "sha256": "df61325215beeb0366472f0282e849127b51643f1c3c97ec70445ea6476069b8"
+    },
+    {
+      "path": "translations/monero_eo.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_es.ts",
+      "mode": "100644",
+      "git_blob": "f9bd121aeddc84c67c4eca54583aedc176627155",
+      "bytes": 300645,
+      "sha256": "8e8b781a6be65af1be3f0cee94f147a4e5caa053835f658cfc8896aa1d587238"
+    },
+    {
+      "path": "translations/monero_fa.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_fi.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_fr.ts",
+      "mode": "100644",
+      "git_blob": "8d5ec26f3be2faa4ef3ac113cccc3bbb74d69fe5",
+      "bytes": 338327,
+      "sha256": "eb8e7e3637e413590995b93faf7aa53ba7b211d4dc5d9581e2e0ba8bddeed6c8"
+    },
+    {
+      "path": "translations/monero_ga.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_he.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_hi.ts",
+      "mode": "100644",
+      "git_blob": "8041a90dacdc3acc06eb1c06dcbc16ff18ed8acd",
+      "bytes": 309139,
+      "sha256": "ffa853cda49fd7c6dba48d43a5d6f0ad663da491c155a45fa029ad7f53977cd2"
+    },
+    {
+      "path": "translations/monero_hr.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_hu.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_id.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_is.ts",
+      "mode": "100644",
+      "git_blob": "6eec6b9a4544a87135e0f00cd030cebf096c4371",
+      "bytes": 296834,
+      "sha256": "ebbfb0020bbd4d0849ed745b76055e5374a79871dc72a7b671672722a7e2c272"
+    },
+    {
+      "path": "translations/monero_it.ts",
+      "mode": "100644",
+      "git_blob": "e90c9949c92d00f9b0126d52280b69edfa82ec69",
+      "bytes": 324741,
+      "sha256": "a3d69a3a52c49ce39c6a9ed947cf2698eb47d01391ee62a55dbc31db98808461"
+    },
+    {
+      "path": "translations/monero_ja.ts",
+      "mode": "100644",
+      "git_blob": "3b457ecc534cd83a78ede2d4936d4511fddca343",
+      "bytes": 307020,
+      "sha256": "7bb82450b75e00642b0f9a0feea54f8a7dbf6bdbfde6d704e7b792651aef4259"
+    },
+    {
+      "path": "translations/monero_kmr.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_ko.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_lt.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_nb_NO.ts",
+      "mode": "100644",
+      "git_blob": "76926378cf5a42652c83f4ba7ead30dbf889f5b9",
+      "bytes": 296837,
+      "sha256": "474877f3c6ed181ab55326eec575386f98d475631093640770117a67fadc2aaf"
+    },
+    {
+      "path": "translations/monero_ne.ts",
+      "mode": "100644",
+      "git_blob": "126d3493bd36ea166bbde4df6ceeb7bbaafb9e5a",
+      "bytes": 296834,
+      "sha256": "195bbdb45fce6fe7a1862092da3ea322ea532c081840a65dc678669d6bad49c2"
+    },
+    {
+      "path": "translations/monero_nl.ts",
+      "mode": "100644",
+      "git_blob": "34a9365866fee7da898ba611d59f6d57b9c45f6f",
+      "bytes": 299377,
+      "sha256": "3eb3ec43710f3691643ae9b67cc5b5bca64a374ee23dc574e66defb1a6e28806"
+    },
+    {
+      "path": "translations/monero_pl.ts",
+      "mode": "100644",
+      "git_blob": "401d99101be9eaf71d153d034e577f5a27b49b88",
+      "bytes": 297335,
+      "sha256": "938dd99d689a62fea0c76c4bce8d1e887c4f5321ec7dc28dabb7e52f788787e5"
+    },
+    {
+      "path": "translations/monero_prt.ts",
+      "mode": "100644",
+      "git_blob": "4a20eaec99e6cda72b9514b7a76c0c29ceb1e39d",
+      "bytes": 296835,
+      "sha256": "a714e9f5c162b825335b9af48c8eb4781a5dae7098b4853671c7080c654742ac"
+    },
+    {
+      "path": "translations/monero_pt-br.ts",
+      "mode": "100644",
+      "git_blob": "cf533083e68b8889e17936c1cf83d39a8ef13ed4",
+      "bytes": 296969,
+      "sha256": "fe00094af905473537a45e834ef133b1db2f2131d716a3ff4d8de1a436357323"
+    },
+    {
+      "path": "translations/monero_pt-pt.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_ro.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_ru.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_sk.ts",
+      "mode": "100644",
+      "git_blob": "f5d490dd97a6cec805d7d8ba430ea833b41c0884",
+      "bytes": 296969,
+      "sha256": "b5a9a9fbde6ce0211fc64638d4828ae58705e89320515163111a5e6760d4545e"
+    },
+    {
+      "path": "translations/monero_sl.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_sr.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_sv.ts",
+      "mode": "100644",
+      "git_blob": "1f75ce40e559796ae18e24f4bfef4103b1233d4c",
+      "bytes": 313205,
+      "sha256": "d45a8ead5f0499eea3724d285ba83f0afd1f55dcb73c6309ee27aca534d85a6e"
+    },
+    {
+      "path": "translations/monero_tr.ts",
+      "mode": "100644",
+      "git_blob": "071a13b3a9d0775a47cd4869608318269dd2400b",
+      "bytes": 296864,
+      "sha256": "e0a3dda0255e70d3b4318053621c1c5fa3b200daff1d8d9b577a2f6d594605e6"
+    },
+    {
+      "path": "translations/monero_uk.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_ur.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_zh-cn.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_zh-tw.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    },
+    {
+      "path": "translations/monero_zu.ts",
+      "mode": "100644",
+      "git_blob": "56ce176445648c407c11948b9600cd887301d123",
+      "bytes": 296834,
+      "sha256": "a2e11e08fcd03ebbe14ec539295c7c4670f67628eae6029ea6914f447b0b01dc"
+    },
+    {
+      "path": "translations/monero_zu.ts.ts",
+      "mode": "100644",
+      "git_blob": "ff53103517e0eda755f8f0cd7a18bc76d2b72121",
+      "bytes": 296820,
+      "sha256": "0b5bbbf07eb981e4c7f442f5bc86c2fd342c0b964a4ea9f969d7ea65657db9eb"
+    }
+  ],
+  "selected_subtree_changes_since_import": "",
+  "working_files_git_blob_check": {
+    "observed_utc": "2026-12-09T13:44:52.917000+00:00",
+    "count": 2665,
+    "total_bytes": 59881964,
+    "mismatches": [],
+    "canonical_manifest_sha256": "fa55da9b632087a096da2a7827be1e48e184ede0eeb9b578e70bbb1582f89db1"
+  },
+  "selected_source_pins": {
+    "CMakeLists.txt": {
+      "sha256": "13d2a36e3d56cb91d12dd399bfdcb4e1801a29305dafaf2e1759db5a8315e5ef",
+      "bytes": 55975,
+      "git_blob": "6683f99159672303b999538122c57e28b14573ff"
+    },
+    "src/CMakeLists.txt": {
+      "sha256": "a7546c67e5bee2908909092351519514cecc25e85b2ea53c444fe133fb03ac9a",
+      "bytes": 3912,
+      "git_blob": "2a43910c1d9f53c8ba8ae30ee3921be8e914f0fd"
+    },
+    "src/wallet/CMakeLists.txt": {
+      "sha256": "7a91f372c9710665dbfb958c0d861348450866c24ab38911103cd161578beb25",
+      "bytes": 3530,
+      "git_blob": "a35a6f43e04a4073f593f70b31ffe97f93b67f51"
+    },
+    "src/wallet/wallet_rpc_server.cpp": {
+      "sha256": "87a669b64c2cf1a6532b3fc6078ab572c07ed58283a3b9be9c503fbd20dc2726",
+      "bytes": 218522,
+      "git_blob": "f0caebe14cd93672b2cb2484683a309dee91ddb2"
+    },
+    "src/wallet/wallet2.cpp": {
+      "sha256": "2237994ee274b7366f54f6fb50f5cbf7bbbd161cfc052a64c6c87a08ea1a0b81",
+      "bytes": 723916,
+      "git_blob": "7761f1964a56454f0904f6e2f49c974b2eba21b9"
+    },
+    "src/wallet/wallet2.h": {
+      "sha256": "b6ab42bc24903c0b6621544d80326ce298de1c385bb42b1d74bb95b2c7f62389",
+      "bytes": 133673,
+      "git_blob": "d7594fbf8a0527e40c33f9a7024b67d1c76c729e"
+    },
+    "src/wallet/wallet_rpc_payments.cpp": {
+      "sha256": "47130bee6f03417ff8d7a2d6aae9951d7d8df50f6889b6708ba7ef8ab2cfd268",
+      "bytes": 9625,
+      "git_blob": "06910ebbb7a2fc51db99d7691b26ee1be9516859"
+    },
+    "src/rpc/rpc_args.cpp": {
+      "sha256": "ddb36bfd15f5f536d90e652041293439615538b18f0319563db3ad99238a2e70",
+      "bytes": 12856,
+      "git_blob": "9464657a51d448e402bbb064183b5e08dc4b10b2"
+    },
+    "src/crypto/CMakeLists.txt": {
+      "sha256": "b0dfbec76051d813db39119822cb73d46119766b3067dc0a3059920349020540",
+      "bytes": 3503,
+      "git_blob": "595c7f96682f5ec5c07800eeac2f92d309fb970c"
+    },
+    "src/crypto/chacha.h": {
+      "sha256": "c94f25c8441013015d8beef1ac0742a5982414d2528f91249fca91b79a893055",
+      "bytes": 4437,
+      "git_blob": "74f05cbe8483df9ef5602cc6fc3da9874a9ca960"
+    },
+    "src/crypto/rx-slow-hash.c": {
+      "sha256": "a309aabedaf85a42473c24be356aab3152cfe308849b81be7984ff9cd6b9f700",
+      "bytes": 15939,
+      "git_blob": "672144fcfcfbf1ab36ca87092b50dcf439f5b229"
+    },
+    "src/crypto/slow-hash.c": {
+      "sha256": "6dc2f447a82c69145e3869503e26ede8da9cf9ded86f398c8bedb8e6f1f69d75",
+      "bytes": 57111,
+      "git_blob": "0de7db505de322d136381f277a3055c9d74eb287"
+    },
+    "src/cryptonote_basic/CMakeLists.txt": {
+      "sha256": "4d1fb7e1788953b801a64802cf9765f7f78171dbb395bb845722a553cda5dc8e",
+      "bytes": 2922,
+      "git_blob": "e8286affebf49ebc67b88b15d1b42d4896a4c9d2"
+    },
+    "src/cryptonote_basic/miner.cpp": {
+      "sha256": "1b6fce098bcaa678c4b57d07b4eed38739454a828ce250a13edcdbcc5afee569",
+      "bytes": 45030,
+      "git_blob": "fd13ff74d1fca533c4ac716113e91d853858c9f7"
+    },
+    "src/cryptonote_core/CMakeLists.txt": {
+      "sha256": "6769af1b59af1e685f9b655bd56533450b13eba1753db33f971dfc1e079e9e21",
+      "bytes": 3392,
+      "git_blob": "877f190fbd3ad4fee75af3ebd39fee9b657aa18f"
+    },
+    "src/common/spawn.cpp": {
+      "sha256": "85d30927047df60fa03355d298ecd5a1a98d7606eeb83d845c37e6af64b018ec",
+      "bytes": 4241,
+      "git_blob": "22e84040739bcf3559f0b95162b0f374b826333c"
+    },
+    "src/common/notify.cpp": {
+      "sha256": "4a44754dd02478bb7d9031521964b85dda522950060f2c71309e0b7743b52ed3",
+      "bytes": 3096,
+      "git_blob": "28f38d8c39e2daf5c0b4cec35815ee595d829740"
+    },
+    "src/common/updates.cpp": {
+      "sha256": "9b1792ef24c54836ba79297659c03bf5c12a3e7368738d7dcb45a18863fa6242",
+      "bytes": 4404,
+      "git_blob": "2a129075bb0de41272f45dbbfba37d10c5a68311"
+    },
+    "src/common/dns_utils.cpp": {
+      "sha256": "1d702d760820f4f7a57f940aed6788af435daa01418343549a23a8e2d51cbdb5",
+      "bytes": 18517,
+      "git_blob": "4c234a4762ce998763cd8999e587f76163f57951"
+    },
+    "src/common/download.cpp": {
+      "sha256": "314c06b8e6c92ef606181e2825f61c255c516a26836a851e6960b3107c25ee98",
+      "bytes": 13039,
+      "git_blob": "e377be26643d27cf7e67ede873ff1ca571ce4b1e"
+    },
+    "src/cryptonote_core/cryptonote_core.cpp": {
+      "sha256": "0f309df9a2544a1b5d224d718cb8fbf2e5b795443add40078cdc8b84fbffe028",
+      "bytes": 80919,
+      "git_blob": "fde3aa1b1e6ace0006e147a93ecff4456783680a"
+    },
+    "src/cryptonote_protocol/lkct_update_notice.cpp": {
+      "sha256": "05b4f690754bc337d277bf8474ad07ab89309f623f00521baa56237e04f86012",
+      "bytes": 4315,
+      "git_blob": "9dc1aed4b94573924a3d7580080d31d880417794"
+    },
+    "src/cryptonote_protocol/lkct_update_notice.h": {
+      "sha256": "5316e52e0abef4686797e9a1a31aece9775ca92c1af325bfd1fa7cbbeeb8bf8c",
+      "bytes": 759,
+      "git_blob": "c5c618b5f2f9d64bed0c5e72b6bdd5a8596b1951"
+    },
+    "src/daemonizer/posix_daemonizer.inl": {
+      "sha256": "9f92773b0eb229944c41537635ec9cbecd13de2714ce4d53bde12eb1bb72a3c4",
+      "bytes": 3758,
+      "git_blob": "bd274103923e8916889e19a2cf0b9c6246307979"
+    },
+    "src/daemonizer/posix_fork.cpp": {
+      "sha256": "c524a47ce8f8780a189448d587c0d7071e820021f2ece2c55216e8db4e6b7950",
+      "bytes": 4980,
+      "git_blob": "39e9f7b5fe3897788a799c48c5f2922ba7d78989"
+    },
+    "src/version.cpp.in": {
+      "sha256": "ba4e92a9507ca92b11931f6527789d84c026a59959e4ebdbbccae2bf4bd55c57",
+      "bytes": 611,
+      "git_blob": "715c182ff460748c93911486ebf157981763cf2e"
+    },
+    "external/CMakeLists.txt": {
+      "sha256": "45716216dba479370986dad4e69755b03cc39f98dfe03c03fa5556e8268d9cda",
+      "bytes": 2914,
+      "git_blob": "82ef9ec6c90a3dd77da72aba65267fda44e07ba9"
+    },
+    "external/randomx/CMakeLists.txt": {
+      "sha256": "1b0b4474f95691da85a0d69ee4ffdd61018ce6003eb8b429bdae42b199095234",
+      "bytes": 9311,
+      "git_blob": "a17ac3ea96e9773765c80266ba607717c5af5764"
+    },
+    "external/randomx/src/common.hpp": {
+      "sha256": "e26ff6ebd19fc771ddbc3045a78056dd9e5302d7e43ced175bbfe57c5a13e472",
+      "bytes": 10090,
+      "git_blob": "9dbea0bbe650e0e87a7b61be82843e845671cfd5"
+    },
+    "contrib/epee/include/fnv1.h": {
+      "sha256": "2614db369b70e9d55467677e6ec4a4cd1ab19d412c5331665f1413b23f40711e",
+      "bytes": 1888,
+      "git_blob": "f4c5387f12870685840593c5976dce59f63bcb08"
+    },
+    "contrib/depends/packages/native_ccache.mk": {
+      "sha256": "13634dab6a1f85e88f50bec75262a8f86aa9a75ff11afaf749583bb1dae127ec",
+      "bytes": 564,
+      "git_blob": "966804ce8bbf677fae5446219420532b86fdb800"
+    }
+  },
+  "added_counts": {
+    "contrib": 231,
+    "docs": 1,
+    "external": 2,
+    "src": 139,
+    "tests": 54
+  },
+  "added_native_non_gui": [
+    "src/blockchain_db/lmdb/cath_pq_spent.h",
+    "src/blockchain_db/lmdb/lkct_policy_store.h",
+    "src/blockchain_db/lmdb/lkct_staking_processor.h",
+    "src/cryptonote_basic/cath_emission.h",
+    "src/cryptonote_basic/cath_pq_migration.h",
+    "src/cryptonote_basic/cath_pq_release_schedule.cpp",
+    "src/cryptonote_basic/cath_pq_schedule.h",
+    "src/cryptonote_basic/lkct_difficulty_policy.h",
+    "src/cryptonote_basic/lkct_policy.h",
+    "src/cryptonote_basic/lkct_staking.cpp",
+    "src/cryptonote_basic/lkct_staking.h",
+    "src/cryptonote_core/cath_htp.cpp",
+    "src/cryptonote_core/cath_htp.h",
+    "src/cryptonote_core/cath_mana.inc",
+    "src/cryptonote_core/cath_mana_api.inc",
+    "src/cryptonote_core/cath_mana_types.inc",
+    "src/cryptonote_core/cath_pq_lab/CMakeLists.txt",
+    "src/cryptonote_core/cath_pq_lab/verifier.cpp",
+    "src/cryptonote_core/cath_pq_lab/verifier.h",
+    "src/cryptonote_core/cath_pq_lab/verify_file.cpp",
+    "src/cryptonote_core/cath_pq_lab/verify_files.cpp",
+    "src/cryptonote_core/cath_pq_lab/verify_files.h",
+    "src/cryptonote_core/cath_pq_lab2/CMakeLists.txt",
+    "src/cryptonote_core/cath_pq_lab2/stake.cpp",
+    "src/cryptonote_core/cath_pq_lab2/stake.h",
+    "src/cryptonote_core/cath_pq_lab2/wire.cpp",
+    "src/cryptonote_core/cath_pq_lab2/wire.h",
+    "src/cryptonote_core/cath_pq_migration.h",
+    "src/cryptonote_core/lkct_native_chain_writer.cpp",
+    "src/cryptonote_core/lkct_native_chain_writer.h",
+    "src/cryptonote_core/lkct_staking_chain.cpp",
+    "src/cryptonote_core/lkct_staking_chain.h",
+    "src/cryptonote_core/lkct_staking_funding.cpp",
+    "src/cryptonote_core/lkct_staking_funding.h",
+    "src/cryptonote_protocol/lkct_update_notice.cpp",
+    "src/cryptonote_protocol/lkct_update_notice.h",
+    "src/daemon/consensus_release_authorization_generated.h",
+    "src/gen_lajkto_genesis/CMakeLists.txt",
+    "src/gen_lajkto_genesis/gen_lajkto_genesis.cpp",
+    "src/rpc/cath_mana_rpc.inc",
+    "src/wallet/cath_mana_output.h",
+    "src/wallet/lkct_wallet_staking.cpp"
+  ],
+  "executable_magic": [],
+  "runtime_literal_network_rows": [
+    {
+      "path": "src/common/dns_utils.cpp",
+      "line": 50,
+      "text": "  \"194.150.168.168\",    // CCC (Germany)"
+    },
+    {
+      "path": "src/common/dns_utils.cpp",
+      "line": 51,
+      "text": "  \"80.67.169.40\",       // FDN (France)"
+    },
+    {
+      "path": "src/common/dns_utils.cpp",
+      "line": 52,
+      "text": "  \"89.233.43.71\",       // http://censurfridns.dk (Denmark)"
+    },
+    {
+      "path": "src/common/dns_utils.cpp",
+      "line": 53,
+      "text": "  \"109.69.8.51\",        // punCAT (Spain)"
+    },
+    {
+      "path": "src/common/dns_utils.cpp",
+      "line": 54,
+      "text": "  \"193.58.251.251\",     // SkyDNS (Russia)"
+    },
+    {
+      "path": "src/common/updates.cpp",
+      "line": 105,
+      "text": "    const char *base = user ? \"https://downloads.getmonero.org/\" : \"https://updates.getmonero.org/\";"
+    },
+    {
+      "path": "src/cryptonote_protocol/cryptonote_protocol_handler.inl",
+      "line": 335,
+      "text": "        << std::left << (cntxt.m_remote_address.is_loopback() ? \"[LOCALHOST]\" : \"\") // 127.0.0.1"
+    },
+    {
+      "path": "src/daemon/command_line_args.h",
+      "line": 101,
+      "text": "    \"Network communication through proxy: [socks5://[user:pass@]]<socks-ip:port> i.e. \\\"127.0.0.1:9050\\\"\","
+    },
+    {
+      "path": "src/daemon/command_line_args.h",
+      "line": 118,
+      "text": "      , \"127.0.0.1\""
+    },
+    {
+      "path": "src/daemon/main.cpp",
+      "line": 292,
+      "text": "        command_line::get_arg(vm, nodetool::arg_p2p_bind_ip) != \"127.0.0.1\" ||"
+    },
+    {
+      "path": "src/daemon/main.cpp",
+      "line": 294,
+      "text": "        command_line::get_arg(vm, rpc_args.rpc_bind_ip) != \"127.0.0.1\" ||"
+    },
+    {
+      "path": "src/daemon/main.cpp",
+      "line": 297,
+      "text": "         command_line::get_arg(vm, rpc_args.rpc_restricted_bind_ip) != \"127.0.0.1\") ||"
+    },
+    {
+      "path": "src/daemon/main.cpp",
+      "line": 298,
+      "text": "        command_line::get_arg(vm, daemon_args::arg_zmq_rpc_bind_ip) != \"127.0.0.1\")"
+    },
+    {
+      "path": "src/device_trezor/trezor/transport.cpp",
+      "line": 353,
+      "text": "        m_bridge_host = std::string(\"127.0.0.1:\") + boost::lexical_cast<std::string>(env_bridge_port);"
+    },
+    {
+      "path": "src/device_trezor/trezor/transport.cpp",
+      "line": 514,
+      "text": "  const char * UdpTransport::DEFAULT_HOST = \"127.0.0.1\";"
+    },
+    {
+      "path": "src/device_trezor/trezor/transport.hpp",
+      "line": 63,
+      "text": "  const std::string DEFAULT_BRIDGE = \"127.0.0.1:21325\";"
+    },
+    {
+      "path": "src/device_trezor/trezor/transport.hpp",
+      "line": 85,
+      "text": "    additional_params.push_back(std::make_pair(\"Origin\",\"https://monero.trezor.io\"));"
+    },
+    {
+      "path": "src/p2p/net_node.cpp",
+      "line": 121,
+      "text": "    const command_line::arg_descriptor<std::string> arg_p2p_bind_ip        = {\"p2p-bind-ip\", \"Interface for p2p network protocol (IPv4)\", \"0.0.0.0\"};"
+    },
+    {
+      "path": "src/p2p/net_node.cpp",
+      "line": 157,
+      "text": "    const command_line::arg_descriptor<std::vector<std::string> > arg_tx_proxy = {\"tx-proxy\", \"Send local txes through proxy: <network-type>,[socks5://[user:pass@]]<socks-ip:port>[,max_connections][,disable_noise] i.e. \\\"tor,127.0.0.1:9050,100,disable_noise\\\"\"};"
+    },
+    {
+      "path": "src/p2p/net_node.cpp",
+      "line": 158,
+      "text": "    const command_line::arg_descriptor<std::vector<std::string> > arg_anonymous_inbound = {\"anonymous-inbound\", \"<hidden-service-address>,<[bind-ip:]port>[,max_connections] i.e. \\\"x.onion,127.0.0.1:18083,100\\\"\"};"
+    },
+    {
+      "path": "src/p2p/net_node.inl",
+      "line": 715,
+      "text": "    full_addrs.insert(\"46.36.37.246:\" + std::to_string(cryptonote::get_config(m_nettype).P2P_DEFAULT_PORT));"
+    },
+    {
+      "path": "src/p2p/net_node.inl",
+      "line": 2501,
+      "text": "    }, \"0.0.0.0\", m_ssl_support, p2p_connection_context{true /* is_ping */});"
+    },
+    {
+      "path": "src/p2p/net_node.inl",
+      "line": 3084,
+      "text": "      con, \"0.0.0.0\", ssl_support);"
+    },
+    {
+      "path": "src/rpc/rpc_args.cpp",
+      "line": 92,
+      "text": "     : rpc_bind_ip({\"rpc-bind-ip\", rpc_args::tr(\"Specify IP to bind RPC server\"), \"127.0.0.1\"})"
+    },
+    {
+      "path": "src/rpc/rpc_args.cpp",
+      "line": 94,
+      "text": "     , rpc_restricted_bind_ip({\"rpc-restricted-bind-ip\", rpc_args::tr(\"Specify IP to bind restricted RPC server\"), \"127.0.0.1\"})"
+    },
+    {
+      "path": "src/wallet/message_store.cpp",
+      "line": 72,
+      "text": "    const command_line::arg_descriptor<std::string> bitmessage_address = {\"bitmessage-address\", mms::message_store::tr(\"Use PyBitmessage instance at URL <arg>\"), \"http://localhost:8442/\"};"
+    },
+    {
+      "path": "src/wallet/wallet2.cpp",
+      "line": 416,
+      "text": "    daemon_address = std::string(\"http://\") + daemon_host + \":\" + std::to_string(daemon_port);"
+    },
+    {
+      "path": "src/wallet/wallet2.h",
+      "line": 1105,
+      "text": "    bool init(std::string daemon_address = \"http://localhost:8080\","
+    },
+    {
+      "path": "src/wallet/wallet2.h",
+      "line": 1111,
+      "text": "    bool set_daemon(std::string daemon_address = \"http://localhost:8080\","
+    },
+    {
+      "path": "src/wallet/wallet_rpc_server.cpp",
+      "line": 5401,
+      "text": "  const std::string loopback_prefix = \"127.0.0.1:\";"
+    },
+    {
+      "path": "src/wallet/wallet_rpc_server.cpp",
+      "line": 5410,
+      "text": "      command_line::get_arg(*vm, rpc_args.rpc_bind_ip) != \"127.0.0.1\" ||"
+    }
+  ],
+  "ccache_archive": {
+    "members": 112,
+    "unsafe_names": [],
+    "links": [],
+    "special": []
+  },
+  "ccache_recipes": {
+    "contrib/depends/packages/native_ccache.mk": "package=native_ccache\n$(package)_version=3.3.4\n$(package)_download_path=https://samba.org/ftp/ccache\n$(package)_file_name=ccache-$($(package)_version).tar.bz2\n$(package)_sha256_hash=fa9d7f38367431bc86b19ad107d709ca7ecf1574fdacca01698bdf0a47cd8567\n\ndefine $(package)_set_vars\n$(package)_config_opts=\nendef\n\ndefine $(package)_config_cmds\n  $($(package)_autoconf)\nendef\n\ndefine $(package)_build_cmds\n  $(MAKE)\nendef\n\ndefine $(package)_stage_cmds\n  $(MAKE) DESTDIR=$($(package)_staging_dir) install\nendef\n\ndefine $(package)_postprocess_cmds\n  rm -rf lib include\nendef\n"
+  },
+  "extra_contrib": {
+    "counts": {
+      "contrib/cath-mempool-sync/README.md": 1,
+      "contrib/cath-mempool-sync/mempool_sync.py": 1,
+      "contrib/cath-mempool-sync/public_pool_ids.cpp": 1,
+      "contrib/cath-mempool-sync/test-receipt.json": 1,
+      "contrib/cath-mempool-sync/test_real_nodes.py": 1,
+      "contrib/depends/patches": 1,
+      "contrib/depends/sources": 2,
+      "contrib/depends/work": 218,
+      "contrib/lajkto/README-runtime.md": 1,
+      "contrib/lajkto/genesis_consistency_check.sh": 1,
+      "contrib/lajkto/runtime_supervisor.py": 1,
+      "contrib/lajkto/testnet_p2p_smoke.sh": 1,
+      "contrib/lajkto/testnet_wallet_smoke.sh": 1
+    },
+    "files": [
+      "contrib/cath-mempool-sync/README.md",
+      "contrib/depends/sources/ccache-3.3.4.tar.bz2",
+      "contrib/depends/sources/download-stamps/.stamp_fetched-native_ccache-ccache-3.3.4.tar.bz2.hash",
+      "contrib/depends/work/build/aarch64-linux-android/native_ccache/3.3.4-aa2b147304d/LICENSE.html",
+      "contrib/depends/work/build/aarch64-linux-android/native_ccache/3.3.4-aa2b147304d/LICENSE.txt",
+      "contrib/depends/work/build/aarch64-linux-android/native_ccache/3.3.4-aa2b147304d/README.md",
+      "contrib/depends/work/build/aarch64-linux-android/native_ccache/3.3.4-aa2b147304d/manifest.c",
+      "contrib/depends/work/build/aarch64-linux-android/native_ccache/3.3.4-aa2b147304d/manifest.h",
+      "contrib/depends/work/build/x86_64-pc-linux-gnu/native_ccache/3.3.4-2394df3b04e/LICENSE.html",
+      "contrib/depends/work/build/x86_64-pc-linux-gnu/native_ccache/3.3.4-2394df3b04e/LICENSE.txt",
+      "contrib/depends/work/build/x86_64-pc-linux-gnu/native_ccache/3.3.4-2394df3b04e/README.md",
+      "contrib/depends/work/build/x86_64-pc-linux-gnu/native_ccache/3.3.4-2394df3b04e/manifest.c",
+      "contrib/depends/work/build/x86_64-pc-linux-gnu/native_ccache/3.3.4-2394df3b04e/manifest.h",
+      "contrib/lajkto/README-runtime.md"
+    ],
+    "top_external_add": [
+      "external/android_unbound_stub/unbound.h",
+      "external/android_unbound_stub/unbound_stub.cpp"
+    ]
+  }
+}

@@ -1,0 +1,486 @@
+[1/3] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet2.cpp.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp: In member function 'void tools::wallet2::expand_subaddresses(const cryptonote::subaddress_index&)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:1621:6: warning: 'if constexpr' only available with '-std=c++17' or '-std=gnu++17' [-Wc++17-extensions]
+ 1621 |   if constexpr (sizeof(std::size_t) <= sizeof(std::uint32_t))
+      |      ^~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp: In member function 'void tools::wallet2::refresh(bool, uint64_t, uint64_t&, bool&, bool, bool, uint64_t)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:4217:8: warning: unused variable 'refreshed' [-Wunused-variable]
+ 4217 |   bool refreshed = false;
+      |        ^~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp: In member function 'std::vector<std::pair<long unsigned int, long unsigned int> > tools::wallet2::estimate_backlog(const std::vector<std::pair<double, double> >&)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:16042:20: warning: structured bindings only available with '-std=c++17' or '-std=gnu++17' [-Wc++17-extensions]
+16042 |   for (const auto& [our_fee_byte_min, our_fee_byte_max] : fee_levels)
+      |                    ^
+In file included from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:106,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/cryptonote_basic/cryptonote_basic.h:40,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/cryptonote_basic/account.h:33,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:49,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:53:
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::public_key, crypto::signature>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::public_key; V = crypto::signature]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = serializable_unordered_map<crypto::public_key, crypto::signature>]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:13527:3:   required from here
+13527 |   THROW_WALLET_EXCEPTION_IF(!::serialization::serialize(ar, subaddr_spendkeys), error::wallet_internal_error, "Failed to serialize proof");
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::public_key, crypto::signature>' to 'serializable_unordered_map<crypto::public_key, crypto::signature>::value_type&' {aka 'std::pair<crypto::public_key, crypto::signature>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::public_key; _U2 = crypto::signature; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::public_key; _T2 = crypto::signature]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::key_image, long unsigned int>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::key_image; V = long unsigned int]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1413:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::key_image, long unsigned int>' to 'serializable_unordered_map<crypto::key_image, long unsigned int>::value_type&' {aka 'std::pair<crypto::key_image, long unsigned int>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::key_image; _U2 = long unsigned int; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::key_image; _T2 = long unsigned int]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, tools::wallet2::unconfirmed_transfer_details>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::unconfirmed_transfer_details]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1414:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::unconfirmed_transfer_details>' to 'serializable_unordered_map<crypto::hash, tools::wallet2::unconfirmed_transfer_details>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::unconfirmed_transfer_details>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::unconfirmed_transfer_details; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::unconfirmed_transfer_details]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_multimap<crypto::hash, tools::wallet2::payment_details>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:121:176:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_multimap<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::payment_details]'
+  121 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_multimap<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1415:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::payment_details>' to 'serializable_unordered_multimap<crypto::hash, tools::wallet2::payment_details>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::payment_details>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::payment_details; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::payment_details]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = epee::mlocked<tools::scrubbed<crypto::ec_scalar> >]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1416:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >' to 'serializable_unordered_map<crypto::hash, epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >::value_type&' {aka 'std::pair<crypto::hash, epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = epee::mlocked<tools::scrubbed<crypto::ec_scalar> >; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = epee::mlocked<tools::scrubbed<crypto::ec_scalar> >]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, tools::wallet2::confirmed_transfer_details>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::confirmed_transfer_details]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1417:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::confirmed_transfer_details>' to 'serializable_unordered_map<crypto::hash, tools::wallet2::confirmed_transfer_details>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::confirmed_transfer_details>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::confirmed_transfer_details; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::confirmed_transfer_details]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, std::__cxx11::basic_string<char> >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = std::__cxx11::basic_string<char>]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1418:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, std::__cxx11::basic_string<char> >' to 'serializable_unordered_map<crypto::hash, std::__cxx11::basic_string<char> >::value_type&' {aka 'std::pair<crypto::hash, std::__cxx11::basic_string<char> >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = std::__cxx11::basic_string<char>; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = std::__cxx11::basic_string<char>]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_multimap<crypto::hash, tools::wallet2::pool_payment_details>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:121:176:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_multimap<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::pool_payment_details]'
+  121 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_multimap<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1419:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::pool_payment_details>' to 'serializable_unordered_multimap<crypto::hash, tools::wallet2::pool_payment_details>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::pool_payment_details>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::pool_payment_details; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::pool_payment_details]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::public_key, long unsigned int>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::public_key; V = long unsigned int]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1420:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::public_key, long unsigned int>' to 'serializable_unordered_map<crypto::public_key, long unsigned int>::value_type&' {aka 'std::pair<crypto::public_key, long unsigned int>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::public_key; _U2 = long unsigned int; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::public_key; _T2 = long unsigned int]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::public_key, cryptonote::subaddress_index>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::public_key; V = cryptonote::subaddress_index]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1424:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::public_key, cryptonote::subaddress_index>' to 'serializable_unordered_map<crypto::public_key, cryptonote::subaddress_index>::value_type&' {aka 'std::pair<crypto::public_key, cryptonote::subaddress_index>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::public_key; _U2 = cryptonote::subaddress_index; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::public_key; _T2 = cryptonote::subaddress_index]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > > >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1426:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > > >' to 'serializable_unordered_map<crypto::hash, std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > > >::value_type&' {aka 'std::pair<crypto::hash, std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > > >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = std::__cxx11::basic_string<char>; V = std::__cxx11::basic_string<char>]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1427:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >' to 'serializable_unordered_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >::value_type&' {aka 'std::pair<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const std::__cxx11::basic_string<char>; _U2 = std::__cxx11::basic_string<char>; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::__cxx11::basic_string<char>; _T2 = std::__cxx11::basic_string<char>]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::public_key, crypto::key_image>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::public_key; V = crypto::key_image]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1433:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::public_key, crypto::key_image>' to 'serializable_unordered_map<crypto::public_key, crypto::key_image>::value_type&' {aka 'std::pair<crypto::public_key, crypto::key_image>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::public_key; _U2 = crypto::key_image; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::public_key; _T2 = crypto::key_image]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<std::__cxx11::basic_string<char>, tools::wallet2::lkct_stake_position>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = std::__cxx11::basic_string<char>; V = tools::wallet2::lkct_stake_position]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1448:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const std::__cxx11::basic_string<char>, tools::wallet2::lkct_stake_position>' to 'serializable_unordered_map<std::__cxx11::basic_string<char>, tools::wallet2::lkct_stake_position>::value_type&' {aka 'std::pair<std::__cxx11::basic_string<char>, tools::wallet2::lkct_stake_position>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const std::__cxx11::basic_string<char>; _U2 = tools::wallet2::lkct_stake_position; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::__cxx11::basic_string<char>; _T2 = tools::wallet2::lkct_stake_position]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:118:161:   required from 'bool do_serialize(Archive<true>&, serializable_map<K, V>&) [with Archive = binary_archive; K = std::__cxx11::basic_string<char>; V = std::__cxx11::basic_string<char>]'
+  118 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/pair.h:50:26:   required from 'typename std::enable_if<(! use_pair_varint<T>()), bool>::type serialization::detail::serialize_pair_element(Archive&, T&) [with Archive = binary_archive<true>; T = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; typename std::enable_if<(! use_pair_varint<T>()), bool>::type = bool]'
+   50 |       return do_serialize(ar, e);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/pair.h:97:54:   required from 'bool do_serialize(Archive<true>&, std::pair<_Tp1, _Tp2>&) [with Archive = binary_archive; F = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; S = std::vector<std::__cxx11::basic_string<char> >]'
+   97 |   if(!::serialization::detail::serialize_pair_element(ar, p.first))
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1428:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >' to 'serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >::value_type&' {aka 'std::pair<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const std::__cxx11::basic_string<char>; _U2 = std::__cxx11::basic_string<char>; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::__cxx11::basic_string<char>; _T2 = std::__cxx11::basic_string<char>]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, tools::wallet2::background_synced_tx_t>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::background_synced_tx_t]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:887:9:   required from 'bool tools::wallet2::background_sync_data_t::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:883:7:   required from 'bool tools::wallet2::background_sync_data_t::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2::background_sync_data_t; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1446:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::background_synced_tx_t>' to 'serializable_unordered_map<crypto::hash, tools::wallet2::background_synced_tx_t>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::background_synced_tx_t>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::background_synced_tx_t; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::background_synced_tx_t]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h: In instantiation of 'void tools::wallet2::serialize(t_archive&, unsigned int) [with t_archive = boost::archive::portable_binary_iarchive]':
+/usr/include/boost/serialization/access.hpp:116:20:   required from 'static void boost::serialization::access::serialize(Archive&, T&, unsigned int) [with Archive = boost::archive::portable_binary_iarchive; T = tools::wallet2]'
+  116 |         t.serialize(ar, file_version);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/usr/include/boost/serialization/serialization.hpp:59:22:   required from 'void boost::serialization::serialize(Archive&, T&, unsigned int) [with Archive = boost::archive::portable_binary_iarchive; T = tools::wallet2]'
+   59 |     access::serialize(ar, t, static_cast<unsigned int>(file_version));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/boost/serialization/serialization.hpp:109:14:   required from 'void boost::serialization::serialize_adl(Archive&, T&, unsigned int) [with Archive = boost::archive::portable_binary_iarchive; T = tools::wallet2]'
+  109 |     serialize(ar, t, v);
+      |     ~~~~~~~~~^~~~~~~~~~
+/usr/include/boost/archive/detail/iserializer.hpp:189:40:   required from 'void boost::archive::detail::iserializer<Archive, T>::load_object_data(boost::archive::detail::basic_iarchive&, void*, unsigned int) const [with Archive = boost::archive::portable_binary_iarchive; T = tools::wallet2]'
+  189 |     boost::serialization::serialize_adl(
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  190 |         boost::serialization::smart_cast_reference<Archive &>(ar),
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  191 |         * static_cast<T *>(x),
+      |         ~~~~~~~~~~~~~~~~~~~~~~          
+  192 |         file_version
+      |         ~~~~~~~~~~~~                    
+  193 |     );
+      |     ~                                   
+/usr/include/boost/archive/detail/iserializer.hpp:122:7:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/usr/include/boost/archive/detail/iserializer.hpp:463:22:   required from 'static void boost::archive::detail::load_non_pointer_type<Archive>::invoke(Archive&, T&) [with T = tools::wallet2; Archive = boost::archive::portable_binary_iarchive]'
+  463 |         typex::invoke(ar, t);
+      |         ~~~~~~~~~~~~~^~~~~~~
+/usr/include/boost/archive/detail/iserializer.hpp:626:18:   required from 'void boost::archive::load(Archive&, T&) [with Archive = portable_binary_iarchive; T = tools::wallet2]'
+  626 |     typex::invoke(ar, t);
+      |     ~~~~~~~~~~~~~^~~~~~~
+/usr/include/boost/archive/detail/common_iarchive.hpp:67:22:   required from 'void boost::archive::detail::common_iarchive<Archive>::load_override(T&) [with T = tools::wallet2; Archive = boost::archive::portable_binary_iarchive]'
+   67 |         archive::load(* this->This(), t);
+      |         ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/external/boost/archive/portable_binary_iarchive.hpp:160:52:   required from 'void boost::archive::portable_binary_iarchive::load_override(T&) [with T = tools::wallet2]'
+  160 |         this->detail_common_iarchive::load_override(t);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/boost/archive/detail/interface_iarchive.hpp:68:36:   required from 'Archive& boost::archive::detail::interface_iarchive<Archive>::operator>>(T&) [with T = tools::wallet2; Archive = boost::archive::portable_binary_iarchive]'
+   68 |         this->This()->load_override(t);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:6792:18:   required from here
+ 6792 |           ar >> *this;
+      |                  ^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1372:11: warning: casting 'std::pair<serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, std::vector<std::__cxx11::basic_string<char> > >' to 'std::pair<std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, std::vector<std::__cxx11::basic_string<char> > >&' does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; _U2 = std::vector<std::__cxx11::basic_string<char> >; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; _T2 = std::vector<std::__cxx11::basic_string<char> >]' [-Wcast-user-defined]
+ 1372 |       a & (std::pair<std::map<std::string, std::string>, std::vector<std::string>>&)m_account_tags;
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h: In instantiation of 'void tools::wallet2::serialize(t_archive&, unsigned int) [with t_archive = boost::archive::binary_iarchive]':
+/usr/include/boost/serialization/access.hpp:116:20:   required from 'static void boost::serialization::access::serialize(Archive&, T&, unsigned int) [with Archive = boost::archive::binary_iarchive; T = tools::wallet2]'
+  116 |         t.serialize(ar, file_version);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/usr/include/boost/serialization/serialization.hpp:59:22:   required from 'void boost::serialization::serialize(Archive&, T&, unsigned int) [with Archive = boost::archive::binary_iarchive; T = tools::wallet2]'
+   59 |     access::serialize(ar, t, static_cast<unsigned int>(file_version));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/boost/serialization/serialization.hpp:109:14:   required from 'void boost::serialization::serialize_adl(Archive&, T&, unsigned int) [with Archive = boost::archive::binary_iarchive; T = tools::wallet2]'
+  109 |     serialize(ar, t, v);
+      |     ~~~~~~~~~^~~~~~~~~~
+/usr/include/boost/archive/detail/iserializer.hpp:189:40:   required from 'void boost::archive::detail::iserializer<Archive, T>::load_object_data(boost::archive::detail::basic_iarchive&, void*, unsigned int) const [with Archive = boost::archive::binary_iarchive; T = tools::wallet2]'
+  189 |     boost::serialization::serialize_adl(
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  190 |         boost::serialization::smart_cast_reference<Archive &>(ar),
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  191 |         * static_cast<T *>(x),
+      |         ~~~~~~~~~~~~~~~~~~~~~~          
+  192 |         file_version
+      |         ~~~~~~~~~~~~                    
+  193 |     );
+      |     ~                                   
+/usr/include/boost/archive/detail/iserializer.hpp:122:7:   required from 'class boost::archive::detail::iserializer<boost::archive::binary_iarchive, tools::wallet2>'
+  122 | class iserializer : public basic_iserializer
+      |       ^~~~~~~~~~~
+/usr/include/boost/archive/detail/iserializer.hpp:411:27:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/usr/include/boost/archive/detail/iserializer.hpp:626:18:   required from 'void boost::archive::load(Archive&, T&) [with Archive = binary_iarchive; T = tools::wallet2]'
+  626 |     typex::invoke(ar, t);
+      |     ~~~~~~~~~~~~~^~~~~~~
+/usr/include/boost/archive/detail/common_iarchive.hpp:67:22:   required from 'void boost::archive::detail::common_iarchive<Archive>::load_override(T&) [with T = tools::wallet2; Archive = boost::archive::binary_iarchive]'
+   67 |         archive::load(* this->This(), t);
+      |         ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/usr/include/boost/archive/basic_binary_iarchive.hpp:76:50:   required from 'void boost::archive::basic_binary_iarchive<Archive>::load_override(T&) [with T = tools::wallet2; Archive = boost::archive::binary_iarchive]'
+   76 |       this->detail_common_iarchive::load_override(t);
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/boost/archive/binary_iarchive_impl.hpp:58:60:   required from 'void boost::archive::binary_iarchive_impl<Archive, Elem, Tr>::load_override(T&) [with T = tools::wallet2; Archive = boost::archive::binary_iarchive; Elem = char; Tr = std::char_traits<char>]'
+   58 |         this->basic_binary_iarchive<Archive>::load_override(t);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/boost/archive/detail/interface_iarchive.hpp:68:36:   required from 'Archive& boost::archive::detail::interface_iarchive<Archive>::operator>>(T&) [with T = tools::wallet2; Archive = boost::archive::binary_iarchive]'
+   68 |         this->This()->load_override(t);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:6825:20:   required from here
+ 6825 |             ar >> *this;
+      |                    ^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.h:1372:11: warning: casting 'std::pair<serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, std::vector<std::__cxx11::basic_string<char> > >' to 'std::pair<std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, std::vector<std::__cxx11::basic_string<char> > >&' does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; _U2 = std::vector<std::__cxx11::basic_string<char> >; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; _T2 = std::vector<std::__cxx11::basic_string<char> >]' [-Wcast-user-defined]
+ 1372 |       a & (std::pair<std::map<std::string, std::string>, std::vector<std::string>>&)m_account_tags;
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp: In member function 'uint64_t tools::wallet2::unlocked_balance_all(bool, uint64_t*, uint64_t*)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:7315:14: warning: 'local_blocks_to_unlock' may be used uninitialized [-Wmaybe-uninitialized]
+ 7315 |     uint64_t local_blocks_to_unlock, local_time_to_unlock;
+      |              ^~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/bits/exception_ptr.h:37,
+                 from /usr/include/c++/14/exception:166,
+                 from /usr/include/c++/14/stdexcept:38,
+                 from /usr/include/c++/14/system_error:43,
+                 from /usr/include/c++/14/bits/ios_base.h:46,
+                 from /usr/include/c++/14/bits/locale_facets.h:43,
+                 from /usr/include/c++/14/locale:42,
+                 from /usr/include/boost/format.hpp:23,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/src/wallet/wallet2.cpp:35:
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'bool std::type_info::operator!=(const std::type_info&) const' at /usr/include/c++/14/typeinfo:114:25,
+    inlined from 'epee::serialization::array_entry* epee::serialization::portable_storage::insert_first_value(const std::string&, t_value&&, hsection) [with t_value = long unsigned int]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-b/contrib/epee/include/storages/portable_storage.h:266:25:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 282 and an array of size 53 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+[2/3] Linking CXX static library lib/libwallet.a
+[3/3] Linking CXX executable bin/cath-wallet-rpc-regtest

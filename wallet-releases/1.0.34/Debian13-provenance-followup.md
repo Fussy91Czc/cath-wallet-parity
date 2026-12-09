@@ -1,5 +1,7 @@
 # Debian 13 — retained native build provenance follow-up
 
+This is the earlier read-only provenance record. The subsequent [independent rebuild and security review](Debian13-independent-review.md) proceeds without waiting for Microsoft: no sample was submitted and no vendor response is pending. The historical findings below remain unchanged.
+
 **9 December 2026: additional provenance evidence only. The Debian 13 security hold remains unchanged.** This review does not determine whether the Defender detection was correct or a false positive, and does not qualify a new Debian 13 release.
 
 ## Newly verified links

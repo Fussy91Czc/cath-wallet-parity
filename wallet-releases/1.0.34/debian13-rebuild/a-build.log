@@ -1,0 +1,1048 @@
+[1/235] Building CXX object CMakeFiles/cath_pq_release_schedule.dir/src/cryptonote_basic/cath_pq_release_schedule.cpp.o
+[2/235] Creating directories for 'generate_translations_header'
+[3/235] No download step for 'generate_translations_header'
+[4/235] No update step for 'generate_translations_header'
+[5/235] Linking CXX static library libcath_pq_release_schedule.a
+[6/235] No patch step for 'generate_translations_header'
+[7/235] Building C object external/randomx/CMakeFiles/randomx.dir/src/argon2_ref.c.o
+[8/235] Performing configure step for 'generate_translations_header'
+CMake Deprecation Warning at CMakeLists.txt:29 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning at CMakeLists.txt:53 (message):
+  lrelease program not found, translation files not built
+
+
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/build-a/translations
+[9/235] Performing build step for 'generate_translations_header'
+[1/2] Building C object CMakeFiles/generate_translations_header.dir/generate_translations_header.c.o
+[2/2] Linking C executable generate_translations_header
+[10/235] Performing install step for 'generate_translations_header'
+
+[11/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/aes_hash.cpp.o
+[12/235] Building C object external/randomx/CMakeFiles/randomx.dir/src/argon2_ssse3.c.o
+[13/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/cpu.cpp.o
+[14/235] Building C object external/randomx/CMakeFiles/randomx.dir/src/argon2_avx2.c.o
+[15/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/bytecode_machine.cpp.o
+[16/235] Building C object external/randomx/CMakeFiles/randomx.dir/src/virtual_memory.c.o
+[17/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/dataset.cpp.o
+[18/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/soft_aes.cpp.o
+[19/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/allocator.cpp.o
+[20/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/assembly_generator_x86.cpp.o
+[21/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/vm_interpreted.cpp.o
+[22/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/instruction.cpp.o
+[23/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/vm_compiled.cpp.o
+[24/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/randomx.cpp.o
+[25/235] Building C object external/randomx/CMakeFiles/randomx.dir/src/argon2_core.c.o
+[26/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/blake2_generator.cpp.o
+[27/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/superscalar.cpp.o
+[28/235] Building C object external/randomx/CMakeFiles/randomx.dir/src/reciprocal.c.o
+[29/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/vm_interpreted_light.cpp.o
+[30/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/instructions_portable.cpp.o
+[31/235] Building C object external/randomx/CMakeFiles/randomx.dir/src/blake2/blake2b.c.o
+[32/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/vm_compiled_light.cpp.o
+[33/235] Building C object external/randomx/CMakeFiles/randomx.dir/src/jit_compiler_x86_static.S.o
+[34/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/virtual_machine.cpp.o
+[35/235] Building CXX object external/easylogging++/CMakeFiles/easylogging.dir/easylogging++.cc.o
+[36/235] Linking CXX static library external/easylogging++/libeasylogging.a
+[37/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/byte_slice.cpp.o
+[38/235] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/jit_compiler_x86.cpp.o
+[39/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/byte_stream.cpp.o
+[40/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/hex.cpp.o
+[41/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/abstract_http_client.cpp.o
+[42/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/mlog.cpp.o
+[43/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/net_utils_base.cpp.o
+[44/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/string_tools.cpp.o
+[45/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/http_auth.cpp.o
+[46/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/net_helper.cpp.o
+[47/235] Building C object contrib/epee/src/CMakeFiles/obj_epee.dir/memwipe.c.o
+[48/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/parserse_base_utils.cpp.o
+[49/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/wipeable_string.cpp.o
+[50/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/levin_base.cpp.o
+[51/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/mlocker.cpp.o
+[52/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/network_throttle.cpp.o
+[53/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/buffer.cpp.o
+[54/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/connection_basic.cpp.o
+[55/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/int-util.cpp.o
+[56/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/network_throttle-detail.cpp.o
+[57/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/file_io_utils.cpp.o
+[58/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/misc_language.cpp.o
+[59/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/net_ssl.cpp.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp: In member function 'void {anonymous}::openssl_rsa_free::operator()(RSA*) const':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp:88:15: warning: 'void RSA_free(RSA*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   88 |       RSA_free(ptr);
+      |       ~~~~~~~~^~~~~
+In file included from /usr/include/openssl/x509.h:38,
+                 from /usr/include/openssl/ssl.h:34,
+                 from /usr/include/boost/asio/ssl/detail/openssl_types.hpp:24,
+                 from /usr/include/boost/asio/ssl/context_base.hpp:19,
+                 from /usr/include/boost/asio/ssl/context.hpp:23,
+                 from /usr/include/boost/asio/ssl.hpp:18,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp:33:
+/usr/include/openssl/rsa.h:303:28: note: declared here
+  303 | OSSL_DEPRECATEDIN_3_0 void RSA_free(RSA *r);
+      |                            ^~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp: In member function 'void {anonymous}::openssl_ec_key_free::operator()(EC_KEY*) const':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp:106:18: warning: 'void EC_KEY_free(EC_KEY*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  106 |       EC_KEY_free(ptr);
+      |       ~~~~~~~~~~~^~~~~
+In file included from /usr/include/openssl/x509.h:35:
+/usr/include/openssl/ec.h:1014:28: note: declared here
+ 1014 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp: In function 'bool epee::net_utils::create_rsa_ssl_certificate(EVP_PKEY*&, X509*&)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp:154:26: warning: 'RSA* RSA_new()' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  154 |   openssl_rsa rsa{RSA_new()};
+      |                   ~~~~~~~^~
+/usr/include/openssl/rsa.h:212:28: note: declared here
+  212 | OSSL_DEPRECATEDIN_3_0 RSA *RSA_new(void);
+      |                            ^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp:170:26: warning: 'int RSA_generate_key_ex(RSA*, int, BIGNUM*, BN_GENCB*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  170 |   if (RSA_generate_key_ex(rsa.get(), 4096, exponent.get(), nullptr) != 1)
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/openssl/rsa.h:270:27: note: declared here
+  270 | OSSL_DEPRECATEDIN_3_0 int RSA_generate_key_ex(RSA *rsa, int bits, BIGNUM *e,
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp: In function 'bool epee::net_utils::create_ec_ssl_certificate(EVP_PKEY*&, X509*&, int)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp:224:35: warning: 'EC_KEY* EC_KEY_new()' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  224 |   openssl_ec_key ec_key{EC_KEY_new()};
+      |                         ~~~~~~~~~~^~
+/usr/include/openssl/ec.h:979:31: note: declared here
+  979 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new(void);
+      |                               ^~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp:247:23: warning: 'int EC_KEY_set_group(EC_KEY*, const EC_GROUP*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  247 |   if (EC_KEY_set_group(ec_key.get(), group) != 1)
+      |       ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/usr/include/openssl/ec.h:1053:27: note: declared here
+ 1053 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_set_group(EC_KEY *key, const EC_GROUP *group);
+      |                           ^~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/net_ssl.cpp:252:26: warning: 'int EC_KEY_generate_key(EC_KEY*)' is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  252 |   if (EC_KEY_generate_key(ec_key.get()) != 1)
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/usr/include/openssl/ec.h:1112:27: note: declared here
+ 1112 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_generate_key(EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~~~~
+[60/235] Completed 'generate_translations_header'
+[61/235] Linking CXX static library external/randomx/librandomx.a
+[62/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/aesb.c.o
+[63/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/blake256.c.o
+[64/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/chacha.c.o
+[65/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/crypto-ops-data.c.o
+[66/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/crypto-ops.c.o
+[67/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/net_parse_helpers.cpp.o
+[68/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/groestl.c.o
+[69/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash-extra-blake.c.o
+[70/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash-extra-groestl.c.o
+[71/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash-extra-jh.c.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/hash-extra-jh.c: In function 'hash_extra_jh':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/hash-extra-jh.c:40:7: warning: unused variable 'r' [-Wunused-variable]
+   40 |   int r = jh_hash(HASH_SIZE * 8, data, 8 * length, (uint8_t*)hash);
+      |       ^
+[72/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash-extra-skein.c.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/hash-extra-skein.c: In function 'hash_extra_skein':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/hash-extra-skein.c:38:7: warning: unused variable 'r' [-Wunused-variable]
+   38 |   int r = skein_hash(8 * HASH_SIZE, data, 8 * length, (uint8_t*)hash);
+      |       ^
+[73/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash.c.o
+[74/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hmac-keccak.c.o
+[75/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/http_base.cpp.o
+[76/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/jh.c.o
+[77/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/keccak.c.o
+[78/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/random.c.o
+[79/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/oaes_lib.c.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c: In function 'oaes_get_seed':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:515:9: warning: 'ftime' is deprecated: Use gettimeofday or clock_gettime instead [-Wdeprecated-declarations]
+  515 |         ftime (&timer);
+      |         ^~~~~
+In file included from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:45:
+/usr/include/x86_64-linux-gnu/sys/timeb.h:29:12: note: declared here
+   29 | extern int ftime (struct timeb *__timebuf)
+      |            ^~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:517:42: warning: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Wcalloc-transposed-args]
+  517 |         _test = (char *) calloc( sizeof( char ), timer.millitm );
+      |                                          ^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:517:42: note: earlier argument should specify number of elements, later size of each element
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c: In function 'oaes_key_gen':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:638:45: warning: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Wcalloc-transposed-args]
+  638 |         _key = (oaes_key *) calloc( sizeof( oaes_key ), 1 );
+      |                                             ^~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:638:45: note: earlier argument should specify number of elements, later size of each element
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c: In function 'oaes_key_import':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:815:50: warning: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Wcalloc-transposed-args]
+  815 |         _ctx->key = (oaes_key *) calloc( sizeof( oaes_key ), 1 );
+      |                                                  ^~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:815:50: note: earlier argument should specify number of elements, later size of each element
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c: In function 'oaes_key_import_data':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:867:50: warning: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Wcalloc-transposed-args]
+  867 |         _ctx->key = (oaes_key *) calloc( sizeof( oaes_key ), 1 );
+      |                                                  ^~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:867:50: note: earlier argument should specify number of elements, later size of each element
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c: In function 'oaes_alloc':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:896:56: warning: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Wcalloc-transposed-args]
+  896 |         oaes_ctx * _ctx = (oaes_ctx *) calloc( sizeof( oaes_ctx ), 1 );
+      |                                                        ^~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/oaes_lib.c:896:56: note: earlier argument should specify number of elements, later size of each element
+[80/235] Building CXX object src/crypto/CMakeFiles/obj_cncrypto.dir/crypto.cpp.o
+[81/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/skein.c.o
+[82/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/CryptonightR_JIT.c.o
+[83/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/rx-slow-hash.c.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/rx-slow-hash.c: In function 'rx_get_miner_thread':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/rx-slow-hash.c:507:10: warning: old-style function definition [-Wold-style-definition]
+  507 | uint32_t rx_get_miner_thread() {
+      |          ^~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/rx-slow-hash.c: In function 'rx_slow_hash_allocate_state':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/rx-slow-hash.c:511:6: warning: old-style function definition [-Wold-style-definition]
+  511 | void rx_slow_hash_allocate_state() {}
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/rx-slow-hash.c: In function 'rx_slow_hash_free_state':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/rx-slow-hash.c:520:6: warning: old-style function definition [-Wold-style-definition]
+  520 | void rx_slow_hash_free_state() {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+[84/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/CryptonightR_template.S.o
+[85/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/tree-hash.c.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/tree-hash.c: In function 'tree_hash':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/tree-hash.c:89:5: warning: '__builtin_memcpy' writing 64 bytes into a region of size 32 [-Wstringop-overflow=]
+   89 |     memcpy(ints, hashes, (2 * cnt - count) * HASH_SIZE);
+      |     ^
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/crypto/tree-hash.c:86:18: note: destination object of size 32 allocated by 'calloc'
+   86 |     char *ints = calloc(cnt, HASH_SIZE);  // zero out as extra protection for using uninitialized mem
+      |                  ^~~~~~~~~~~~~~~~~~~~~~
+[86/235] Building CXX object src/common/CMakeFiles/obj_common.dir/base58.cpp.o
+[87/235] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/slow-hash.c.o
+[88/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/portable_storage.cpp.o
+In file included from /usr/include/c++/14/bits/shared_ptr_base.h:52,
+                 from /usr/include/c++/14/bits/shared_ptr.h:53,
+                 from /usr/include/c++/14/memory:80,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/include/byte_slice.h:33,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/src/portable_storage.cpp:27:
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'bool std::type_info::operator!=(const std::type_info&) const' at /usr/include/c++/14/typeinfo:114:25,
+    inlined from 'epee::serialization::array_entry* epee::serialization::portable_storage::insert_first_value(const std::string&, t_value&&, hsection) [with t_value = long int]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/include/storages/portable_storage.h:266:25:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 282 and an array of size 53 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'bool std::type_info::operator!=(const std::type_info&) const' at /usr/include/c++/14/typeinfo:114:25,
+    inlined from 'epee::serialization::array_entry* epee::serialization::portable_storage::insert_first_value(const std::string&, t_value&&, hsection) [with t_value = long unsigned int]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/include/storages/portable_storage.h:266:25:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 282 and an array of size 53 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'bool std::type_info::operator!=(const std::type_info&) const' at /usr/include/c++/14/typeinfo:114:25,
+    inlined from 'epee::serialization::array_entry* epee::serialization::portable_storage::insert_first_value(const std::string&, t_value&&, hsection) [with t_value = double]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/include/storages/portable_storage.h:266:25:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 282 and an array of size 53 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+[89/235] Linking CXX static library contrib/epee/src/libepee.a
+[90/235] Building CXX object src/common/CMakeFiles/obj_common.dir/error.cpp.o
+[91/235] Building CXX object src/common/CMakeFiles/obj_common.dir/command_line.cpp.o
+[92/235] Building CXX object src/common/CMakeFiles/obj_common.dir/expect.cpp.o
+[93/235] Building CXX object src/common/CMakeFiles/obj_common.dir/i18n.cpp.o
+[94/235] Building CXX object src/common/CMakeFiles/obj_common.dir/dns_utils.cpp.o
+[95/235] Building CXX object src/common/CMakeFiles/obj_common.dir/password.cpp.o
+[96/235] Building CXX object src/common/CMakeFiles/obj_common.dir/notify.cpp.o
+[97/235] Building CXX object src/common/CMakeFiles/obj_common.dir/perf_timer.cpp.o
+[98/235] Building CXX object src/common/CMakeFiles/obj_common.dir/pruning.cpp.o
+[99/235] Building CXX object src/common/CMakeFiles/obj_common.dir/spawn.cpp.o
+[100/235] Building CXX object src/common/CMakeFiles/obj_common.dir/threadpool.cpp.o
+[101/235] Building C object src/common/CMakeFiles/obj_common.dir/aligned.c.o
+[102/235] Building CXX object src/common/CMakeFiles/obj_common.dir/util.cpp.o
+[103/235] Building CXX object src/common/CMakeFiles/obj_common.dir/combinator.cpp.o
+[104/235] Building CXX object src/common/CMakeFiles/obj_common.dir/updates.cpp.o
+[105/235] Linking CXX static library src/crypto/libcncrypto.a
+[106/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/amd64-64-24k.c.o
+In file included from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/../../crypto_sign/ed25519/amd64-64-24k/ge25519.h:5,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/amd64-64-24k.c:38:
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/amd64.c.inc: In function 'scalarmult_p1p1':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/../../crypto_sign/ed25519/amd64-64-24k/sc25519.h:18:34: warning: 'crypto_sign_ed25519_amd64_64_sc25519_window4' accessing 85 bytes in a region of size 64 [-Wstringop-overflow=]
+   18 | #define sc25519_window4          crypto_sign_ed25519_amd64_64_sc25519_window4
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/amd64.c.inc:118:3: note: in expansion of macro 'sc25519_window4'
+  118 |   sc25519_window4(b, &s);
+      |   ^~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/../../crypto_sign/ed25519/amd64-64-24k/sc25519.h:18:34: note: referencing argument 1 of type 'signed char[85]'
+   18 | #define sc25519_window4          crypto_sign_ed25519_amd64_64_sc25519_window4
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/amd64.c.inc:118:3: note: in expansion of macro 'sc25519_window4'
+  118 |   sc25519_window4(b, &s);
+      |   ^~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/../../crypto_sign/ed25519/amd64-64-24k/sc25519.h:18:34: note: in a call to function 'crypto_sign_ed25519_amd64_64_sc25519_window4'
+   18 | #define sc25519_window4          crypto_sign_ed25519_amd64_64_sc25519_window4
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/src/amd64/../../crypto_sign/ed25519/amd64-64-24k/sc25519.h:58:6: note: in expansion of macro 'sc25519_window4'
+   58 | void sc25519_window4(signed char r[85], const sc25519 *s);
+      |      ^~~~~~~~~~~~~~~
+[107/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/amd64-64-24k-choose_tp.s.o
+[108/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/choose_t.s.o
+[109/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/consts.s.o
+[110/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_getparity.c.o
+[111/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_freeze.s.o
+[112/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_invert.c.o
+[113/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_iseq.c.o
+[114/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_mul.s.o
+[115/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_neg.c.o
+[116/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_pack.c.o
+[117/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_pow2523.c.o
+[118/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_setint.c.o
+[119/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_square.s.o
+[120/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_unpack.c.o
+[121/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_add.c.o
+[122/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_add_p1p1.s.o
+[123/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_dbl_p1p1.s.o
+[124/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_double.c.o
+[125/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_nielsadd_p1p1.s.o
+[126/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_nielsadd2.s.o
+[127/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_pack.c.o
+[128/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_p1p1_to_p2.s.o
+[129/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_p1p1_to_p3.s.o
+[130/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_pnielsadd_p1p1.s.o
+[131/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_scalarmult_base.c.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/ge25519_scalarmult_base.c:15:22: warning: 'ecd' defined but not used [-Wunused-const-variable=]
+   15 | static const fe25519 ecd = {{0x75EB4DCA135978A3, 0x00700A4D4141D8AB, 0x8CC740797779E898, 0x52036CEE2B6FFE73}};
+      |                      ^~~
+In file included from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/ge25519_scalarmult_base.c:2:
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/ge25519_scalarmult_base.c: In function 'crypto_sign_ed25519_amd64_64_scalarmult_base':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519.h:18:34: warning: 'crypto_sign_ed25519_amd64_64_sc25519_window4' accessing 85 bytes in a region of size 64 [-Wstringop-overflow=]
+   18 | #define sc25519_window4          crypto_sign_ed25519_amd64_64_sc25519_window4
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/ge25519_scalarmult_base.c:24:3: note: in expansion of macro 'sc25519_window4'
+   24 |   sc25519_window4(b,s);
+      |   ^~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519.h:18:34: note: referencing argument 1 of type 'signed char[85]'
+   18 | #define sc25519_window4          crypto_sign_ed25519_amd64_64_sc25519_window4
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/ge25519_scalarmult_base.c:24:3: note: in expansion of macro 'sc25519_window4'
+   24 |   sc25519_window4(b,s);
+      |   ^~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519.h:18:34: note: in a call to function 'crypto_sign_ed25519_amd64_64_sc25519_window4'
+   18 | #define sc25519_window4          crypto_sign_ed25519_amd64_64_sc25519_window4
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519.h:58:6: note: in expansion of macro 'sc25519_window4'
+   58 | void sc25519_window4(signed char r[85], const sc25519 *s);
+      |      ^~~~~~~~~~~~~~~
+[132/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_unpackneg.c.o
+[133/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/sc25519_from32bytes.c.o
+[134/235] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/sc25519_window4.c.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519_window4.c:3:34: warning: argument 1 of type 'signed char[64]' with mismatched bound [-Warray-parameter=]
+    3 | void sc25519_window4(signed char r[64], const sc25519 *s)
+      |                      ~~~~~~~~~~~~^~~~~
+In file included from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519_window4.c:1:
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/supercop/crypto_sign/ed25519/amd64-64-24k/sc25519.h:58:34: note: previously declared as 'signed char[85]'
+   58 | void sc25519_window4(signed char r[85], const sc25519 *s);
+      |                      ~~~~~~~~~~~~^~~~~
+[135/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_add.s.o
+[136/235] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_sub.s.o
+[137/235] Building CXX object src/CMakeFiles/obj_version.dir/__/version.cpp.o
+[138/235] Building CXX object src/common/CMakeFiles/obj_common.dir/timings.cc.o
+[139/235] Building CXX object src/common/CMakeFiles/obj_common.dir/stack_trace.cpp.o
+[140/235] Building C object src/ringct/CMakeFiles/obj_ringct_basic.dir/rctCryptoOps.c.o
+[141/235] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/rctTypes.cpp.o
+[142/235] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/multiexp.cc.o
+[143/235] Building CXX object src/common/CMakeFiles/obj_common.dir/download.cpp.o
+[144/235] Linking CXX static library src/common/libcommon.a
+[145/235] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/rctOps.cpp.o
+[146/235] Linking CXX static library src/libversion.a
+[147/235] Linking CXX static library src/crypto/wallet/libwallet-crypto.a
+[148/235] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/bulletproofs.cc.o
+[149/235] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/bulletproofs_plus.cc.o
+[150/235] Linking CXX static library src/ringct/libringct_basic.a
+[151/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_format_utils_basic.dir/cryptonote_format_utils_basic.cpp.o
+[152/235] Linking CXX static library src/cryptonote_basic/libcryptonote_format_utils_basic.a
+[153/235] Building CXX object src/device/CMakeFiles/obj_device.dir/device.cpp.o
+In file included from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/device/device.cpp:33:
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/device/device_ledger.hpp:91:14: warning: 'hw::ledger::{anonymous}::apdu_verbose' defined but not used [-Wunused-variable]
+   91 |         bool apdu_verbose =true;
+      |              ^~~~~~~~~~~~
+[154/235] Building CXX object src/device/CMakeFiles/obj_device.dir/log.cpp.o
+[155/235] Building CXX object src/device/CMakeFiles/obj_device.dir/device_default.cpp.o
+[156/235] Building CXX object src/checkpoints/CMakeFiles/obj_checkpoints.dir/checkpoints.cpp.o
+[157/235] Linking CXX static library src/checkpoints/libcheckpoints.a
+[158/235] Building CXX object src/device/CMakeFiles/obj_device.dir/device_io_hid.cpp.o
+[159/235] Building CXX object src/device/CMakeFiles/obj_device.dir/device_ledger.cpp.o
+[160/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/account.cpp.o
+[161/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/connection_context.cpp.o
+[162/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/cryptonote_basic_impl.cpp.o
+[163/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/difficulty.cpp.o
+[164/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/lkct_staking.cpp.o
+[165/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/merge_mining.cpp.o
+[166/235] Linking CXX static library src/device/libdevice.a
+[167/235] Building C object external/db_drivers/liblmdb/CMakeFiles/lmdb.dir/mdb.c.o
+[168/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/hardfork.cpp.o
+[169/235] Building C object external/db_drivers/liblmdb/CMakeFiles/lmdb.dir/midl.c.o
+[170/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/cryptonote_format_utils.cpp.o
+In file included from /usr/include/c++/14/bits/exception_ptr.h:37,
+                 from /usr/include/c++/14/exception:166,
+                 from /usr/include/c++/14/stdexcept:38,
+                 from /usr/include/c++/14/system_error:43,
+                 from /usr/include/c++/14/bits/ios_base.h:46,
+                 from /usr/include/c++/14/streambuf:43,
+                 from /usr/include/c++/14/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/14/iterator:66,
+                 from /usr/include/boost/iterator/iterator_traits.hpp:10,
+                 from /usr/include/boost/range/mutable_iterator.hpp:23,
+                 from /usr/include/boost/range/iterator.hpp:20,
+                 from /usr/include/boost/range/begin.hpp:20,
+                 from /usr/include/boost/algorithm/string/trim.hpp:16,
+                 from /usr/include/boost/algorithm/string.hpp:19,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:32:
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:629:107,
+    inlined from 'bool __gnu_cxx::__ops::_Iter_pred<_Predicate>::operator()(_Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, std::vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>]' at /usr/include/c++/14/bits/predefined_ops.h:318:23,
+    inlined from '_RandomAccessIterator std::__find_if(_RandomAccessIterator, _RandomAccessIterator, _Predicate, random_access_iterator_tag) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = __gnu_cxx::__ops::_Iter_pred<cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)> >]' at /usr/include/c++/14/bits/stl_algobase.h:2107:14,
+    inlined from '_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = __gnu_cxx::__ops::_Iter_pred<cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)> >]' at /usr/include/c++/14/bits/stl_algobase.h:2152:23,
+    inlined from '_IIter std::find_if(_IIter, _IIter, _Predicate) [with _IIter = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>]' at /usr/include/c++/14/bits/stl_algo.h:3876:28,
+    inlined from 'bool cryptonote::pick(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t) [with T = tx_extra_mysterious_minergate]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:629:30,
+    inlined from 'bool cryptonote::sort_tx_extra(const std::vector<unsigned char>&, std::vector<unsigned char>&, bool)' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:683:45:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 45 and an array of size 45 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:629:107,
+    inlined from 'bool __gnu_cxx::__ops::_Iter_pred<_Predicate>::operator()(_Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, std::vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>]' at /usr/include/c++/14/bits/predefined_ops.h:318:23,
+    inlined from '_RandomAccessIterator std::__find_if(_RandomAccessIterator, _RandomAccessIterator, _Predicate, random_access_iterator_tag) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = __gnu_cxx::__ops::_Iter_pred<cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)> >]' at /usr/include/c++/14/bits/stl_algobase.h:2111:14,
+    inlined from '_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = __gnu_cxx::__ops::_Iter_pred<cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)> >]' at /usr/include/c++/14/bits/stl_algobase.h:2152:23,
+    inlined from '_IIter std::find_if(_IIter, _IIter, _Predicate) [with _IIter = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>]' at /usr/include/c++/14/bits/stl_algo.h:3876:28,
+    inlined from 'bool cryptonote::pick(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t) [with T = tx_extra_mysterious_minergate]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:629:30,
+    inlined from 'bool cryptonote::sort_tx_extra(const std::vector<unsigned char>&, std::vector<unsigned char>&, bool)' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:683:45:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 45 and an array of size 45 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:629:107,
+    inlined from 'bool __gnu_cxx::__ops::_Iter_pred<_Predicate>::operator()(_Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, std::vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>]' at /usr/include/c++/14/bits/predefined_ops.h:318:23,
+    inlined from '_RandomAccessIterator std::__find_if(_RandomAccessIterator, _RandomAccessIterator, _Predicate, random_access_iterator_tag) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = __gnu_cxx::__ops::_Iter_pred<cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)> >]' at /usr/include/c++/14/bits/stl_algobase.h:2115:14,
+    inlined from '_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = __gnu_cxx::__ops::_Iter_pred<cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)> >]' at /usr/include/c++/14/bits/stl_algobase.h:2152:23,
+    inlined from '_IIter std::find_if(_IIter, _IIter, _Predicate) [with _IIter = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>]' at /usr/include/c++/14/bits/stl_algo.h:3876:28,
+    inlined from 'bool cryptonote::pick(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t) [with T = tx_extra_mysterious_minergate]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:629:30,
+    inlined from 'bool cryptonote::sort_tx_extra(const std::vector<unsigned char>&, std::vector<unsigned char>&, bool)' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:683:45:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 45 and an array of size 45 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:629:107,
+    inlined from 'bool __gnu_cxx::__ops::_Iter_pred<_Predicate>::operator()(_Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, std::vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>]' at /usr/include/c++/14/bits/predefined_ops.h:318:23,
+    inlined from '_RandomAccessIterator std::__find_if(_RandomAccessIterator, _RandomAccessIterator, _Predicate, random_access_iterator_tag) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = __gnu_cxx::__ops::_Iter_pred<cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)> >]' at /usr/include/c++/14/bits/stl_algobase.h:2119:14,
+    inlined from '_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = __gnu_cxx::__ops::_Iter_pred<cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)> >]' at /usr/include/c++/14/bits/stl_algobase.h:2152:23,
+    inlined from '_IIter std::find_if(_IIter, _IIter, _Predicate) [with _IIter = __gnu_cxx::__normal_iterator<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate>*, vector<boost::variant<cryptonote::tx_extra_padding, cryptonote::tx_extra_pub_key, cryptonote::tx_extra_nonce, cryptonote::tx_extra_merge_mining_tag, cryptonote::tx_extra_additional_pub_keys, cryptonote::tx_extra_mysterious_minergate> > >; _Predicate = cryptonote::pick<tx_extra_mysterious_minergate>(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t)::<lambda(const cryptonote::tx_extra_field&)>]' at /usr/include/c++/14/bits/stl_algo.h:3876:28,
+    inlined from 'bool cryptonote::pick(binary_archive<true>&, std::vector<boost::variant<tx_extra_padding, tx_extra_pub_key, tx_extra_nonce, tx_extra_merge_mining_tag, tx_extra_additional_pub_keys, tx_extra_mysterious_minergate> >&, uint8_t) [with T = tx_extra_mysterious_minergate]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:629:30,
+    inlined from 'bool cryptonote::sort_tx_extra(const std::vector<unsigned char>&, std::vector<unsigned char>&, bool)' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_format_utils.cpp:683:45:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 45 and an array of size 45 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+[171/235] Building CXX object src/cryptonote_core/cath_pq_lab2/CMakeFiles/cath_pq_lab2_wire.dir/wire.cpp.o
+[172/235] Linking CXX static library external/db_drivers/liblmdb/liblmdb.a
+[173/235] Building CXX object src/hardforks/CMakeFiles/obj_hardforks.dir/hardforks.cpp.o
+[174/235] Building CXX object src/ringct/CMakeFiles/obj_ringct.dir/rctSigs.cpp.o
+[175/235] Building CXX object src/cryptonote_core/cath_pq_lab2/CMakeFiles/cath_pq_lab2_wire.dir/stake.cpp.o
+[176/235] Linking CXX static library src/cryptonote_core/cath_pq_lab2/libcath_pq_lab2_wire.a
+[177/235] Building CXX object src/blockchain_db/CMakeFiles/obj_blockchain_db.dir/blockchain_db.cpp.o
+[178/235] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/miner.cpp.o
+[179/235] Linking CXX static library src/cryptonote_basic/libcryptonote_basic.a
+[180/235] Linking CXX static library src/ringct/libringct.a
+[181/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/cath_htp.cpp.o
+[182/235] Building CXX object src/blockchain_db/CMakeFiles/obj_blockchain_db.dir/lmdb/db_lmdb.cpp.o
+[183/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/cryptonote_core.cpp.o
+[184/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/tx_sanity_check.cpp.o
+[185/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/blockchain.cpp.o
+[186/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/tx_pool.cpp.o
+[187/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/lkct_staking_funding.cpp.o
+[188/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/cryptonote_tx_utils.cpp.o
+In file included from /usr/include/c++/14/vector:66,
+                 from /usr/include/c++/14/bits/random.h:34,
+                 from /usr/include/c++/14/random:48,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_core/cryptonote_tx_utils.cpp:32:
+In destructor 'std::_Vector_base<_Tp, _Alloc>::~_Vector_base() [with _Tp = unsigned char; _Alloc = std::allocator<unsigned char>]',
+    inlined from 'std::vector<_Tp, _Alloc>::~vector() [with _Tp = unsigned char; _Alloc = std::allocator<unsigned char>]' at /usr/include/c++/14/bits/stl_vector.h:738:7,
+    inlined from 'cryptonote::txin_to_scripthash::~txin_to_scripthash()' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_basic.h:140:10,
+    inlined from 'void boost::detail::variant::destroyer::internal_visit(T&, int) const [with T = cryptonote::txin_to_scripthash]' at /usr/include/boost/variant/variant.hpp:386:19,
+    inlined from 'typename Visitor::result_type boost::detail::variant::visitation_impl_invoke_impl(int, Visitor&, VoidPtrCV, T*, mpl_::true_) [with Visitor = destroyer; VoidPtrCV = void*; T = cryptonote::txin_to_scripthash]' at /usr/include/boost/variant/detail/visitation_impl.hpp:117:34,
+    inlined from 'typename Visitor::result_type boost::detail::variant::visitation_impl_invoke(int, Visitor&, VoidPtrCV, T*, NoBackupFlag, int) [with Visitor = destroyer; VoidPtrCV = void*; T = cryptonote::txin_to_scripthash; NoBackupFlag = boost::variant<cryptonote::txin_gen, cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake>::has_fallback_type_]' at /usr/include/boost/variant/detail/visitation_impl.hpp:157:41,
+    inlined from 'typename Visitor::result_type boost::detail::variant::visitation_impl(int, int, Visitor&, VoidPtrCV, mpl_::false_, NoBackupFlag, Which*, step0*) [with Which = mpl_::int_<0>; step0 = visitation_impl_step<boost::mpl::l_iter<boost::mpl::l_item<mpl_::long_<5>, cryptonote::txin_gen, boost::mpl::l_item<mpl_::long_<4>, cryptonote::txin_to_script, boost::mpl::l_item<mpl_::long_<3>, cryptonote::txin_to_scripthash, boost::mpl::l_item<mpl_::long_<2>, cryptonote::txin_to_key, boost::mpl::l_item<mpl_::long_<1>, cryptonote::txin_from_stake, boost::mpl::l_end> > > > > >, boost::mpl::l_iter<boost::mpl::l_end> >; Visitor = destroyer; VoidPtrCV = void*; NoBackupFlag = boost::variant<cryptonote::txin_gen, cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake>::has_fallback_type_]' at /usr/include/boost/variant/detail/visitation_impl.hpp:238:5,
+    inlined from 'static typename Visitor::result_type boost::variant<T0, TN>::internal_apply_visitor_impl(int, int, Visitor&, VoidPtrCV) [with Visitor = boost::detail::variant::destroyer; VoidPtrCV = void*; T0_ = cryptonote::txin_gen; TN = {cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake}]' at /usr/include/boost/variant/variant.hpp:2338:48,
+    inlined from 'typename Visitor::result_type boost::variant<T0, TN>::internal_apply_visitor(Visitor&) [with Visitor = boost::detail::variant::destroyer; T0_ = cryptonote::txin_gen; TN = {cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake}]' at /usr/include/boost/variant/variant.hpp:2350:43,
+    inlined from 'void boost::variant<T0, TN>::destroy_content() [with T0_ = cryptonote::txin_gen; TN = {cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake}]' at /usr/include/boost/variant/variant.hpp:1365:37,
+    inlined from 'boost::variant<T0, TN>::~variant() [with T0_ = cryptonote::txin_gen; TN = {cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake}]' at /usr/include/boost/variant/variant.hpp:1372:24,
+    inlined from 'std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = boost::variant<cryptonote::txin_gen, cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake>]' at /usr/include/c++/14/bits/move.h:237:5,
+    inlined from 'cryptonote::construct_tx_with_tx_key_impl(const account_keys&, const std::unordered_map<crypto::public_key, subaddress_index>&, std::vector<tx_source_entry>&, std::vector<tx_destination_entry>&, const boost::optional<account_public_address>&, const std::vector<unsigned char>&, transaction&, const crypto::secret_key&, const std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >&, bool, const rct::RCTConfig&, bool, bool, const std::vector<short unsigned int>*, const crypto::hash*, const crypto::hash*)::<lambda(size_t, size_t)>' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_core/cryptonote_tx_utils.cpp:476:16,
+    inlined from 'void tools::apply_permutation(std::vector<long unsigned int>, const F&) [with F = cryptonote::construct_tx_with_tx_key_impl(const account_keys&, const std::unordered_map<crypto::public_key, subaddress_index>&, std::vector<tx_source_entry>&, std::vector<tx_destination_entry>&, const boost::optional<account_public_address>&, const std::vector<unsigned char>&, transaction&, const crypto::secret_key&, const std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >&, bool, const rct::RCTConfig&, bool, bool, const std::vector<short unsigned int>*, const crypto::hash*, const crypto::hash*)::<lambda(size_t, size_t)>]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/common/apply_permutation.h:55:11:
+/usr/include/c++/14/bits/stl_vector.h:369:49: warning: '((const std::_Vector_base<unsigned char, std::allocator<unsigned char> >::_Vector_impl_data*)((char*)&__tmp + offsetof(boost::variant<cryptonote::txin_gen, cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake>,boost::variant<cryptonote::txin_gen, cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake>::storage_.boost::aligned_storage<112, 8>::<unnamed>.boost::detail::aligned_storage::aligned_storage_imp<112, 8>::data_) + 16))[3].std::_Vector_base<unsigned char, std::allocator<unsigned char> >::_Vector_impl_data::_M_end_of_storage' may be used uninitialized [-Wmaybe-uninitialized]
+  369 |                       _M_impl._M_end_of_storage - _M_impl._M_start);
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/bits/stl_pair.h:61,
+                 from /usr/include/c++/14/tuple:38,
+                 from /usr/include/c++/14/bits/hashtable_policy.h:34,
+                 from /usr/include/c++/14/bits/hashtable.h:35,
+                 from /usr/include/c++/14/bits/unordered_set.h:33,
+                 from /usr/include/c++/14/unordered_set:41,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_core/cryptonote_tx_utils.cpp:31:
+/usr/include/c++/14/bits/move.h: In function 'void tools::apply_permutation(std::vector<long unsigned int>, const F&) [with F = cryptonote::construct_tx_with_tx_key_impl(const account_keys&, const std::unordered_map<crypto::public_key, subaddress_index>&, std::vector<tx_source_entry>&, std::vector<tx_destination_entry>&, const boost::optional<account_public_address>&, const std::vector<unsigned char>&, transaction&, const crypto::secret_key&, const std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >&, bool, const rct::RCTConfig&, bool, bool, const std::vector<short unsigned int>*, const crypto::hash*, const crypto::hash*)::<lambda(size_t, size_t)>]':
+/usr/include/c++/14/bits/move.h:234:11: note: '((const std::_Vector_base<unsigned char, std::allocator<unsigned char> >::_Vector_impl_data*)((char*)&__tmp + offsetof(boost::variant<cryptonote::txin_gen, cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake>,boost::variant<cryptonote::txin_gen, cryptonote::txin_to_script, cryptonote::txin_to_scripthash, cryptonote::txin_to_key, cryptonote::txin_from_stake>::storage_.boost::aligned_storage<112, 8>::<unnamed>.boost::detail::aligned_storage::aligned_storage_imp<112, 8>::data_) + 16))[3].std::_Vector_base<unsigned char, std::allocator<unsigned char> >::_Vector_impl_data::_M_end_of_storage' was declared here
+  234 |       _Tp __tmp = _GLIBCXX_MOVE(__a);
+      |           ^~~~~
+[189/235] Linking CXX static library src/hardforks/libhardforks.a
+[190/235] Linking CXX static library src/blockchain_db/libblockchain_db.a
+[191/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/lkct_staking_chain.cpp.o
+[192/235] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig.cpp.o
+[193/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/lkct_native_chain_writer.cpp.o
+[194/235] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_account.cpp.o
+[195/235] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_clsag_context.cpp.o
+[196/235] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/tx_verification_utils.cpp.o
+[197/235] Linking CXX static library src/cryptonote_core/libcryptonote_core.a
+[198/235] Building CXX object src/net/CMakeFiles/obj_net.dir/dandelionpp.cpp.o
+[199/235] Building CXX object src/net/CMakeFiles/obj_net.dir/error.cpp.o
+[200/235] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_kex_msg.cpp.o
+[201/235] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_account_kex_impl.cpp.o
+[202/235] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_tx_builder_ringct.cpp.o
+[203/235] Building CXX object src/net/CMakeFiles/obj_net.dir/resolve.cpp.o
+[204/235] Building CXX object src/net/CMakeFiles/obj_net.dir/parse.cpp.o
+[205/235] Building CXX object src/net/CMakeFiles/obj_net.dir/socks.cpp.o
+[206/235] Building CXX object src/net/CMakeFiles/obj_net.dir/i2p_address.cpp.o
+[207/235] Building CXX object src/net/CMakeFiles/obj_net.dir/zmq.cpp.o
+[208/235] Building CXX object src/net/CMakeFiles/obj_net.dir/socks_connect.cpp.o
+[209/235] Building CXX object src/mnemonics/CMakeFiles/obj_mnemonics.dir/electrum-words.cpp.o
+[210/235] Building CXX object src/net/CMakeFiles/obj_net.dir/http.cpp.o
+[211/235] Building CXX object src/rpc/CMakeFiles/obj_rpc_base.dir/rpc_payment_signature.cpp.o
+[212/235] Building CXX object src/rpc/CMakeFiles/obj_rpc_base.dir/rpc_args.cpp.o
+[213/235] Building CXX object src/net/CMakeFiles/obj_net.dir/tor_address.cpp.o
+[214/235] Linking CXX static library src/multisig/libmultisig.a
+[215/235] Linking CXX static library src/net/libnet.a
+[216/235] Linking CXX static library src/mnemonics/libmnemonics.a
+[217/235] Building CXX object src/device_trezor/CMakeFiles/obj_device_trezor.dir/device_trezor.cpp.o
+[218/235] Building CXX object contrib/epee/src/CMakeFiles/obj_epee_readline.dir/readline_buffer.cpp.o
+[219/235] Building CXX object src/rpc/CMakeFiles/obj_rpc_base.dir/rpc_handler.cpp.o
+[220/235] Linking CXX static library src/rpc/librpc_base.a
+[221/235] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet_args.cpp.o
+[222/235] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/ringdb.cpp.o
+[223/235] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/lkct_wallet_staking.cpp.o
+[224/235] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/node_rpc_proxy.cpp.o
+[225/235] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/message_store.cpp.o
+[226/235] Building CXX object src/daemonizer/CMakeFiles/obj_daemonizer.dir/posix_fork.cpp.o
+[227/235] Linking CXX static library src/device_trezor/libdevice_trezor.a
+[228/235] Linking CXX static library contrib/epee/src/libepee_readline.a
+[229/235] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/message_transporter.cpp.o
+[230/235] Linking CXX static library src/daemonizer/libdaemonizer.a
+[231/235] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet_rpc_payments.cpp.o
+[232/235] Building CXX object src/wallet/CMakeFiles/wallet_rpc_server.dir/wallet_rpc_server.cpp.o
+In file included from /usr/include/c++/14/bits/exception_ptr.h:37,
+                 from /usr/include/c++/14/exception:166,
+                 from /usr/include/c++/14/stdexcept:38,
+                 from /usr/include/c++/14/system_error:43,
+                 from /usr/include/c++/14/bits/ios_base.h:46,
+                 from /usr/include/c++/14/bits/locale_facets.h:43,
+                 from /usr/include/c++/14/locale:42,
+                 from /usr/include/boost/format.hpp:23,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet_rpc_server.cpp:30:
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'bool std::type_info::operator!=(const std::type_info&) const' at /usr/include/c++/14/typeinfo:114:25,
+    inlined from 'epee::serialization::array_entry* epee::serialization::portable_storage::insert_first_value(const std::string&, t_value&&, hsection) [with t_value = unsigned int]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/include/storages/portable_storage.h:266:25:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 282 and an array of size 53 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'bool std::type_info::operator!=(const std::type_info&) const' at /usr/include/c++/14/typeinfo:114:25,
+    inlined from 'epee::serialization::array_entry* epee::serialization::portable_storage::insert_first_value(const std::string&, t_value&&, hsection) [with t_value = long unsigned int]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/include/storages/portable_storage.h:266:25:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 282 and an array of size 53 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+[233/235] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet2.cpp.o
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp: In member function 'void tools::wallet2::expand_subaddresses(const cryptonote::subaddress_index&)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:1621:6: warning: 'if constexpr' only available with '-std=c++17' or '-std=gnu++17' [-Wc++17-extensions]
+ 1621 |   if constexpr (sizeof(std::size_t) <= sizeof(std::uint32_t))
+      |      ^~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp: In member function 'void tools::wallet2::refresh(bool, uint64_t, uint64_t&, bool&, bool, bool, uint64_t)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:4217:8: warning: unused variable 'refreshed' [-Wunused-variable]
+ 4217 |   bool refreshed = false;
+      |        ^~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp: In member function 'std::vector<std::pair<long unsigned int, long unsigned int> > tools::wallet2::estimate_backlog(const std::vector<std::pair<double, double> >&)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:16042:20: warning: structured bindings only available with '-std=c++17' or '-std=gnu++17' [-Wc++17-extensions]
+16042 |   for (const auto& [our_fee_byte_min, our_fee_byte_max] : fee_levels)
+      |                    ^
+In file included from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:106,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/cryptonote_basic.h:40,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/cryptonote_basic/account.h:33,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:49,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:53:
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::public_key, crypto::signature>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::public_key; V = crypto::signature]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = serializable_unordered_map<crypto::public_key, crypto::signature>]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:13527:3:   required from here
+13527 |   THROW_WALLET_EXCEPTION_IF(!::serialization::serialize(ar, subaddr_spendkeys), error::wallet_internal_error, "Failed to serialize proof");
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::public_key, crypto::signature>' to 'serializable_unordered_map<crypto::public_key, crypto::signature>::value_type&' {aka 'std::pair<crypto::public_key, crypto::signature>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::public_key; _U2 = crypto::signature; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::public_key; _T2 = crypto::signature]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::key_image, long unsigned int>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::key_image; V = long unsigned int]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1413:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::key_image, long unsigned int>' to 'serializable_unordered_map<crypto::key_image, long unsigned int>::value_type&' {aka 'std::pair<crypto::key_image, long unsigned int>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::key_image; _U2 = long unsigned int; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::key_image; _T2 = long unsigned int]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, tools::wallet2::unconfirmed_transfer_details>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::unconfirmed_transfer_details]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1414:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::unconfirmed_transfer_details>' to 'serializable_unordered_map<crypto::hash, tools::wallet2::unconfirmed_transfer_details>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::unconfirmed_transfer_details>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::unconfirmed_transfer_details; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::unconfirmed_transfer_details]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_multimap<crypto::hash, tools::wallet2::payment_details>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:121:176:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_multimap<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::payment_details]'
+  121 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_multimap<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1415:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::payment_details>' to 'serializable_unordered_multimap<crypto::hash, tools::wallet2::payment_details>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::payment_details>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::payment_details; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::payment_details]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = epee::mlocked<tools::scrubbed<crypto::ec_scalar> >]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1416:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >' to 'serializable_unordered_map<crypto::hash, epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >::value_type&' {aka 'std::pair<crypto::hash, epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = epee::mlocked<tools::scrubbed<crypto::ec_scalar> >; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = epee::mlocked<tools::scrubbed<crypto::ec_scalar> >]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, tools::wallet2::confirmed_transfer_details>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::confirmed_transfer_details]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1417:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::confirmed_transfer_details>' to 'serializable_unordered_map<crypto::hash, tools::wallet2::confirmed_transfer_details>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::confirmed_transfer_details>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::confirmed_transfer_details; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::confirmed_transfer_details]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, std::__cxx11::basic_string<char> >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = std::__cxx11::basic_string<char>]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1418:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, std::__cxx11::basic_string<char> >' to 'serializable_unordered_map<crypto::hash, std::__cxx11::basic_string<char> >::value_type&' {aka 'std::pair<crypto::hash, std::__cxx11::basic_string<char> >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = std::__cxx11::basic_string<char>; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = std::__cxx11::basic_string<char>]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_multimap<crypto::hash, tools::wallet2::pool_payment_details>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:121:176:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_multimap<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::pool_payment_details]'
+  121 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_multimap<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1419:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::pool_payment_details>' to 'serializable_unordered_multimap<crypto::hash, tools::wallet2::pool_payment_details>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::pool_payment_details>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::pool_payment_details; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::pool_payment_details]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::public_key, long unsigned int>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::public_key; V = long unsigned int]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1420:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::public_key, long unsigned int>' to 'serializable_unordered_map<crypto::public_key, long unsigned int>::value_type&' {aka 'std::pair<crypto::public_key, long unsigned int>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::public_key; _U2 = long unsigned int; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::public_key; _T2 = long unsigned int]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::public_key, cryptonote::subaddress_index>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::public_key; V = cryptonote::subaddress_index]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1424:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::public_key, cryptonote::subaddress_index>' to 'serializable_unordered_map<crypto::public_key, cryptonote::subaddress_index>::value_type&' {aka 'std::pair<crypto::public_key, cryptonote::subaddress_index>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::public_key; _U2 = cryptonote::subaddress_index; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::public_key; _T2 = cryptonote::subaddress_index]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > > >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1426:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > > >' to 'serializable_unordered_map<crypto::hash, std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > > >::value_type&' {aka 'std::pair<crypto::hash, std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > > >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = std::vector<epee::mlocked<tools::scrubbed<crypto::ec_scalar> > >]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = std::__cxx11::basic_string<char>; V = std::__cxx11::basic_string<char>]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1427:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >' to 'serializable_unordered_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >::value_type&' {aka 'std::pair<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const std::__cxx11::basic_string<char>; _U2 = std::__cxx11::basic_string<char>; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::__cxx11::basic_string<char>; _T2 = std::__cxx11::basic_string<char>]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::public_key, crypto::key_image>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::public_key; V = crypto::key_image]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1433:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::public_key, crypto::key_image>' to 'serializable_unordered_map<crypto::public_key, crypto::key_image>::value_type&' {aka 'std::pair<crypto::public_key, crypto::key_image>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::public_key; _U2 = crypto::key_image; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::public_key; _T2 = crypto::key_image]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<std::__cxx11::basic_string<char>, tools::wallet2::lkct_stake_position>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = std::__cxx11::basic_string<char>; V = tools::wallet2::lkct_stake_position]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1448:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const std::__cxx11::basic_string<char>, tools::wallet2::lkct_stake_position>' to 'serializable_unordered_map<std::__cxx11::basic_string<char>, tools::wallet2::lkct_stake_position>::value_type&' {aka 'std::pair<std::__cxx11::basic_string<char>, tools::wallet2::lkct_stake_position>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const std::__cxx11::basic_string<char>; _U2 = tools::wallet2::lkct_stake_position; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::__cxx11::basic_string<char>; _T2 = tools::wallet2::lkct_stake_position]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:118:161:   required from 'bool do_serialize(Archive<true>&, serializable_map<K, V>&) [with Archive = binary_archive; K = std::__cxx11::basic_string<char>; V = std::__cxx11::basic_string<char>]'
+  118 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/pair.h:50:26:   required from 'typename std::enable_if<(! use_pair_varint<T>()), bool>::type serialization::detail::serialize_pair_element(Archive&, T&) [with Archive = binary_archive<true>; T = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; typename std::enable_if<(! use_pair_varint<T>()), bool>::type = bool]'
+   50 |       return do_serialize(ar, e);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/pair.h:97:54:   required from 'bool do_serialize(Archive<true>&, std::pair<_Tp1, _Tp2>&) [with Archive = binary_archive; F = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; S = std::vector<std::__cxx11::basic_string<char> >]'
+   97 |   if(!::serialization::detail::serialize_pair_element(ar, p.first))
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1428:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >' to 'serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >::value_type&' {aka 'std::pair<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const std::__cxx11::basic_string<char>; _U2 = std::__cxx11::basic_string<char>; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::__cxx11::basic_string<char>; _T2 = std::__cxx11::basic_string<char>]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h: In instantiation of 'bool do_serialize_container(Archive<true>&, C&) [with Archive = binary_archive; C = serializable_unordered_map<crypto::hash, tools::wallet2::background_synced_tx_t>]':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/containers.h:115:171:   required from 'bool do_serialize(Archive<true>&, serializable_unordered_map<K, V>&) [with Archive = binary_archive; K = crypto::hash; V = tools::wallet2::background_synced_tx_t]'
+  115 | template <template <bool> class Archive, typename K, typename V> bool do_serialize(Archive<true> &ar, serializable_unordered_map<K, V> &v) { return do_serialize_container(ar, v); }
+      |                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:887:9:   required from 'bool tools::wallet2::background_sync_data_t::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:883:7:   required from 'bool tools::wallet2::background_sync_data_t::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2::background_sync_data_t; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1446:7:   required from 'bool tools::wallet2::do_serialize_object(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  172 |     bool r = do_serialize(ar, f);                       \
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1407:5:   required from 'bool tools::wallet2::member_do_serialize(Archive<W>&) [with bool W = true; Archive = binary_archive]'
+  135 |     bool r = do_serialize_object(ar);                                   \
+      |              ~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:83:31:   required from 'decltype ((v.member_do_serialize(ar), true)) do_serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2; decltype ((v.member_do_serialize(ar), true)) = bool]'
+   83 |   return v.member_do_serialize(ar);
+      |          ~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/serialization.h:296:26:   required from 'bool serialization::serialize(Archive&, T&) [with Archive = binary_archive<true>; T = tools::wallet2]'
+  296 |     bool r = do_serialize(ar, v);
+      |              ~~~~~~~~~~~~^~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7157:36:   required from here
+ 7157 |     if (!::serialization::serialize(ar, *this))
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/serialization/container.h:135:66: warning: casting 'std::pair<const crypto::hash, tools::wallet2::background_synced_tx_t>' to 'serializable_unordered_map<crypto::hash, tools::wallet2::background_synced_tx_t>::value_type&' {aka 'std::pair<crypto::hash, tools::wallet2::background_synced_tx_t>&'} does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = const crypto::hash; _U2 = tools::wallet2::background_synced_tx_t; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = crypto::hash; _T2 = tools::wallet2::background_synced_tx_t]' [-Wcast-user-defined]
+  135 |     if(!::serialization::detail::serialize_container_element(ar, (typename C::value_type&)*i))
+      |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h: In instantiation of 'void tools::wallet2::serialize(t_archive&, unsigned int) [with t_archive = boost::archive::portable_binary_iarchive]':
+/usr/include/boost/serialization/access.hpp:116:20:   required from 'static void boost::serialization::access::serialize(Archive&, T&, unsigned int) [with Archive = boost::archive::portable_binary_iarchive; T = tools::wallet2]'
+  116 |         t.serialize(ar, file_version);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/usr/include/boost/serialization/serialization.hpp:59:22:   required from 'void boost::serialization::serialize(Archive&, T&, unsigned int) [with Archive = boost::archive::portable_binary_iarchive; T = tools::wallet2]'
+   59 |     access::serialize(ar, t, static_cast<unsigned int>(file_version));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/boost/serialization/serialization.hpp:109:14:   required from 'void boost::serialization::serialize_adl(Archive&, T&, unsigned int) [with Archive = boost::archive::portable_binary_iarchive; T = tools::wallet2]'
+  109 |     serialize(ar, t, v);
+      |     ~~~~~~~~~^~~~~~~~~~
+/usr/include/boost/archive/detail/iserializer.hpp:189:40:   required from 'void boost::archive::detail::iserializer<Archive, T>::load_object_data(boost::archive::detail::basic_iarchive&, void*, unsigned int) const [with Archive = boost::archive::portable_binary_iarchive; T = tools::wallet2]'
+  189 |     boost::serialization::serialize_adl(
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  190 |         boost::serialization::smart_cast_reference<Archive &>(ar),
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  191 |         * static_cast<T *>(x),
+      |         ~~~~~~~~~~~~~~~~~~~~~~          
+  192 |         file_version
+      |         ~~~~~~~~~~~~                    
+  193 |     );
+      |     ~                                   
+/usr/include/boost/archive/detail/iserializer.hpp:122:7:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/usr/include/boost/archive/detail/iserializer.hpp:463:22:   required from 'static void boost::archive::detail::load_non_pointer_type<Archive>::invoke(Archive&, T&) [with T = tools::wallet2; Archive = boost::archive::portable_binary_iarchive]'
+  463 |         typex::invoke(ar, t);
+      |         ~~~~~~~~~~~~~^~~~~~~
+/usr/include/boost/archive/detail/iserializer.hpp:626:18:   required from 'void boost::archive::load(Archive&, T&) [with Archive = portable_binary_iarchive; T = tools::wallet2]'
+  626 |     typex::invoke(ar, t);
+      |     ~~~~~~~~~~~~~^~~~~~~
+/usr/include/boost/archive/detail/common_iarchive.hpp:67:22:   required from 'void boost::archive::detail::common_iarchive<Archive>::load_override(T&) [with T = tools::wallet2; Archive = boost::archive::portable_binary_iarchive]'
+   67 |         archive::load(* this->This(), t);
+      |         ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/external/boost/archive/portable_binary_iarchive.hpp:160:52:   required from 'void boost::archive::portable_binary_iarchive::load_override(T&) [with T = tools::wallet2]'
+  160 |         this->detail_common_iarchive::load_override(t);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/boost/archive/detail/interface_iarchive.hpp:68:36:   required from 'Archive& boost::archive::detail::interface_iarchive<Archive>::operator>>(T&) [with T = tools::wallet2; Archive = boost::archive::portable_binary_iarchive]'
+   68 |         this->This()->load_override(t);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:6792:18:   required from here
+ 6792 |           ar >> *this;
+      |                  ^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1372:11: warning: casting 'std::pair<serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, std::vector<std::__cxx11::basic_string<char> > >' to 'std::pair<std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, std::vector<std::__cxx11::basic_string<char> > >&' does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; _U2 = std::vector<std::__cxx11::basic_string<char> >; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; _T2 = std::vector<std::__cxx11::basic_string<char> >]' [-Wcast-user-defined]
+ 1372 |       a & (std::pair<std::map<std::string, std::string>, std::vector<std::string>>&)m_account_tags;
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h: In instantiation of 'void tools::wallet2::serialize(t_archive&, unsigned int) [with t_archive = boost::archive::binary_iarchive]':
+/usr/include/boost/serialization/access.hpp:116:20:   required from 'static void boost::serialization::access::serialize(Archive&, T&, unsigned int) [with Archive = boost::archive::binary_iarchive; T = tools::wallet2]'
+  116 |         t.serialize(ar, file_version);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/usr/include/boost/serialization/serialization.hpp:59:22:   required from 'void boost::serialization::serialize(Archive&, T&, unsigned int) [with Archive = boost::archive::binary_iarchive; T = tools::wallet2]'
+   59 |     access::serialize(ar, t, static_cast<unsigned int>(file_version));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/boost/serialization/serialization.hpp:109:14:   required from 'void boost::serialization::serialize_adl(Archive&, T&, unsigned int) [with Archive = boost::archive::binary_iarchive; T = tools::wallet2]'
+  109 |     serialize(ar, t, v);
+      |     ~~~~~~~~~^~~~~~~~~~
+/usr/include/boost/archive/detail/iserializer.hpp:189:40:   required from 'void boost::archive::detail::iserializer<Archive, T>::load_object_data(boost::archive::detail::basic_iarchive&, void*, unsigned int) const [with Archive = boost::archive::binary_iarchive; T = tools::wallet2]'
+  189 |     boost::serialization::serialize_adl(
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  190 |         boost::serialization::smart_cast_reference<Archive &>(ar),
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  191 |         * static_cast<T *>(x),
+      |         ~~~~~~~~~~~~~~~~~~~~~~          
+  192 |         file_version
+      |         ~~~~~~~~~~~~                    
+  193 |     );
+      |     ~                                   
+/usr/include/boost/archive/detail/iserializer.hpp:122:7:   required from 'class boost::archive::detail::iserializer<boost::archive::binary_iarchive, tools::wallet2>'
+  122 | class iserializer : public basic_iserializer
+      |       ^~~~~~~~~~~
+/usr/include/boost/archive/detail/iserializer.hpp:411:27:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/usr/include/boost/archive/detail/iserializer.hpp:626:18:   required from 'void boost::archive::load(Archive&, T&) [with Archive = binary_iarchive; T = tools::wallet2]'
+  626 |     typex::invoke(ar, t);
+      |     ~~~~~~~~~~~~~^~~~~~~
+/usr/include/boost/archive/detail/common_iarchive.hpp:67:22:   required from 'void boost::archive::detail::common_iarchive<Archive>::load_override(T&) [with T = tools::wallet2; Archive = boost::archive::binary_iarchive]'
+   67 |         archive::load(* this->This(), t);
+      |         ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/usr/include/boost/archive/basic_binary_iarchive.hpp:76:50:   required from 'void boost::archive::basic_binary_iarchive<Archive>::load_override(T&) [with T = tools::wallet2; Archive = boost::archive::binary_iarchive]'
+   76 |       this->detail_common_iarchive::load_override(t);
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/boost/archive/binary_iarchive_impl.hpp:58:60:   required from 'void boost::archive::binary_iarchive_impl<Archive, Elem, Tr>::load_override(T&) [with T = tools::wallet2; Archive = boost::archive::binary_iarchive; Elem = char; Tr = std::char_traits<char>]'
+   58 |         this->basic_binary_iarchive<Archive>::load_override(t);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/boost/archive/detail/interface_iarchive.hpp:68:36:   required from 'Archive& boost::archive::detail::interface_iarchive<Archive>::operator>>(T&) [with T = tools::wallet2; Archive = boost::archive::binary_iarchive]'
+   68 |         this->This()->load_override(t);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:6825:20:   required from here
+ 6825 |             ar >> *this;
+      |                    ^~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.h:1372:11: warning: casting 'std::pair<serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, std::vector<std::__cxx11::basic_string<char> > >' to 'std::pair<std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, std::vector<std::__cxx11::basic_string<char> > >&' does not use 'constexpr std::pair<_T1, _T2>::pair(const std::pair<_U1, _U2>&) [with _U1 = serializable_map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; _U2 = std::vector<std::__cxx11::basic_string<char> >; typename std::enable_if<(std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ConstructiblePair<_U1, _U2>() && std::_PCC<((! std::is_same<_T1, _U1>::value) || (! std::is_same<_T2, _U2>::value)), _T1, _T2>::_ImplicitlyConvertiblePair<_U1, _U2>()), bool>::type <anonymous> = true; _T1 = std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >; _T2 = std::vector<std::__cxx11::basic_string<char> >]' [-Wcast-user-defined]
+ 1372 |       a & (std::pair<std::map<std::string, std::string>, std::vector<std::string>>&)m_account_tags;
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp: In member function 'uint64_t tools::wallet2::unlocked_balance_all(bool, uint64_t*, uint64_t*)':
+/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:7315:14: warning: 'local_blocks_to_unlock' may be used uninitialized [-Wmaybe-uninitialized]
+ 7315 |     uint64_t local_blocks_to_unlock, local_time_to_unlock;
+      |              ^~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/bits/exception_ptr.h:37,
+                 from /usr/include/c++/14/exception:166,
+                 from /usr/include/c++/14/stdexcept:38,
+                 from /usr/include/c++/14/system_error:43,
+                 from /usr/include/c++/14/bits/ios_base.h:46,
+                 from /usr/include/c++/14/bits/locale_facets.h:43,
+                 from /usr/include/c++/14/locale:42,
+                 from /usr/include/boost/format.hpp:23,
+                 from /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/src/wallet/wallet2.cpp:35:
+In member function 'bool std::type_info::operator==(const std::type_info&) const',
+    inlined from 'bool std::type_info::operator!=(const std::type_info&) const' at /usr/include/c++/14/typeinfo:114:25,
+    inlined from 'epee::serialization::array_entry* epee::serialization::portable_storage::insert_first_value(const std::string&, t_value&&, hsection) [with t_value = long unsigned int]' at /home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/source-a/contrib/epee/include/storages/portable_storage.h:266:25:
+/usr/include/c++/14/typeinfo:205:49: warning: 'int __builtin_strcmp(const char*, const char*)' of a string of length 282 and an array of size 53 evaluates to nonzero [-Wstring-compare]
+  205 |     return __name[0] != '*' && __builtin_strcmp (__name, __arg.name()) == 0;
+      |                                ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+[234/235] Linking CXX static library lib/libwallet.a
+[235/235] Linking CXX executable bin/cath-wallet-rpc-regtest

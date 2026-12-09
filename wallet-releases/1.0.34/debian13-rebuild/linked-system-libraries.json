@@ -1,0 +1,152 @@
+{
+  "binary": {
+    "bytes": 18569864,
+    "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+  },
+  "libraries": {
+    "/usr/lib/x86_64-linux-gnu/libboost_chrono.so": {
+      "bytes": 39000,
+      "owner_query_exit": 0,
+      "package_owner": "libboost-chrono1.83.0t64:amd64: /usr/lib/x86_64-linux-gnu/libboost_chrono.so.1.83.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libboost_chrono.so.1.83.0",
+      "sha256": "55bc68d857bc9fab13aadb77736a75ac2766e1414bd5595f838947798a20f82d"
+    },
+    "/usr/lib/x86_64-linux-gnu/libboost_date_time.so": {
+      "bytes": 13880,
+      "owner_query_exit": 0,
+      "package_owner": "libboost-date-time1.83.0:amd64: /usr/lib/x86_64-linux-gnu/libboost_date_time.so.1.83.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libboost_date_time.so.1.83.0",
+      "sha256": "c2f445c3efee37ac4d043cc8ac7124308f9fd4ee4378d7e7246977353985537d"
+    },
+    "/usr/lib/x86_64-linux-gnu/libboost_filesystem.so": {
+      "bytes": 157928,
+      "owner_query_exit": 0,
+      "package_owner": "libboost-filesystem1.83.0:amd64: /usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.83.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.83.0",
+      "sha256": "2c7b57a0b57199accc88c1882db981a2181f313b2ad15e5a40a0e28914bf78fd"
+    },
+    "/usr/lib/x86_64-linux-gnu/libboost_program_options.so": {
+      "bytes": 444440,
+      "owner_query_exit": 0,
+      "package_owner": "libboost-program-options1.83.0:amd64: /usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.83.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.83.0",
+      "sha256": "354c882597083950d0df032f1c0e14e56b827565860185f3440cf5b23ae1ce41"
+    },
+    "/usr/lib/x86_64-linux-gnu/libboost_serialization.so": {
+      "bytes": 293048,
+      "owner_query_exit": 0,
+      "package_owner": "libboost-serialization1.83.0:amd64: /usr/lib/x86_64-linux-gnu/libboost_serialization.so.1.83.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libboost_serialization.so.1.83.0",
+      "sha256": "d9ac464397973b3d89821e85740c4f59762dd6d7ac91c6f887339ae2af41fee6"
+    },
+    "/usr/lib/x86_64-linux-gnu/libboost_thread.so": {
+      "bytes": 141488,
+      "owner_query_exit": 0,
+      "package_owner": "libboost-thread1.83.0:amd64: /usr/lib/x86_64-linux-gnu/libboost_thread.so.1.83.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libboost_thread.so.1.83.0",
+      "sha256": "d194d1c6aef3ad0020f1a20dd804a9c3fa3e7d9d49fa4ca1fe8275247c219313"
+    },
+    "/usr/lib/x86_64-linux-gnu/libbsd.so": {
+      "bytes": 170,
+      "owner_query_exit": 0,
+      "package_owner": "libbsd-dev:amd64: /usr/lib/x86_64-linux-gnu/libbsd.so",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libbsd.so",
+      "sha256": "e2ff9ba9bdd610eb64c2005ccb358e97dadd2f186d4adc1c2ba4b5b0f643a1f6"
+    },
+    "/usr/lib/x86_64-linux-gnu/libcrypto.so": {
+      "bytes": 6517312,
+      "owner_query_exit": 0,
+      "package_owner": "libssl3t64:amd64: /usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "sha256": "8bb5f3fdffe280d4453eb79a4663c2c47af70b7c247fe2e94e2da703cee1fd3d"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so": {
+      "bytes": 346904,
+      "owner_query_exit": 0,
+      "package_owner": "libgssapi-krb5-2:amd64: /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2",
+      "sha256": "c290f761873ebeac539911010526e1c5db86218bfcb29672760da46841741de0"
+    },
+    "/usr/lib/x86_64-linux-gnu/libhidapi-libusb.so": {
+      "bytes": 41992,
+      "owner_query_exit": 0,
+      "package_owner": "libhidapi-libusb0:amd64: /usr/lib/x86_64-linux-gnu/libhidapi-libusb.so.0.0.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libhidapi-libusb.so.0.0.0",
+      "sha256": "ad4442070dc4c02c0bdc5cfb41fcf8a383f832b0d323b1ecfb7f63a7e01b657a"
+    },
+    "/usr/lib/x86_64-linux-gnu/libmd.so": {
+      "bytes": 59472,
+      "owner_query_exit": 0,
+      "package_owner": "libmd0:amd64: /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0",
+      "sha256": "1c8c51474c0eb67dabd9f1605097eb58195cdabef64427ae17cfcd2053c37479"
+    },
+    "/usr/lib/x86_64-linux-gnu/libnorm.so": {
+      "bytes": 493576,
+      "owner_query_exit": 0,
+      "package_owner": "libnorm1t64:amd64: /usr/lib/x86_64-linux-gnu/libnorm.so.1",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libnorm.so.1",
+      "sha256": "00b75c0ea021290c260a459edd3b95331564b5779432a489727a1a24e159f64c"
+    },
+    "/usr/lib/x86_64-linux-gnu/libpgm.so": {
+      "bytes": 310472,
+      "owner_query_exit": 0,
+      "package_owner": "libpgm-5.3-0t64:amd64: /usr/lib/x86_64-linux-gnu/libpgm-5.3.so.0.0.128",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libpgm-5.3.so.0.0.128",
+      "sha256": "ea4273bad000882cacc3fe27b66b27c8a06970daef5230584aaec72770893e9c"
+    },
+    "/usr/lib/x86_64-linux-gnu/libprotokit.a": {
+      "bytes": 1242160,
+      "owner_query_exit": 0,
+      "package_owner": "libnorm-dev:amd64: /usr/lib/x86_64-linux-gnu/libprotokit.a",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libprotokit.a",
+      "sha256": "99019423a212eb84d74935fc0e883d9b2e91bf93124126f67bfbbd0bb6b265b7"
+    },
+    "/usr/lib/x86_64-linux-gnu/libreadline.so": {
+      "bytes": 362728,
+      "owner_query_exit": 0,
+      "package_owner": "libreadline8t64:amd64: /usr/lib/x86_64-linux-gnu/libreadline.so.8.2",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libreadline.so.8.2",
+      "sha256": "a3334d88f3f6c6a25736667e0b39db0f68b4e7e6bf758a475aff681ddb33ad8b"
+    },
+    "/usr/lib/x86_64-linux-gnu/librt.a": {
+      "bytes": 8,
+      "owner_query_exit": 0,
+      "package_owner": "libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/librt.a",
+      "resolved": "/usr/lib/x86_64-linux-gnu/librt.a",
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    "/usr/lib/x86_64-linux-gnu/libsodium.so": {
+      "bytes": 375496,
+      "owner_query_exit": 0,
+      "package_owner": "libsodium23:amd64: /usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0",
+      "sha256": "85e2e494494f4f50c4b6d2b4ae90e885da1bfdefd52c4cc5767fd10abff62505"
+    },
+    "/usr/lib/x86_64-linux-gnu/libssl.so": {
+      "bytes": 1101760,
+      "owner_query_exit": 0,
+      "package_owner": "libssl3t64:amd64: /usr/lib/x86_64-linux-gnu/libssl.so.3",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+      "sha256": "4b34859318555bf96d518131bed5fc4d5e35fefa4e1729f49eaa26bd05263850"
+    },
+    "/usr/lib/x86_64-linux-gnu/libunbound.so": {
+      "bytes": 1223808,
+      "owner_query_exit": 0,
+      "package_owner": "libunbound8:amd64: /usr/lib/x86_64-linux-gnu/libunbound.so.8.1.40",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libunbound.so.8.1.40",
+      "sha256": "27ae830d0f3bf0e92045404b0f51fce1d3173d812a76e1c63328008160bb6397"
+    },
+    "/usr/lib/x86_64-linux-gnu/libzmq.so": {
+      "bytes": 811080,
+      "owner_query_exit": 0,
+      "package_owner": "libzmq5:amd64: /usr/lib/x86_64-linux-gnu/libzmq.so.5.2.5",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libzmq.so.5.2.5",
+      "sha256": "dd57b7fc0ee994c65ba8028814b407a54d7457751ba002cf82f3019c77bf2eef"
+    }
+  },
+  "method": "Read generated Ninja target prerequisites and hash each system library without loading the RPC",
+  "payload_executed": false,
+  "schema": "cath-debian13-linked-system-library-pins-v1",
+  "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03"
+}

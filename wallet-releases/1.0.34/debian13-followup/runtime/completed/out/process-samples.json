@@ -1,0 +1,542 @@
+[
+  {
+    "phase": "idle_without_wallet",
+    "tick": 0,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 4,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 4,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 1,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 4,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 4,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 2,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 4,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 4,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 3,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 4,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 5,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 4,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 4,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 5,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 5,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 4,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 5,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 6,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 5,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 5,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 7,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 5,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 5,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 8,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 5,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 5,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_without_wallet",
+    "tick": 9,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 27,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 0,
+        "system_ticks": 5,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 9,
+        "system_ticks": 5,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 0,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 108,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 1,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 108,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 2,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 108,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 3,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 108,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 4,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 108,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 5,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 108,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 6,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 109,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 7,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 109,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 8,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 109,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  },
+  {
+    "phase": "idle_reopened_wallet",
+    "tick": 9,
+    "processes": [
+      {
+        "pid": 1,
+        "comm": "python3",
+        "user_ticks": 28,
+        "system_ticks": 2,
+        "threads": 1
+      },
+      {
+        "pid": 26,
+        "comm": "strace",
+        "user_ticks": 12,
+        "system_ticks": 109,
+        "threads": 1
+      },
+      {
+        "pid": 30,
+        "comm": "cath-wallet-rpc",
+        "user_ticks": 182,
+        "system_ticks": 101,
+        "threads": 2
+      }
+    ]
+  }
+]

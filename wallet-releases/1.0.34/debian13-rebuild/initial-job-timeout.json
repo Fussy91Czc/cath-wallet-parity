@@ -1,0 +1,24 @@
+{
+  "id": "job_f68e1b473cb5",
+  "type": "job_result",
+  "source": "script_run@host_787ffe59f06146d8",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_787ffe59f06146d8",
+  "status": "timeout",
+  "exit_code": -1,
+  "created_at": 1796823225.1393936,
+  "started_at": "2026-12-09T13:33:43.906361+00:00",
+  "finished_at": "2026-12-09T13:43:43.924993+00:00",
+  "duration_s": 600.02,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 600,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "⏱️ Timeout. Output written before the timeout:\n{\"recipe\": \"/home/sentinelx/lajkto-engine/cath-debian13-rebuild-driver-kkxcos4o/rebuild_debian13_rpc.py\", \"sha256\": \"40f75a020e8b30773d6524db71200849511efae394ae6dad7ed9d6618673c0dd\"}\n{\"stage\": \"/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg\", \"receipt\": \"/home/sentinelx/lajkto-engine/cath-debian13-rebuild-lkn3czvg/evidence/rebuild.json\"}\n{\"run\": \"a\", \"stage\": \"clone\", \"time\": \"2026-12-09T13:34:05.287188+00:00\"}\n{\"run\": \"a\", \"stage\": \"checkout\", \"time\": \"2026-12-09T13:34:06.513027+00:00\"}\n{\"run\": \"a\", \"stage\": \"configure\", \"time\": \"2026-12-09T13:34:07.857976+00:00\"}\n{\"run\": \"a\", \"stage\": \"build\", \"time\": \"2026-12-09T13:34:12.585066+00:00\"}\n{\"run\": \"a\", \"stage\": \"readelf\", \"time\": \"2026-12-09T13:39:00.389048+00:00\"}\n{\"run\": \"b\", \"stage\": \"clone\", \"time\": \"2026-12-09T13:39:00.783004+00:00\"}\n{\"run\": \"b\", \"stage\": \"checkout\", \"time\": \"2026-12-09T13:39:01.358181+00:00\"}\n{\"run\": \"b\", \"stage\": \"configure\", \"time\": \"2026-12-09T13:39:02.351945+00:00\"}\n{\"run\": \"b\", \"stage\": \"build\", \"time\": \"2026-12-09T13:39:06.314166+00:00\"}"
+}
