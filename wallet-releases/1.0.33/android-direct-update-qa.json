@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "time_zone": "Europe/Prague",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "test": "Exact public Android 1.0.32 in-app download and system-installer update to publisher-signed 1.0.33",
+  "result": "PASS_OPERATOR_ASSISTED_CONTROLLED_QA",
+  "scope": {
+    "synthetic_zero_funds_wallet_only": true,
+    "api_level": 35,
+    "system_image": "google_apis/x86_64 userdebug; ARM64 app translated",
+    "renderer": "SwiftShader indirect",
+    "avd": "cathdirectupdateqa",
+    "physical_device_test": false,
+    "production_feed_changed_by_test": false,
+    "apk_modified_or_test_resigned": false
+  },
+  "artifacts": {
+    "old": {
+      "filename": "CATH-Wallet-Android-arm64-1.0.32.apk",
+      "package": "eu.lajkto.cathwallet",
+      "version_name": "1.0.32",
+      "version_code": 132,
+      "bytes": 47030449,
+      "sha256": "7fc3ba22dc129672aa8806216fa966992ddf3da855d1e16ee0acdc319a7b50e2"
+    },
+    "new": {
+      "filename": "CATH-Wallet-Android-arm64-1.0.33.apk",
+      "package": "eu.lajkto.cathwallet",
+      "version_name": "1.0.33",
+      "version_code": 133,
+      "bytes": 47038641,
+      "sha256": "05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486",
+      "min_sdk": 26,
+      "target_sdk": 34,
+      "abi": "arm64-v8a"
+    },
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb",
+    "same_original_publisher_certificate": true,
+    "downloaded_cached_and_installed_apk_hashes_equal_new_sha256": true
+  },
+  "checks": [
+    {
+      "id": "initial_public_32",
+      "status": "pass",
+      "evidence": "Exact .32 bytes were installed only for initial test setup. No adb install-r was used to upgrade to .33."
+    },
+    {
+      "id": "actual_old_wallet_update_button",
+      "status": "pass",
+      "evidence": "Visible Check for updates button in .32 was pressed; original https://lajkto.eu/cath/mainnet/ URL returned controlled .33 feed; .32 displayed Version 1.0.33 is available."
+    },
+    {
+      "id": "actual_download_manager",
+      "status": "pass",
+      "evidence": "Visible Download verified update button was pressed. Standard Android DownloadManager fetched the unchanged original HTTPS APK URL; server recorded 200 and 47038641 bytes."
+    },
+    {
+      "id": "old_wallet_candidate_verifier",
+      "status": "pass",
+      "evidence": "The exact .32 client displayed The verified update is ready and Install verified update; its installed cache/cath-update.apk matched the final publisher-signed APK."
+    },
+    {
+      "id": "system_install_source_permission",
+      "status": "pass",
+      "evidence": "The app's install button opened Android Install unknown apps for CATH Wallet Mainnet 1.0.32. Allow from this source was enabled using the normal UI, then Navigate up returned to the old wallet."
+    },
+    {
+      "id": "actual_system_installer",
+      "status": "pass",
+      "evidence": "The wallet's install button opened the system update confirmation. Update was pressed; the system installer displayed App installed. PackageManager records installer=com.google.android.packageinstaller."
+    },
+    {
+      "id": "version_and_install_identity",
+      "status": "pass",
+      "evidence": "PackageManager reports 1.0.33 / 133 with unchanged UID, private data directory, and firstInstallTime."
+    },
+    {
+      "id": "encrypted_wallet_preserved_before_open",
+      "status": "pass",
+      "evidence": "Encrypted key file hash, owner, inode, and size matched before first native opening under .33."
+    },
+    {
+      "id": "native_identity_contact_password",
+      "status": "pass",
+      "evidence": "The shipped native wallet engine opened the original encrypted wallet with the original synthetic password and returned the same address, synthetic self-contact, and zero balance. Only read/create/store/close fixture methods were used; no signing or relay."
+    },
+    {
+      "id": "actual_gui_unlock",
+      "status": "visual_pass",
+      "evidence": "The .33 GUI cold-launched and the original synthetic password opened Overview. The backup onboarding was visible and dismissed with Not now. Final screenshot shows the unlocked wallet and actual .33 balance disclosure."
+    },
+    {
+      "id": "final_foreground",
+      "status": "pass",
+      "evidence": "Final topResumedActivity is eu.lajkto.cathwallet/.CathActivity; process remained alive."
+    },
+    {
+      "id": "guest_isolation_and_cleanup",
+      "status": "pass",
+      "evidence": "IPv4 and IPv6 egress guards remained present through final GUI review. Owned AVD/server stopped, owned ports closed, disposable AVD removed, and QA TLS private material removed."
+    }
+  ],
+  "verification_semantics": {
+    "in_app_checks": "Package name, requested versionName, increasing versionCode, and pinned original publisher signing certificate. This does not claim that .32 downloaded an external SHA256SUMS file.",
+    "independent_qa_sha256": "The server payload, downloaded verified cache file, and installed base.apk independently matched the exact .33 SHA256.",
+    "auxiliary_authenticated_gui_rpc_probe": "Not repeated in this new test; native identity/contact preservation and actual GUI unlock are distinct evidence."
+  },
+  "controlled_https": {
+    "feed_url": "https://lajkto.eu/cath/mainnet/",
+    "apk_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.33.apk",
+    "feed_sha256": "c38ad5291e7b86e857d3b57d0db76d2d193b139315cb356717403ba98e59f148",
+    "qa_system_ca_only_in_disposable_guest": true,
+    "tls_validation_disabled": false,
+    "certificate_pin_disabled": false,
+    "original_url_unchanged": true,
+    "routing": "Guest hosts maps lajkto.eu to 127.0.0.1; adb reverse tcp:443 -> Windows loopback-only TLS server :8448.",
+    "trust": "Temporary system certificate stores and Conscrypt APEX mounts in own guest namespaces; original trust contents preserved plus one QA CA.",
+    "network": "Virtual Wi-Fi connected; captive-portal checks disabled only inside QA guest. Guest OUTPUT accepts loopback and local DHCP broadcast, then drops all other IPv4; IPv6 outside loopback is dropped.",
+    "final_iptables": [
+      "-A OUTPUT -j CATH_QA_OUT",
+      "-A CATH_QA_OUT -o lo -j ACCEPT",
+      "-A CATH_QA_OUT -d 255.255.255.255/32 -p udp --sport 68 --dport 67 -j ACCEPT",
+      "-A CATH_QA_OUT -j DROP",
+      "ip6tables -A OUTPUT ! -o lo -j DROP"
+    ],
+    "external_public_network_used_by_tested_wallet": false
+  },
+  "execution": {
+    "mode": "Operator-assisted targeted QA, not an unattended all-green regression suite",
+    "controller_exit": 0,
+    "first_bootstrap": {
+      "exit": 1,
+      "reason": "adb remount timed out before app installation; own emulator was cleaned up. A single concrete retry used temporary guest namespace binds instead."
+    },
+    "input_assistance": {
+      "initial_strict_accessibility_predicate_failed_twice": true,
+      "reason": "Qt reported Wallet password with password=false; no password was entered by those failed commands.",
+      "resolution": "A bounded read-only helper recovered only the original ephemeral synthetic credential from the one owned QA driver process and entered it into the visually reviewed wallet field; no memory dump or credential value was printed or persisted.",
+      "helper_exit": 1,
+      "helper_exit_reason": "After successful text entry, decoding the IME diagnostic with Windows default encoding failed. A separate bounded IME-state check hid the keyboard; actual original-password GUI unlock subsequently passed."
+    },
+    "no_historical_receipts_rewritten": true,
+    "historical_install_r_harness_exit": 1,
+    "historical_gui_rpc_http401": "Preserved as inconclusive authentication-client evidence, not relabeled passed."
+  },
+  "visual_review": {
+    "agent": "/root/android_upgrade",
+    "reviewed": [
+      "old32-cover.png",
+      "old32-checked-controlled-feed.png",
+      "old32-verified-update-ready.png",
+      "system-unknown-source-permission.png",
+      "system-update-confirmation.png",
+      "system-update-result.png",
+      "new33-cover.png",
+      "new33-unlocked-overview.png"
+    ],
+    "parent_independent_review": {
+      "status": "confirmed",
+      "reviewer": "/root",
+      "finding": "Independently reviewed the old verified-update-ready screen, normal system confirmation, installation success and final unlocked Overview. The final image shows checking/unverified labels, protection inactive/unverified, and the known shared SwiftShader artifacts.",
+      "reviewed": [
+        "old32-verified-update-ready.png",
+        "system-update-confirmation.png",
+        "system-update-result.png",
+        "new33-unlocked-overview.png"
+      ]
+    },
+    "renderer_limit": "Diagonal SwiftShader rendering artifacts occur in both exact .32 and .33. This is not a clean physical-device rendering result.",
+    "offline_balance_limit": "Network is deliberately blocked; the .33 UI correctly remains checking/unverified and does not establish synchronized live balances."
+  },
+  "images": {
+    "old32-cover.png": {
+      "sha256": "f39537d041a2748af35362f5b7a7346be68ede443a50850f1240b20a7541ad38",
+      "bytes": 167230,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": null,
+      "availability": "retained QA evidence; not included in this public image set"
+    },
+    "old32-checked-controlled-feed.png": {
+      "sha256": "663f11fb6f72a86ebaafb9310f366450494195182ee53c157aa000599e5b8e75",
+      "bytes": 57290,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": null,
+      "availability": "retained QA evidence; not included in this public image set"
+    },
+    "old32-verified-update-ready.png": {
+      "sha256": "efdec2a8f6ca46a0d3ae1b00750603b67ba35ba619a060f30cfa665291f8b70e",
+      "bytes": 56743,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": "wallet-releases/1.0.33/android-direct-update/old32-verified-update-ready.png",
+      "public_url": "https://github.com/Fussy91Czc/cath-wallet-parity/blob/main/wallet-releases/1.0.33/android-direct-update/old32-verified-update-ready.png"
+    },
+    "system-unknown-source-permission.png": {
+      "sha256": "a478def1a6e29e55b3f2f6c8af8cb9c44bfffa4425b5410f043c3f6d497afc50",
+      "bytes": 35832,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": null,
+      "availability": "retained QA evidence; not included in this public image set"
+    },
+    "system-source-permitted.png": {
+      "sha256": "087a88f95bb9072bf4b7cbfb6a8bb4e12a7df8519a0849a58add221d45d7eb96",
+      "bytes": 35570,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": null,
+      "availability": "retained QA evidence; not included in this public image set"
+    },
+    "system-update-confirmation.png": {
+      "sha256": "44fc1ee9aa96985e70c128726116eee0133312df2ad8e3e97b8d9fb381612477",
+      "bytes": 17886,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": "wallet-releases/1.0.33/android-direct-update/system-update-confirmation.png",
+      "public_url": "https://github.com/Fussy91Czc/cath-wallet-parity/blob/main/wallet-releases/1.0.33/android-direct-update/system-update-confirmation.png"
+    },
+    "system-update-result.png": {
+      "sha256": "9fa62d22c904960c1c4627783251e9a08c4e432a7f9320d92f4040c6d2d6b64f",
+      "bytes": 141780,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": "wallet-releases/1.0.33/android-direct-update/system-update-result.png",
+      "public_url": "https://github.com/Fussy91Czc/cath-wallet-parity/blob/main/wallet-releases/1.0.33/android-direct-update/system-update-result.png"
+    },
+    "new33-cover.png": {
+      "sha256": "ad6bc3baca5bdf3de50289083a76545cd376bce22eff9d9378ec65d173faa5c7",
+      "bytes": 167213,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": null,
+      "availability": "retained QA evidence; not included in this public image set"
+    },
+    "new33-unlocked-with-onboarding.png": {
+      "sha256": "22a1756b16018028a8e8daed5a20a892146892a4589423692059035115719550",
+      "bytes": 94706,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": null,
+      "availability": "retained QA evidence; not included in this public image set"
+    },
+    "new33-unlocked-overview.png": {
+      "sha256": "a2aef8736a0d6b0eb76244ab796aca57d7b999d93d7d18f8353e63167f0aaacb",
+      "bytes": 78186,
+      "width": 390,
+      "height": 844,
+      "png_crc_valid": true,
+      "public_path": "wallet-releases/1.0.33/android-direct-update/new33-unlocked-overview.png",
+      "public_url": "https://github.com/Fussy91Czc/cath-wallet-parity/blob/main/wallet-releases/1.0.33/android-direct-update/new33-unlocked-overview.png"
+    }
+  },
+  "raw_evidence": {
+    "run_id": "fussai-direct-update-3_y6x_2i",
+    "controller_job": "job_d1729c247be2",
+    "bootstrap_job": "job_785400580175",
+    "private_host_and_absolute_path_omitted": true
+  },
+  "cleanup": {
+    "controller_exit": 0,
+    "owned_ports_closed": {
+      "5110": true,
+      "5610": true,
+      "5611": true,
+      "8448": true
+    },
+    "synthetic_credential_literal_file_hits": [],
+    "disposable_avd_removed": true,
+    "qa_tls_private_material_removed": [
+      "qa-ca.key",
+      "server.key",
+      "server.csr",
+      "qa-ca.srl"
+    ]
+  },
+  "older_public_baseline": {
+    "report": "android-127-static-compatibility.json",
+    "version_name": "1.0.27",
+    "version_code": 127,
+    "publisher_certificate_matches": true,
+    "published_manifest_hash_matches": true,
+    "runtime_upgrade_tested": false
+  }
+}

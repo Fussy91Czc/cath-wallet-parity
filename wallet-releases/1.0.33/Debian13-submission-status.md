@@ -5,8 +5,12 @@ Není k dispozici identifikátor podání ani verdikt Microsoftu.
 
 Pro oficiální [formulář Microsoft Security Intelligence](https://www.microsoft.com/en-us/wdsi/filesubmission)
 byla vybrána cesta **Software developer**. Portál před pokračováním požaduje
-přihlášení k účtu Microsoft. Přihlášení nebylo dokončeno; žádný soubor ani
-formulář proto nebyl odeslán.
+přihlášení k účtu Microsoft. Požadavek na přihlášení byl odmítnut a přihlášení
+nebylo dokončeno; žádný soubor ani formulář proto nebyl odeslán.
+
+Také byl ověřen aktuální [oficiální návod Microsoftu](https://learn.microsoft.com/defender-xdr/submission-guide):
+vzorky se nepřijímají e-mailem a podání bez přihlášení není podporované.
+Podání tedy nebylo nahrazeno odesláním jinému příjemci nebo jinou kategorií.
 
 Připravený vzorek je už veřejný balíček
 `CATH-Wallet-1.0.31-Debian13-amd64.deb`, nikoli privátní kandidát .33.

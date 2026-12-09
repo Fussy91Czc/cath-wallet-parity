@@ -1,0 +1,51 @@
+{
+  "schema": "cath-wallet-android-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "version": "1.0.33",
+  "tag": "cath-wallet-android-v1.0.33-preview",
+  "prerelease": true,
+  "make_latest": false,
+  "expected_stable_tag": "cath-wallet-v1.0.27",
+  "artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.33.apk",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.33.apk",
+    "bytes": 47038641,
+    "sha256": "05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486"
+  },
+  "checksums": {
+    "name": "CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt"
+  },
+  "android": {
+    "package": "eu.lajkto.cathwallet",
+    "version_name": "1.0.33",
+    "version_code": 133,
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "runtime_qa": {
+    "status": "qualified_with_limits",
+    "old_version": "1.0.32",
+    "evidence_path": "wallet-releases/1.0.33/android-runtime-qa.json",
+    "evidence_sha256": "0e586849454704a4b51c8f80ffc3baed284b376b48202eb484772e07feb4e4a6",
+    "full_automation_exit_code": 1
+  },
+  "distribution": {
+    "mode": "preview_in_default_android_feed",
+    "default_in_app_feed_at_initial_publication": "1.0.32",
+    "default_feed_promoted_by_this_release": false,
+    "current_default_in_app_feed": "1.0.33",
+    "feed_promotion_status": "verified",
+    "feed_promotion_record": "wallet-releases/1.0.33/Android-feed-promotion.json",
+    "feed_promotion_sha256": "8d2154b58b832af7e6cee78e1fbb80af9bc926de692a4297db0838221c77f11d"
+  },
+  "direct_update_qa": {
+    "status": "passed_operator_assisted_controlled_qa",
+    "old_version": "1.0.32",
+    "evidence_path": "wallet-releases/1.0.33/android-direct-update-qa.json",
+    "evidence_sha256": "b8b46a7f329828cd7e877f228cef6d2f5a271b4057e971bc88330d5fdc689cb6",
+    "controller_exit_code": 0,
+    "system_installer_used": true,
+    "physical_devices_tested": false,
+    "runtime_1_0_27_tested": false
+  }
+}
