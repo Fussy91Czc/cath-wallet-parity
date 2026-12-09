@@ -11,7 +11,7 @@ ověřené kroky aktualizace a zbývající podmínky vydání.
 | Debian 11 Legacy | **1.0.33** | Skutečný aktualizátor 1.0.31, správný archiv, zachování testovací peněženky a GUI | Další jiné distribuce nejsou tímto testem kvalifikované |
 | Linux AppImage | **1.0.33** | Skutečný aktualizátor 1.0.31, správný AppImage, zachování dat a GUI v extract-and-run | FUSE mounting nebyl ověřen |
 | Windows x64 | **1.0.31 preview** | Kandidát .33: přesné balíčky, offline zachování klíčového souboru/adresy/kontaktu, vestavěný GUI layout test | Běžné odemčení po aktualizaci a celý aktualizátor/nahrazení/restart v odděleném Windows profilu nebo runneru |
-| Android ARM64 | **1.0.32 preview** | Kandidát .33: identita balíčku, vyšší versionCode a dostupný původní vydavatelský podpis; testy zachování syntetických dat | Úplný ověřený průchod otevřením GUI po aktualizaci, vykreslení a následný test vydavatelsky podepsané aktualizace |
+| Android ARM64 | **1.0.32 preview** | Podepsaný kandidát .33: přesný `adb install-r` z veřejné .32, zachování klíčů/adresy/kontaktu a vizuálně ověřené odemčení; kvalifikován pro omezené preview | Zveřejnění .33, celý in-app download/installer, dodatečný RPC probe (HTTP 401) a fyzické telefony; celý harness skončil exit 1 |
 | Debian 13 | **Kanál pozastaven** | Statická shoda prověřovaného RPC v archivech .27/.31/.33 a přesný rozsah nálezu Defenderu | Bezpečnostní rozhodnutí k analyzovanému souboru, potom izolovaný upgrade a GUI |
 | macOS / iOS | Bez vydaného balíčku | Tato sada je nekvalifikuje | Platformní sestavení, podpisy a instalační/upgrade testy |
 
@@ -31,14 +31,19 @@ který program spouští každá starší nabídka systému. Starší Ubuntu mů
 AppImage; pro nainstalovaný Ubuntu DEB použij výslovný odkaz na oficiální stránce.
 
 Android má vlastní kontrolu podpisu a systémové potvrzení instalace. Peněženku
-kvůli aktualizaci neodinstalovávej ani nemaž její data. Dokud není nová Android
-verze kvalifikovaná, veřejný kanál nabízí 1.0.32.
+kvůli aktualizaci neodinstalovávej ani nemaž její data. Podepsaný kandidát 1.0.33 prošel výše vymezeným ověřením aktualizace;
+veřejný kanál v okamžiku tohoto záznamu ještě nabízí 1.0.32.
+[Podrobný Android report včetně neúspěšné dodatečné automatické kontroly](Android-upgrade-verification.md).
 
 U Debianu 13 starý aktualizátor nyní nenajde žádný balíček a může zobrazit
 „Vydání se nepodařilo ověřit“. Konkrétní důvod vysvětluje
 [bezpečnostní audit](Debian13-security-hold.md). Samotný návrat na .27 či .31
 neřeší prověřovanou shodu RPC. Archivy zůstaly neměnné; nejsou doporučením
 k nynější instalaci.
+
+Podklad pro Microsoft je připravený včetně ověřeného veřejného balíčku .31.
+Přihlášení do portálu nebylo dokončeno, takže podání **zatím není odeslané**
+a není k dispozici identifikátor ani verdikt. [Stav podání a připravený text](Debian13-submission-status.md).
 
 ## Zdrojový kód a platby
 
@@ -58,8 +63,10 @@ Společná produkční platba ani soukromá PQ migrace nejsou touto prací aktiv
 ## Podklady
 
 - [Linux upgrade](Linux-upgrade-verification.md)
+- [Android: podepsaná aktualizace a meze ověření](Android-upgrade-verification.md)
 - [Windows upgrade a přesné hranice testů](Windows-upgrade-verification.md)
 - [Původní aktualizační parser a pozastavení celého Debian13 kanálu](Update-channel-verification.md)
 - [Strojově čitelný Windows záznam](Windows-upgrade-evidence.json)
 - [Strojově čitelný záznam kanálů](Update-channel-evidence.json)
 - [Debian13 statický bezpečnostní audit](Debian13-security-hold.md)
+- [Debian13: stav podání Microsoftu](Debian13-submission-status.md)
