@@ -1,0 +1,1 @@
+{"action": "guest_commands", "commands": [["sh", "-c", "'dumpsys window | grep -E \"mCurrentFocus|mFocusedApp\"'"], ["sh", "-c", "'dumpsys activity activities | grep -E \"topResumedActivity|ResumedActivity\"'"], ["pidof", "eu.lajkto.cathwallet"]]}

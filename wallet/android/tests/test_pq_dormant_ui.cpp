@@ -15,10 +15,34 @@ public:
        {"approved",false},{"publicChoice",true},{"readiness",""},{"canPreview",true},{"canApprove",true},{"busy",false},{"paused",false},{"stopped",false},
        {"owner",QString(64,'a')},{"legacy","10.00000000"},{"pqTotal",""},{"pqAvailable",""},
        {"completed",""},{"state","ready"},{"allowed",true},{"pending",false},{"reviewing",false},
-       {"address",""},{"txid",""},{"minimumFee",""},{"lastTxid",""},{"hasDraft",false},{"stopFailed",false},{"canReadStatus",true}};
-    int refreshClicks=0, approveClicks=0;
+       {"address",""},{"txid",""},{"minimumFee",""},{"lastTxid",""},{"hasDraft",false},{"stopFailed",false},{"canReadStatus",true},
+       {"newBatch",false},{"canStartNewBatch",false}};
+    int refreshClicks=0, approveClicks=0, startClicks=0, previewClicks=0, discardClicks=0, stopClicks=0;
+    QString requestedSource, requestedFee;
+    bool requestedDisclosure=false;
     Q_INVOKABLE void refreshStatus(){++refreshClicks;}
     Q_INVOKABLE void approve(){++approveClicks;}
+    Q_INVOKABLE void startNewBatch(){
+        ++startClicks;
+        v["newBatch"]=true;v["canStartNewBatch"]=false;v["canPreview"]=true;v["state"]="new_batch";
+        emit changed();
+    }
+    Q_INVOKABLE void preview(const QString &source,const QString &fee,bool acknowledged){
+        ++previewClicks;requestedSource=source;requestedFee=fee;requestedDisclosure=acknowledged;
+        v["hasDraft"]=true;v["canPreview"]=false;v["canApprove"]=true;v["state"]="review";
+        v["principal"]="0.80000000";v["fee"]="0.10000000";v["source"]="1.00000000";v["change"]="0.10000000";
+        v["maxSource"]=source;v["maxFee"]=fee;v["txid"]=QString(64,'b');
+        emit changed();
+    }
+    Q_INVOKABLE void discardPreview(){
+        ++discardClicks;v["hasDraft"]=false;v["newBatch"]=false;v["canPreview"]=false;
+        v["canApprove"]=false;v["canStartNewBatch"]=true;v["state"]="confirmed";emit changed();
+    }
+    Q_INVOKABLE void stop(){
+        ++stopClicks;v["hasDraft"]=false;v["newBatch"]=false;v["canPreview"]=false;
+        v["canApprove"]=false;v["canStartNewBatch"]=true;v["stopped"]=true;v["paused"]=false;v["state"]="stopped";
+        emit changed();
+    }
     QVariantMap view()const{return v;}
     void height(int h){v["activationHeight"]=h;emit changed();}
 signals:
@@ -71,7 +95,7 @@ int main(int argc,char **argv){
             if(!QTest::qWaitFor([&]{return enabled(migration)&&enabled(payment)&&content(migrationStatus).contains("205")&&!paymentStatus->property("visible").toBool();}))return 1;
             auto *readiness=find("pqMigrationReadiness"),*verify=find("pqMigrationVerifyBackup");
             if(!readiness||!verify)return 1;
-            for(const QString reason:{"backup","visibility","node","sync","verify","other_payment","busy","no_funds"}) {
+            for(const QString reason:{"locked","inactive","backup_error","backup","visibility","node","sync","verify","other_payment","busy","no_funds"}) {
                 model.v["readiness"]=reason;
                 model.v["canPreview"]=false;
                 emit model.changed();
@@ -89,7 +113,67 @@ int main(int argc,char **argv){
             emit model.changed();
             if(!QTest::qWaitFor([&]{return refresh->property("visible").toBool()&&enabled(refresh)&&content(last).contains(QString(64,'a'));}))return 1;
             if(!QMetaObject::invokeMethod(refresh,"clicked")||model.refreshClicks!=1||model.approveClicks!=0)return 1;
-            qInfo()<<"Dormant/review and read-only refresh QML gates passed"<<language;
+
+            auto *start=find("pqMigrationStartNewBatch"),*continuation=find("pqMigrationContinuationInfo");
+            auto *approve=find("pqMigrationApprove"),*cancel=find("pqMigrationCancel"),*stop=find("pqMigrationStop");
+            if(!start||!continuation||!approve||!cancel||!stop)return 1;
+            const auto visible=[](QObject *o){return o->property("visible").toBool();};
+            if(language=="en"&&content(start)!="Continue with another batch")return 1;
+            if(language=="de"&&content(start)!=QString::fromUtf8("Mit einer weiteren Übertragung fortfahren"))return 1;
+            if(language=="cs"&&content(start)!=QString::fromUtf8("Pokračovat další dávkou"))return 1;
+
+            // Confirmed history must offer an explicit fresh preparation, even
+            // when the previous consent was stopped, paused or exhausted.
+            for(const QString previous:{"stopped","paused","done","confirmed"}) {
+                model.v["stopped"]=previous=="stopped";model.v["paused"]=previous=="paused";
+                model.v["state"]=previous;model.v["newBatch"]=false;model.v["canPreview"]=false;
+                model.v["hasDraft"]=false;model.v["canApprove"]=false;model.v["canStartNewBatch"]=false;
+                model.v["readiness"]="verify";
+                emit model.changed();
+                if(!QTest::qWaitFor([&]{return visible(start)&&!enabled(start)&&!visible(source)&&!visible(fee)
+                    &&visible(verify)&&visible(continuation)&&!content(continuation).isEmpty();}))return 1;
+
+                model.v["readiness"]="";model.v["canStartNewBatch"]=true;
+                emit model.changed();
+                model.height(0);
+                if(!QTest::qWaitFor([&]{return visible(start)&&!enabled(start);}))return 1;
+                model.height(205);
+                if(!QTest::qWaitFor([&]{return enabled(start)&&!visible(migration)&&!visible(approve);}))return 1;
+
+                // A stale amount or disclosure from an abandoned attempt cannot
+                // become consent for the next batch. Starting does not prepare
+                // a transaction or approve a transfer.
+                source->setProperty("text","99");fee->setProperty("text","9");disclosure->setProperty("checked",true);
+                const int starts=model.startClicks,previews=model.previewClicks,approvals=model.approveClicks;
+                if(!QMetaObject::invokeMethod(start,"clicked"))return 1;
+                if(!QTest::qWaitFor([&]{return !visible(start)&&visible(source)&&visible(fee)&&visible(migration)
+                    &&!enabled(migration)&&!visible(approve)&&visible(stop)&&content(source).isEmpty()&&content(fee).isEmpty()
+                    &&!disclosure->property("checked").toBool();}))return 1;
+                if(model.startClicks!=starts+1||model.previewClicks!=previews||model.approveClicks!=approvals)return 1;
+                if(!content(last).contains(QString(64,'a'))||!visible(last))return 1;
+
+                if(!QMetaObject::invokeMethod(usedBalance,"clicked"))return 1;
+                fee->setProperty("text","0.20");disclosure->setProperty("checked",true);
+                if(!QTest::qWaitFor([&]{return enabled(migration);}))return 1;
+                if(!QMetaObject::invokeMethod(migration,"clicked"))return 1;
+                if(!QTest::qWaitFor([&]{return visible(approve)&&enabled(approve)&&visible(cancel)&&!visible(source);}))return 1;
+                if(model.previewClicks!=previews+1||model.approveClicks!=approvals||model.requestedSource!="10.00000000"
+                    ||model.requestedFee!="0.20"||!model.requestedDisclosure||disclosure->property("checked").toBool())return 1;
+
+                const int discarded=model.discardClicks;
+                if(!QMetaObject::invokeMethod(cancel,"clicked"))return 1;
+                if(!QTest::qWaitFor([&]{return visible(start)&&enabled(start)&&!visible(approve)&&!visible(source);}))return 1;
+                if(model.discardClicks!=discarded+1||model.approveClicks!=approvals
+                    ||model.v["stopped"].toBool()!=(previous=="stopped")||model.v["paused"].toBool()!=(previous=="paused"))return 1;
+
+                if(!QMetaObject::invokeMethod(start,"clicked"))return 1;
+                if(!QTest::qWaitFor([&]{return visible(stop)&&visible(source);}))return 1;
+                const int stops=model.stopClicks;
+                if(!QMetaObject::invokeMethod(stop,"clicked"))return 1;
+                if(!QTest::qWaitFor([&]{return visible(start)&&!visible(source)&&!visible(approve);}))return 1;
+                if(model.stopClicks!=stops+1||model.approveClicks!=approvals||!content(last).contains(QString(64,'a')))return 1;
+            }
+            qInfo()<<"Dormant/review, read-only refresh and explicit new-batch QML gates passed"<<language;
         }
         app.removeTranslator(&translator);
     }

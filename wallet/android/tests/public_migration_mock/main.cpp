@@ -73,6 +73,9 @@ void newBatchRequiresFreshExplicitReview() {
     Fixture f;f.seen=Fixture::Confirmed;QCOMPARE(f.journal().approve({300000000,200000000},old),j::Result::Ok);
     PqMigration c(f.wallet,f.setup,f.prefs);
     c.refreshStatus();f.rpc.drain();QVERIFY(f.noSpend());
+    const auto original=f.bytes();
+    c.preview("1","0.20",true);f.rpc.drain();QVERIFY(f.noSpend());
+    c.startNewBatch();f.rpc.drain();QVERIFY(f.noSpend());QCOMPARE(f.bytes(),original);
     c.preview("1","0.20",false);f.rpc.drain();QVERIFY(f.noSpend());
     c.preview("1","0.20",true);f.rpc.drain();
     QCOMPARE(c.view()["state"].toString(),QString("review"));
@@ -108,7 +111,7 @@ void statusAfterVisibilityRevocationNeverReactivatesApproval() {
 void stopBetweenReviewAndPendingApproveThenRestart() {
     Fixture f;f.seen=Fixture::Confirmed;QCOMPARE(f.journal().approve({300000000,200000000},old),j::Result::Ok);
     {
-        PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();c.preview("1","0.20",true);f.rpc.drain();
+        PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();c.startNewBatch();f.rpc.drain();c.preview("1","0.20",true);f.rpc.drain();
         c.approve();QVERIFY(!f.rpc.queue.empty());
         c.stop();f.rpc.calls.clear();f.rpc.drain();QVERIFY(f.rpc.calls.empty());
         j::Snapshot disk;QCOMPARE(f.journal().read(disk),j::Result::Ok);QCOMPARE(disk.control,j::Control::Stopped);
@@ -121,7 +124,7 @@ void stopBetweenReviewAndPendingApproveThenRestart() {
 }
 void stopAfterJournalCommitBeforeRelayCallback() {
     Fixture f;f.seen=Fixture::Confirmed;QCOMPARE(f.journal().approve({300000000,200000000},old),j::Result::Ok);
-    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();c.preview("1","0.20",true);f.rpc.drain();c.approve();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();c.startNewBatch();f.rpc.drain();c.preview("1","0.20",true);f.rpc.drain();c.approve();
     for(int i=0;i<70 && c.view()["lastTxid"].toString()!=NEW;i++){
         QVERIFY(!f.rpc.queue.empty());auto cb=std::move(f.rpc.queue.front());f.rpc.queue.pop_front();cb();
     }
@@ -139,6 +142,87 @@ void refusesZeroPrincipalEvenUnderValidCaps() {
     c.preview("1","0.20",true);f.rpc.drain();
     QCOMPARE(c.view()["state"].toString(),QString("inspect"));c.approve();f.rpc.drain();
     QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));
+}
+void newConsentAfterExhaustedPlan_data() {
+    QTest::addColumn<int>("control");
+    QTest::newRow("active-exhausted")<<int(j::Control::Active);
+    QTest::newRow("stopped-confirmed")<<int(j::Control::Stopped);
+    QTest::newRow("paused-confirmed")<<int(j::Control::Paused);
+}
+void newConsentAfterExhaustedPlan() {
+    QFETCH(int,control);
+    Fixture f;f.seen=Fixture::Confirmed;
+    QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    if(control==int(j::Control::Stopped))QCOMPARE(f.journal().stop(),j::Result::Ok);
+    if(control==int(j::Control::Paused))QCOMPARE(f.journal().pause(),j::Result::Ok);
+    const auto original=f.bytes();QVERIFY(original.startsWith(QByteArray("CATH-PQ-MIGRATION-JOURNAL\x01")));
+    {
+        PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+        QVERIFY(c.view()["canStartNewBatch"].toBool());QVERIFY(!c.view()["canPreview"].toBool());
+        c.preview("2","0.20",true);c.approve();f.rpc.drain();QVERIFY(f.noSpend());QCOMPARE(f.bytes(),original);
+        c.startNewBatch();f.rpc.drain();
+        QVERIFY(c.view()["newBatch"].toBool());QVERIFY(c.view()["canPreview"].toBool());
+        QCOMPARE(c.view()["state"].toString(),QString("new_batch"));QVERIFY(f.noSpend());QCOMPARE(f.bytes(),original);
+        // The timer/status path must neither reactivate the old consent nor hide the new preparation.
+        c.refreshStatus();f.rpc.drain();QCOMPARE(c.view()["state"].toString(),QString("new_batch"));
+        QCOMPARE(f.bytes(),original);QVERIFY(f.noSpend());
+        c.preview("2","0.20",true);f.rpc.drain();QVERIFY(c.view()["hasDraft"].toBool());
+        QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),original);
+        c.discardPreview();f.rpc.drain();QVERIFY(!c.view()["newBatch"].toBool());QVERIFY(!c.view()["hasDraft"].toBool());
+        QCOMPARE(f.bytes(),original);c.approve();f.rpc.drain();QVERIFY(!f.rpc.calls.contains("sign"));
+        c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();c.approve();f.rpc.drain();
+        QCOMPARE(f.rpc.calls.count("send_raw_transaction"),1);QCOMPARE(c.view()["lastTxid"].toString(),NEW);
+        QVERIFY(!c.view()["newBatch"].toBool());
+        j::Snapshot saved;QCOMPARE(f.journal().read(saved),j::Result::Ok);
+        QCOMPARE(saved.control,j::Control::Active);QCOMPARE(saved.entries.size(),2);
+        QCOMPARE(saved.entries.first().tx.txid,OLD);QCOMPARE(saved.entries.first().tx.blob,OLD_WIRE);
+        QCOMPARE(saved.budget.maxSource,quint64(100000000));QCOMPARE(saved.budget.maxFee,quint64(10000000));
+        QCOMPARE(saved.consents.size(),1);QCOMPARE(saved.consents.first().firstEntry,qsizetype(1));
+        QCOMPARE(saved.consents.first().budget.maxSource,quint64(200000000));
+        QCOMPARE(saved.consents.first().budget.maxFee,quint64(20000000));
+        QVERIFY(f.bytes().startsWith(QByteArray("CATH-PQ-MIGRATION-JOURNAL\x02")));
+    }
+    f.rpc.calls.clear();const auto after=f.bytes();
+    PqMigration restarted(f.wallet,f.setup,f.prefs);restarted.refreshStatus();f.rpc.drain();
+    QCOMPARE(restarted.view()["lastTxid"].toString(),NEW);QVERIFY(!restarted.view()["newBatch"].toBool());
+    QVERIFY(f.noSpend());QCOMPARE(f.bytes(),after);
+}
+void staleHistoryCannotOpenOrApproveNewConsent() {
+    for(const auto seen:{Fixture::Missing,Fixture::Pool}) {
+        Fixture f;f.seen=Fixture::Confirmed;QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+        QCOMPARE(f.journal().stop(),j::Result::Ok);const auto original=f.bytes();
+        PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+        f.seen=seen;c.startNewBatch();f.rpc.drain();
+        QVERIFY(!c.view()["newBatch"].toBool());QVERIFY(!c.view()["canPreview"].toBool());
+        QCOMPARE(f.bytes(),original);QVERIFY(f.noSpend());
+        f.seen=Fixture::Confirmed;c.refreshStatus();f.rpc.drain();c.startNewBatch();f.rpc.drain();
+        c.preview("2","0.20",true);f.rpc.drain();QVERIFY(c.view()["hasDraft"].toBool());
+        f.seen=seen;c.approve();f.rpc.drain();
+        QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),original);
+    }
+}
+void changedTipAndStopCancelNewPreparation() {
+    Fixture f;f.seen=Fixture::Confirmed;QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    QCOMPARE(f.journal().stop(),j::Result::Ok);const auto original=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();f.rpc.calls.clear();
+    c.startNewBatch();
+    for(int i=0;i<30 && !f.rpc.calls.contains("get_block");++i){
+        QVERIFY(!f.rpc.queue.empty());auto cb=std::move(f.rpc.queue.front());f.rpc.queue.pop_front();cb();
+    }
+    QVERIFY(f.rpc.calls.contains("get_block"));f.changedTip=true;f.rpc.drain();
+    QVERIFY(!c.view()["newBatch"].toBool());QVERIFY(!c.view()["canPreview"].toBool());QVERIFY(f.noSpend());QCOMPARE(f.bytes(),original);
+    f.changedTip=false;c.refreshStatus();f.rpc.drain();c.startNewBatch();c.stop();f.rpc.drain();
+    QVERIFY(!c.view()["newBatch"].toBool());QVERIFY(f.noSpend());QCOMPARE(f.bytes(),original);
+    c.refreshStatus();f.rpc.drain();c.startNewBatch();f.rpc.drain();c.preview("2","0.20",true);f.rpc.drain();c.approve();c.stop();f.rpc.drain();
+    QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),original);
+}
+void proofRevocationCancelsNewPreparation() {
+    Fixture f;f.seen=Fixture::Confirmed;QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    QCOMPARE(f.journal().stop(),j::Result::Ok);const auto original=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();c.startNewBatch();f.rpc.drain();
+    c.preview("2","0.20",true);f.setup.proof=false;emit f.setup.changed();f.rpc.drain();
+    QVERIFY(!c.view()["newBatch"].toBool());QVERIFY(!c.view()["hasDraft"].toBool());QVERIFY(!c.view()["canStartNewBatch"].toBool());
+    QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));QCOMPARE(f.bytes(),original);
 }
 };
 QTEST_GUILESS_MAIN(Tests)

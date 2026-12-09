@@ -1,0 +1,37 @@
+{
+  "schema": "cath-android-134-feed-promotion-v1",
+  "status": "promoted_and_verified",
+  "qualified_commit": "e42f9a4b0ac4912f2f4fbd251c1a61e08db42934",
+  "release_id": 475138328,
+  "artifact_sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92",
+  "deployment_receipt": {
+    "path": "feed-deployment.json",
+    "sha256": "de692ed9304e5f5514a1a46803f862e79874c37f05d5308df098c61b0421d208"
+  },
+  "shipping_parser_receipt": {
+    "path": "shipping-parser.json",
+    "sha256": "1176da99e5418e3177f3dd285bca101212897f44d6b1fdf3f7013c612460bfc9"
+  },
+  "channels": {
+    "Android": "1.0.34",
+    "Windows": "1.0.31",
+    "Ubuntu22": "1.0.33",
+    "Debian11": "1.0.33",
+    "AppImage": "1.0.33",
+    "Debian13": null,
+    "Unsupported": null
+  },
+  "languages": [
+    "cs",
+    "en",
+    "de"
+  ],
+  "all_parser_exit_codes_zero": true,
+  "all_public_html_matches_deployed_server_observations": true,
+  "original_content_and_links_retained": true,
+  "backup_and_compare_before_restore_rollback_retained": true,
+  "fresh_mtime_applied": true,
+  "protected_fussai_files_unchanged": true,
+  "apache_error_log": "not_readable_by_service_account; no claim of log inspection",
+  "runtime_scope": "Actual in-app public .33 to signed .34 update was qualified separately on an isolated emulator; the public production feed was then checked with the unchanged shipping parser."
+}

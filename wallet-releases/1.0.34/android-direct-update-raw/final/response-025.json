@@ -1,0 +1,164 @@
+{
+  "nodes": [
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/content",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,200][390,596]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[24,216][366,328]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "CATH Wallet Mainnet",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[97,282][293,306]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "1.0.33",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[174,312][216,328]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,344][390,404]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "Allow from this source",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[24,362][234,386]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,344][390,404]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "Your phone and personal data are more vulnerable to attack by unknown apps. By installing apps from this source, you agree that you are responsible for any damage to your phone or loss of data that may result from their use.",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[24,460][374,556]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,200]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[4,28][52,76]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Navigate up",
+      "resource-id": "",
+      "bounds": "[16,40][40,64]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[8,32][48,72]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[56,40][276,64]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "Install unknown apps",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[24,138][366,182]",
+      "clickable": "false",
+      "password": "false"
+    }
+  ]
+}

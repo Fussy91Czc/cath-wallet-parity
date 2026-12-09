@@ -1,0 +1,12 @@
+OpenJDK 64-Bit Server VM warning: Insufficient space for shared memory file:
+   338840
+Try using the -Djava.io.tmpdir= option to select an alternate temp location.
+
+Failed to load signer "signer #1"
+java.io.IOException: Failed to read Key "cath-wallet-preview" password for signer #1 : end of file reached in /opt/sentinelx-cloud-core/.local/share/cath-wallet/android-preview-signing/password
+	at com.android.apksigner.PasswordRetriever.getPasswords(PasswordRetriever.java:175)
+	at com.android.apksigner.SignerParams.loadPrivateKeyAndCertsFromKeyStore(SignerParams.java:354)
+	at com.android.apksigner.SignerParams.loadPrivateKeyAndCerts(SignerParams.java:237)
+	at com.android.apksigner.ApkSignerTool.getSignerConfig(ApkSignerTool.java:449)
+	at com.android.apksigner.ApkSignerTool.sign(ApkSignerTool.java:362)
+	at com.android.apksigner.ApkSignerTool.main(ApkSignerTool.java:94)

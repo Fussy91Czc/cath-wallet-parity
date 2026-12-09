@@ -1,0 +1,36 @@
+name: Mirror verified CATH Android 1.0.34 preview
+on:
+  push:
+    branches: [android-1.0.34-release]
+    paths:
+      - .github/workflows/android-1.0.34-release.yml
+      - scripts/cath_android_134_gate.py
+      - scripts/cath-android-134-release.py
+      - Android-1.0.34-Release-Notes.md
+      - wallet-releases/1.0.34/android-preview-manifest.json
+      - wallet-releases/1.0.34/android-build.json
+      - wallet-releases/1.0.34/regression-tests.json
+      - wallet-releases/1.0.34/android-direct-update-qa.json
+      - wallet-releases/1.0.34/android-direct-update/**
+permissions:
+  contents: read
+concurrency:
+  group: android-1.0.34-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity' && github.ref == 'refs/heads/android-1.0.34-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Require actual new build, regression and signed Android upgrade qualification
+        run: python3 scripts/cath_android_134_gate.py --repo-root "$GITHUB_WORKSPACE"
+      - name: Mirror exact Android preview without executing the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/cath-android-134-release.py --repo-root "$GITHUB_WORKSPACE" --staging "$RUNNER_TEMP/cath-android-134-mirror" --publish

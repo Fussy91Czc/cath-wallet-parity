@@ -1,0 +1,67 @@
+{
+  "task": "Android .34 migration resume real backend with synthetic RPC and journal",
+  "main_baseline": "3fd178ee459e7baf04348a4e30d45539197ec241",
+  "real_wallet_access": false,
+  "network_relay": false,
+  "stages": [
+    {
+      "step": "backend-configure",
+      "exit_code": 0,
+      "seconds": 0.82,
+      "log": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/logs/backend-configure.log",
+      "log_sha256": "4caa5f92f50d77320ddedd5a6be2cb776bf2a6fc63f20af296f870f4855f9890"
+    },
+    {
+      "step": "backend-build",
+      "exit_code": 0,
+      "seconds": 12.899,
+      "log": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/logs/backend-build.log",
+      "log_sha256": "93305f4ded7175980df3ad8f4c7b7634ce607ab0c32496a7d5c1654568de78cf"
+    },
+    {
+      "step": "backend-ctest",
+      "exit_code": 0,
+      "seconds": 0.869,
+      "log": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/logs/backend-ctest.log",
+      "log_sha256": "911c292810d49ddc6afba0922d67c83160a3759b5ee4fceb4204de9d6970e8db"
+    }
+  ],
+  "status": "passed",
+  "patched_files": [
+    {
+      "path": "wallet/android/pqmigration.h",
+      "sha256": "2495992e6fb1034f28edaad8bf1653f24e2b5a2529e2222e07669fea822da43e",
+      "bytes": 2981
+    },
+    {
+      "path": "wallet/android/pqmigration.cpp",
+      "sha256": "c59091eccb34cfb2824345f41c664418c478a127544b1628001c7e8798beb523",
+      "bytes": 26909
+    },
+    {
+      "path": "wallet/android/pqjournal.h",
+      "sha256": "14ba7122d92f0e24d196a367f2539d60a31ec7b33bae2c806e8d5d874bc99cb5",
+      "bytes": 3530
+    },
+    {
+      "path": "wallet/android/pqjournal.cpp",
+      "sha256": "d2051451f618b3fc82a2f067aa2223f5e0f7d27ab493839a884dda87b0300598",
+      "bytes": 19467
+    },
+    {
+      "path": "wallet/android/tests/test_pqjournal.cpp",
+      "sha256": "a4dda2165494cc8eb351cd7f8f359f726c41274b024a312af70d3ef5e5b6c04e",
+      "bytes": 20102
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/main.cpp",
+      "sha256": "1563834f7d8f305d72d0ae311dc08c319a2a86a8a15485b08fcd0afc86b74b76",
+      "bytes": 15794
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/stubs.h",
+      "sha256": "62d9945b93ac3a0b52256403ab5cc0320bbf901aa881fc248ced85db38badb45",
+      "bytes": 2147
+    }
+  ]
+}

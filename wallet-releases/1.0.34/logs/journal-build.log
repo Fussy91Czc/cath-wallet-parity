@@ -1,0 +1,5 @@
+[1/5] Automatic MOC and UIC for target test-pq-migration-journal
+[2/5] Building CXX object CMakeFiles/test-pq-migration-journal.dir/test-pq-migration-journal_autogen/mocs_compilation.cpp.o
+[3/5] Building CXX object CMakeFiles/test-pq-migration-journal.dir/pqjournal.cpp.o
+[4/5] Building CXX object CMakeFiles/test-pq-migration-journal.dir/tests/test_pqjournal.cpp.o
+[5/5] Linking CXX executable test-pq-migration-journal

@@ -1,0 +1,10 @@
+{
+  "package": {
+    "version": "1.0.33",
+    "code": "133",
+    "firstInstallTime": "2026-12-09 12:59:54",
+    "uid": "10209",
+    "path": "/data/user/0/eu.lajkto.cathwallet"
+  },
+  "launch": "Starting: Intent { cmp=eu.lajkto.cathwallet/.CathActivity }\nStatus: ok\nLaunchState: COLD\nActivity: eu.lajkto.cathwallet/.CathActivity\nTotalTime: 2494\nWaitTime: 2499\nComplete"
+}

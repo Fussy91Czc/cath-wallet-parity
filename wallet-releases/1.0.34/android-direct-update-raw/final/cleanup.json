@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-12-09T12:08:00.875490+00:00",
+  "owned_ports_closed": {
+    "5124": true,
+    "5624": true,
+    "5625": true,
+    "8454": true
+  },
+  "owned_emulator_processes_remaining": 0,
+  "owned_vm_deleted": true,
+  "test_app_uninstalled": true,
+  "test_package_absent_after_uninstall": true,
+  "guest_airplane_mode_before_stop": "1",
+  "guest_wifi_before_stop": "disabled",
+  "private_test_server_keys_deleted": true,
+  "host_trust_store_modified": false,
+  "public_sdk_deleted_or_changed": false,
+  "controller_exit": 0
+}

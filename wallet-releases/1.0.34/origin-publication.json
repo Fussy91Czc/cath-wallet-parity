@@ -1,0 +1,46 @@
+{
+  "schema": "cath-android-134-origin-publication-v1",
+  "qualified_commit": "e42f9a4b0ac4912f2f4fbd251c1a61e08db42934",
+  "stage": "/var/lib/sentinelx/uploads/cath-android-134-release-9sy9yvfr",
+  "gate": {
+    "local_evidence_gate": "satisfied",
+    "artifact_sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92",
+    "network_actions": false,
+    "publication_performed": false
+  },
+  "page_candidate": {
+    "before_sha256": "0865ea2e6f72c7797c9e461b377e3e78a3a1bc434f70d3c0e10dbbbb2b8e9b80",
+    "after_sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+    "output_bytes": 48759,
+    "existing_content_and_links_unchanged": true,
+    "debian13_hold_retained": true,
+    "php_lint": "pass",
+    "live_deployment": false
+  },
+  "assets": [
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.34.apk",
+      "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk",
+      "bytes": 47046833,
+      "sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92",
+      "already_existed_identically": false,
+      "uid": 999,
+      "gid": 986,
+      "mode": "0o644",
+      "http_status": 200
+    },
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.34-SHA256SUMS.txt",
+      "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.34-SHA256SUMS.txt",
+      "bytes": 103,
+      "sha256": "7a7662463e57481a9918772b16f8aa723357b325fe8a23f677b4aec1923285c6",
+      "already_existed_identically": false,
+      "uid": 999,
+      "gid": 986,
+      "mode": "0o644",
+      "http_status": 200
+    }
+  ],
+  "updater_page_changed": false,
+  "protected_files_unchanged": true
+}

@@ -1,0 +1,1 @@
+{"action": "guest_commands", "commands": [["am", "force-stop", "eu.lajkto.cathwallet"], ["cmd", "connectivity", "airplane-mode", "enable"], ["svc", "wifi", "disable"], ["pm", "uninstall", "eu.lajkto.cathwallet"], ["pm", "list", "packages", "eu.lajkto.cathwallet"], ["settings", "get", "global", "airplane_mode_on"], ["cmd", "wifi", "status"]]}

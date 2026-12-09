@@ -1,0 +1,20 @@
+{
+  "schema": "cath-android-source-build-review-v1",
+  "reviewer": "ChatGPT /root",
+  "source_commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+  "source_tree": "5852d68864ed0aae18be5e394c24dd5b4434ebe6",
+  "source_manifest_sha256": "cfca973ad0537ab614d3b49b83ca6f0c28f98fcc83e4321a5d87417221e4b012",
+  "all_615_git_blob_ids_and_modes_match_source_commit": true,
+  "build_receipt_sha256": "eb600e97e0b21ebf3eca7d2db82b92d35ffdaadc3cd37fe0bff324ee0351e601",
+  "all_twelve_canonical_stage_log_hashes_independently_checked": true,
+  "canonical_stage_log_contents_reviewed": true,
+  "all_four_regression_ctest_outputs_reviewed": true,
+  "all_38_original_build_evidence_index_entries_match_integrated_bytes": true,
+  "review_notes": [
+    "The initial native compiler wrapper timed out before it captured an exit code; the same unchanged incremental build subsequently returned 0. Both original and resumed logs are retained.",
+    "Early Gradle preparation and pass-file invocation failures are retained; final package and signature checks returned 0.",
+    "The source inventory matches the immutable GitHub tree; no source changes occur in release preparation."
+  ],
+  "upgrade_review": "Confirmed separately in android-direct-update-qa.json; all four final originals viewed and actual completed execution/cleanup reviewed.",
+  "publication_performed": false
+}

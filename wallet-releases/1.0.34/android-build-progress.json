@@ -1,0 +1,55 @@
+{
+  "schema": "cath-android-build-progress-v1",
+  "source": {
+    "commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+    "files": 615,
+    "manifest_sha256": "cfca973ad0537ab614d3b49b83ca6f0c28f98fcc83e4321a5d87417221e4b012",
+    "unchanged_during_build": true
+  },
+  "stages": [
+    {
+      "step": "configure",
+      "exit_code": 0,
+      "seconds": 38.25,
+      "log_sha256": "85523251710012238883e2ed6a52d121f54cda9cf02fdccdf6503b73077b4b26",
+      "log_file": "android-configure.log"
+    },
+    {
+      "step": "build",
+      "exit_code": 0,
+      "seconds": 0.172,
+      "log_sha256": "71aa391ec7d7e291b419a7f40fba91919e14ac2394ab4e8b66ed126e267d70f6",
+      "log_file": "android-build.log"
+    },
+    {
+      "step": "deploy",
+      "exit_code": 0,
+      "seconds": 5.125,
+      "log_sha256": "39921891db2ee103cb0523b6139a0a3a59bf21434d559cbb2ab27d6409a71d8a",
+      "log_file": "android-deploy.log"
+    },
+    {
+      "step": "prepare-apk",
+      "exit_code": 0,
+      "seconds": 0.296,
+      "log_sha256": "30ebe00aba0fcd23466a52aadc7b1193dcea0a3b4c8d6e6c84d3201f2bf5cfc7",
+      "log_file": "android-prepare-apk.log"
+    },
+    {
+      "step": "package",
+      "exit_code": 0,
+      "seconds": 68.235,
+      "log_sha256": "c8f94c91a6915633911bfec16024801befc1281609c5a47884a00803c8a33015",
+      "log_file": "android-package.log"
+    }
+  ],
+  "status": "unsigned-built",
+  "publication_performed": false,
+  "resumed_after_wrapper_timeout": true,
+  "packager_retry_reason": "Run generated Qt CMake cath-wallet_prepare_apk_dir target to stage linked binary, then full Qt release packaging.",
+  "unsigned": {
+    "name": "CATH-Wallet-Android-arm64-1.0.34-UNSIGNED.apk",
+    "bytes": 47020026,
+    "sha256": "059502275bafbb48431c620e300bb0a2c246860431c3dd16d6b5291bba213ef1"
+  }
+}

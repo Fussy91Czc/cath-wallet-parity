@@ -1,0 +1,28 @@
+{
+  "schema": "cath-build-runner-interruption-v1",
+  "sentinel_job_id": "job_f9a668f0e701",
+  "sentinel_timeout_seconds": 60,
+  "sentinel_exit_code": -1,
+  "native_compiler_log_completed_targets": 158,
+  "native_exit_not_captured": true,
+  "previous_progress": {
+    "schema": "cath-android-build-progress-v1",
+    "source": {
+      "commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+      "files": 615,
+      "manifest_sha256": "cfca973ad0537ab614d3b49b83ca6f0c28f98fcc83e4321a5d87417221e4b012"
+    },
+    "stages": [
+      {
+        "step": "configure",
+        "exit_code": 0,
+        "seconds": 38.25,
+        "log_sha256": "85523251710012238883e2ed6a52d121f54cda9cf02fdccdf6503b73077b4b26",
+        "log_file": "android-configure.log"
+      }
+    ],
+    "status": "running",
+    "publication_performed": false
+  },
+  "resolution": "Resume identical source and incremental CMake build with detached Windows runner, capture real exit codes; preserve initial log."
+}

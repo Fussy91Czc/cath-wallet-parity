@@ -1,0 +1,13 @@
+{
+  "evidence": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/fussai-in-app-134-36n6gykp",
+  "evidence_windows": "D:/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/fussai-in-app-134-36n6gykp",
+  "avds": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/fussai-in-app-134-36n6gykp/avds",
+  "avds_windows": "C:/Users/Domov/AppData/Local/Temp/fussai-cath134-36n6gykp/avds",
+  "avd_name": "cathupgrade134qa",
+  "adb_port": 5124,
+  "emulator_port": 5624,
+  "tls_port": 8454,
+  "old_apk_windows": "D:/LajkTo/Dev/CATH-Android-133-QA/fussai-signed-133-sxwdpu3n/CATH-Wallet-Android-arm64-1.0.33.apk",
+  "ca_filename": "349449fa.0",
+  "owned_vm_temp_windows": "C:/Users/Domov/AppData/Local/Temp/fussai-cath134-36n6gykp"
+}

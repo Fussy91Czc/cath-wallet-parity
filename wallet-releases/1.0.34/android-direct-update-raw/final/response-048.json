@@ -1,0 +1,228 @@
+{
+  "nodes": [
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/decor_content_parent",
+      "bounds": "[0,0][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/content",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,48][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Settings",
+      "resource-id": "",
+      "bounds": "[191,27][270,70]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Čeština (CS)",
+      "resource-id": "",
+      "bounds": "[157,77][203,120]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "English (EN)",
+      "resource-id": "",
+      "bounds": "[207,77][253,120]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Deutsch (DE)",
+      "resource-id": "",
+      "bounds": "[257,77][303,120]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Hide toolbar",
+      "resource-id": "",
+      "bounds": "[0,124][389,167]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Overview",
+      "resource-id": "",
+      "bounds": "[19,187][101,230]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Send",
+      "resource-id": "",
+      "bounds": "[106,187][188,230]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Receive",
+      "resource-id": "",
+      "bounds": "[193,187][275,230]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "History",
+      "resource-id": "",
+      "bounds": "[280,187][362,230]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Ads",
+      "resource-id": "",
+      "bounds": "[19,236][101,279]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "God’s Words",
+      "resource-id": "",
+      "bounds": "[106,236][188,279]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Mining",
+      "resource-id": "",
+      "bounds": "[193,236][275,279]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Own node",
+      "resource-id": "",
+      "bounds": "[280,236][362,279]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Bible",
+      "resource-id": "",
+      "bounds": "[19,285][101,328]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Staking",
+      "resource-id": "",
+      "bounds": "[106,285][188,328]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Zpovědnice",
+      "resource-id": "",
+      "bounds": "[193,285][275,328]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Altar",
+      "resource-id": "",
+      "bounds": "[280,285][362,328]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Post-quantum protection inactive or unverified. Backup not yet verified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+      "resource-id": "",
+      "bounds": "[26,751][355,819]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/statusBarBackground",
+      "bounds": "[0,0][390,24]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/navigationBarBackground",
+      "bounds": "[0,820][390,844]",
+      "clickable": "false",
+      "password": "false"
+    }
+  ]
+}

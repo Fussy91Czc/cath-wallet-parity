@@ -1,0 +1,47 @@
+[
+  {
+    "request": 8,
+    "action": "package",
+    "ok": true
+  },
+  {
+    "request": 9,
+    "action": "tap",
+    "ok": true
+  },
+  {
+    "request": 10,
+    "action": "swipe",
+    "ok": true
+  },
+  {
+    "request": 11,
+    "action": "swipe",
+    "ok": true
+  },
+  {
+    "request": 12,
+    "action": "feed34",
+    "ok": true
+  },
+  {
+    "request": 13,
+    "action": "snapshot",
+    "ok": true
+  },
+  {
+    "request": 14,
+    "action": "tap",
+    "ok": true
+  },
+  {
+    "request": 15,
+    "action": "swipe",
+    "ok": true
+  },
+  {
+    "request": 16,
+    "action": "snapshot",
+    "ok": true
+  }
+]

@@ -1,0 +1,735 @@
+{
+  "schema": "cath-android-134-raw-upgrade-index-v1",
+  "original_receipt_sha256": "081ddcc4290b9ad390e1a82e65c9b54011db6d2c8c6bb32df06b036713acb648",
+  "reviewed_receipt_sha256": "01dd8f3880e094fc4503676f86377d23cf92a17919acaa9b1cb186c37980ca53",
+  "archive_sha256": "4cbdb22ec68e08f072ca008fc7ad4c9e814608d412109b9750cd33332f2252e8",
+  "files": [
+    {
+      "path": "android-direct-update-raw/final/candidate.json",
+      "bytes": 470,
+      "sha256": "5b782f516ee38104a3897a63ddea3e0b42329a4b367704bc2641657e59f6c3d5"
+    },
+    {
+      "path": "android-direct-update-raw/final/cleanup.json",
+      "bytes": 540,
+      "sha256": "008d35043a66a22d563391c9f11d2f0161813abff20a3c6601a5bcdbcf2ad6aa"
+    },
+    {
+      "path": "android-direct-update-raw/final/config.json",
+      "bytes": 746,
+      "sha256": "893236d6ac65c1e2cef72c897daefd324e9608cecd0b84ea4eb552cbc1350511"
+    },
+    {
+      "path": "android-direct-update-raw/final/direct-update-progress.json",
+      "bytes": 80183,
+      "sha256": "4252552a3130e73daf8eaf72b34d7e9149b077019761f21e00083cfd83c3e424"
+    },
+    {
+      "path": "android-direct-update-raw/final/emulator.log",
+      "bytes": 21125,
+      "sha256": "098fcb2f221b7ce290eeab6fc47fbac1df7f21a1116d6e231ce705b6f093abce"
+    },
+    {
+      "path": "android-direct-update-raw/final/https-requests.jsonl",
+      "bytes": 313,
+      "sha256": "675a75ec9004522f20d480aa3f7f625924823210d58fb43fe09b75576e089780"
+    },
+    {
+      "path": "android-direct-update-raw/final/new34-after-unlock.json",
+      "bytes": 2936,
+      "sha256": "2ba468d6eb4ec75ce763edcdb219f5b2eefeffe821bdc4b435dce9dad3439d26"
+    },
+    {
+      "path": "android-direct-update-raw/final/new34-cold-cover.json",
+      "bytes": 2444,
+      "sha256": "c8fd205f53ca8544dad06ad02bf904ce084f661e51653ffd5d5a6a1bf83a550f"
+    },
+    {
+      "path": "android-direct-update-raw/final/new34-unlock-form.json",
+      "bytes": 2096,
+      "sha256": "18a7e90efbea251f09b7fcbba11f674e655d4541b7ecd461cdb5d9580f9529be"
+    },
+    {
+      "path": "android-direct-update-raw/final/new34-unlocked-overview.json",
+      "bytes": 5010,
+      "sha256": "f8ad73d8e9bc694f3b8672b5f89534bab4c0541834b1987cc133a5926d5822ee"
+    },
+    {
+      "path": "android-direct-update-raw/final/old33-actual-update-offer.json",
+      "bytes": 4130,
+      "sha256": "ac7dd8a891a9ee06fc35adc002c33ef67f0443644a61524ce69de66cf85b93ae"
+    },
+    {
+      "path": "android-direct-update-raw/final/old33-check-controls.json",
+      "bytes": 4147,
+      "sha256": "4078e788279eef4bef0191fa5bfcb259a5dd7a517a8f444c976726bcd0eae975"
+    },
+    {
+      "path": "android-direct-update-raw/final/old33-cover.json",
+      "bytes": 2444,
+      "sha256": "c8fd205f53ca8544dad06ad02bf904ce084f661e51653ffd5d5a6a1bf83a550f"
+    },
+    {
+      "path": "android-direct-update-raw/final/old33-download-in-progress.json",
+      "bytes": 4130,
+      "sha256": "ac7dd8a891a9ee06fc35adc002c33ef67f0443644a61524ce69de66cf85b93ae"
+    },
+    {
+      "path": "android-direct-update-raw/final/old33-update-offer.json",
+      "bytes": 4130,
+      "sha256": "ac7dd8a891a9ee06fc35adc002c33ef67f0443644a61524ce69de66cf85b93ae"
+    },
+    {
+      "path": "android-direct-update-raw/final/old33-verified-update-ready.json",
+      "bytes": 4130,
+      "sha256": "ac7dd8a891a9ee06fc35adc002c33ef67f0443644a61524ce69de66cf85b93ae"
+    },
+    {
+      "path": "android-direct-update-raw/final/owner.json",
+      "bytes": 108,
+      "sha256": "1b938c0c5669acf1b15d6c808f4df783a47be917a2c34d12836ed329e0f0c73d"
+    },
+    {
+      "path": "android-direct-update-raw/final/qa_driver.py",
+      "bytes": 18969,
+      "sha256": "8ab0139127e74514680dadfe864c1ace1c883d4e41cd8c380417420c4febfb02"
+    },
+    {
+      "path": "android-direct-update-raw/final/ready.json",
+      "bytes": 59,
+      "sha256": "81921ff9c0c45c62d9bc2ab658919b4132341da57aa70f38cb8219230dde21d0"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-001.json",
+      "bytes": 21,
+      "sha256": "557cf267f89d0f2ceb5cc980b565ab29ccbd07f2f14dbfa3bb859bb4368e2416"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-002.json",
+      "bytes": 25,
+      "sha256": "81664105e2343660eb85283e77ca39bb77fd6cdbca81354b278118eeed065ae8"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-003.json",
+      "bytes": 2123,
+      "sha256": "caa6de81e810289a54d54c3387e936a620881d25d3e12c4e9c0f10d1580fc73b"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-004.json",
+      "bytes": 30,
+      "sha256": "14239fd5e538b6f294b31dc7e4bcfdcc2c2a2377a6249237a638963001ac1685"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-005.json",
+      "bytes": 25,
+      "sha256": "3472ac922356f466e564f1e36d7a184304527a1b7be504770114fb5b2cdb32e1"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-006.json",
+      "bytes": 28,
+      "sha256": "99b6ec34b3a47fe821c73721bfaf0cbbae31acb26c7ff6b3c41ddf65f7371797"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-007.json",
+      "bytes": 46,
+      "sha256": "51998f940aba7f0060442e28cbc15ffbd2974f9aacf1efef7f95e7f5568708cb"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-008.json",
+      "bytes": 21,
+      "sha256": "a0b2a41478b691e4174c5f158c85b8365a829f70da7a7e484ed674de87770eff"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-009.json",
+      "bytes": 36,
+      "sha256": "ce0dac84e256f3524b1c81e028ce9739a80bf7ebf9107707eb3fab9f0d8900f7"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-010.json",
+      "bytes": 62,
+      "sha256": "dce0db8add9bd33136622492219a6e7f6ec12e7d09129a054794a01a869e04cb"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-011.json",
+      "bytes": 62,
+      "sha256": "dce0db8add9bd33136622492219a6e7f6ec12e7d09129a054794a01a869e04cb"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-012.json",
+      "bytes": 20,
+      "sha256": "89e1292af32e486777c280c77470fff69133bacf676696f4216a9f15484e6950"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-013.json",
+      "bytes": 55,
+      "sha256": "34b12372697e351430fb9425d204adee429796c8a77e77a522adc49697df436b"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-014.json",
+      "bytes": 37,
+      "sha256": "8903ebb6ae5a7147913a3a62202b438175aa9d0e327887d858f674bbf07c5fb3"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-015.json",
+      "bytes": 62,
+      "sha256": "190eb225afde9a3ad1f3b0d07bc4b101b997dea98b0bf027261eaca3a85094dd"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-016.json",
+      "bytes": 53,
+      "sha256": "3529c5e4dc7242ab22d9de286778d50c45d2921b0086738d694c169a32ef5d6b"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-017.json",
+      "bytes": 37,
+      "sha256": "f943359f62b7b08e2c4d2d715b8af18f7f43eff4cc3f4505ec6e565ffc83313e"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-018.json",
+      "bytes": 60,
+      "sha256": "cec24e0992823411263537d5044e202185e405e8dfa8b64c2549b14971938de9"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-019.json",
+      "bytes": 37,
+      "sha256": "a203ffc7c8550cc0f5a589e454a510c15fb2ad1a11407ab44bdad6071c247c1d"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-020.json",
+      "bytes": 170,
+      "sha256": "b1bccb01fdec380511185ae891ecf2089d10ac26509767f155b621005e4a97bd"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-021.json",
+      "bytes": 62,
+      "sha256": "34a8dd7c851161b66e8465bc76f37cd60c02d164e2de398ee0fd58abfe7a72e7"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-022.json",
+      "bytes": 170,
+      "sha256": "b1bccb01fdec380511185ae891ecf2089d10ac26509767f155b621005e4a97bd"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-023.json",
+      "bytes": 62,
+      "sha256": "34a8dd7c851161b66e8465bc76f37cd60c02d164e2de398ee0fd58abfe7a72e7"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-024.json",
+      "bytes": 37,
+      "sha256": "a203ffc7c8550cc0f5a589e454a510c15fb2ad1a11407ab44bdad6071c247c1d"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-025.json",
+      "bytes": 67,
+      "sha256": "60a4c2a6ac9712831e475229dc98f012f3f8b99c1cc2e575b7d4309cd2cceb64"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-026.json",
+      "bytes": 37,
+      "sha256": "d138e438570106e57867544b15866489453a6c38f3cfc4472f73e26ffe880797"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-027.json",
+      "bytes": 64,
+      "sha256": "c73986383959779fabf281483d8377e326c3a20519bf2360ac7d350ecadb8ee5"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-028.json",
+      "bytes": 35,
+      "sha256": "1cd8b50ba70216747ea64eac70c8de766599da60a79de1e08e8cfee47c9f6058"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-029.json",
+      "bytes": 37,
+      "sha256": "a203ffc7c8550cc0f5a589e454a510c15fb2ad1a11407ab44bdad6071c247c1d"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-030.json",
+      "bytes": 61,
+      "sha256": "b1761010d1bc5a7db06a204a595c38870b334a52f71a4fd3cfa162e7965b0467"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-031.json",
+      "bytes": 37,
+      "sha256": "5d47dc5f01a8996f629b4e70347306a7792fd4a3a41b8b93f03ee868a2091682"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-032.json",
+      "bytes": 21,
+      "sha256": "a0b2a41478b691e4174c5f158c85b8365a829f70da7a7e484ed674de87770eff"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-033.json",
+      "bytes": 55,
+      "sha256": "323c324dee7321def52e188bf913a2b5d1297920c3a197b8ee3a2f548c692510"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-034.json",
+      "bytes": 82,
+      "sha256": "8b4542445fbd176230e44c67effde8b7429b6f2727db6251c3e34dd3b3cd48aa"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-035.json",
+      "bytes": 528,
+      "sha256": "6ccf5b65ff0df49253d90d71da6c44eb3f7afde8cbd5c5f806c0c14c5e5401fb"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-036.json",
+      "bytes": 32,
+      "sha256": "6009911df1ef856539532ebd774d307ca02757b2e820ff1d8b758c1f8c6393c7"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-037.json",
+      "bytes": 37,
+      "sha256": "47b0f34848825749a77001c1afd786636aa66df307b4681e956554b6bb1408db"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-038.json",
+      "bytes": 88,
+      "sha256": "fa1107b64bb9c768270cc11fcd87930febd35700ef74740dc6442f35f7268d64"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-039.json",
+      "bytes": 20,
+      "sha256": "3b104450e22c56465a9512585c57244ab65a41d67487dc9ca8055a04c72b4f2a"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-040.json",
+      "bytes": 51,
+      "sha256": "ebd5fbb05cc34c086ff74cdb91dd9ebbc6cdf308325ccd1dda19da557e352987"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-041.json",
+      "bytes": 37,
+      "sha256": "4acb92efd58ad5afd304b3d050b3608daaf4b392a9e8c7d7aaa3f998a6803cba"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-042.json",
+      "bytes": 52,
+      "sha256": "1e2cbf8684e3d7f48054f2a887eaf5347c490f04397559ef391d2206547964be"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-043.json",
+      "bytes": 34,
+      "sha256": "d71d2c050806ba415f64a9f1f0e93fb2f4be0b5d58a539fa04b4c652733a9d32"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-044.json",
+      "bytes": 37,
+      "sha256": "5d1eb1f2f8228520cced1f5ae9e72bd2a099201821d8b1e24340d5cd3722a3fc"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-045.json",
+      "bytes": 53,
+      "sha256": "e638d2c43f80bb826667baaa1fdb405e66ad01f32d0e5653f6820578e8b8d3b0"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-046.json",
+      "bytes": 37,
+      "sha256": "7a75253ffe3405f2dd12376e9096de2af39d3c66aa5d9ae149673dadf9496d3b"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-047.json",
+      "bytes": 36,
+      "sha256": "ae2e194c953cfe1a5bea1d49da2b5e3cf6ffae5e9fbc1c1b20f4d27c496ac488"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-048.json",
+      "bytes": 58,
+      "sha256": "1deec476d1509a63b408696b269889684772e663e5f7e3664da92820dd4061fb"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-049.json",
+      "bytes": 236,
+      "sha256": "1a74d44a398bd0e16f2e02f62ad4f51479b06e59a4a72b86e969fda399af3e66"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-050.json",
+      "bytes": 21,
+      "sha256": "a0b2a41478b691e4174c5f158c85b8365a829f70da7a7e484ed674de87770eff"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-051.json",
+      "bytes": 247,
+      "sha256": "0957cb910b3e33ebf7b559b7608cee598c6bffc3f97b2316dba7812c50d25532"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-052.json",
+      "bytes": 343,
+      "sha256": "0dc195ee8bc9f9bbe3dca6d1f4b1e438873428880fbf9c2f515853e5d2a0182d"
+    },
+    {
+      "path": "android-direct-update-raw/final/request-053.json",
+      "bytes": 18,
+      "sha256": "2bcc337a33841b5a2c00408b09d907a8ee77f6a65fc8dfde007d2d6bccc839dd"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-001.json",
+      "bytes": 187,
+      "sha256": "f76abb9275a1f7576b3a5d4b159ee06db7043651521a2c12707db3ca011c0698"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-002.json",
+      "bytes": 24,
+      "sha256": "e179686b2ddca201f7c124023edfbb9ed90fe576a041a8e99c328c2862c19143"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-003.json",
+      "bytes": 484,
+      "sha256": "a2e5073257baa2dac3ee7f8650f1fa3e82599fffec07c68624e980ea00578dce"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-004.json",
+      "bytes": 191,
+      "sha256": "c99b2138a3e65a3dee60b6d35ef1cae65d1a47dc1d8825f6a922d57020fa9207"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-005.json",
+      "bytes": 385,
+      "sha256": "3b6f82ff40e379ca3433e632602a2bf6e53ffd2cede2b27b4d46fc7325705ee8"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-006.json",
+      "bytes": 80,
+      "sha256": "5fb9134edc87771642a1524caaab34f6cd24da9777e9062a23345f1f2dfe61d5"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-007.json",
+      "bytes": 2687,
+      "sha256": "98605d69ec572326cabb461558b52d571d374e3ac71fd23ba5ba5ad0222d4e54"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-008.json",
+      "bytes": 189,
+      "sha256": "df7805b81c5f9c80e41f7963fd93ecab354609d55a6761109b5d0219e22d8927"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-009.json",
+      "bytes": 42,
+      "sha256": "320df0ed57c9b921ad80fb4eacd1c8aac6be235e63126f47112efc9425080881"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-010.json",
+      "bytes": 63,
+      "sha256": "2f33b79f486ef60c092ea1310a53e7892fc5919700dcbdad18750a2526deba09"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-011.json",
+      "bytes": 63,
+      "sha256": "2f33b79f486ef60c092ea1310a53e7892fc5919700dcbdad18750a2526deba09"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-012.json",
+      "bytes": 30,
+      "sha256": "1b01b08522deb48d49a3d103df4e1b93359c512deadb633b658f2ad78640e2df"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-013.json",
+      "bytes": 4534,
+      "sha256": "ef8c9b00aba10ce66a5da7eee2d601f897d115666a91df4c1a860c171af33f73"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-014.json",
+      "bytes": 43,
+      "sha256": "cb25d91c1f9dd0f4871cb7c3aff874b2093254802d9b1b1a58c77c4f913f9a64"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-015.json",
+      "bytes": 63,
+      "sha256": "7f3915ce4301060f9496facec71a635ed6ad7d5237cb61b9913046678977fe08"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-016.json",
+      "bytes": 4517,
+      "sha256": "485daf5e066e16f4277930ce2ccd51dbf90034e62586440f510a02414ff1054b"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-017.json",
+      "bytes": 43,
+      "sha256": "5b5ce6dec69240f448bc26dcfc0e563b5030074ce0b7a107062952ae4d492ca3"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-018.json",
+      "bytes": 4517,
+      "sha256": "485daf5e066e16f4277930ce2ccd51dbf90034e62586440f510a02414ff1054b"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-019.json",
+      "bytes": 43,
+      "sha256": "824a4c3a8f087f991d5b6033faa48ae993efbe96fbcbcfa71365390ac976d3c6"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-020.json",
+      "bytes": 310,
+      "sha256": "a52596d779c90a06651b949d08ea3c1827794f393d6726e4bf32d1126a947752"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-021.json",
+      "bytes": 4517,
+      "sha256": "485daf5e066e16f4277930ce2ccd51dbf90034e62586440f510a02414ff1054b"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-022.json",
+      "bytes": 504,
+      "sha256": "73c82a60670edbd120f02b3492ecfb29947a3eee87440fecf0c1d99278f14a07"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-023.json",
+      "bytes": 4517,
+      "sha256": "485daf5e066e16f4277930ce2ccd51dbf90034e62586440f510a02414ff1054b"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-024.json",
+      "bytes": 43,
+      "sha256": "824a4c3a8f087f991d5b6033faa48ae993efbe96fbcbcfa71365390ac976d3c6"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-025.json",
+      "bytes": 3924,
+      "sha256": "4aa204202666a02d44e1b0b9a0add2684fe35517d05205ba4ab60d5418a42f82"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-026.json",
+      "bytes": 43,
+      "sha256": "d7558ea5036c18f827d90e746857a37507159316ae9f414af7ab4a17d8aab9f2"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-027.json",
+      "bytes": 3924,
+      "sha256": "4aa204202666a02d44e1b0b9a0add2684fe35517d05205ba4ab60d5418a42f82"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-028.json",
+      "bytes": 41,
+      "sha256": "86c3f3c4169bf3aba53ce36dca380a81f3cc3f353c94e2b4a7163bc950c61e3f"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-029.json",
+      "bytes": 43,
+      "sha256": "824a4c3a8f087f991d5b6033faa48ae993efbe96fbcbcfa71365390ac976d3c6"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-030.json",
+      "bytes": 3258,
+      "sha256": "b184bccf4e5ce0a97b12838bd7d69c3e04cf36ce7f5d64c2d410b2305ef33e9a"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-031.json",
+      "bytes": 43,
+      "sha256": "514732514beb57d750bd8cbf509324cfb9fce07eb8826a01c49de273a55ab7ae"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-032.json",
+      "bytes": 189,
+      "sha256": "b06a025c23d08c7f8728f873cf0d3fd9976c62a58ac3096d55f903b14aef1566"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-033.json",
+      "bytes": 3222,
+      "sha256": "62ff4c61cee781d0b01d46d8b95a2c2c341bd5fd29eb426b48057ca52edff65e"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-034.json",
+      "bytes": 132,
+      "sha256": "a9098bf59d69cb03ac90a51044ecf33dcea94459232e290cb3d8115f9bf10998"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-035.json",
+      "bytes": 635,
+      "sha256": "ee74154318c0453a7abfd43c058b70dda8e9ec5431a9f8a390d4bafb9d4396e4"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-036.json",
+      "bytes": 220,
+      "sha256": "2b8e30e2ac592683fa04347336d21d96bded4cf44997a2c3a7457ab0eb6a228f"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-037.json",
+      "bytes": 43,
+      "sha256": "38220158ae5ea20d96d2df1402e1197bcef9dc294650faff4eb240b4c5dc1d9b"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-038.json",
+      "bytes": 33,
+      "sha256": "527fd3af68b1dd153ba2f0e8f96ae7fec1ee4f31c95058fc5eb09825513bcde1"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-039.json",
+      "bytes": 197,
+      "sha256": "7dde4f78f7493489d1e9f2ddc058c319468fcb51e48912c8e9362bf13575ff60"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-040.json",
+      "bytes": 2687,
+      "sha256": "98605d69ec572326cabb461558b52d571d374e3ac71fd23ba5ba5ad0222d4e54"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-041.json",
+      "bytes": 43,
+      "sha256": "66f68fc26a74f513f459696e8338a1efad2c47aaf06238983826e6d3caddc8e9"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-042.json",
+      "bytes": 2307,
+      "sha256": "5b07eb576890934b2228fc3531a21ccc05f9d0b5ae2c3a7f01877d9201f4e0b2"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-043.json",
+      "bytes": 42,
+      "sha256": "9335437b637c47ebda461334a162f99acc1c38c1d3978babcdbb29532c1a36b5"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-044.json",
+      "bytes": 43,
+      "sha256": "2e476f648d130e5beb0bd8c7d8a011aec001df8e246d8bc2d7c92ea510e2108b"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-045.json",
+      "bytes": 3195,
+      "sha256": "d3ef5317bd9aa5baeb91b58fe53d4f54ffee4f81e448ab80d91ce4ad20b61da0"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-046.json",
+      "bytes": 43,
+      "sha256": "d812686006096ed6bba2e5ba4e6518bf29c7e8a0d11c0f178a76affa821b5abc"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-047.json",
+      "bytes": 42,
+      "sha256": "513e5bd43bc5994b251e2fb1a73fa90de83308298a909d94b99b93553787fa82"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-048.json",
+      "bytes": 5477,
+      "sha256": "34a34afff638efc340548c6804b4349509805e94e4b29d84b1c7fa926ab6961e"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-049.json",
+      "bytes": 355,
+      "sha256": "432ece13d14e19abaa729f3ea1abb3962b82020ce0871f598f46a15ae3697dad"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-050.json",
+      "bytes": 189,
+      "sha256": "b06a025c23d08c7f8728f873cf0d3fd9976c62a58ac3096d55f903b14aef1566"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-051.json",
+      "bytes": 393,
+      "sha256": "811954ae7ec5204d00da8dcf3e0e65abfe643ec9d18e30330ca8740eafc1ab5c"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-052.json",
+      "bytes": 165,
+      "sha256": "0f8ba80ce6b6717e14bb02da715237cd6ba77d54b40f56c8a684b2a3c1a8cf51"
+    },
+    {
+      "path": "android-direct-update-raw/final/response-053.json",
+      "bytes": 30,
+      "sha256": "4f0e678f92251f7ed44a65ee66d7792e847125fbecbf8f4a3317fc4436c5834e"
+    },
+    {
+      "path": "android-direct-update-raw/final/run.exit",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "android-direct-update-raw/final/run.log",
+      "bytes": 47120,
+      "sha256": "b2f1446b34a414b799abf2fcef978c0d75016eb64b324c0b693bb103e8afb65d"
+    },
+    {
+      "path": "android-direct-update-raw/final/system-install-source-allowed.json",
+      "bytes": 3585,
+      "sha256": "fbe5ea0b519e0cab01b801094cc7c5bce8ab1c981aed7391123ea1bbd6a22447"
+    },
+    {
+      "path": "android-direct-update-raw/final/system-install-source-permission.json",
+      "bytes": 3585,
+      "sha256": "fbe5ea0b519e0cab01b801094cc7c5bce8ab1c981aed7391123ea1bbd6a22447"
+    },
+    {
+      "path": "android-direct-update-raw/final/system-update-confirmation.json",
+      "bytes": 2983,
+      "sha256": "abb43149ad0fcd530151c96484971ece3374de04d947e60b37a33ddd51314bc5"
+    },
+    {
+      "path": "android-direct-update-raw/final/system-update-result.json",
+      "bytes": 2947,
+      "sha256": "9408192cb53736e0749a8bd93df74f61eb3bd8d09c7f9aedca16976564d4abc3"
+    },
+    {
+      "path": "android-direct-update-raw/final/workflow-error.json",
+      "bytes": 229,
+      "sha256": "519d7e63fcc679b7b3293f890007408a363c56fa6989d67df3eab1ab17066f0b"
+    },
+    {
+      "path": "android-direct-update-raw/final/workflow-phase1.exit",
+      "bytes": 1,
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "android-direct-update-raw/final/workflow-progress.json",
+      "bytes": 599,
+      "sha256": "59da0450ac640b26f6bf44469a5feea0a79699428bcf4a8417fb9522daf03c8a"
+    },
+    {
+      "path": "android-direct-update-raw/final/workflow.log",
+      "bytes": 1178,
+      "sha256": "690af3046a26d49daf2905bc5fd99c1251d363a76916ee2e8daf6f8e4d5406c2"
+    },
+    {
+      "path": "android-direct-update-raw/final/workflow_phase1.py",
+      "bytes": 4746,
+      "sha256": "8763bff86012582b942ebcf8ce6a2a2b863877a56009f26db6cc22944d6f33f9"
+    },
+    {
+      "path": "android-direct-update-raw/prior/attempt-02-emulator.log",
+      "bytes": 2668,
+      "sha256": "2ce83ed634f8728797fbb03f5fdd5d4f87b860e16b4b612f0225cf8f3d2937de"
+    },
+    {
+      "path": "android-direct-update-raw/prior/attempt-02-run.exit",
+      "bytes": 1,
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "android-direct-update-raw/prior/attempt-02-run.log",
+      "bytes": 422,
+      "sha256": "729d2646f5da2801cf354076dd990eebc99817bdecfb69b7f36b57ee4515f292"
+    },
+    {
+      "path": "android-direct-update-raw/prior/attempt-summary.json",
+      "bytes": 333,
+      "sha256": "b39fc528440e6023015f1444c5764e96e236f955d36b3837925034836aa43d0b"
+    },
+    {
+      "path": "android-direct-update-raw/prior/avd-create.log",
+      "bytes": 558,
+      "sha256": "9a917a35a0b7213a78080c29686a51523332a711f15ce8229f9a8cce741e1703"
+    },
+    {
+      "path": "android-direct-update-raw/prior/direct-update-progress.json",
+      "bytes": 94945,
+      "sha256": "22a4329309165d99da575f13456afc00ba3b6633354900746dbe49fbbbf4c5bb"
+    },
+    {
+      "path": "android-direct-update-raw/prior/qa_driver.py",
+      "bytes": 18730,
+      "sha256": "b67eff5fdd2cf172c3e9695c631ba1ee3060cd7ddb0370dedb8425fa79aba1c0"
+    },
+    {
+      "path": "android-direct-update-raw/prior/run.exit",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "android-direct-update-raw/prior/run.log",
+      "bytes": 58725,
+      "sha256": "8074d708a995b140e54112854a957ddb10488064639ce6dc4c9420ae02697ccf"
+    }
+  ],
+  "raw_execution_bytes_unchanged": true,
+  "review_addition_only": "visual_review.parent_independent_review"
+}

@@ -1,0 +1,14 @@
+L:/Dev/AndroidSDK/ndk/26.1.10909125/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readobj.exe: error: 'D:/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/build-android/android-build//libs/arm64-v8a/libcath-wallet_arm64-v8a.so': No such file or directory
+Generating Android Package
+  Input file: D:\LajkTo\Dev\CATH-Android-134-QA\pq-resume-134-urpo803g\build-android\android-cath-wallet-deployment-settings.json
+  Output directory: D:/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/build-android/android-build/
+  Application binary: cath-wallet
+  Android build platform: android-34
+  Install to device: No
+Skipping createRCC
+Android package built successfully in 5.027 ms.
+  -- File: D:/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/build-android/android-build//build/outputs/apk/android-build-release-unsigned.apk
+Warning: QML import could not be resolved in any of the import paths: QML
+Warning: QML import could not be resolved in any of the import paths: QtQuick.Controls.Windows
+Warning: QML import could not be resolved in any of the import paths: QtQuick.Controls.macOS
+Warning: QML import could not be resolved in any of the import paths: QtQuick.Controls.iOS

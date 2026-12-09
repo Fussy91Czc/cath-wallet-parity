@@ -1,0 +1,69 @@
+CMake Error at /usr/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:218 (configure_file):
+  Operation not permitted
+Call Stack (most recent call first):
+  CMakeLists.txt:2 (project)
+
+
+-- The C compiler identification is GNU 14.2.0
+CMake Error at /usr/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:231 (configure_file):
+  Operation not permitted
+Call Stack (most recent call first):
+  CMakeLists.txt:2 (project)
+
+
+-- The CXX compiler identification is GNU 14.2.0
+CMake Error at /usr/share/cmake-3.31/Modules/CMakeDetermineCXXCompiler.cmake:237 (configure_file):
+  Operation not permitted
+Call Stack (most recent call first):
+  CMakeLists.txt:2 (project)
+
+
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+CMake Error at /usr/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:268 (configure_file):
+  Operation not permitted
+Call Stack (most recent call first):
+  CMakeLists.txt:2 (project)
+
+
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - failed
+-- Check for working C compiler: /usr/bin/cc
+-- Check for working C compiler: /usr/bin/cc - works
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Error at /usr/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:80 (configure_file):
+  Operation not permitted
+Call Stack (most recent call first):
+  CMakeLists.txt:2 (project)
+
+
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - failed
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ - works
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at /usr/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:86 (configure_file):
+  Operation not permitted
+Call Stack (most recent call first):
+  CMakeLists.txt:2 (project)
+
+
+CMake Error at CMakeLists.txt:6 (find_package):
+  By not providing "FindQt6.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Qt6", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "Qt6" (requested
+  version 6.5) with any of the following names:
+
+    Qt6Config.cmake
+    qt6-config.cmake
+
+  Add the installation prefix of "Qt6" to CMAKE_PREFIX_PATH or set "Qt6_DIR"
+  to a directory containing one of the above files.  If "Qt6" provides a
+  separate development package or SDK, be sure it has been installed.
+
+
+-- Configuring incomplete, errors occurred!

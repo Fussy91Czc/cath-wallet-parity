@@ -1,0 +1,8 @@
+{
+  "results": [
+    "",
+    "4730",
+    "-N CATH_QA_OUT\n-A CATH_QA_OUT -o lo -j ACCEPT\n-A CATH_QA_OUT -d 255.255.255.255/32 -p udp -m udp --sport 68 --dport 67 -j ACCEPT\n-A CATH_QA_OUT -j DROP",
+    "-P OUTPUT ACCEPT\n-A OUTPUT ! -o lo -j DROP\n-A OUTPUT -j oem_out\n-A OUTPUT -j fw_OUTPUT\n-A OUTPUT -j st_OUTPUT\n-A OUTPUT -j bw_OUTPUT"
+  ]
+}

@@ -1,0 +1,10 @@
+[1/10] Automatic UIC for target cath_pq_release_schedule
+[2/10] Building CXX object CMakeFiles/cath_pq_release_schedule.dir/cath_pq_release_schedule.cpp.o
+[3/10] Linking CXX static library libcath_pq_release_schedule.a
+[4/10] Running qmlimportscanner for test-pq-dormant-ui
+[5/10] Automatic MOC and UIC for target test-pq-dormant-ui
+[6/10] Running rcc for resource dormant_languages
+[7/10] Building CXX object CMakeFiles/test-pq-dormant-ui.dir/test-pq-dormant-ui_autogen/mocs_compilation.cpp.o
+[8/10] Building CXX object CMakeFiles/test-pq-dormant-ui.dir/.qt/rcc/qrc_dormant_languages.cpp.o
+[9/10] Building CXX object CMakeFiles/test-pq-dormant-ui.dir/tests/test_pq_dormant_ui.cpp.o
+[10/10] Linking CXX executable test-pq-dormant-ui
