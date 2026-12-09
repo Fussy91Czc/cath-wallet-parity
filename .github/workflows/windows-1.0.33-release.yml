@@ -1,0 +1,45 @@
+name: Mirror qualified CATH Windows 1.0.33 preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows-1.0.33-release]
+    paths:
+      - .github/workflows/windows-1.0.33-release.yml
+      - Windows-1.0.33-Release-Notes.md
+      - scripts/cath_windows_release_gate.py
+      - scripts/cath-windows-133-release.py
+      - wallet-releases/1.0.33/windows-preview-manifest.json
+      - wallet-releases/1.0.33/windows-public-build.json
+      - wallet-releases/1.0.33/windows-normal-gui-qa/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-1.0.33-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity' && github.ref == 'refs/heads/windows-1.0.33-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require exact rebuilt candidate and completed actual normal GUI evidence
+        run: python3 scripts/cath_windows_release_gate.py --repo-root "$GITHUB_WORKSPACE"
+      - name: Mirror a fresh Windows preview without replacing stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/cath-windows-133-release.py
+          --repo-root "$GITHUB_WORKSPACE"
+          --staging "$RUNNER_TEMP/cath-windows-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          --publish
