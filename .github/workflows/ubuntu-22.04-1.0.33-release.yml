@@ -1,0 +1,51 @@
+name: Mirror verified CATH Ubuntu 22.04 1.0.33
+on:
+  push:
+    branches: [ubuntu-22.04-1.0.33-release]
+    paths: [.github/workflows/ubuntu-22.04-1.0.33-release.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ubuntu-22.04-1.0.33-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity' && github.ref == 'refs/heads/ubuntu-22.04-1.0.33-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fetch and verify exact official Ubuntu artifact
+        run: |
+          set -euo pipefail
+          name='CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb'
+          sums='CATH-Wallet-1.0.33-Ubuntu22.04-SHA256SUMS.txt'
+          curl --fail --silent --show-error --proto '=https' --max-time 180 --max-filesize 59823256 "https://lajkto.eu/cath/downloads/$name" --output "$name"
+          test "$(stat -c '%s' "$name")" = 59823256
+          printf '%s  %s\n' '75c8887955ce8d10ded4bc36bb31ea41f09fc0be16551589b92898ad1b920325' "$name" > "$sums"
+          sha256sum -c "$sums"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1024 "https://lajkto.eu/cath/downloads/$sums" --output official-sums.txt
+          cmp "$sums" official-sums.txt
+          test "$(dpkg-deb -f "$name" Version)" = 1.0.33-1
+          cp LICENSE CATH-Wallet-LICENSE.txt
+      - name: Mirror only the reviewed Ubuntu release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Fussy91Czc/cath-wallet-parity
+          NOTES_COMMIT: f082ddcc98ac5e7f28133ed8fc10c07d2d602949
+        run: |
+          set -euo pipefail
+          before="$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/latest --jq .tag_name)"
+          test "$before" = cath-wallet-v1.0.27
+          tag='cath-wallet-ubuntu-v1.0.33'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Refusing to overwrite an existing release.'
+            exit 1
+          fi
+          gh release create "$tag" 'CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb' 'CATH-Wallet-1.0.33-Ubuntu22.04-SHA256SUMS.txt' CATH-Wallet-LICENSE.txt --target "$NOTES_COMMIT" --title 'CATH Wallet 1.0.33 – Ubuntu 22.04 only' --notes-file Ubuntu-22.04-1.0.33-Release-Notes.md --prerelease --latest=false
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/latest --jq .tag_name)" = "$before"
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/tags/$tag --jq .prerelease)" = true
