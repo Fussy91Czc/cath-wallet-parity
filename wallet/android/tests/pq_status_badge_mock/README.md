@@ -11,14 +11,19 @@ native wallet refresh, reads `get_balance` with `strict: true`, then rechecks th
 policy, height and exact tip hash. Native strict accounting excludes pending
 incoming/change and retains confirmed inputs whose spend is only pending. This
 prevents a pending PQ-to-native transfer from being counted on both sides.
-The normal native balance and available-to-send displays keep their existing
-accounting. A combined balance is informational and authorizes no transaction.
+The native component displayed beside a verified combined balance comes from
+that same strict snapshot. The ordinary balance remains a fallback when a
+combined proof is unavailable; available-to-send keeps its existing accounting.
+A combined balance is informational and authorizes no transaction.
 
 The cases cover exact atomic units beyond JavaScript's integer range, overflow,
 zero versus unknown, pending receipt double counting, the native refresh/final
 tip boundary, same-height reorganization, policy/identity/height changes,
 delayed callbacks, expiry and deferral while the native wallet is busy. Previous
 PQ amounts may be retained only as explicitly labelled historical information.
+The reported pending migration is replayed through confirmation: both visible
+confirmed components continue to match their combined sum, with only the actual
+fee deducted once confirmation moves the principal from native to PQ.
 
 Run with Qt 6.5 or later:
 

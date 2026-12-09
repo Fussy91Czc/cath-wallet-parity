@@ -2187,6 +2187,14 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Součet tvoří potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při odesílání se oba druhy prostředků používají samostatně.</source>
             <translation>Die Summe umfasst bestätigte reguläre und PQ-Mittel, einschließlich noch gesperrter Mittel. Beim Senden werden beide Arten von Guthaben getrennt verwendet.</translation>
         </message>
+        <message>
+            <source>Potvrzený běžný zůstatek · %1 CATH</source>
+            <translation>Bestätigtes reguläres Guthaben · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Převod pod PQ ochranu čeká na potvrzení v bloku. Do té doby zůstává v potvrzeném běžném zůstatku, ale není dostupný k dalšímu odeslání. Po potvrzení se částka přesune do PQ prostředků a odečte se skutečný poplatek.</source>
+            <translation>Die Übertragung unter PQ-Schutz wartet auf die Bestätigung in einem Block. Bis dahin bleibt sie im bestätigten regulären Guthaben, kann aber nicht erneut gesendet werden. Nach der Bestätigung wird der Betrag dem PQ-Guthaben zugeordnet und die tatsächliche Gebühr abgezogen.</translation>
+        </message>
     </context>
     <context>
         <name>NativeWallet</name>
@@ -4751,6 +4759,78 @@ Netzwerkgebühr · %3 CATH</translation>
         <message>
             <source>Nelze ověřit původní podpis k tomuto PQ klíči. Ověř existující zálohu; žádný nový převod nebyl odeslán.</source>
             <translation>Die ursprüngliche Signatur für diesen PQ-Schlüssel konnte nicht geprüft werden. Prüfe die vorhandene Sicherung; es wurde keine neue Übertragung gesendet.</translation>
+        </message>
+        <message>
+            <source>Poslední ověřený PQ zůstatek: %1 CATH celkem, %2 CATH dostupných.</source>
+            <translation>Zuletzt geprüftes PQ-Guthaben: %1 CATH insgesamt, %2 CATH verfügbar.</translation>
+        </message>
+        <message>
+            <source>Zadej, kolik chceš zabezpečit. Před odesláním uvidíš přesnou částku této dávky a její skutečný poplatek.</source>
+            <translation>Gib ein, wie viel du schützen möchtest. Vor dem Senden siehst du den genauen Betrag dieser Übertragung und die tatsächliche Gebühr.</translation>
+        </message>
+        <message>
+            <source>Kolik CATH chceš zabezpečit</source>
+            <translation>Wie viel CATH möchtest du schützen?</translation>
+        </message>
+        <message>
+            <source>Částka v CATH</source>
+            <translation>Betrag in CATH</translation>
+        </message>
+        <message>
+            <source>Z této částky se hradí i síťový poplatek. Přesnou částku pod ochranou uvidíš před odesláním.</source>
+            <translation>Die Netzwerkgebühr wird aus diesem Betrag bezahlt. Den genauen geschützten Betrag siehst du vor dem Senden.</translation>
+        </message>
+        <message>
+            <source>Větší částka se převádí po dávkách. Jedna dávka zpracuje nejvýše 16 vstupů a může být menší než zadaná částka. Každou dávku schválíš zvlášť.</source>
+            <translation>Größere Beträge werden in Teilbeträgen übertragen. Jede Übertragung verwendet höchstens 16 Eingänge und kann kleiner sein als dein eingegebener Betrag. Du bestätigst jede Übertragung einzeln.</translation>
+        </message>
+        <message>
+            <source>Limit síťového poplatku: %1 CATH. Skutečný poplatek se ukáže v náhledu.</source>
+            <translation>Obergrenze der Netzwerkgebühr: %1 CATH. Die tatsächliche Gebühr wird in der Vorschau angezeigt.</translation>
+        </message>
+        <message>
+            <source>Skrýt nastavení poplatku</source>
+            <translation>Gebühreneinstellungen ausblenden</translation>
+        </message>
+        <message>
+            <source>Upravit maximální poplatek</source>
+            <translation>Maximale Gebühr ändern</translation>
+        </message>
+        <message>
+            <source>Maximální síťový poplatek za jednu dávku (CATH)</source>
+            <translation>Maximale Netzwerkgebühr je Übertragung (CATH)</translation>
+        </message>
+        <message>
+            <source>Tohle není částka převodu. Je to ochranný limit poplatku, nikoli odhad. Pokud nestačí, dávka se nepřipraví; limit můžeš upravit.</source>
+            <translation>Das ist nicht der Überweisungsbetrag, sondern eine Gebührenobergrenze zum Schutz, keine Schätzung. Reicht sie nicht aus, wird die Übertragung nicht vorbereitet; du kannst die Grenze anpassen.</translation>
+        </message>
+        <message>
+            <source>Zadaná částka včetně poplatku: %1 CATH</source>
+            <translation>Eingegebener Betrag einschließlich Gebühr: %1 CATH</translation>
+        </message>
+        <message>
+            <source>V této dávce zabezpečíš: %1 CATH</source>
+            <translation>Mit dieser Übertragung geschützt: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Skutečný síťový poplatek: %1 CATH</source>
+            <translation>Tatsächliche Netzwerkgebühr: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Celkem se z běžného zůstatku odečte: %1 CATH</source>
+            <translation>Vom regulären Guthaben insgesamt abgezogen: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Tato dávka převede jen část. Ze zadané částky zbývá %1 CATH pro případné další dávky. Nyní je neodesíláš.</source>
+            <translation>Diese Übertragung umfasst nur einen Teil. Von deinem eingegebenen Betrag bleiben %1 CATH für mögliche spätere Übertragungen übrig. Sie werden jetzt nicht gesendet.</translation>
+        </message>
+        <message>
+            <source>Částka k zabezpečení musí být vyšší než maximální poplatek. Zkontroluj částku a nastavení poplatku.</source>
+            <translation>Der zu schützende Betrag muss höher als die maximale Gebühr sein. Prüfe den Betrag und die Gebühreneinstellungen.</translation>
+        </message>
+        <message>
+            <source>Předchozí převody jsou potvrzené. Zadej částku k zabezpečení a připrav náhled další dávky.</source>
+            <translation>Die bisherigen Übertragungen sind bestätigt. Gib den zu schützenden Betrag ein und bereite die Vorschau der nächsten Übertragung vor.</translation>
         </message>
     </context>
     <context>

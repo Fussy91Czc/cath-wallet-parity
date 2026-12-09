@@ -76,6 +76,9 @@ void PqMigration::syncSession()
     const auto e=wallet.bridge.verifiedLocalEndpoint().toString();
     const bool verified=setup.hasCurrentProof();
     const bool changedIdentity=address!=a || owner!=o || endpoint!=e;
+    // This panel is a separate, manually requested scan. A newer wallet tip
+    // must not leave the old amount looking current beside confirmed history.
+    if (!scanTip.isEmpty() && scanCount!=wallet.m_networkBlocks) clearScan();
     if (!changedIdentity && visibility==v && verified==currentFresh) { emit changed();return; }
     // Revoking a public preference pauses this consent on disk before it can be used again.
     if (!changedIdentity && visibility=="public" && v!="public" && hasApproval && !stopped) {
@@ -85,7 +88,7 @@ void PqMigration::syncSession()
         }
     }
     ++serial; busy=false; statusOnly=false; previousConfirmed=false; newBatch=false; offer.reset();
-    if (changedIdentity) { checkedBlocks.clear();pinnedTip.clear();chainTotal.clear();chainAvailable.clear();scanTip.clear();confirmedProgress.clear();lastTxid.clear(); }
+    if (changedIdentity) { checkedBlocks.clear();pinnedTip.clear();clearScan();confirmedProgress.clear();lastTxid.clear(); }
     address=a;owner=o;visibility=v;endpoint=e;currentFresh=verified;
     Snapshot disk;
     const auto result=(a.isEmpty() || o.isEmpty()) ? j::Result::Empty : journal().read(disk);
@@ -151,10 +154,18 @@ QVariantMap PqMigration::view() const
         {"canApprove",readiness().isEmpty() && !stopFailed && (!hasApproval || newBatch) &&
             ((!stopped && !paused) || newBatch) && offer.has_value()},{"approved",hasApproval},{"stopped",stopped},{"paused",paused},
         {"legacy",setup.unlocked() && wallet.syncReady()?wallet.m_unlocked:QString()},
+        {"entrySession",address+u'\n'+owner+u'\n'+endpoint},
         {"pqTotal",chainTotal},{"pqAvailable",chainAvailable},{"scanTip",scanTip},{"completed",confirmedProgress},
         {"maxSource",printAmount(budget.maxSource)},{"maxFee",printAmount(budget.maxFee)}};
-    if (offer) { v.insert("principal",printAmount(offer->principal));v.insert("fee",printAmount(offer->fee));
-        v.insert("source",printAmount(offer->source));v.insert("change",printAmount(offer->change));v.insert("txid",offer->txid); }
+    if (offer) {
+        // All arithmetic stays in checked atomic units. Source includes change,
+        // but the user-facing debit is exactly principal plus the actual fee.
+        const auto debit=offer->source-offer->change;
+        v.insert("principal",printAmount(offer->principal));v.insert("fee",printAmount(offer->fee));
+        v.insert("source",printAmount(offer->source));v.insert("change",printAmount(offer->change));v.insert("txid",offer->txid);
+        v.insert("debit",printAmount(debit));v.insert("partialBatch",debit<budget.maxSource);
+        v.insert("unusedAmount",printAmount(budget.maxSource-debit));
+    }
     return v;
 }
 void PqMigration::localNode(quint64 id,const QString &route,QJsonObject body,Answer next)
@@ -444,6 +455,7 @@ void PqMigration::beginObservation(quint64 id,const Snapshot &disk,Intent intent
         pinnedTip=head.value("block_header").toObject().value("hash").toString();checkedBlocks.clear();
         confirmedProgress.clear();previousConfirmed=false;
         if(!goodNode(head)||!hex(pinnedTip,64)){busy=false;setState("unavailable");return;}
+        if(!scanTip.isEmpty() && scanTip!=pinnedTip){clearScan();emit changed();}
         observe(id,disk,0,intent);
     });
 }
@@ -548,17 +560,23 @@ void PqMigration::stop()
     stopFailed=hasApproval && journal().stop()!=j::Result::Ok;
     setState(stopFailed?"stop_error":"stopped");
 }
+void PqMigration::clearScan()
+{
+    chainTotal.clear();chainAvailable.clear();scanTip.clear();scanCount=-1;
+}
 void PqMigration::scan()
 {
     if(busy||address.isEmpty()||owner.isEmpty()||endpoint.isEmpty())return;
-    const auto id=++serial;statusOnly=false;busy=true;chainTotal.clear();chainAvailable.clear();scanTip.clear();setState("scanning");
+    const auto expectedCount=wallet.m_networkBlocks;
+    const auto id=++serial;statusOnly=false;busy=true;clearScan();setState("scanning");
     auto post=[this,id](const QString &route,const QJsonObject &data,Answer next) {
         if(id!=serial)return;
         wallet.bridge.pqLocalPost(route,data,[this,id,next](QJsonObject r){if(id==serial)next(std::move(r));});
     };
-    cath_pq_scan::run(owner,genesis,post,[this,id](bool ok,quint64 total,quint64 available,QString tip) {
+    cath_pq_scan::run(owner,genesis,post,[this,id,expectedCount](bool ok,quint64 total,quint64 available,QString tip) {
         if(id!=serial)return;
-        busy=false;if(ok){chainTotal=printAmount(total);chainAvailable=printAmount(available);scanTip=tip;}
+        ok=ok && wallet.m_networkBlocks==expectedCount;
+        busy=false;if(ok){chainTotal=printAmount(total);chainAvailable=printAmount(available);scanTip=tip;scanCount=expectedCount;}
         setState(ok?"scanned":"unavailable");
     },cath_mainnet::pq_lab?0:cath_mainnet::pq_migration_height);
 }

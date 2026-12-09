@@ -2187,6 +2187,14 @@ Network fee · %3 CATH</translation>
             <source>Součet tvoří potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při odesílání se oba druhy prostředků používají samostatně.</source>
             <translation>The total includes confirmed ordinary and PQ funds, including funds still locked. The two types of funds are used separately when sending.</translation>
         </message>
+        <message>
+            <source>Potvrzený běžný zůstatek · %1 CATH</source>
+            <translation>Confirmed regular balance · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Převod pod PQ ochranu čeká na potvrzení v bloku. Do té doby zůstává v potvrzeném běžném zůstatku, ale není dostupný k dalšímu odeslání. Po potvrzení se částka přesune do PQ prostředků a odečte se skutečný poplatek.</source>
+            <translation>The transfer to PQ protection is awaiting block confirmation. Until then, it remains in the confirmed regular balance but cannot be sent again. After confirmation, the amount moves to PQ funds and the actual fee is deducted.</translation>
+        </message>
     </context>
     <context>
         <name>NativeWallet</name>
@@ -4751,6 +4759,78 @@ Network fee · %3 CATH</translation>
         <message>
             <source>Nelze ověřit původní podpis k tomuto PQ klíči. Ověř existující zálohu; žádný nový převod nebyl odeslán.</source>
             <translation>The original signature for this PQ key could not be verified. Verify the existing backup; no new transfer was sent.</translation>
+        </message>
+        <message>
+            <source>Poslední ověřený PQ zůstatek: %1 CATH celkem, %2 CATH dostupných.</source>
+            <translation>Last verified PQ balance: %1 CATH total, %2 CATH available.</translation>
+        </message>
+        <message>
+            <source>Zadej, kolik chceš zabezpečit. Před odesláním uvidíš přesnou částku této dávky a její skutečný poplatek.</source>
+            <translation>Enter how much you want to protect. Before sending, you will see the exact amount in this batch and its actual fee.</translation>
+        </message>
+        <message>
+            <source>Kolik CATH chceš zabezpečit</source>
+            <translation>How much CATH do you want to protect?</translation>
+        </message>
+        <message>
+            <source>Částka v CATH</source>
+            <translation>Amount in CATH</translation>
+        </message>
+        <message>
+            <source>Z této částky se hradí i síťový poplatek. Přesnou částku pod ochranou uvidíš před odesláním.</source>
+            <translation>The network fee is paid from this amount. You will see the exact protected amount before sending.</translation>
+        </message>
+        <message>
+            <source>Větší částka se převádí po dávkách. Jedna dávka zpracuje nejvýše 16 vstupů a může být menší než zadaná částka. Každou dávku schválíš zvlášť.</source>
+            <translation>Larger amounts are transferred in batches. One batch uses at most 16 inputs and may be smaller than the amount you entered. You approve each batch separately.</translation>
+        </message>
+        <message>
+            <source>Limit síťového poplatku: %1 CATH. Skutečný poplatek se ukáže v náhledu.</source>
+            <translation>Network fee limit: %1 CATH. The actual fee will appear in the preview.</translation>
+        </message>
+        <message>
+            <source>Skrýt nastavení poplatku</source>
+            <translation>Hide fee settings</translation>
+        </message>
+        <message>
+            <source>Upravit maximální poplatek</source>
+            <translation>Change maximum fee</translation>
+        </message>
+        <message>
+            <source>Maximální síťový poplatek za jednu dávku (CATH)</source>
+            <translation>Maximum network fee per batch (CATH)</translation>
+        </message>
+        <message>
+            <source>Tohle není částka převodu. Je to ochranný limit poplatku, nikoli odhad. Pokud nestačí, dávka se nepřipraví; limit můžeš upravit.</source>
+            <translation>This is not the transfer amount. It is a protective fee limit, not an estimate. If it is too low, the batch will not be prepared; you can adjust the limit.</translation>
+        </message>
+        <message>
+            <source>Zadaná částka včetně poplatku: %1 CATH</source>
+            <translation>Entered amount including fee: %1 CATH</translation>
+        </message>
+        <message>
+            <source>V této dávce zabezpečíš: %1 CATH</source>
+            <translation>Protected in this batch: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Skutečný síťový poplatek: %1 CATH</source>
+            <translation>Actual network fee: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Celkem se z běžného zůstatku odečte: %1 CATH</source>
+            <translation>Total deducted from the regular balance: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Tato dávka převede jen část. Ze zadané částky zbývá %1 CATH pro případné další dávky. Nyní je neodesíláš.</source>
+            <translation>This batch transfers only part of the amount. %1 CATH of your entered amount remains for possible later batches. It is not being sent now.</translation>
+        </message>
+        <message>
+            <source>Částka k zabezpečení musí být vyšší než maximální poplatek. Zkontroluj částku a nastavení poplatku.</source>
+            <translation>The amount to protect must exceed the maximum fee. Check the amount and fee settings.</translation>
+        </message>
+        <message>
+            <source>Předchozí převody jsou potvrzené. Zadej částku k zabezpečení a připrav náhled další dávky.</source>
+            <translation>The previous transfers are confirmed. Enter the amount to protect and prepare the next batch preview.</translation>
         </message>
     </context>
     <context>

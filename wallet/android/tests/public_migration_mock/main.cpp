@@ -5,6 +5,7 @@
 #include <QTemporaryDir>
 #include <QFile>
 #include <QCryptographicHash>
+#include <QJsonDocument>
 #include <QtTest>
 namespace j=cath_pq_journal;
 const QString GEN=cath_mainnet::genesis, OLD(64,'a'), NEW(64,'c'), BLOCK(64,'d'), TIP(64,'e');
@@ -152,6 +153,71 @@ void equalCapsRejectedBeforeWalletTransport() {
     Fixture f;PqMigration c(f.wallet,f.setup,f.prefs);
     c.preview("1","1",true);f.rpc.drain();
     QCOMPARE(c.view()["state"].toString(),QString("limits"));QVERIFY(f.rpc.calls.empty());
+}
+void reviewShowsActualDebitAndUnsentAmount_data() {
+    QTest::addColumn<QString>("limit");QTest::addColumn<QString>("principal");QTest::addColumn<QString>("fee");
+    QTest::addColumn<QString>("source");QTest::addColumn<QString>("change");
+    QTest::addColumn<QString>("debit");QTest::addColumn<QString>("unused");
+    QTest::newRow("change-is-not-spent")<<QString("2")<<QString("80000000")<<QString("10000000")
+        <<QString("100000000")<<QString("10000000")<<QString("0.90000000")<<QString("1.10000000");
+    QTest::newRow("reported-large-batch")<<QString("275479.28614923")<<QString("1484833510700")<<QString("7808850")
+        <<QString("1484841319550")<<QString("0")<<QString("14848.41319550")<<QString("260630.87295373");
+}
+void reviewShowsActualDebitAndUnsentAmount() {
+    QFETCH(QString,limit);QFETCH(QString,principal);QFETCH(QString,fee);QFETCH(QString,source);QFETCH(QString,change);
+    QFETCH(QString,debit);QFETCH(QString,unused);
+    Fixture f;const auto ordinary=f.rpc.answer;
+    f.rpc.answer=[&](QString method,QJsonObject params){
+        auto result=ordinary(method,params);
+        if(method=="cath_prepare_pq_sweep"||method=="cath_inspect_pq_migration"){
+            result["principal_atoms"]=principal;result["fee_atoms"]=fee;result["source_atoms"]=source;result["change_atoms"]=change;
+        }
+        return result;
+    };
+    PqMigration c(f.wallet,f.setup,f.prefs);c.preview(limit,"0.20",true);f.rpc.drain();
+    QVERIFY(c.view()["hasDraft"].toBool());QCOMPARE(c.view()["debit"].toString(),debit);
+    QCOMPARE(c.view()["unusedAmount"].toString(),unused);QVERIFY(c.view()["partialBatch"].toBool());
+    QVERIFY(f.bytes().isEmpty());QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));
+}
+void manualScanDoesNotStayCurrentAcrossHeightOrObservedTipChanges() {
+    Fixture f;f.seen=Fixture::Confirmed;f.wallet.m_networkBlocks=4658;
+    const auto ordinary=f.rpc.answer;
+    f.rpc.answer=[&](QString method,QJsonObject params)->QJsonObject{
+        const auto text=[](QJsonObject value){return QString::fromUtf8(QJsonDocument(value).toJson(QJsonDocument::Compact));};
+        if(method=="get_last_block_header")return {{"status","OK"},{"block_header",QJsonObject{
+            {"height",4657},{"hash",f.changedTip?NEW:TIP},{"orphan_status",false}}}};
+        if(method=="get_block_header_by_height"&&params["height"].toInteger()==4656)
+            return {{"status","OK"},{"block_header",QJsonObject{{"height",4656},{"hash",BLOCK},{"orphan_status",false}}}};
+        if(method=="get_block"){
+            const QJsonObject miner{{"version",2},{"unlock_time",0},{"vin",QJsonArray{QJsonObject{}}},{"vout",QJsonArray{}}};
+            return {{"status","OK"},{"block_header",QJsonObject{{"height",4657},{"hash",f.changedTip?NEW:TIP},{"prev_hash",BLOCK},{"orphan_status",false}}},
+                {"miner_tx_hash",QString(64,'f')},{"tx_hashes",QJsonArray{OLD}},
+                {"json",text({{"miner_tx",miner},{"tx_hashes",QJsonArray{OLD}}})}};
+        }
+        if(method=="get_transactions"){
+            const auto lock=GEN+f.setup.owner()+QStringLiteral("804a5d0500000000"); // 0.90000000 CATH, little endian.
+            const QJsonObject tx{{"version",5},{"unlock_time",0},{"vin",QJsonArray{QJsonObject{}}},
+                {"vout",QJsonArray{QJsonObject{{"amount",0},{"target",QJsonObject{{"script",QJsonObject{{"script",lock}}}}}}}}};
+            return {{"status","OK"},{"txs",QJsonArray{QJsonObject{{"tx_hash",OLD},{"as_hex",QString::fromLatin1(OLD_WIRE.toHex())},
+                {"as_json",text(tx)},{"in_pool",false},{"block_height",4657}}}},{"missed_tx",QJsonArray{}}};
+        }
+        return ordinary(method,params);
+    };
+    QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);const auto before=f.bytes();
+    PqMigration c(f.wallet,f.setup,f.prefs);c.refreshStatus();f.rpc.drain();
+    QCoreApplication::processEvents();f.rpc.drain();
+    c.scan();f.rpc.drain();QCOMPARE(c.view()["pqTotal"].toString(),QString("0.90000000"));
+    QCOMPARE(c.view()["scanTip"].toString(),TIP);
+    ++f.wallet.m_networkBlocks;emit f.wallet.syncChanged();
+    QVERIFY(c.view()["pqTotal"].toString().isEmpty());QVERIFY(c.view()["scanTip"].toString().isEmpty());
+    --f.wallet.m_networkBlocks;c.scan();f.rpc.drain();QVERIFY(!c.view()["pqTotal"].toString().isEmpty());
+    f.changedTip=true;c.refreshStatus();f.rpc.drain();
+    QVERIFY(c.view()["pqTotal"].toString().isEmpty());QVERIFY(c.view()["scanTip"].toString().isEmpty());
+    // A slow scan that finishes after the wallet advances must not republish
+    // its old snapshot. None of these refresh paths can sign or relay anything.
+    f.changedTip=false;c.scan();++f.wallet.m_networkBlocks;emit f.wallet.syncChanged();f.rpc.drain();
+    QVERIFY(c.view()["pqTotal"].toString().isEmpty());QVERIFY(c.view()["scanTip"].toString().isEmpty());
+    QVERIFY(f.noSpend());QCOMPARE(f.bytes(),before);
 }
 void refusesZeroPrincipalEvenUnderValidCaps() {
     Fixture f;f.invalidAmount=true;PqMigration c(f.wallet,f.setup,f.prefs);
