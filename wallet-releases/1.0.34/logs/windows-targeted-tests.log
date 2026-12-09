@@ -1,0 +1,17 @@
+Test project <isolated-windows-build-root>/build
+    Start  4: pq-migration-journal
+1/6 Test  #4: pq-migration-journal .............   Passed    1.53 sec
+    Start  5: pq-migration-scan
+2/6 Test  #5: pq-migration-scan ................   Passed    0.06 sec
+    Start  6: pq-profile-policy
+3/6 Test  #6: pq-profile-policy ................   Passed    0.04 sec
+    Start  7: pq-profile-signatures
+4/6 Test  #7: pq-profile-signatures ............   Passed    0.64 sec
+    Start 13: wallet-release-channels
+5/6 Test #13: wallet-release-channels ..........   Passed    0.05 sec
+    Start 20: pq-dormant-ui-three-languages
+6/6 Test #20: pq-dormant-ui-three-languages ....   Passed    4.37 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   6.70 sec

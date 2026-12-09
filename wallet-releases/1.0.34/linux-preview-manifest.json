@@ -1,0 +1,131 @@
+{
+  "schema": "cath-linux-134-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "tag": "cath-wallet-linux-v1.0.34",
+  "version": "1.0.34",
+  "prerelease": true,
+  "make_latest": false,
+  "latest_stable_must_remain": "cath-wallet-v1.0.27",
+  "source": {
+    "commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+    "tree": "c9659352cb61de7afa35e0ee51c6b4cd139de0ba",
+    "files": 615
+  },
+  "artifacts": [
+    {
+      "channel": "ubuntu22",
+      "name": "CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "bytes": 59840464,
+      "sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a",
+      "gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb"
+    },
+    {
+      "channel": "debian11",
+      "name": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88222071,
+      "sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040",
+      "gui_sha256": "61bd459afdb3c9e9f8fa39eedc17c65bd96c28e0ba45183ee15e185e2e9aae1c",
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz"
+    },
+    {
+      "channel": "appimage",
+      "name": "CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "bytes": 87955960,
+      "sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa",
+      "gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage"
+    }
+  ],
+  "checksums_name": "CATH-Wallet-1.0.34-Linux-SHA256SUMS.txt",
+  "license": {
+    "path": "LICENSE",
+    "asset_name": "CATH-Wallet-LICENSE.txt",
+    "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b"
+  },
+  "release_notes": {
+    "path": "Linux-1.0.34-Release-Notes.md",
+    "sha256": "9754029d284f37e4bc3db43e42ebbd9bfe104a1e29b7670bf99f95e778a3bfc3",
+    "status": "ready"
+  },
+  "distribution": {
+    "mode": "linux_preview",
+    "feed_changed_by_mirror_workflow": false,
+    "windows_channel": "1.0.31",
+    "android_channel": "1.0.34",
+    "debian13_hold_retained": true
+  },
+  "qualification": {
+    "status": "passed",
+    "build_review": "passed",
+    "packaging_review": "passed",
+    "upgrade_review": "passed",
+    "reviewer": "root"
+  },
+  "evidence": {
+    "original_build": {
+      "path": "wallet-releases/1.0.34/linux-build/build-receipt.json",
+      "sha256": "16da1fd3b688643045977394536d83f3c65e6f55e9fc8197822a06cec77a2623"
+    },
+    "build": {
+      "path": "wallet-releases/1.0.34/linux-build/finalized-build.json",
+      "sha256": "70fd9a715c373133bbbb5d2f2391a7a3e446297b86a8e8f256a4d8f01815711f"
+    },
+    "original_packaging": {
+      "path": "wallet-releases/1.0.34/linux-packages-digestfix/original-packaging/package-receipt.json",
+      "sha256": "a71a59b2f7f79a7472b650e944ea41624f04fbd75525087738020f34bf3ae58b"
+    },
+    "packaging": {
+      "path": "wallet-releases/1.0.34/linux-packages-digestfix/package-receipt.json",
+      "sha256": "1dd111a6aaebd771c97154852485e36f85719a821e744e70bec07b5796c90b92"
+    },
+    "serialized_packages": {
+      "path": "wallet-releases/1.0.34/linux-packages-digestfix/serialized-pass/verification.json",
+      "sha256": "5eb4e15f397787469565f9bacf3b8fe6dd2283f2fc0214266bab2edddabc9559"
+    },
+    "channels": {
+      "ubuntu22": {
+        "runtime": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/ubuntu22/receipt.json",
+          "sha256": "b282766ad560f7844383f916991b9cf092f3e40ad87ef13c8efae8d8fa1fa78e"
+        },
+        "execution": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/ubuntu22/execution.json",
+          "sha256": "3afb2f7504b88666e538c8ffd9dfc298f6f92c259996b8f3fb58dced5a42da10"
+        },
+        "visual": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/ubuntu22/visual-review-root.json",
+          "sha256": "4e0aefa9c39ffa634694497e448cfab490cdbd8cd4af919f09ca3881c0514f51"
+        }
+      },
+      "debian11": {
+        "runtime": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/debian11/receipt.json",
+          "sha256": "b4f272ac07a94462ba22cb5e44c3c494f4f838ec04cb5a01c46e8a6ecca0aabf"
+        },
+        "execution": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/debian11/execution.json",
+          "sha256": "7c0fe29e5e964d4aa3be34c0ec346d94d581dfe922f93fd468db9b173b2ab627"
+        },
+        "visual": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/debian11/visual-review-root.json",
+          "sha256": "33b8b5b6b68d3326c8dd5ccd990ebd63b4c7f71fff9303bc8df958da33225105"
+        }
+      },
+      "appimage": {
+        "runtime": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/appimage/receipt.json",
+          "sha256": "64b94c05c586386a2e1bac3527bcaae7930b71d511b317639f44812f2ecbebb6"
+        },
+        "execution": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/appimage/execution.json",
+          "sha256": "3387090840034fafb83c47087fb921e6f54d87ecf505a60f563aa085a1c66afe"
+        },
+        "visual": {
+          "path": "wallet-releases/1.0.34/linux-upgrade-qa/appimage/visual-review-root.json",
+          "sha256": "c5d72f7fbf29015fb25b8fba1528034c7e4c5f7b4198745ebfc8e17fa79a83a2"
+        }
+      }
+    }
+  }
+}

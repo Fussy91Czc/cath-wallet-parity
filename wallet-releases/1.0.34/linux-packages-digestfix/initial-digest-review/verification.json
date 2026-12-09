@@ -1,0 +1,70 @@
+{
+  "schema": "cath-linux-134-serialized-package-verification-v1",
+  "status": "failed",
+  "started_utc": "2026-12-09T12:41:37.692737+00:00",
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "package_payloads_executed": false,
+  "network_used": false,
+  "checks": {
+    "Ubuntu22": {
+      "entries": 1126,
+      "changed_paths": [
+        "opt/cath-wallet/bin/cath-wallet"
+      ],
+      "rpc_sha256": "4ae474c5413f5025836d3e97a870adaca0ffdf2321984a06b339799b76ff39e5",
+      "gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+      "gui_bytes": 13922200,
+      "mode_and_ownership_preserved": true,
+      "links_and_other_payloads_preserved": true,
+      "all_other_entries_identical": true,
+      "control_change": "Version only; all other control entries/metadata preserved",
+      "inventories": {
+        "before": {
+          "name": "Ubuntu22-before.json",
+          "sha256": "5d385051e3aadfe04487c3bc53f49f4a638a7b73c3c4b8bba9bf63baa1a78356"
+        },
+        "after": {
+          "name": "Ubuntu22-after.json",
+          "sha256": "247cfb6d506064c6034725733e5792d7b499d58d874218401af1402438aa2c3a"
+        }
+      }
+    },
+    "Debian11": {
+      "entries": 1116,
+      "changed_paths": [
+        "bin/cath-wallet"
+      ],
+      "rpc_sha256": "4ae474c5413f5025836d3e97a870adaca0ffdf2321984a06b339799b76ff39e5",
+      "gui_sha256": "61bd459afdb3c9e9f8fa39eedc17c65bd96c28e0ba45183ee15e185e2e9aae1c",
+      "gui_bytes": 13917928,
+      "mode_and_ownership_preserved": true,
+      "links_and_other_payloads_preserved": true,
+      "all_other_entries_identical": true,
+      "serialized_root_directory": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64",
+      "inventories": {
+        "before": {
+          "name": "Debian11-before.json",
+          "sha256": "50c3b946757e54225e1d971f7f331463edaaa909019b20f3a731779e2691ae41"
+        },
+        "after": {
+          "name": "Debian11-after.json",
+          "sha256": "b1076c8c9f7d7e2b387791896b449f789bbd05b82bbc3a7e6866dc18b6a28371"
+        }
+      }
+    }
+  },
+  "finalized_gui_profiles": {
+    "legacy": {
+      "sha256": "61bd459afdb3c9e9f8fa39eedc17c65bd96c28e0ba45183ee15e185e2e9aae1c",
+      "bytes": 13917928,
+      "legacy": true
+    },
+    "portable": {
+      "sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+      "bytes": 13922200,
+      "legacy": false
+    }
+  },
+  "error": "RuntimeError: Populated AppImage signature/digest/update metadata requires review: .digest_md5",
+  "finished_utc": "2026-12-09T12:41:43.613283+00:00"
+}

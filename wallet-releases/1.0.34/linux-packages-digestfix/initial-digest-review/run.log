@@ -1,0 +1,14 @@
+{"verification_directory": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-final/serialized-verify-epcanuh7"}
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1a0b53895c994a508f52e493b0508f98/script.py", line 372, in <module>
+    main()
+    ~~~~^^
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1a0b53895c994a508f52e493b0508f98/script.py", line 347, in main
+    old_offset, old_prefix, old_elf_end, old_embedded = image_offset(old)
+                                                        ~~~~~~~~~~~~^^^^^
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1a0b53895c994a508f52e493b0508f98/script.py", line 182, in image_offset
+    need(not any(payload), "Populated AppImage signature/digest/update metadata requires review: " + name)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1a0b53895c994a508f52e493b0508f98/script.py", line 31, in need
+    raise RuntimeError(message)
+RuntimeError: Populated AppImage signature/digest/update metadata requires review: .digest_md5

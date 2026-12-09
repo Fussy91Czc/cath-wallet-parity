@@ -1,0 +1,34 @@
+{
+  "schema": "cath-linux-134-visual-review-v1",
+  "channel": "debian11",
+  "status": "passed",
+  "reviewer": "root",
+  "runtime_receipt_sha256": "b4f272ac07a94462ba22cb5e44c3c494f4f838ec04cb5a01c46e8a6ecca0aabf",
+  "candidate_sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040",
+  "conclusions": {
+    "old_update_offer_is_134": true,
+    "new_wallet_unlocked": true,
+    "unverified_values_not_mislabeled": true
+  },
+  "images": [
+    {
+      "name": "update-offer.png",
+      "path": "wallet-releases/1.0.34/linux-upgrade-qa/debian11/update-offer.png",
+      "sha256": "00fc1399067ec36a95bb4313f0f05a264f2a1bb0ce073f81bb941e100907cc2b",
+      "bytes": 59373,
+      "width": 1180,
+      "height": 780,
+      "reviewed": true
+    },
+    {
+      "name": "new-unlocked.png",
+      "path": "wallet-releases/1.0.34/linux-upgrade-qa/debian11/new-unlocked.png",
+      "sha256": "050ac8ead6a81fa241cf61d5e8c140825b76b77bd871a53e6bc6842f9f178e7f",
+      "bytes": 81614,
+      "width": 1180,
+      "height": 780,
+      "reviewed": true
+    }
+  ],
+  "method": "Root directly inspected these original PNG files using view_image; old GUI displays version1.0.33 and available1.0.34; final GUI displays unlocked Overview v1.0.34 with unverified balances and unavailable network height explicitly labelled."
+}

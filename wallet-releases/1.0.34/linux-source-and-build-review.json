@@ -1,0 +1,23 @@
+{
+  "schema": "cath-linux-134-source-build-root-review-v1",
+  "status": "passed",
+  "reviewer": "root",
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "gui_tree": "c9659352cb61de7afa35e0ee51c6b4cd139de0ba",
+  "source_files": 615,
+  "source_bytes": 9400062,
+  "source_manifest_sha256": "fde478290b95e03d5b8b5c185f10a0100ed5a9857f4bfe6110b2605a75a532be",
+  "source_files_changed": false,
+  "native_rpc_changed": false,
+  "original_and_finalize_logs_reviewed": true,
+  "finalized_rpath_absent": true,
+  "final_gui_hashes": {
+    "legacy": "61bd459afdb3c9e9f8fa39eedc17c65bd96c28e0ba45183ee15e185e2e9aae1c",
+    "portable": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7"
+  },
+  "qualification_limits": [
+    "Synthetic controller responses and new empty offline test wallets; no funded migration.",
+    "Original build receipts and unsuccessful preliminary attempts retained; final qualification uses relinked GUI and corrected AppImage.",
+    "AppImage extract-and-run; no FUSE mount or physical GPU/desktop matrix."
+  ]
+}

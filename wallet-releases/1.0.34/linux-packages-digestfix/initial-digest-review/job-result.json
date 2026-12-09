@@ -1,0 +1,13 @@
+{
+  "job_id": "job_c12242a3d5f0",
+  "tool": "script_run",
+  "status": "failed",
+  "exit_code": 1,
+  "started_at": "2026-12-09T12:41:37.640953+00:00",
+  "finished_at": "2026-12-09T12:41:43.634779+00:00",
+  "duration_s": 5.99,
+  "output_truncated": false,
+  "recorded_output": "run.log",
+  "run_log_sha256": "2c450e26d786425c16a8add04cae69acbee8e3830175a4875c0f0ed0692fdbc4",
+  "run_log_bytes": 1231
+}

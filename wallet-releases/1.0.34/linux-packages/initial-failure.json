@@ -1,0 +1,40 @@
+{
+  "schema": "cath-linux-134-packages-v1",
+  "status": "failed",
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "build_receipt_sha256": "70fd9a715c373133bbbb5d2f2391a7a3e446297b86a8e8f256a4d8f01815711f",
+  "native_rpc_sha256": "4ae474c5413f5025836d3e97a870adaca0ffdf2321984a06b339799b76ff39e5",
+  "baselines": {
+    "Ubuntu22": {
+      "name": "CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb",
+      "bytes": 59823256,
+      "sha256": "75c8887955ce8d10ded4bc36bb31ea41f09fc0be16551589b92898ad1b920325"
+    },
+    "Debian11": {
+      "name": "CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 89472366,
+      "sha256": "bd330647d6a9c25d4664436306bbe08ef4a0e390ad2fd53932269d11fbff7b52"
+    },
+    "AppImage": {
+      "name": "CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+      "bytes": 79788536,
+      "sha256": "901885f0fb50722b6e5f82f58d51fb12c827951b87e46ed194892d7cbce00e6c"
+    }
+  },
+  "assets": [],
+  "comparisons": {},
+  "package_payloads_executed": false,
+  "stages": [
+    {
+      "name": "deb-extract",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "deb-build",
+      "exit_code": 2,
+      "log_sha256": "2829b5d23e1d00c5bceee663572cad6bb0945ae9938472a3afa8050ac5d07a8b"
+    }
+  ],
+  "error": "RuntimeError: deb-build failed: dpkg-deb: building package 'cath-wallet' in '/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging/artifacts/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb'.\ndpkg-deb (subprocess): compressing tar member: lzma write error: No space left on device\ndpkg-deb: error: <compress> from tar -cf subprocess returned error exit status 2\n"
+}

@@ -1,0 +1,23 @@
+{
+  "channel": "appimage",
+  "base_root": "/tmp/cath-linux-release.X24TKk/jammy-qa-root",
+  "baseline": {
+    "name": "CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+    "bytes": 79788536,
+    "sha256": "901885f0fb50722b6e5f82f58d51fb12c827951b87e46ed194892d7cbce00e6c"
+  },
+  "candidate": {
+    "name": "CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+    "bytes": 87955960,
+    "sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa",
+    "gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7"
+  },
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "script_sha256": "7ba23692df6f35e3cdd3cf56649c8c9921cea56e7cf549e81fcb0f7d243bbc48",
+  "host_namespaces": {
+    "user": "user:[4026531837]",
+    "mnt": "mnt:[4026532213]",
+    "pid": "pid:[4026532215]",
+    "net": "net:[4026531833]"
+  }
+}

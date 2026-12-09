@@ -1,0 +1,26 @@
+--- a/qa/linux/package_134.py
++++ b/qa/linux/package_134.py
+@@ -21,0 +22,2 @@
++
++from verify_packages_134 import image_offset, legacy_type2_md5, normalized_prefix
+@@ -245,0 +248,15 @@
++        # AppImage's reserved MD5 field describes the whole serialized image.
++        # Validate the baseline algorithm, then update only this metadata field.
++        old_offset, old_prefix, _, old_meta = image_offset(old)
++        new_offset, _, _, new_meta = image_offset(appimage)
++        assert old_offset == new_offset == offset
++        assert legacy_type2_md5(old, old_meta) == old_meta[".digest_md5"]["stored_hex"]
++        expected_prefix = normalized_prefix(old, offset, old_meta)
++        assert normalized_prefix(appimage, offset, new_meta) == expected_prefix
++        digest = legacy_type2_md5(appimage, new_meta)
++        with appimage.open("r+b") as output:
++            output.seek(new_meta[".digest_md5"]["offset"])
++            assert output.write(bytes.fromhex(digest)) == 16
++        _, final_prefix, _, final_meta = image_offset(appimage)
++        assert legacy_type2_md5(appimage, final_meta) == final_meta[".digest_md5"]["stored_hex"] == digest
++        assert normalized_prefix(appimage, offset, final_meta) == expected_prefix
+@@ -247 +264,3 @@
+-            "runtime_prefix_bytes": offset, "runtime_prefix_sha256": hashlib.sha256(data[:offset]).hexdigest(), "runtime_prefix_unchanged": True}
++            "runtime_prefix_bytes": offset, "baseline_runtime_prefix_sha256": old_prefix,
++            "candidate_runtime_prefix_sha256": final_prefix, "runtime_prefix_changed_only_in_digest": True,
++            "runtime_code_unchanged": True, "normalized_runtime_prefix_sha256": hashlib.sha256(expected_prefix).hexdigest()}

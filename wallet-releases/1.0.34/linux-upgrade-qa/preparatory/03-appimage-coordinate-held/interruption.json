@@ -1,0 +1,5 @@
+{
+  "reason": "Root requested pause pending AppImage embedded digest static review; original artifact is not qualified for release.",
+  "owned_namespace_terminated": [],
+  "original_candidate_sha256": "2dfebfbd3f55bfcc98c84f73a537d0aae63904b8d6e4fbf4415b8f965addced8"
+}

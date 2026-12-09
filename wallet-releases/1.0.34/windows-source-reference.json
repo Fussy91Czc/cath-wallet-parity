@@ -1,0 +1,11 @@
+{
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "source_tree": "c9659352cb61de7afa35e0ee51c6b4cd139de0ba",
+  "source_manifest_sha256": "cfca973ad0537ab614d3b49b83ca6f0c28f98fcc83e4321a5d87417221e4b012",
+  "manifest_original_source_commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+  "source_files": 615,
+  "source_bytes": 9400062,
+  "git_paths_modes_blobs_sizes_match": true,
+  "checkout_sha256_matches": true,
+  "scope": "Manifest independently compared with exact main commit Git tree and every checked-out GUI file."
+}

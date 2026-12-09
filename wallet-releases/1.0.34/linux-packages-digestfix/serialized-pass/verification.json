@@ -1,0 +1,155 @@
+{
+  "schema": "cath-linux-134-serialized-package-verification-v1",
+  "status": "passed",
+  "started_utc": "2026-12-09T12:47:53.566457+00:00",
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "package_payloads_executed": false,
+  "network_used": false,
+  "checks": {
+    "Ubuntu22": {
+      "entries": 1126,
+      "changed_paths": [
+        "opt/cath-wallet/bin/cath-wallet"
+      ],
+      "rpc_sha256": "4ae474c5413f5025836d3e97a870adaca0ffdf2321984a06b339799b76ff39e5",
+      "gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+      "gui_bytes": 13922200,
+      "mode_and_ownership_preserved": true,
+      "links_and_other_payloads_preserved": true,
+      "all_other_entries_identical": true,
+      "control_change": "Version only; all other control entries/metadata preserved",
+      "inventories": {
+        "before": {
+          "name": "Ubuntu22-before.json",
+          "sha256": "5d385051e3aadfe04487c3bc53f49f4a638a7b73c3c4b8bba9bf63baa1a78356"
+        },
+        "after": {
+          "name": "Ubuntu22-after.json",
+          "sha256": "247cfb6d506064c6034725733e5792d7b499d58d874218401af1402438aa2c3a"
+        }
+      }
+    },
+    "Debian11": {
+      "entries": 1116,
+      "changed_paths": [
+        "bin/cath-wallet"
+      ],
+      "rpc_sha256": "4ae474c5413f5025836d3e97a870adaca0ffdf2321984a06b339799b76ff39e5",
+      "gui_sha256": "61bd459afdb3c9e9f8fa39eedc17c65bd96c28e0ba45183ee15e185e2e9aae1c",
+      "gui_bytes": 13917928,
+      "mode_and_ownership_preserved": true,
+      "links_and_other_payloads_preserved": true,
+      "all_other_entries_identical": true,
+      "serialized_root_directory": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64",
+      "inventories": {
+        "before": {
+          "name": "Debian11-before.json",
+          "sha256": "50c3b946757e54225e1d971f7f331463edaaa909019b20f3a731779e2691ae41"
+        },
+        "after": {
+          "name": "Debian11-after.json",
+          "sha256": "b1076c8c9f7d7e2b387791896b449f789bbd05b82bbc3a7e6866dc18b6a28371"
+        }
+      }
+    },
+    "AppImage": {
+      "entries": 1120,
+      "changed_paths": [
+        "bin/cath-wallet"
+      ],
+      "rpc_sha256": "4ae474c5413f5025836d3e97a870adaca0ffdf2321984a06b339799b76ff39e5",
+      "gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+      "gui_bytes": 13922200,
+      "mode_and_ownership_preserved": true,
+      "links_and_other_payloads_preserved": true,
+      "all_other_entries_identical": true,
+      "runtime_prefix_bytes": 944632,
+      "baseline_runtime_prefix_sha256": "eaf525114677e8cc1851da3ce82b877a33e17b72e191cb53b31a60f809274655",
+      "candidate_runtime_prefix_sha256": "6473635765db996c5557b32bf744c0d1ac2e97222ca98104c363898643594148",
+      "elf_file_extent": 944632,
+      "runtime_prefix_changed_only_in_digest": true,
+      "runtime_code_unchanged": true,
+      "normalized_runtime_prefix_sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+      "embedded_metadata": {
+        ".digest_md5": {
+          "offset": 932096,
+          "bytes": 16,
+          "nonzero_bytes": 16,
+          "stored_hex": "68e7d78b52d901d8f2306ed93a0ef8c5"
+        },
+        ".upd_info": {
+          "offset": 932112,
+          "bytes": 1024,
+          "nonzero_bytes": 0
+        },
+        ".sha256_sig": {
+          "offset": 933136,
+          "bytes": 1024,
+          "nonzero_bytes": 0
+        },
+        ".sig_key": {
+          "offset": 934160,
+          "bytes": 8192,
+          "nonzero_bytes": 0
+        }
+      },
+      "signature_and_update_metadata_empty": true,
+      "digest_md5": {
+        "offset": 932096,
+        "bytes": 16,
+        "old_stored": "5c8b640af7bc694d134a019245e4d098",
+        "old_calculated": "5c8b640af7bc694d134a019245e4d098",
+        "new_stored": "68e7d78b52d901d8f2306ed93a0ef8c5",
+        "new_calculated": "68e7d78b52d901d8f2306ed93a0ef8c5",
+        "old_valid": true,
+        "new_valid": true,
+        "algorithm_source": "https://github.com/AppImage/appimagetool/blob/11d54c9acc7f246df1398050a4b880314ac76862/src/digest.c"
+      },
+      "inventories": {
+        "before": {
+          "name": "AppImage-before.json",
+          "sha256": "2cded55f5a7e65fe98873f7c12d0bf6f804a90be921c0582829163ae43d71657"
+        },
+        "after": {
+          "name": "AppImage-after.json",
+          "sha256": "f25a8b2652cb04a6512c005a4881ce074ab8b26b4a364e78600eff3ccd034515"
+        }
+      }
+    }
+  },
+  "finalized_gui_profiles": {
+    "legacy": {
+      "sha256": "61bd459afdb3c9e9f8fa39eedc17c65bd96c28e0ba45183ee15e185e2e9aae1c",
+      "bytes": 13917928,
+      "legacy": true
+    },
+    "portable": {
+      "sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+      "bytes": 13922200,
+      "legacy": false
+    }
+  },
+  "assets": [
+    {
+      "channel": "Ubuntu22",
+      "name": "CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "bytes": 59840464,
+      "sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a"
+    },
+    {
+      "channel": "Debian11",
+      "name": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88222071,
+      "sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040"
+    },
+    {
+      "channel": "AppImage",
+      "name": "CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "bytes": 87955960,
+      "sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa"
+    }
+  ],
+  "finalized_build_receipt_sha256": "70fd9a715c373133bbbb5d2f2391a7a3e446297b86a8e8f256a4d8f01815711f",
+  "package_receipt_sha256": "1dd111a6aaebd771c97154852485e36f85719a821e744e70bec07b5796c90b92",
+  "finished_utc": "2026-12-09T12:48:05.293867+00:00"
+}

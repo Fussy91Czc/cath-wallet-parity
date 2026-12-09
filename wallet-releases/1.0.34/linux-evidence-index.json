@@ -1,0 +1,205 @@
+{
+  "schema": "cath-linux-134-build-evidence-v1",
+  "files": [
+    {
+      "path": "linux-build/build-receipt.json",
+      "bytes": 24858,
+      "sha256": "16da1fd3b688643045977394536d83f3c65e6f55e9fc8197822a06cec77a2623"
+    },
+    {
+      "path": "linux-build/finalized-build.json",
+      "bytes": 8567,
+      "sha256": "70fd9a715c373133bbbb5d2f2391a7a3e446297b86a8e8f256a4d8f01815711f"
+    },
+    {
+      "path": "linux-build/logs/finalized-legacy-configure.log",
+      "bytes": 786,
+      "sha256": "b762f671aab29829a9f1339fb7daf35acf41deb4fae5b72c88bbf02d75f15958"
+    },
+    {
+      "path": "linux-build/logs/finalized-legacy-relink.log",
+      "bytes": 889,
+      "sha256": "3bd6f035b634fafa36bcf1a626b3b371a13552150111b8f803b79b42bd081027"
+    },
+    {
+      "path": "linux-build/logs/finalized-legacy-tests.log",
+      "bytes": 843,
+      "sha256": "9fcb59225d4d5b1897ae52ed1facb2365d6ba5388cd122f2cbbd23b46b42f934"
+    },
+    {
+      "path": "linux-build/logs/finalized-portable-configure.log",
+      "bytes": 788,
+      "sha256": "026cfdfffd04761c17a578aed97ceb1c029efcf5474567a0bd44c079445dbbf0"
+    },
+    {
+      "path": "linux-build/logs/finalized-portable-relink.log",
+      "bytes": 889,
+      "sha256": "bb6f8b070c700245aa7fef6e83ff20a3deaaa7266d61c3562f77d6b2422b2a3b"
+    },
+    {
+      "path": "linux-build/logs/finalized-portable-tests.log",
+      "bytes": 847,
+      "sha256": "3512f81aa2de6f6f76dd05d4578713787ab91f269593225d04ef0f59d88c66a4"
+    },
+    {
+      "path": "linux-build/logs/legacy-build.log",
+      "bytes": 25844,
+      "sha256": "e2407aeac0af12b2c9ca367248fbfff31ebd6eda714e69d9322c20e421e9cd7e"
+    },
+    {
+      "path": "linux-build/logs/legacy-configure.log",
+      "bytes": 2391,
+      "sha256": "a886430dc9094a1fb3aa58245df6ae9cfcd07b02956cfa5dbe0985ad315a7725"
+    },
+    {
+      "path": "linux-build/logs/legacy-elf-version.log",
+      "bytes": 25913,
+      "sha256": "a87181a5aa26e42e105ad350a232be9b9f39213785a2ab3d6d0ae92db605aee1"
+    },
+    {
+      "path": "linux-build/logs/legacy-tests.log",
+      "bytes": 843,
+      "sha256": "a7b339e07ae0619841035687ddb9174867a7ff6f50d14694fcc7e20f606c4b48"
+    },
+    {
+      "path": "linux-build/logs/mock-build.log",
+      "bytes": 1352,
+      "sha256": "d6dc0fe94fa2881854003a4bc9985289b0662ee53fee57f25bca2bfd98c4f07e"
+    },
+    {
+      "path": "linux-build/logs/mock-configure.log",
+      "bytes": 727,
+      "sha256": "8d7fccd9b4df27467457b7f6a760c66782ad382fd689d58d4d5110b0de5657b2"
+    },
+    {
+      "path": "linux-build/logs/mock-tests.log",
+      "bytes": 451,
+      "sha256": "1ddbd95db124680551765e839eefd758a9e9acce00dfc2b349e21a0c05c1ad73"
+    },
+    {
+      "path": "linux-build/logs/portable-build.log",
+      "bytes": 25898,
+      "sha256": "21ed0ef7af3f6f5d615e9fff91c03b2203711608f14da9cae38e7ee9c47805f8"
+    },
+    {
+      "path": "linux-build/logs/portable-configure.log",
+      "bytes": 2393,
+      "sha256": "6c3bfab861a3d4151509f654fe4ecdd62367d1a73aa5a583fd1a8016ac858aab"
+    },
+    {
+      "path": "linux-build/logs/portable-elf-version.log",
+      "bytes": 25956,
+      "sha256": "4ce885675815e7ee05bf8c4fe1d6b2c1a19606b54f9dcd1701338663b27c705c"
+    },
+    {
+      "path": "linux-build/logs/portable-tests.log",
+      "bytes": 847,
+      "sha256": "08abfad65f874470577459563f931b1fa7a82f6debf98c7a027682b98fe52b92"
+    },
+    {
+      "path": "linux-build/logs/source-checkout.log",
+      "bytes": 88,
+      "sha256": "f0fc66de28916f249edf6472779ba22ab76ead06befbc704ae5c6d0602a83a29"
+    },
+    {
+      "path": "linux-build/logs/source-clone.log",
+      "bytes": 115,
+      "sha256": "1c30f3a24ab91bc07bf7d2d1056ae4420c98a53d603acd359ff501df0ba5f95e"
+    },
+    {
+      "path": "linux-build/logs/tool-cmake.log",
+      "bytes": 91,
+      "sha256": "f6e81c2559f3ce00c5fdad01d7b226c301f5d6b07ee04f65db6dbfdc1cc5970b"
+    },
+    {
+      "path": "linux-build/logs/tool-compiler.log",
+      "bytes": 240,
+      "sha256": "b09d8407fe67ce54b7369ae0eb280fcdba8ea5bcf87f5a41089b841cac58ef30"
+    },
+    {
+      "path": "linux-build/logs/tool-libc.log",
+      "bytes": 11,
+      "sha256": "34612da5134bf684319aab5a37c81e61d66f7bb1564a77a6a31b774af3e12616"
+    },
+    {
+      "path": "linux-build/logs/tool-ninja.log",
+      "bytes": 7,
+      "sha256": "118705d21506adb8d7c06a51156bb59497679f644fb4ae3d14bbbfc366643124"
+    },
+    {
+      "path": "linux-build/source-manifest.json",
+      "bytes": 167261,
+      "sha256": "fde478290b95e03d5b8b5c185f10a0100ed5a9857f4bfe6110b2605a75a532be"
+    },
+    {
+      "path": "linux-packages/appimage-after.json",
+      "bytes": 204784,
+      "sha256": "b40379a4f3e4524e4fa114b8101a49213f9f9fb69568fbd1c8ccdf1acd7e7768"
+    },
+    {
+      "path": "linux-packages/appimage-before.json",
+      "bytes": 204784,
+      "sha256": "49ffae272f627440bd93ad46c2b5f15a6cf89c591be13a1fed1f186ffb8885b7"
+    },
+    {
+      "path": "linux-packages/appimage-extract.log",
+      "bytes": 172,
+      "sha256": "b9b74b7ac077fa8d284f00f516aa03b9a61b11837a433f2438d837e67570e683"
+    },
+    {
+      "path": "linux-packages/appimage-owner.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux-packages/appimage-pack.log",
+      "bytes": 976,
+      "sha256": "264aeaeeec8ac64b8e4b323a0901618317cb1b5eda47ad2d91a7572b5fd9de7b"
+    },
+    {
+      "path": "linux-packages/deb-build.log",
+      "bytes": 204,
+      "sha256": "6e42bd02db900135633176d07888fa6bb4c2c144c9d2b9c1da3f6e203b5acbf1"
+    },
+    {
+      "path": "linux-packages/deb-extract.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux-packages/initial-failure.json",
+      "bytes": 1734,
+      "sha256": "38d056e7984344f36ffbbd0fd53ee6fbbc9d3314ec782661a1544d4a268e1e84"
+    },
+    {
+      "path": "linux-packages/initial-failure.log",
+      "bytes": 368,
+      "sha256": "2829b5d23e1d00c5bceee663572cad6bb0945ae9938472a3afa8050ac5d07a8b"
+    },
+    {
+      "path": "linux-packages/legacy-after.json",
+      "bytes": 250607,
+      "sha256": "39126fa543029a0a59e0efcf7f0dceedc07b68d05975064b2af6ccf5b12bea65"
+    },
+    {
+      "path": "linux-packages/legacy-before.json",
+      "bytes": 250607,
+      "sha256": "1468bfb19f83c0fc329b7faf82a12df25794b634379582964aa40ea2a298ae9f"
+    },
+    {
+      "path": "linux-packages/package-receipt.json",
+      "bytes": 3013,
+      "sha256": "a71a59b2f7f79a7472b650e944ea41624f04fbd75525087738020f34bf3ae58b"
+    },
+    {
+      "path": "linux-packages/ubuntu-after.json",
+      "bytes": 223037,
+      "sha256": "d4b1e7bb7ef5f3a334caeb4e3ee0e88bbf73b3e75fccdc775b9e70bd89cfd504"
+    },
+    {
+      "path": "linux-packages/ubuntu-before.json",
+      "bytes": 223037,
+      "sha256": "276a5a754f7783b5498d4baff8a4b3d44e79fec45784d0dbb9c1322841806bd8"
+    }
+  ]
+}

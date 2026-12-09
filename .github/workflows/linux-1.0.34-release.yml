@@ -1,0 +1,55 @@
+name: Mirror verified CATH Linux 1.0.34 preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [linux-1.0.34-release]
+    paths:
+      - .github/workflows/linux-1.0.34-release.yml
+      - scripts/cath_linux_134_gate.py
+      - scripts/cath-linux-134-release.py
+      - scripts/test_cath_linux_134_release.py
+      - Linux-1.0.34-Release-Notes.md
+      - wallet-releases/1.0.34/linux-preview-manifest.json
+      - wallet-releases/1.0.34/linux-*/**
+      - wallet-releases/1.0.34/linux-*.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-1.0.34-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity' && github.ref == 'refs/heads/linux-1.0.34-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require exact builds, serialized packages and reviewed actual upgrades
+        run: python3 scripts/cath_linux_134_gate.py --repo-root "$GITHUB_WORKSPACE"
+      - name: Check publication refusal paths without network access
+        run: python3 -m unittest discover -s scripts -p test_cath_linux_134_release.py -v
+      - name: Mirror five exact assets without executing package payloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/cath-linux-134-release.py
+          --repo-root "$GITHUB_WORKSPACE"
+          --staging "$RUNNER_TEMP/cath-linux-134-mirror"
+          --publish
+      - name: Retain verified GitHub publication receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cath-linux-134-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cath-linux-134-mirror/publication.json
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: false

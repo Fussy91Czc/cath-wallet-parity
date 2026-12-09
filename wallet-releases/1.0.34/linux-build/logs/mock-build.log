@@ -1,0 +1,13 @@
+[1/13] Automatic MOC for target cath_public_migration_journal
+[2/13] Building CXX object CMakeFiles/cath_public_migration_journal.dir/cath_public_migration_journal_autogen/mocs_compilation.cpp.o
+[3/13] Automatic MOC for target cath_public_migration_mock
+[4/13] Building CXX object CMakeFiles/cath_public_migration_mock.dir/cath_public_migration_mock_autogen/mocs_compilation.cpp.o
+[5/13] Building CXX object CMakeFiles/cath_public_migration_journal.dir/work/cath134-4snc1cz3/source/wallet/android/pqjournal.cpp.o
+[6/13] Building CXX object CMakeFiles/cath_public_migration_journal.dir/work/cath134-4snc1cz3/source/wallet/android/tests/test_pqjournal.cpp.o
+[7/13] Building CXX object CMakeFiles/cath_public_migration_mock.dir/work/cath134-4snc1cz3/source/wallet/android/pqjournal.cpp.o
+[8/13] Building CXX object CMakeFiles/cath_public_migration_mock.dir/work/cath134-4snc1cz3/source/wallet/android/cath_pq_release_schedule.cpp.o
+[9/13] Building CXX object CMakeFiles/cath_public_migration_mock.dir/main.cpp.o
+[10/13] Linking CXX executable cath_public_migration_journal
+[11/13] Building CXX object CMakeFiles/cath_public_migration_mock.dir/pqmigration.cpp.o
+[12/13] Building CXX object CMakeFiles/cath_public_migration_mock.dir/work/cath134-4snc1cz3/source/wallet/android/pqmigrationscan.cpp.o
+[13/13] Linking CXX executable cath_public_migration_mock

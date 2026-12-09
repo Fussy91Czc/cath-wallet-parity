@@ -1,0 +1,3 @@
+a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a  CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb
+51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040  CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz
+8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa  CATH-Wallet-1.0.34-Linux-x86_64.AppImage

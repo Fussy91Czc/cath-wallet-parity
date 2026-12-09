@@ -1,0 +1,46 @@
+{
+  "schema": "cath-windows-134-independent-review-v1",
+  "review_date": "2026-12-09",
+  "reviewer_role": "independent source/package reviewer",
+  "decision": "pass for source, component-test evidence and package integrity only",
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "source_tree": "c9659352cb61de7afa35e0ee51c6b4cd139de0ba",
+  "source_manifest_sha256": "cfca973ad0537ab614d3b49b83ca6f0c28f98fcc83e4321a5d87417221e4b012",
+  "source_files_independently_rehashed": 615,
+  "source_git_paths_modes_blobs_sizes_verified": true,
+  "candidate_bytes": 119615482,
+  "candidate_sha256": "48d159a61a13edafa28fe06e738f7239501247cb9e8a534d377fcabd862edfa9",
+  "baseline_bytes": 123369653,
+  "baseline_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+  "ordered_archive_entries_verified": 1756,
+  "archive_external_attributes_and_types_preserved": true,
+  "changed_payload_paths": [
+    "CATH-Wallet/cath-wallet.exe"
+  ],
+  "gui_sha256": "556eb979df919d57e5b45b0a1fb74982e1e382667321fa0436e67d04ae67b350",
+  "native_rpc_sha256": "aff701de6878c6197d124e51abb7bba518f0df778242ef77f5516165a5fd1321",
+  "original_build_step_log_hashes_independently_verified": 7,
+  "all_original_build_steps_exit_zero": true,
+  "targeted_component_suites_passed": 6,
+  "synthetic_controller_journal_suites_passed": 2,
+  "packaged_version": "1.0.34",
+  "candidate_executed_by_reviewer": false,
+  "normal_gui_test": "pending",
+  "publication_performed": false,
+  "antivirus_clearance_claimed": false,
+  "builder_script_sha256": "52cbc723f10d527b2687e1c41755fc6164389472ed2adfdd2ba71823d3a2d679",
+  "published_logs": [
+    {
+      "path": "logs/windows-targeted-tests.log",
+      "original_log_sha256": "0a1e52c01e562f1b2718f27bab13bfc25503540cda653e45a946e0e3bdc302aa",
+      "published_log_sha256": "47fdfb5dfffd231cbf3094baa9fed9c0223610faefb73076544aa1c0ffd458af",
+      "sanitization": "Replaced the build-root absolute path with <isolated-windows-build-root>; normalized line endings to LF."
+    },
+    {
+      "path": "logs/windows-backend-tests.log",
+      "original_log_sha256": "671e6c6c45b43713389cb0a8b306e40c0f73dbcd0feacd2bbf297055914ee751",
+      "published_log_sha256": "608d58949fbc9a112c5eed912c55e932ebb9ee49cb370bb3cc13304b08f3529c",
+      "sanitization": "Replaced the build-root absolute path with <isolated-windows-build-root>; normalized line endings to LF."
+    }
+  ]
+}

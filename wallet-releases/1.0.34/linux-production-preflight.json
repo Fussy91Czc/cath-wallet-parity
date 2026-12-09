@@ -1,0 +1,60 @@
+{
+  "schema": "cath-linux-134-production-preflight-v1",
+  "identity": "lajkto-vps",
+  "ip": "46.36.37.246",
+  "root": "/www",
+  "files": [
+    {
+      "path": "/www/cath/mainnet/index.php",
+      "bytes": 48759,
+      "sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+      "uid": 999,
+      "gid": 986,
+      "mode": "0o644",
+      "inode": 10370827,
+      "mtime_ns": 1796818732032856800
+    },
+    {
+      "path": "/www/fussai/studio.php",
+      "bytes": 44541,
+      "sha256": "2a293cf577be05c878ab30258f26d63aaed24d3c3250fa36397e1ce9f58bb939",
+      "uid": 999,
+      "gid": 986,
+      "mode": "0o664",
+      "inode": 4327460,
+      "mtime_ns": 1790683931585704700
+    },
+    {
+      "path": "/www/fussai/assets/studio.js",
+      "bytes": 51485,
+      "sha256": "ce31a11269c10da9146714353fef78255c85fe379ad9e76bc6cf8d45e03ac4d5",
+      "uid": 999,
+      "gid": 986,
+      "mode": "0o664",
+      "inode": 4325379,
+      "mtime_ns": 1789216774709093000
+    },
+    {
+      "path": "/www/fussai/api/v1.php",
+      "bytes": 57426,
+      "sha256": "fc4e8a43cf7bf13c2b7e1398a80903f6e71d02cd2ef203479207204eaad8e83e",
+      "uid": 999,
+      "gid": 986,
+      "mode": "0o664",
+      "inode": 4594531,
+      "mtime_ns": 1790683931585704700
+    },
+    {
+      "path": "/www/fussai/api/lib.php",
+      "bytes": 130127,
+      "sha256": "599ee8bb10c6ebde34dc4eb268d2a1d0eef7454df56e451a1f86acef60446cfa",
+      "uid": 999,
+      "gid": 986,
+      "mode": "0o644",
+      "inode": 4594515,
+      "mtime_ns": 1790683931585704700
+    }
+  ],
+  "stage_directory_exists": true,
+  "exit_code": 0
+}
