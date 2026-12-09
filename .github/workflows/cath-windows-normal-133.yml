@@ -24,10 +24,14 @@ jobs:
       contents: read
     env:
       PYTHONUNBUFFERED: '1'
-      CATH_QA_DIRECTORY: ${{ runner.temp }}/cath-windows-133-${{ github.run_id }}-${{ github.run_attempt }}
       # Immutable QA source reference, not a reproducible-build assertion.
       CATH_SOURCE_REFERENCE: 73125de579112b732b949075f512d4de8e80f4fe
     steps:
+      - name: Set the run-specific private location on the allocated runner
+        shell: pwsh
+        run: |
+          $qaPath = Join-Path $env:RUNNER_TEMP "cath-windows-133-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          "CATH_QA_DIRECTORY=$qaPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}

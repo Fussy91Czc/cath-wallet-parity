@@ -38,3 +38,16 @@ Defender state is recorded before and after the run and must remain unchanged. T
 3. Execute the reviewed candidate in the disposable Windows runner. Read its final exit status and sanitized receipt and independently inspect all three real wallet-window PNGs. Static review alone leaves the Windows runtime gate open.
 
 The HTTPS feed is a local fixture with temporary trust/hosts setup; production feed/certificate delivery is not tested. Portable program-file replacement is performed by the helper after browser download; this is not an app-managed installer. Hard cancellation can prevent normal cleanup, so disposable-VM teardown remains necessary. The review does not authorize public release or a production-feed change.
+
+## Addendum: rebuilt candidate pin consistency
+
+On 2026-12-09 a read-only comparison confirmed that both Python helpers changed only the candidate byte-size and SHA-256 constants relative to the code snapshot above. Replacing those two new values with the old values in memory reproduces the exact previously reviewed file hashes. The workflow hash is unchanged.
+
+| File | Updated SHA-256 |
+|---|---|
+| `qa/windows/private_candidate.py` | `22b9205e506a8fa08954420bffd39eae8ef3421562c5507f6c02562a1ab5b404` |
+| `qa/windows/normal_upgrade.py` | `f8ca8a16cdc4d6a945fa8af7b732f9c8ab9641199bb118a5dc7c5ee8c4aff9e6` |
+
+The two helpers, sanitized handoff and `PUBLIC-BUILD.json` consistently identify the new ZIP as **119607585 bytes**, SHA-256 **`89bdcdcf3007f2abe8e25f21eec205c4d274429f6e5834ebf02c114f7739be40`**. The build record identifies GUI SHA-256 `a2835a3a39dce7b3608e5934807a29b8d99ea3bda13fa1b4d785e00811cf31dd`, public source commit `73125de579112b732b949075f512d4de8e80f4fe`, source manifest SHA-256 `1c062b807bc502a95e6828a2625e763399ec376e433c226727616b717ad1fe47` covering 615 files, and the same public .31 native runtime. Its recorded changed package path is only `CATH-Wallet/cath-wallet.exe`.
+
+This addendum verifies consistency of the reviewed local code and recorded metadata. Independent examination of the actual rebuilt ZIP remains the source/artifact reviewer's responsibility before sealing. The receiving-run identity still requires independent confirmation. The updated handoff correctly records `normal_gui_test: pending`; no normal GUI or publication result is established by this pin check, and none is inherited from the earlier candidate.
