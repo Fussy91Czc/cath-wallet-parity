@@ -47,7 +47,7 @@ jobs:
           python -m pip install --disable-pip-version-check cryptography==51.0.1 requests==2.34.2 pywinauto==0.6.9 psutil==7.0.0 pillow==11.3.0
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Check the desktop and complete HTTPS fixture before private bytes
-        timeout-minutes: 3
+        timeout-minutes: 5
         shell: pwsh
         run: |
           $qaPreflightResult = & python qa/windows/normal_upgrade.py --directory "$env:CATH_QA_DIRECTORY" --preflight-only

@@ -1,0 +1,67 @@
+{
+  "scope": "Exact Windows normal-mode GUI upgrade in disposable GitHub runner",
+  "status": "failed",
+  "passed": [
+    "hosted-desktop-preflight-and-defender-baseline-recorded",
+    "exact-package-provenance",
+    "old-offline-synthetic-wallet-created"
+  ],
+  "public_release": false,
+  "phase": "old-normal-gui-unlock",
+  "defender_before": {
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": false,
+    "AMServiceEnabled": true
+  },
+  "antivirus_clearance_claimed": false,
+  "https_fixture": {
+    "step": "ready",
+    "passed": [
+      "existing-admin-token",
+      "ca-import-and-thumbprint-verification",
+      "loopback-https-listener",
+      "default-trust-and-hostname-verified-https"
+    ],
+    "trust_store": "LocalMachine/Root",
+    "command_results": [
+      {
+        "phase": "ca-absence-check",
+        "exit_code": 0,
+        "certificate_provider_ready": true
+      },
+      {
+        "phase": "ca-import",
+        "exit_code": 0,
+        "certificate_provider_ready": true,
+        "filesystem_drive_ready": true,
+        "public_certificate_file_exists": true
+      },
+      {
+        "phase": "ca-thumbprint-verification",
+        "exit_code": 0,
+        "certificate_provider_ready": true
+      },
+      {
+        "phase": "ca-removal-and-absence-check",
+        "exit_code": 0,
+        "certificate_provider_ready": true
+      }
+    ],
+    "cleanup_passed": [
+      "loopback-listener-close",
+      "original-hosts-restore",
+      "exact-ca-remove-and-verify-absent",
+      "delete-qa-root.cer",
+      "delete-qa-server.pem",
+      "delete-qa-server-key.pem"
+    ]
+  },
+  "failure_type": "QAError",
+  "failure": "Normal shell startup blocked or failed; no security warning bypass",
+  "defender_after": {
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": false,
+    "AMServiceEnabled": true
+  },
+  "defender_unchanged": true
+}
