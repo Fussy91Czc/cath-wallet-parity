@@ -30,8 +30,22 @@
     "full_automation_exit_code": 1
   },
   "distribution": {
-    "mode": "opt_in_preview",
+    "mode": "preview_in_default_android_feed",
     "default_in_app_feed_at_initial_publication": "1.0.32",
-    "default_feed_promoted_by_this_release": false
+    "default_feed_promoted_by_this_release": false,
+    "current_default_in_app_feed": "1.0.33",
+    "feed_promotion_status": "verified",
+    "feed_promotion_record": "wallet-releases/1.0.33/Android-feed-promotion.json",
+    "feed_promotion_sha256": "8d2154b58b832af7e6cee78e1fbb80af9bc926de692a4297db0838221c77f11d"
+  },
+  "direct_update_qa": {
+    "status": "passed_operator_assisted_controlled_qa",
+    "old_version": "1.0.32",
+    "evidence_path": "wallet-releases/1.0.33/android-direct-update-qa.json",
+    "evidence_sha256": "b8b46a7f329828cd7e877f228cef6d2f5a271b4057e971bc88330d5fdc689cb6",
+    "controller_exit_code": 0,
+    "system_installer_used": true,
+    "physical_devices_tested": false,
+    "runtime_1_0_27_tested": false
   }
 }

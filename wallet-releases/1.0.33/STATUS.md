@@ -11,7 +11,7 @@ ověřené kroky aktualizace a zbývající podmínky vydání.
 | Debian 11 Legacy | **1.0.33** | Skutečný aktualizátor 1.0.31, správný archiv, zachování testovací peněženky a GUI | Další jiné distribuce nejsou tímto testem kvalifikované |
 | Linux AppImage | **1.0.33** | Skutečný aktualizátor 1.0.31, správný AppImage, zachování dat a GUI v extract-and-run | FUSE mounting nebyl ověřen |
 | Windows x64 | **1.0.31 preview** | Kandidát .33: přesné balíčky, offline zachování klíčového souboru/adresy/kontaktu, vestavěný GUI layout test | Běžné odemčení po aktualizaci a celý aktualizátor/nahrazení/restart v odděleném Windows profilu nebo runneru |
-| Android ARM64 | **1.0.32 v aktualizátoru; samostatné preview 1.0.33** | Přesný podepsaný `adb install-r` z veřejné .32, zachování klíčů/adresy/kontaktu a vizuálně ověřené odemčení | Celý in-app download/installer, dodatečný RPC probe (HTTP 401) a fyzické telefony; celý původní harness skončil exit 1 |
+| Android ARM64 | **1.0.33 preview v aktualizátoru i na GitHubu** | Skutečná .32: tlačítko kontroly, DownloadManager, původní podpis, systémový instalátor, zachování testovacích dat a vizuální odemčení .33; řízené HTTPS s obsluhou | Fyzické telefony a čisté vykreslení, runtime přechod .27 → .33; původní oddělený install-r harness nadále exit 1 / RPC HTTP 401 |
 | Debian 13 | **Kanál pozastaven** | Statická shoda prověřovaného RPC v archivech .27/.31/.33 a přesný rozsah nálezu Defenderu | Bezpečnostní rozhodnutí k analyzovanému souboru, potom izolovaný upgrade a GUI |
 | macOS / iOS | Bez vydaného balíčku | Tato sada je nekvalifikuje | Platformní sestavení, podpisy a instalační/upgrade testy |
 
@@ -31,9 +31,25 @@ který program spouští každá starší nabídka systému. Starší Ubuntu mů
 AppImage; pro nainstalovaný Ubuntu DEB použij výslovný odkaz na oficiální stránce.
 
 Android má vlastní kontrolu podpisu a systémové potvrzení instalace. Peněženku
-kvůli aktualizaci neodinstalovávej ani nemaž její data. Podepsaný kandidát 1.0.33 prošel výše vymezeným ověřením aktualizace;
-[preview 1.0.33 je zveřejněné na GitHubu](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-android-v1.0.33-preview) pro samostatnou volbu a instalaci přes existující aplikaci. Běžný aktualizátor zatím nabízí 1.0.32; nový APK odkaz nebyl přidán do jeho HTML feedu.
-[Podrobný Android report včetně neúspěšné dodatečné automatické kontroly](Android-upgrade-verification.md).
+kvůli aktualizaci neodinstalovávej ani nemaž její data. Běžný aktualizátor nyní nabízí **1.0.33 preview**; živý HTML feed byl ověřen v CS/EN/DE.
+Přesná veřejná .32 v novém, obsluhovaném testu přes řízené HTTPS stáhla a ověřila
+podepsanou .33, otevřela normální systémový instalátor a po potvrzení aktualizace
+zachovala UID, první instalaci, šifrované klíče, adresu, kontakt i odemčení původním heslem.
+Samotný upgrade na .33 provedl systémový instalátor, nikoli `adb install-r`.
+[Průchod, snímky obrazovek a přesné meze](Android-direct-update-verification.md).
+[Nasazení a výsledek skutečného parseru pro CS/EN/DE](Android-feed-promotion.json)
+uchovává i první automatický rollback po doručení staré stránky z cache; následné atomické
+nasazení s čerstvým časem změny souboru prošlo ve všech třech jazycích.
+
+Původní samostatný [ADB report](Android-upgrade-verification.md) a `android-runtime-qa.json`
+zůstávají nezměněné: celý původní harness skončil exit 1 kvůli dodatečnému RPC probe HTTP 401.
+Nový controller skončil 0, ale výsledek je výslovně s obsluhou a známými zásahy do QA helperů.
+Veřejná síť byla při runtime testu blokovaná; správné neověřené zůstatky nejsou důkazem živé synchronizace.
+
+U stabilní **1.0.27** byl staticky ověřen přesný veřejný APK, stejný balíček a vydavatelský podpis
+a vzestup kódu verze 127 → 132 → 133. **Runtime aktualizace .27 → .33 se neprováděla.**
+[Statický doklad](android-127-static-compatibility.json). Fyzické telefony, čisté vykreslení
+bez SwiftShader artefaktů a každý historický/OEM instalační postup zůstávají mimo tento test.
 
 U Debianu 13 starý aktualizátor nyní nenajde žádný balíček a může zobrazit
 „Vydání se nepodařilo ověřit“. Konkrétní důvod vysvětluje
@@ -62,7 +78,11 @@ Společná produkční platba ani soukromá PQ migrace nejsou touto prací aktiv
 
 ## Podklady
 
-- [Zveřejnění přesného Android APK a zachování původního feedu](Android-publication.json)
+- [Zveřejnění přesného Android APK a stav přepnutí feedu](Android-publication.json)
+- [Živý Android feed a parser CS/EN/DE](Android-feed-promotion.json)
+- [Android: skutečná in-app aktualizace přes systémový instalátor](Android-direct-update-verification.md)
+- [Android: strojově čitelný přímý test](android-direct-update-qa.json)
+- [Android .27: pouze statická kompatibilita](android-127-static-compatibility.json)
 
 - [Linux upgrade](Linux-upgrade-verification.md)
 - [Android: podepsaná aktualizace a meze ověření](Android-upgrade-verification.md)

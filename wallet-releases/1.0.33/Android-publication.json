@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-12-09",
   "repository": "Fussy91Czc/cath-wallet-parity",
   "official_https": [
@@ -44,13 +44,41 @@
     ]
   },
   "distribution": {
+    "mode": "preview_in_default_android_feed",
+    "default_android_feed": "1.0.33",
+    "default_feed_promoted": true,
+    "mainnet_page_sha256": "0865ea2e6f72c7797c9e461b377e3e78a3a1bc434f70d3c0e10dbbbb2b8e9b80",
+    "common_latest_stable": "cath-wallet-v1.0.27",
+    "requested_android_feed": "1.0.33",
+    "promotion_status": "verified"
+  },
+  "qualification": {
+    "evidence": "android-direct-update-qa.json",
+    "evidence_sha256": "b8b46a7f329828cd7e877f228cef6d2f5a271b4057e971bc88330d5fdc689cb6",
+    "result": "PASS_OPERATOR_ASSISTED_CONTROLLED_QA",
+    "old_version": "1.0.32",
+    "new_version": "1.0.33",
+    "in_app_download_installer_end_to_end": true,
+    "upgrade_installed_by": "normal Android system package installer",
+    "controller_exit": 0,
+    "operator_assisted": true,
+    "controlled_https_with_disposable_guest_ca": true,
+    "public_network_end_to_end": false,
+    "apk_modified_or_test_resigned": false,
+    "root_independent_visual_review": true,
+    "physical_device_runtime_tested": false,
+    "runtime_1_0_27_to_1_0_33_tested": false,
+    "original_install_r_harness_exit_1_and_http401_preserved": true
+  },
+  "protected_files_unchanged": true,
+  "initial_distribution": {
     "mode": "opt_in_preview",
     "default_android_feed": "1.0.32",
     "default_feed_promoted": false,
     "mainnet_page_sha256": "658264b4dc02dc31296096ff25179246c7300feaafb60686aca9cc3ae62da85a",
     "common_latest_stable": "cath-wallet-v1.0.27"
   },
-  "qualification": {
+  "original_install_r_qualification": {
     "evidence": "android-runtime-qa.json",
     "full_original_harness_exit": 1,
     "auxiliary_gui_rpc_probe": "inconclusive_authentication",
@@ -58,5 +86,173 @@
     "exact_publisher_signed_package_replacement": true,
     "in_app_download_installer_end_to_end": false
   },
-  "protected_files_unchanged": true
+  "older_stable_compatibility": {
+    "evidence": "android-127-static-compatibility.json",
+    "version": "1.0.27",
+    "scope": "static package, original publisher certificate and increasing version code only",
+    "runtime_upgrade_tested": false
+  },
+  "feed_promotion_receipt": {
+    "before_sha256": "658264b4dc02dc31296096ff25179246c7300feaafb60686aca9cc3ae62da85a",
+    "page_sha256": "0865ea2e6f72c7797c9e461b377e3e78a3a1bc434f70d3c0e10dbbbb2b8e9b80",
+    "live_deployment": true,
+    "default_android_feed": "1.0.33",
+    "checks": [
+      {
+        "lang": "cs",
+        "http": 200,
+        "bytes": 26523,
+        "android_133_present": true,
+        "debian13_hold_retained": true,
+        "response_sha256": "9f9837cb60fefbf35dbef2e1dc7aeb0d43137fc21b8d1ce4192c6f8a29047cf1"
+      },
+      {
+        "lang": "en",
+        "http": 200,
+        "bytes": 25698,
+        "android_133_present": true,
+        "debian13_hold_retained": true,
+        "response_sha256": "a7b194debe94c21b20bbb76650cee312cba461eccfcbc682418a8b15ca1873c6"
+      },
+      {
+        "lang": "de",
+        "http": 200,
+        "bytes": 27213,
+        "android_133_present": true,
+        "debian13_hold_retained": true,
+        "response_sha256": "19034addbda3b7fb244bb715d1035c802b01215037ec1a138a5a893a55e5dc85"
+      }
+    ],
+    "protected_files_unchanged": true,
+    "immutable_apk_sha256": "05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486",
+    "exact_shipping_parser_check": "pass",
+    "rollback_available": true,
+    "apache_error_log_readable": false,
+    "deployment_note": "Initial immediate HTTP check served the prior page and automatically rolled back; the successful atomic deployment refreshed the file timestamp and checked all locales.",
+    "shipping_parser": {
+      "date": "2026-12-09",
+      "shipping_header_sha256": "07d0656da3a3d287a0439b986ea35fdcd1f44de58239e6d77af4817261420984",
+      "all_locales_passed": true,
+      "checks": [
+        {
+          "lang": "cs",
+          "url": "https://lajkto.eu/cath/mainnet/?lang=cs",
+          "http": 200,
+          "bytes": 26523,
+          "html_sha256": "9f9837cb60fefbf35dbef2e1dc7aeb0d43137fc21b8d1ce4192c6f8a29047cf1",
+          "checker_exit": 0,
+          "channels": {
+            "Android": {
+              "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.33.apk",
+              "version": "1.0.33"
+            },
+            "AppImage": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+              "version": "1.0.33"
+            },
+            "Debian11": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz",
+              "version": "1.0.33"
+            },
+            "Debian13": {
+              "path": "",
+              "version": null
+            },
+            "Ubuntu22": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb",
+              "version": "1.0.33"
+            },
+            "Unsupported": {
+              "path": "",
+              "version": null
+            },
+            "Windows": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+              "version": "1.0.31"
+            }
+          }
+        },
+        {
+          "lang": "en",
+          "url": "https://lajkto.eu/cath/mainnet/?lang=en",
+          "http": 200,
+          "bytes": 25698,
+          "html_sha256": "a7b194debe94c21b20bbb76650cee312cba461eccfcbc682418a8b15ca1873c6",
+          "checker_exit": 0,
+          "channels": {
+            "Android": {
+              "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.33.apk",
+              "version": "1.0.33"
+            },
+            "AppImage": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+              "version": "1.0.33"
+            },
+            "Debian11": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz",
+              "version": "1.0.33"
+            },
+            "Debian13": {
+              "path": "",
+              "version": null
+            },
+            "Ubuntu22": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb",
+              "version": "1.0.33"
+            },
+            "Unsupported": {
+              "path": "",
+              "version": null
+            },
+            "Windows": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+              "version": "1.0.31"
+            }
+          }
+        },
+        {
+          "lang": "de",
+          "url": "https://lajkto.eu/cath/mainnet/?lang=de",
+          "http": 200,
+          "bytes": 27213,
+          "html_sha256": "19034addbda3b7fb244bb715d1035c802b01215037ec1a138a5a893a55e5dc85",
+          "checker_exit": 0,
+          "channels": {
+            "Android": {
+              "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.33.apk",
+              "version": "1.0.33"
+            },
+            "AppImage": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+              "version": "1.0.33"
+            },
+            "Debian11": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz",
+              "version": "1.0.33"
+            },
+            "Debian13": {
+              "path": "",
+              "version": null
+            },
+            "Ubuntu22": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb",
+              "version": "1.0.33"
+            },
+            "Unsupported": {
+              "path": "",
+              "version": null
+            },
+            "Windows": {
+              "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+              "version": "1.0.31"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "feed_promotion_evidence": {
+    "path": "Android-feed-promotion.json",
+    "sha256": "8d2154b58b832af7e6cee78e1fbb80af9bc926de692a4297db0838221c77f11d"
+  }
 }
