@@ -9,7 +9,7 @@
 | Debian 11 Legacy x86_64 | **1.0.34 TAR.GZ vydáno**, ověřená výměna programu z .33 se zachováním testovacích dat. |
 | Linux AppImage x86_64 | **1.0.34 vydáno**, ověřený přechod z .33 rozbalením a spuštěním; FUSE nebylo testované. |
 | Windows x64 | Veřejný kanál **1.0.31**. Nový kandidát **1.0.34** je sestavený; úplné běžné runtime ověření zůstává nedokončené. |
-| Debian 13 | Vydání zůstává pozastavené kvůli neuzavřenému bezpečnostnímu nálezu. |
+| Debian 13 | Probíhá vlastní prověření nového sestavení. Microsoftu nebylo nic odesláno; na jeho odpověď se nečeká. Nový cílený sken Defenderu nález zopakoval. |
 
 ## Stažení
 
@@ -58,6 +58,6 @@ Nezměněný parser používaný veřejnou starší peněženkou prošel **21 ko
 
 **Windows:** [Kandidát 1.0.34](Windows-candidate-status.md) prošel sestavením, osmi cílenými sadami a porovnáním skutečného ZIP. Úplný běžný přechod z veřejné .31 zůstává nedokončený kvůli dříve zaznamenanému reputačnímu upozornění SmartScreen při spuštění nepodepsané .31. V kontrolovaných Windows certifikátových úložištích nebyl nalezen použitelný certifikát pro podepisování kódu. Ochrana nebyla potlačená a kandidát nebyl vydaný.
 
-**Debian 13:** [Bezpečnostní pozastavení](../1.0.33/Debian13-security-hold.md) trvá. [Nové doklady původu](Debian13-provenance-followup.md) propojují uchovaný RPC a zdrojový archiv, ale nenahrazují bezpečnostní verdikt ani nezávislý reprodukovatelný build. Podání Microsoftu ani výsledek jeho analýzy nejsou dokončené.
+**Debian 13:** [Vlastní prověření pokračuje bez čekání na Microsoft](Debian13-independent-review.md). Vzorek nebyl odeslán a žádná odpověď nečeká na vyřízení. Nový nativní build z dohledaných zdrojů prošel ClamAV bez nálezu; Defender jej při skutečném cíleném skenu znovu označil a svou kopii odstranil. Nový nález je svázaný s přesným SHA-256, na rozdíl od původní chybějící karanténní kopie. [Původní záznam](../1.0.33/Debian13-security-hold.md) a [doklady původu](Debian13-provenance-followup.md) zůstávají zachované; nový build není automatickým schválením veřejné distribuce.
 
 **Funkce a skutečné prostředky:** Soukromá PQ migrace a společná platba z běžného a PQ zůstatku nejsou součástí dokončené opravy. Uživatelské klíče, hesla, adresy a skutečné prostředky nebyly těmito testy otevřené ani převedené. Stav skutečné migrace potvrdí až samostatně schválené dávky a síťová potvrzení v uživatelově peněžence.

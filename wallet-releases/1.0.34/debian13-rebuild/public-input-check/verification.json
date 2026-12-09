@@ -1,0 +1,37 @@
+{
+  "archive_files": 2257,
+  "byte_differences": [],
+  "completed_utc": "2026-12-09T13:38:47.331005+00:00",
+  "configure_exit_code": 0,
+  "configured_source_files": 293,
+  "configured_source_files_missing_from_archive": [],
+  "generated_version_sha256": "045c0945f1ee527a4d7977725bfb875bc90365ae4a0fb071e02c75d7bb94f4e8",
+  "new_rpc_executed": false,
+  "omitted_count": 408,
+  "omitted_other": [
+    "external/randomx/.gitattributes",
+    "external/randomx/.gitignore",
+    "external/randomx/audits/Report-Kudelski.pdf",
+    "external/randomx/audits/Report-Quarkslab.pdf",
+    "external/randomx/audits/Report-TrailOfBits.pdf",
+    "external/randomx/audits/Report-X41.pdf"
+  ],
+  "omitted_tests_count": 402,
+  "public_archive_full_rebuild_performed": false,
+  "schema": "cath-debian13-public-source-reproduction-check-v1",
+  "source_commit_reference": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "source_inventory_after_unpack_matches": true,
+  "source_zip_sha256": "d74fa92f937cce4743b476356c5c7527027616b83f18b3e8dd5d1c681fe3680b",
+  "status": "passed",
+  "version_metadata_supplied": {
+    "after": {
+      "bytes": 593,
+      "sha256": "045c0945f1ee527a4d7977725bfb875bc90365ae4a0fb071e02c75d7bb94f4e8"
+    },
+    "before": {
+      "bytes": 591,
+      "sha256": "bbe54b3aaa848c4250360177ef8130d2914c0f30e81124ccab8da1b99be5a643"
+    },
+    "reason": "Archive omits .git; retain exact generated metadata of the independently verified native commit."
+  }
+}

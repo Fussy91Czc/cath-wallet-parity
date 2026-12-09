@@ -1,0 +1,38 @@
+{
+  "schema": "cath-debian13-clamav-setup-v1",
+  "engine": "ClamAV 1.4.6",
+  "packages": [
+    {
+      "file": "clamav-freshclam_1.4.6+dfsg-1~deb13u1_amd64.deb",
+      "bytes": 172320,
+      "sha256": "64f97b51e30884f04638a93b43917666c009643cad492eb9970b1a75d7dcda88"
+    },
+    {
+      "file": "clamav_1.4.6+dfsg-1~deb13u1_amd64.deb",
+      "bytes": 6267908,
+      "sha256": "cd23850f8893d881f540cc7cb741699fcd73338e5f7b9730c0fd587b63b428a8"
+    },
+    {
+      "file": "libclamav12_1.4.6+dfsg-1~deb13u1_amd64.deb",
+      "bytes": 6882440,
+      "sha256": "0f3cccaf5d425f1e2ffc19469889d02e1a8fa0c79404d6bc7c5b9d4f78e98685"
+    },
+    {
+      "file": "libmspack0t64_0.11-1.1+b1_amd64.deb",
+      "bytes": 53004,
+      "sha256": "b6039006e2758fa91a0e02ea1cbeded53ae0a5955298e1b0dddbe5a91784b510"
+    }
+  ],
+  "provenance": "Debian trixie packages fetched through apt after a successful fresh signed repository metadata update; extracted into a private directory without dpkg installation or maintainer scripts.",
+  "apt_update_exit_code": 0,
+  "freshclam_exit_code": 0,
+  "database_source": "https://database.clamav.net/",
+  "signature_verification": "main.cvd, daily.cvd and bytecode.cvd independently verified by sigtool; exact details accompany scan.json",
+  "system_installation": false,
+  "services_or_protection_changed": false,
+  "sample_submitted": false,
+  "preparatory_attempts": [
+    "First isolated apt update could not split signed InRelease files because the host-wide /tmp was full. Retried successfully with a private TMPDIR; signature verification remained enabled.",
+    "Initial freshclam --version probe lacked its private config file. The actual database update used an explicit private config and finished successfully."
+  ]
+}

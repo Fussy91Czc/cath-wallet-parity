@@ -1,0 +1,23 @@
+{
+  "schema": "cath-debian13-root-build-identity-v1",
+  "reviewer": "/root",
+  "verified_at_utc": "2026-12-09T13:49:02.665348+00:00",
+  "source": "SentinelX script_job_9e81a719f0b44b55be93a6b6db1f77fc, exit 0",
+  "method": "Independent complete SHA-256 reads of both final build outputs; neither payload was executed by this check",
+  "artifacts": [
+    {
+      "build": "a",
+      "bytes": 18569864,
+      "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+    },
+    {
+      "build": "b",
+      "bytes": 18569864,
+      "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+    }
+  ],
+  "identical": true,
+  "matches_both_antivirus_scan_inputs": true,
+  "defender_detection_overruled": false,
+  "publication_approved_by_this_check": false
+}

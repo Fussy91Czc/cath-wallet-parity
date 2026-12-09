@@ -1,0 +1,22 @@
+{
+  "external/randomx/CMakeLists.txt": {
+    "native_sha256": "1b0b4474f95691da85a0d69ee4ffdd61018ce6003eb8b429bdae42b199095234",
+    "upstream_sha256": "42f6f56cd7f829aa3fd315b5896e0ee300b481ead688353d25a5a5b018951c29",
+    "diff": "--- upstream/external/randomx/CMakeLists.txt\n+++ native/external/randomx/CMakeLists.txt\n@@ -151,12 +151,14 @@\n \n # ARMv8\n if(ARM_ID STREQUAL \"aarch64\" OR ARM_ID STREQUAL \"arm64\" OR ARM_ID STREQUAL \"armv8-a\")\n-  list(APPEND randomx_sources\n-    src/jit_compiler_a64_static.S\n-    src/jit_compiler_a64.cpp)\n-  # cheat because cmake and ccache hate each other\n-  set_property(SOURCE src/jit_compiler_a64_static.S PROPERTY LANGUAGE C)\n-  set_property(SOURCE src/jit_compiler_a64_static.S PROPERTY XCODE_EXPLICIT_FILE_TYPE sourcecode.asm)\n+  if(NOT ANDROID)\n+    list(APPEND randomx_sources\n+      src/jit_compiler_a64_static.S\n+      src/jit_compiler_a64.cpp)\n+    # cheat because cmake and ccache hate each other\n+    set_property(SOURCE src/jit_compiler_a64_static.S PROPERTY LANGUAGE C)\n+    set_property(SOURCE src/jit_compiler_a64_static.S PROPERTY XCODE_EXPLICIT_FILE_TYPE sourcecode.asm)\n+  endif()\n \n   # not sure if this check is needed\n   include(CheckIncludeFile)\n"
+  },
+  "external/randomx/src/common.hpp": {
+    "native_sha256": "e26ff6ebd19fc771ddbc3045a78056dd9e5302d7e43ced175bbfe57c5a13e472",
+    "upstream_sha256": "6c366baeb4a00290420fa61b4854966f681df8f63a50d06604a14012371596b9",
+    "diff": "--- upstream/external/randomx/src/common.hpp\n+++ native/external/randomx/src/common.hpp\n@@ -119,7 +119,7 @@\n \t#define RANDOMX_COMPILER_X86\n \tclass JitCompilerX86;\n \tusing JitCompiler = JitCompilerX86;\n-#elif defined(__aarch64__)\n+#elif defined(__aarch64__) && !defined(__ANDROID__)\n \t#define RANDOMX_HAVE_COMPILER 1\n \t#define RANDOMX_COMPILER_A64\n \tclass JitCompilerA64;\n"
+  },
+  "src/common/dns_utils.cpp": {
+    "native_sha256": "1d702d760820f4f7a57f940aed6788af435daa01418343549a23a8e2d51cbdb5",
+    "upstream_sha256": "d643691d38bf5761dfdd2971aa74ca4daa5aea57ffb35140109d2a41485c2015",
+    "diff": "--- upstream/src/common/dns_utils.cpp\n+++ native/src/common/dns_utils.cpp\n@@ -289,26 +289,9 @@\n \n   add_anchors(m_data->m_ub_context);\n \n-  if (!DNS_PUBLIC)\n-  {\n-    // if no DNS_PUBLIC specified, we try a lookup to what we know\n-    // should be a valid DNSSEC record, and switch to known good\n-    // DNSSEC resolvers if verification fails\n-    bool available, valid;\n-    static const char *probe_hostname = \"updates.moneropulse.org\";\n-    auto records = get_txt_record(probe_hostname, available, valid);\n-    if (!valid)\n-    {\n-      MINFO(\"Failed to verify DNSSEC record from \" << probe_hostname << \", falling back to TCP with well known DNSSEC resolvers\");\n-      ub_ctx_delete(m_data->m_ub_context);\n-      m_data->m_ub_context = ub_ctx_create();\n-      add_anchors(m_data->m_ub_context);\n-      for (const auto &ip: DEFAULT_DNS_PUBLIC_ADDR)\n-        ub_ctx_set_fwd(m_data->m_ub_context, string_copy(ip));\n-      ub_ctx_set_option(m_data->m_ub_context, string_copy(\"do-udp:\"), string_copy(\"no\"));\n-      ub_ctx_set_option(m_data->m_ub_context, string_copy(\"do-tcp:\"), string_copy(\"yes\"));\n-    }\n-  }\n+  // LKCT intentionally keeps the resolver configured above. Do not probe\n+  // upstream Monero DNS or auto-switch to hard-coded public resolvers.\n+  // Operators may still choose explicit public resolvers through DNS_PUBLIC.\n }\n \n DNSResolver::~DNSResolver()\n"
+  },
+  "contrib/epee/include/fnv1.h": {
+    "native_sha256": "2614db369b70e9d55467677e6ec4a4cd1ab19d412c5331665f1413b23f40711e",
+    "upstream_sha256": "3f006da9923c70bea5e7735f0f835f66d63fdda472c89fcbd7f23aae8b31c75a",
+    "diff": "--- upstream/contrib/epee/include/fnv1.h\n+++ native/contrib/epee/include/fnv1.h\n@@ -29,6 +29,9 @@\n \n #pragma once\n \n+#include <cstddef>\n+#include <cstdint>\n+\n namespace epee\n {\n \n"
+  }
+}

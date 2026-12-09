@@ -1,0 +1,15 @@
+{
+  "executed_recipe": {
+    "name": "executed-rebuild-recipe.py",
+    "bytes": 13298,
+    "sha256": "40f75a020e8b30773d6524db71200849511efae394ae6dad7ed9d6618673c0dd"
+  },
+  "notes": [
+    "Exact original wrapper; includes the historical HOME override disclosed in README.",
+    "Future public recipe removes HOME override and supports the pinned public ZIP; no native source/functional flag changes."
+  ],
+  "public_zip_check_recipe": {
+    "name": "public-input-check/recipe.py",
+    "sha256": "4ea1b8a75eefc0944753a2ec1d879917c1297c926fcf0dca2ecbd2325ecdf51a"
+  }
+}

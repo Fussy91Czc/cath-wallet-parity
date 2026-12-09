@@ -1,0 +1,25 @@
+{
+  "schema": "cath-native-static-collection-notes-v1",
+  "readonly": true,
+  "source_modified": false,
+  "old_binary_executed": false,
+  "new_binary_executed": false,
+  "production_modified": false,
+  "security_settings_changed": false,
+  "external_samples_submitted": false,
+  "preparatory_errors": [
+    {
+      "lookup": "contrib/depends/packages/ccache.mk",
+      "outcome": "Read-only FileNotFoundError; corrected to actual tracked native_ccache.mk; no data was written."
+    },
+    {
+      "lookup": "src/wallet/wallet_rpc_payments.h",
+      "outcome": "Read-only FileNotFoundError; analysis repeated on actual wallet_rpc_payments.cpp and wallet2.h declarations; no data was written."
+    }
+  ],
+  "collector_warning": "The first role-file collector emitted Python SyntaxWarning for the regex escape '\\('. Source reads and git grep completed successfully; JSON was parsed separately from the known trailing warning.",
+  "limitations": [
+    "Independent static source review is narrower than complete semantic review of all CATH-specific consensus, wallet and PQ changes.",
+    "No independent cryptographic proof, dependency CVE audit, binary decompilation, compiler formal verification or historical quarantine identity was established."
+  ]
+}

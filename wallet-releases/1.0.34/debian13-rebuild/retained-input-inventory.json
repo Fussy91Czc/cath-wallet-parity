@@ -1,0 +1,44 @@
+{
+  "historical_rpc": {
+    "bytes": 18606728,
+    "sha256": "aefc744cd0074da9520dcf3fbb09bac5d97eb66b9c921d2a4240b17c28d48476"
+  },
+  "historical_rpc_executed": false,
+  "retained_cache": {
+    "bytes": 49575,
+    "name": "retained-CMakeCache.txt",
+    "sha256": "d36782ce3685e06262615b36017a5e1df8043e4aa8306508b8180bd95324ea84"
+  },
+  "retained_profile": {
+    "ARCH": "x86-64",
+    "BUILD_TAG": "linux-x64",
+    "BUILD_TESTS": "OFF",
+    "CATH_FOUNDER_CANDIDATE": "OFF",
+    "CATH_NETWORK": "mainnet",
+    "CATH_PQ_CHANGE_LAB": "OFF",
+    "CATH_PQ_EARLY_REHEARSAL": "OFF",
+    "CATH_PQ_LAB": "OFF",
+    "CATH_PQ_LEDGER_LAB": "OFF",
+    "CATH_PQ_MAINNET_RELEASE": "ON",
+    "CATH_PQ_MIGRATION_LAB": "OFF",
+    "CATH_PQ_PREACTIVATION": "ON",
+    "CATH_PQ_RELEASE_HEIGHT": "4657",
+    "CATH_PQ_STAKE_LAB": "OFF",
+    "CATH_STAKING_DEVNET": "OFF",
+    "CATH_STAKING_HEIGHT": "",
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_SKIP_RPATH": "NO",
+    "MANUAL_SUBMODULES": "ON",
+    "STATIC": "OFF",
+    "USE_CCACHE": "ON",
+    "USE_DEVICE_TREZOR": "OFF"
+  },
+  "retained_source_clean": true,
+  "schema": "cath-debian13-retained-build-inputs-v1",
+  "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "translation_header": {
+    "bytes": 501,
+    "sha256": "607a659f2e0f0b42a1aac5de82ad18b90eb77faa43b67200386d4a2dcfe3f2de"
+  },
+  "translation_header_identical": true
+}
