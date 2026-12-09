@@ -1,0 +1,54 @@
+name: Mirror verified CATH Linux 1.0.33
+on:
+  push:
+    branches: [linux-1.0.33-release]
+    paths: [.github/workflows/linux-1.0.33-release.yml]
+permissions:
+  contents: read
+concurrency:
+  group: linux-1.0.33-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity' && github.ref == 'refs/heads/linux-1.0.33-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fetch and verify exact published Linux packages
+        run: |
+          set -euo pipefail
+          : > 'CATH-Wallet-1.0.33-Linux-SHA256SUMS.txt'
+          curl --fail --silent --show-error --proto '=https' --max-time 180 --max-filesize 59823256 'https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb' --output 'CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb'
+          test "$(stat -c '%s' 'CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb')" = 59823256
+          printf '%s  %s\n' '75c8887955ce8d10ded4bc36bb31ea41f09fc0be16551589b92898ad1b920325' 'CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb' >> 'CATH-Wallet-1.0.33-Linux-SHA256SUMS.txt'
+          curl --fail --silent --show-error --proto '=https' --max-time 180 --max-filesize 89472366 'https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz' --output 'CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz'
+          test "$(stat -c '%s' 'CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz')" = 89472366
+          printf '%s  %s\n' 'bd330647d6a9c25d4664436306bbe08ef4a0e390ad2fd53932269d11fbff7b52' 'CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz' >> 'CATH-Wallet-1.0.33-Linux-SHA256SUMS.txt'
+          curl --fail --silent --show-error --proto '=https' --max-time 180 --max-filesize 79788536 'https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.33-Linux-x86_64.AppImage' --output 'CATH-Wallet-1.0.33-Linux-x86_64.AppImage'
+          test "$(stat -c '%s' 'CATH-Wallet-1.0.33-Linux-x86_64.AppImage')" = 79788536
+          printf '%s  %s\n' '901885f0fb50722b6e5f82f58d51fb12c827951b87e46ed194892d7cbce00e6c' 'CATH-Wallet-1.0.33-Linux-x86_64.AppImage' >> 'CATH-Wallet-1.0.33-Linux-SHA256SUMS.txt'
+          sha256sum -c 'CATH-Wallet-1.0.33-Linux-SHA256SUMS.txt'
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1024 'https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.33-Linux-SHA256SUMS.txt' --output official-sums.txt
+          cmp 'CATH-Wallet-1.0.33-Linux-SHA256SUMS.txt' official-sums.txt
+          cp LICENSE CATH-Wallet-LICENSE.txt
+      - name: Mirror verified Linux release without replacing stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Fussy91Czc/cath-wallet-parity
+        run: |
+          set -euo pipefail
+          before="$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/latest --jq .tag_name)"
+          test "$before" = cath-wallet-v1.0.27
+          tag='cath-wallet-linux-v1.0.33'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Refusing to overwrite an existing release.'
+            exit 1
+          fi
+          gh release create "$tag" 'CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb' 'CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz' 'CATH-Wallet-1.0.33-Linux-x86_64.AppImage' 'CATH-Wallet-1.0.33-Linux-SHA256SUMS.txt' CATH-Wallet-LICENSE.txt --target 6d4d905be84b62973cd586a92a70bb41482e3c77 --title 'CATH Wallet 1.0.33 – Linux x64' --notes-file Linux-1.0.33-Release-Notes.md --prerelease --latest=false
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/latest --jq .tag_name)" = "$before"
+          test "$(gh api repos/Fussy91Czc/cath-wallet-parity/releases/tags/$tag --jq .prerelease)" = true
