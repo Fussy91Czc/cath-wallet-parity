@@ -45,7 +45,7 @@ private:
     void walletRpc(quint64 id, const QString &method,QJsonObject params, Answer next);
     void authenticateContinuation(quint64 id, const Snapshot &state, std::function<void()> next);
     void prepare(quint64 id, Budget requested, bool historicalProof = false);
-    void finishApproved(quint64 id, const Signed &tx, bool historicalProof = false);
+    void finishApproved(quint64 id, const Signed &tx, bool historicalProof = false, Snapshot history = {});
     void inspect(quint64 id, const Signed &tx, std::function<void()> next);
     void observe(quint64 id, const Snapshot &state, qsizetype index, Intent intent);
     void beginObservation(quint64 id, const Snapshot &state, Intent intent);

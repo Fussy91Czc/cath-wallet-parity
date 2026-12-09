@@ -8,6 +8,7 @@ ColumnLayout {
     signal adsRequested()
     signal nodeRequested()
     signal protectionRequested()
+    signal backupRequested()
     spacing: 12
     PostQuantumBadge {}
     Text {
@@ -44,7 +45,7 @@ ColumnLayout {
             PostQuantumMigration {
                 controller: pqMigration
                 nodeHost: cathNodeHost
-                onBackupRequested: settingsPage.protectionRequested()
+                onBackupRequested: settingsPage.backupRequested()
                 onNodeRequested: settingsPage.nodeRequested()
             }
         }

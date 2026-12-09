@@ -364,16 +364,55 @@ void PqMigration::approve()
         else finishApproved(id,tx);
     });
 }
-void PqMigration::finishApproved(quint64 id,const Signed &tx,bool historicalProof)
+void PqMigration::finishApproved(quint64 id,const Signed &tx,bool historicalProof,Snapshot history)
 {
     if(!fresh(id) || !busy || statusOnly || (!newBatch&&(stopped||paused)) || stopFailed || (!currentFresh && !historicalProof) ||
        !offer || !same(*offer,tx) || offer->blob!=tx.blob) return;
     if(!wallet.syncReady() || wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()){
         busy=false;setState("waiting");return;
     }
-    inspect(id,tx,[this,id,tx]{registerConsent(id,budget,tx.txid,[this,id,tx]{
-        const auto commit=[this,id,tx]{
+    inspect(id,tx,[this,id,tx,history]{registerConsent(id,budget,tx.txid,[this,id,tx,history]{
+        const auto commit=[this,id,tx,history]{
             if(!fresh(id)||(!newBatch&&(stopped||paused))||stopFailed||statusOnly)return;
+            // Signing and storing consent are asynchronous. A synchronization
+            // or another payment may have started since the initial check;
+            // do not persist a batch that cannot currently reach relay.
+            if(!wallet.syncReady() || wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()) {
+                busy=false;offer.reset();setState("waiting");return;
+            }
+            if(hasApproval) {
+                // Observation stays read-only until the owner proof, fresh consent,
+                // inspected transaction and final canonical tip have all passed.
+                // Reject a journal replaced while those asynchronous checks ran.
+                Snapshot disk;
+                if(history.entries.isEmpty() || history.entries.size()!=checkedBlocks.size() ||
+                   journal().read(disk)!=j::Result::Ok || disk.control!=newBatchControl ||
+                   disk.control!=history.control || disk.budget.maxSource!=history.budget.maxSource ||
+                   disk.budget.maxFee!=history.budget.maxFee || disk.consents.size()!=history.consents.size() ||
+                   disk.entries.size()!=history.entries.size()) {
+                    busy=false;offer.reset();setState("journal");return;
+                }
+                for(qsizetype i=0;i<history.consents.size();++i) {
+                    const auto &expected=history.consents[i];
+                    const auto &actual=disk.consents[i];
+                    if(actual.firstEntry!=expected.firstEntry || actual.budget.maxSource!=expected.budget.maxSource ||
+                       actual.budget.maxFee!=expected.budget.maxFee) {
+                        busy=false;offer.reset();setState("journal");return;
+                    }
+                }
+                for(qsizetype i=0;i<history.entries.size();++i) {
+                    const auto &expected=history.entries[i].tx;
+                    const auto &actual=disk.entries[i].tx;
+                    if(!same(actual,expected) || actual.blob!=expected.blob) {
+                        busy=false;offer.reset();setState("journal");return;
+                    }
+                }
+                for(qsizetype i=0;i<history.entries.size();++i) {
+                    if(journal().observe(history.entries[i].tx.txid,j::Observation::Confirmed,checkedBlocks[i])!=j::Result::Ok) {
+                        busy=false;offer.reset();setState("journal");return;
+                    }
+                }
+            }
             const auto code=hasApproval?journal().approveNextBatch(budget,tx,checkedBlocks,newBatchControl):journal().approve(budget,tx);
             if(code!=j::Result::Ok){busy=false;offer.reset();setState("journal");return;}
             previousConfirmed=false;
@@ -433,9 +472,9 @@ void PqMigration::observe(quint64 id,const Snapshot &snap,qsizetype index,Intent
             if(!newBatch) {
                 busy=false;offer.reset();setState("limits");return;
             }
-            authenticateContinuation(id,snap,[this,id,intent]{
+            authenticateContinuation(id,snap,[this,id,snap,intent]{
                 if(intent==Intent::Preview)prepare(id,budget,true);
-                else if(offer)finishApproved(id,*offer,true);
+                else if(offer)finishApproved(id,*offer,true,snap);
             });
         });
         return;
@@ -461,10 +500,8 @@ void PqMigration::observe(quint64 id,const Snapshot &snap,qsizetype index,Intent
                 if(!goodNode(b)||header.value("height").toInteger(-1)!=h||!hex(hash,64)||
                    !header.value("orphan_status").isBool()||header.value("orphan_status").toBool()||
                    !b.value("tx_hashes").toArray().contains(tx.txid)){busy=false;setState("unavailable");return;}
-                // Status refresh never touches the journal or invokes the wallet RPC.
-                if(intent==Intent::Approve && journal().observe(tx.txid,j::Observation::Confirmed,hash)!=j::Result::Ok){
-                    busy=false;setState("journal");return;
-                }
+                // Every history check is read-only. Successful approval records
+                // these confirmations only after authentication and its final tip check.
                 checkedBlocks.push_back(hash);observe(id,snap,index+1,intent);
             });
         });

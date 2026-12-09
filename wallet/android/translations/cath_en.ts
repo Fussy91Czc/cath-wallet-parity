@@ -2171,6 +2171,22 @@ Network fee · %3 CATH</translation>
             <source>Zdrojová adresa se v místním záznamu nezachovala.</source>
             <translation>The source address was not retained locally.</translation>
         </message>
+        <message>
+            <source>Celkem v peněžence · %1 CATH</source>
+            <translation>Total in wallet · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Celkem v peněžence · ověřuje se</source>
+            <translation>Total in wallet · verifying</translation>
+        </message>
+        <message>
+            <source>Postkvantové prostředky · naposledy ověřeno %1 CATH (aktualizuji)</source>
+            <translation>Post-quantum funds · last verified %1 CATH (updating)</translation>
+        </message>
+        <message>
+            <source>Součet tvoří potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při odesílání se oba druhy prostředků používají samostatně.</source>
+            <translation>The total includes confirmed ordinary and PQ funds, including funds still locked. The two types of funds are used separately when sending.</translation>
+        </message>
     </context>
     <context>
         <name>NativeWallet</name>
@@ -4728,6 +4744,14 @@ Network fee · %3 CATH</translation>
             <source>Strop vstupů musí být vyšší než strop poplatků. Zkontroluj oba stropy pro tuto dávku.</source>
             <translation>The input limit must exceed the fee limit. Check both limits for this batch.</translation>
         </message>
+        <message>
+            <source>Nejprve ověřím dříve schválené převody. Záloha zůstává ověřená.</source>
+            <translation>First I will verify the previously approved transfers. The backup remains verified.</translation>
+        </message>
+        <message>
+            <source>Nelze ověřit původní podpis k tomuto PQ klíči. Ověř existující zálohu; žádný nový převod nebyl odeslán.</source>
+            <translation>The original signature for this PQ key could not be verified. Verify the existing backup; no new transfer was sent.</translation>
+        </message>
     </context>
     <context>
         <name>PostQuantumPayment</name>
@@ -5060,6 +5084,22 @@ PQ owner: %2</translation>
         <message>
             <source>Záloha zatím neověřena</source>
             <translation>Backup not yet verified</translation>
+        </message>
+        <message>
+            <source>PQ zůstatek ověřen</source>
+            <translation>PQ balance verified</translation>
+        </message>
+        <message>
+            <source>Ověřuji aktuální stav PQ prostředků</source>
+            <translation>Verifying the current PQ funds</translation>
+        </message>
+        <message>
+            <source>Na tomto PQ klíči nejsou potvrzené prostředky.</source>
+            <translation>There are no confirmed funds on this PQ key.</translation>
+        </message>
+        <message>
+            <source>Naposledy ověřeno: %1 CATH. Aktualizuji stav podle uzlu; šedý štít během ověřování neznamená ztrátu prostředků.</source>
+            <translation>Last verified: %1 CATH. Updating from the node; a grey shield during verification does not mean funds were lost.</translation>
         </message>
     </context>
 </TS>

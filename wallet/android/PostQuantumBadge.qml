@@ -5,6 +5,8 @@ Rectangle {
     objectName: "pqProtectionBadge"
     readonly property var controller: typeof pqStatusBadge === "undefined" ? null : pqStatusBadge
     readonly property bool confirmed: controller !== null && controller.confirmed
+    readonly property bool balanceVerified: controller !== null && controller.balanceVerified === true
+    readonly property string lastKnownAmount: controller !== null && typeof controller.lastKnownAmount === "string" ? controller.lastKnownAmount : ""
     readonly property int backupState: typeof pqSetup === "undefined" || pqSetup === null ? -1 : pqSetup.backupState
     Layout.fillWidth: true
     implicitHeight: content.implicitHeight + 20
@@ -36,7 +38,10 @@ Rectangle {
                 color: badge.confirmed ? "#173f30" : "#282828"
                 font.bold: true
                 wrapMode: Text.Wrap
-                text: badge.confirmed ? qsTr("PQ prostředky potvrzeny") : qsTr("Postkvantová ochrana neaktivní nebo neověřená")
+                text: badge.confirmed ? qsTr("PQ prostředky potvrzeny")
+                    : badge.balanceVerified ? qsTr("PQ zůstatek ověřen")
+                    : badge.lastKnownAmount.length > 0 ? qsTr("Ověřuji aktuální stav PQ prostředků")
+                    : qsTr("Postkvantová ochrana neaktivní nebo neověřená")
             }
             Text {
                 id: backupStatus
@@ -59,6 +64,8 @@ Rectangle {
                 wrapMode: Text.Wrap
                 font.pixelSize: 12
                 text: badge.confirmed ? qsTr("Vlastním uzlem ověřeno: %1 CATH v PQ výstupech. Nejde o potvrzení ochrany celého zůstatku.").arg(badge.controller ? badge.controller.amount : '')
+                    : badge.balanceVerified ? qsTr("Na tomto PQ klíči nejsou potvrzené prostředky.")
+                    : badge.lastKnownAmount.length > 0 ? qsTr("Naposledy ověřeno: %1 CATH. Aktualizuji stav podle uzlu; šedý štít během ověřování neznamená ztrátu prostředků.").arg(badge.lastKnownAmount)
                     : qsTr("Barevný štít se objeví až po ověření potvrzených prostředků na postkvantovém klíči.")
             }
         }

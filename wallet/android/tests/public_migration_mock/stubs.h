@@ -10,6 +10,7 @@
 using Answer = std::function<void(QJsonObject)>;
 struct Mock {
     QStringList calls;
+    QString walletErrorMethod;
     std::deque<std::function<void()>> queue;
     std::function<QJsonObject(QString,QJsonObject)> answer;
     void post(QString method,QJsonObject params,Answer done) {
@@ -37,11 +38,17 @@ public:
     QString m_address="fixture-address", m_unlocked="3";
     QStringList pending;
     NodeBridge bridge;
+    bool ready=true,working=false,staking=false;
     bool isOpen()const{return true;}
-    bool busy()const{return false;}
-    bool syncReady()const{return true;}
-    bool pqStakeExclusive()const{return false;}
-    void call(QString method,QJsonObject params,Answer done,std::function<void()>) {bridge.mock->post(method,params,done);}
+    bool busy()const{return working;}
+    bool syncReady()const{return ready;}
+    bool pqStakeExclusive()const{return staking;}
+    void call(QString method,QJsonObject params,Answer done,std::function<void()> failed) {
+        bridge.mock->post(method,params,[this,method,done,failed](QJsonObject result){
+            if(bridge.mock->walletErrorMethod==method)failed();
+            else done(std::move(result));
+        });
+    }
 signals:
     void changed();
     void syncChanged();
@@ -50,8 +57,8 @@ class PqSetup:public QObject {
     Q_OBJECT
 public:
     enum {Confirmed,StorageError};
-    bool proof=true;
-    bool unlocked()const{return true;}
+    bool proof=true, visible=true;
+    bool unlocked()const{return visible;}
     bool hasCurrentProof()const{return proof;}
     QString owner()const{return QString(64,'b');}
     int backupState()const{return Confirmed;}

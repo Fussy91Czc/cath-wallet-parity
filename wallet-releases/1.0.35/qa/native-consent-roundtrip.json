@@ -1,0 +1,34 @@
+{
+  "schema": "cath-native-consent-roundtrip-v1",
+  "status": "passed",
+  "rpc_sha256": "aefc744cd0074da9520dcf3fbb09bac5d97eb66b9c921d2a4240b17c28d48476",
+  "rpc_name": "cath-wallet-rpc-regtest",
+  "synthetic_wallets_only": true,
+  "offline": true,
+  "network_spends": 0,
+  "android_gui_qualified": false,
+  "checks": {
+    "digest_authenticated_rpc": true,
+    "zero_balance": true,
+    "missing_attribute_is_rpc_error": true,
+    "native_spend_signature_v2": true,
+    "reject_altered_owner": true,
+    "reject_altered_genesis": true,
+    "reject_altered_domain": true,
+    "reject_altered_visibility": true,
+    "reject_altered_account": true,
+    "reject_altered_budget": true,
+    "reject_altered_fee": true,
+    "reject_altered_first_tx": true,
+    "view_signature_is_distinguished": true,
+    "stored_consent_survives_process_restart": true,
+    "reject_different_native_wallet": true
+  },
+  "rpc_version": {
+    "release": false,
+    "version": 65567
+  },
+  "missing_attribute_error_code": -45,
+  "message_sha256": "ffa1aba11564cac64968c83e461260c4da6787f39a62809a2b82944c4fb41d83",
+  "temporary_wallet_data_removed": true
+}
