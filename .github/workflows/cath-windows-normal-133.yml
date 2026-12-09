@@ -64,6 +64,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
           overwrite: false
+      - name: Retain the public-only startup desktop diagnostic when present
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cath-windows-133-startup-desktop-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CATH_QA_DIRECTORY }}-startup-desktop.png
+          if-no-files-found: warn
+          retention-days: 7
+          overwrite: false
       - name: Generate the one-run recipient
         shell: pwsh
         run: |
@@ -116,3 +125,4 @@ jobs:
           if ((Split-Path $qaDirectory -Leaf) -ne "cath-windows-133-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT") { throw 'Unexpected QA directory name' }
           if (Test-Path -LiteralPath $qaDirectory) { Remove-Item -LiteralPath $qaDirectory -Recurse -Force }
           if (Test-Path -LiteralPath "${qaDirectory}-preflight.json") { Remove-Item -LiteralPath "${qaDirectory}-preflight.json" -Force }
+          if (Test-Path -LiteralPath "${qaDirectory}-startup-desktop.png") { Remove-Item -LiteralPath "${qaDirectory}-startup-desktop.png" -Force }

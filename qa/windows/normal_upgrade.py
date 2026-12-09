@@ -171,7 +171,7 @@ def write_launch_receipt(path, result):
     temporary.replace(path)
 
 
-def shell_desktop_indicators():
+def shell_desktop_indicators(process_id=None, thread_id=None):
     """Read only this child's session/desktop; export no arbitrary object names."""
     result = {}
     try:
@@ -181,7 +181,7 @@ def shell_desktop_indicators():
         kernel.ProcessIdToSessionId.argtypes = [wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
         kernel.ProcessIdToSessionId.restype = wintypes.BOOL
         session = wintypes.DWORD()
-        result["session_query_ok"] = bool(kernel.ProcessIdToSessionId(kernel.GetCurrentProcessId(), ctypes.byref(session)))
+        result["session_query_ok"] = bool(kernel.ProcessIdToSessionId(process_id or kernel.GetCurrentProcessId(), ctypes.byref(session)))
         if result["session_query_ok"]:
             result["process_session_id"] = int(session.value)
         user = ctypes.WinDLL("user32", use_last_error=True)
@@ -204,8 +204,12 @@ def shell_desktop_indicators():
         def label(name):
             return {"default": "Default", "winlogon": "Winlogon"}.get((name or "").casefold(), "other")
         station = object_name(user.GetProcessWindowStation())
-        thread = object_name(user.GetThreadDesktop(kernel.GetCurrentThreadId()))
+        observed_thread = thread_id or kernel.GetCurrentThreadId()
+        result["thread_id"] = int(observed_thread)  # Private receipt only; never copied to public diagnostics.
+        thread = object_name(user.GetThreadDesktop(observed_thread))
+        ctypes.set_last_error(0)
         input_handle = user.OpenInputDesktop(0, False, 0x0001)
+        input_error = ctypes.get_last_error()
         try:
             input_name = object_name(input_handle)
         finally:
@@ -216,6 +220,8 @@ def shell_desktop_indicators():
                       thread_desktop=label(thread), input_desktop=label(input_name),
                       thread_is_input_desktop=thread is not None and thread == input_name,
                       shell_window_available=bool(user.GetShellWindow()))
+        if not input_handle:
+            result["input_desktop_win32_error"] = input_error
     except Exception as error:
         result["desktop_probe_failure_type"] = type(error).__name__
     return result
@@ -350,6 +356,84 @@ def launch_window_indicators(launcher_pid, executable):
         result["target_window_visible"] = result["target_visible_window_count"] > 0
     except Exception as error:
         result["failure_type"] = type(error).__name__
+    return result
+
+
+def file_security_diagnostics(executable, started_utc):
+    """Read exact-file signature metadata and bounded existing security logs."""
+    result = {"read_only": True, "logging_enabled_or_changed": False,
+              "event_matching": "exact-target-path-or-device-equivalent"}
+    target = str(executable.resolve()).replace("'", "''")
+    try:
+        signature = json.loads(ps("Import-Module Microsoft.PowerShell.Security -ErrorAction Stop; "
+                                 + "$qaSignature=Get-AuthenticodeSignature -LiteralPath '" + target + "'; "
+                                 + "[ordered]@{status=[string]$qaSignature.Status; signature_type=[string]$qaSignature.SignatureType; "
+                                 + "signer_present=($null -ne $qaSignature.SignerCertificate)} | ConvertTo-Json -Compress",
+                                 "Exact-file signature diagnostic", timeout=15))
+        allowed = {"Valid", "UnknownError", "NotSigned", "HashMismatch", "NotTrusted", "NotSupportedFileFormat", "Incompatible"}
+        result["signature"] = {"status": signature.get("status") if signature.get("status") in allowed else "other",
+                               "signer_present": signature.get("signer_present") is True}
+        if signature.get("signature_type") in {"None", "Authenticode", "Catalog"}:
+            result["signature"]["signature_type"] = signature["signature_type"]
+    except Exception as error:
+        result["signature"] = {"failure_type": type(error).__name__}
+    code = r"""
+Import-Module Microsoft.PowerShell.Diagnostics -ErrorAction Stop
+$qaTarget='__TARGET__'
+$qaTargetTail=if ($qaTarget -match '^[A-Za-z]:\\') { $qaTarget.Substring(2) } else { $qaTarget }
+$qaStart=[DateTime]::Parse('__START__').ToUniversalTime()
+$qaSpecifications=@(
+ @{label='applocker-exe-dll';name='Microsoft-Windows-AppLocker/EXE and DLL'},
+ @{label='code-integrity';name='Microsoft-Windows-CodeIntegrity/Operational'},
+ @{label='defender';name='Microsoft-Windows-Windows Defender/Operational'},
+ @{label='smartscreen';name='Microsoft-Windows-SmartScreen/Debug'}
+)
+$qaResults=@()
+foreach ($qaSpecification in $qaSpecifications) {
+ $qaItem=[ordered]@{log=$qaSpecification.label;query_status='unavailable';event_ids=@();matched_event_count=0}
+ try {
+  $qaLog=Get-WinEvent -ListLog $qaSpecification.name -ErrorAction Stop
+  $qaItem.enabled=[bool]$qaLog.IsEnabled
+  if (-not $qaLog.IsEnabled) { $qaItem.query_status='disabled'; $qaResults+=,$qaItem; continue }
+  $qaEvents=@()
+  try { $qaEvents=@(Get-WinEvent -FilterHashtable @{LogName=$qaSpecification.name;StartTime=$qaStart} -MaxEvents 200 -ErrorAction Stop) }
+  catch { if (-not ([string]$_.FullyQualifiedErrorId).StartsWith('NoMatchingEventsFound')) { throw } }
+  $qaMatchedIds=@()
+  foreach ($qaEvent in $qaEvents) {
+   $qaXml=$qaEvent.ToXml()
+   if ($qaXml.IndexOf($qaTarget,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $qaXml.IndexOf($qaTargetTail,[StringComparison]::OrdinalIgnoreCase) -ge 0) {
+    $qaMatchedIds+=,[int]$qaEvent.Id
+   }
+  }
+  $qaItem.query_status='complete'
+  $qaItem.event_ids=@($qaMatchedIds | Sort-Object -Unique)
+  $qaItem.matched_event_count=$qaMatchedIds.Count
+  $qaItem.query_reached_bound=($qaEvents.Count -eq 200)
+  $qaItem.enforced_app_control_block_present=(($qaSpecification.label -eq 'applocker-exe-dll' -and $qaMatchedIds -contains 8004) -or ($qaSpecification.label -eq 'code-integrity' -and $qaMatchedIds -contains 3077))
+ } catch { $qaItem.failure_type=$_.Exception.GetType().Name }
+ $qaResults+=,$qaItem
+}
+ConvertTo-Json -InputObject $qaResults -Depth 4 -Compress
+""".replace("__TARGET__", target).replace("__START__", started_utc)
+    try:
+        entries = json.loads(ps(code, "Exact-file security-event diagnostic", timeout=25))
+        require(isinstance(entries, list) and len(entries) == 4, "Security-event diagnostic returned an unexpected shape")
+        result["logs"] = []
+        for entry in entries:
+            require(entry.get("log") in {"applocker-exe-dll", "code-integrity", "defender", "smartscreen"}, "Unexpected security-event channel")
+            item = {"log": entry["log"], "query_status": entry.get("query_status") if entry.get("query_status") in {"complete", "disabled", "unavailable"} else "unavailable"}
+            for name in ("enabled", "query_reached_bound", "enforced_app_control_block_present"):
+                if isinstance(entry.get(name), bool):
+                    item[name] = entry[name]
+            if type(entry.get("matched_event_count")) is int:
+                item["matched_event_count"] = entry["matched_event_count"]
+            item["event_ids"] = [value for value in entry.get("event_ids", []) if type(value) is int and 0 <= value <= 65535][:200]
+            failure = entry.get("failure_type")
+            if isinstance(failure, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,79}", failure):
+                item["failure_type"] = failure
+            result["logs"].append(item)
+    except Exception as error:
+        result["event_query_failure_type"] = type(error).__name__
     return result
 
 
@@ -691,13 +775,14 @@ def https_fixture_preflight(root, report):
 
 
 class WalletGui:
-    def __init__(self, executable, env, evidence, *, title_re=".*CATH Wallet.*", startup_timeout=40, receipt_directory=None):
+    def __init__(self, executable, env, evidence, *, title_re=".*CATH Wallet.*", startup_timeout=40, receipt_directory=None, public_capture=None):
         from pywinauto import Desktop
         self.process = None
         self.rpc_processes = {}
         receipt_file = (receipt_directory or executable.parent.parent) / "shell-wallet-receipt.json"
         require(not receipt_file.exists(), "Shell launch receipt already exists")
         started = time.monotonic()
+        started_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
         launcher = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--shell-child", str(executable), "--pid-file", str(receipt_file)],
                                     cwd=executable.parent, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -740,13 +825,23 @@ class WalletGui:
             evidence.update(elapsed_ms=round((time.monotonic() - started) * 1000),
                             launcher_exit_code=launcher.poll(), launcher_still_running=launcher.poll() is None)
             if receipt.get("status") != "child-pid-returned":
+                thread_id = receipt.get("thread_id")
+                if type(thread_id) is int and thread_id > 0:
+                    after = shell_desktop_indicators(launcher.pid, thread_id)
+                    after.pop("thread_id", None)
+                    after["observed_from_parent_after_wait"] = True
+                    evidence["desktop_after_wait"] = after
                 indicators = launch_window_indicators(launcher.pid, executable)
                 evidence["window_indicators"] = indicators
                 if launcher.poll() is None and receipt.get("status") == "shell-execute-pending":
                     evidence["outcome"] = ("security-ui-pending" if indicators["open_file_security_warning_visible"]
                                            or indicators["smartscreen_window_visible"] else "shell-call-pending")
+                    if public_capture is not None:
+                        evidence["public_desktop_capture"] = public_capture()
                 else:
                     evidence["outcome"] = evidence.get("status", "launcher-returned-no-receipt")
+                if executable.name.casefold() == "cath-wallet.exe":
+                    evidence["file_security"] = file_security_diagnostics(executable, started_utc)
                 raise QAError("Normal shell startup did not return a child PID; inspect sanitized launcher receipt")
             self.process = NativeChild(int(receipt["pid"]))
             require(launcher.wait(timeout=5) == 0, "Normal shell helper failed")
@@ -891,6 +986,28 @@ def system_startup_preflight(root, report):
                 stop_owned(gui.process)
 
 
+def capture_public_startup_desktop(root, dataroot, owner):
+    """One disposable-desktop diagnostic before keys, passwords or private bytes."""
+    try:
+        require(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted",
+                "Desktop diagnostic requires the disposable hosted runner")
+        require(not root.exists(), "Private receiving directory exists before public desktop capture")
+        require((dataroot / "disposable-qa-owner.txt").read_text(encoding="ascii") == owner,
+                "Public desktop diagnostic profile ownership mismatch")
+        require(not list(dataroot.rglob("*.keys")), "Wallet keys exist before public desktop capture")
+        from PIL import ImageGrab
+        picture = ImageGrab.grab(all_screens=True)
+        require(picture.width > 0 and picture.height > 0, "Public desktop capture is empty")
+        path = root.with_name(root.name + "-startup-desktop.png")
+        require(not path.exists(), "Public desktop diagnostic already exists")
+        picture.save(path, format="PNG")
+        return {"status": "captured", "file": path.name, "sha256": sha(path), "width": picture.width,
+                "height": picture.height, "before_private_handoff": True, "before_wallet_keys": True,
+                "password_entered": False, "security_ui_accepted": False}
+    except Exception as error:
+        return {"status": "unavailable", "failure_type": type(error).__name__}
+
+
 def public_startup_preflight(root, report):
     """Probe the exact public .31 shell path before requesting private bytes."""
     import winreg
@@ -926,7 +1043,7 @@ def public_startup_preflight(root, report):
             # One bounded extension after the installed OS control succeeded;
             # the full old/new wallet upgrade still uses its existing timeout.
             gui = WalletGui(temporary / "installed-old/CATH-Wallet/cath-wallet.exe", clean_environment(), evidence["launcher"],
-                            startup_timeout=120)
+                            startup_timeout=120, public_capture=lambda: capture_public_startup_desktop(root, dataroot, owner))
             require(not list(dataroot.rglob("*.keys")), "Public startup probe unexpectedly created wallet keys")
             evidence["native_wallet_keys_created"] = False
             gui.close(); gui = None
@@ -934,6 +1051,7 @@ def public_startup_preflight(root, report):
                             internet_origin_marker_preserved=True)
         except Exception:
             evidence["status"] = "failed"
+            evidence["screenshots_taken"] = evidence["launcher"].get("public_desktop_capture", {}).get("status") == "captured"
             raise
         finally:
             primary_error = sys.exc_info()[0] is not None
