@@ -1,0 +1,6 @@
+[1/13] Automatic MOC and UIC for target test-pq-migration-scan
+[2/11] Automatic MOC and UIC for target test-pq-migration-journal
+[3/9] Automatic MOC and UIC for target test-pq-recovery-ui
+[4/7] Automatic MOC and UIC for target test-pq-dormant-ui
+[5/6] Building CXX object CMakeFiles/test-pq-dormant-ui.dir/tests/test_pq_dormant_ui.cpp.o
+[6/6] Linking CXX executable test-pq-dormant-ui

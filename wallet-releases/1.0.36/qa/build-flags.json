@@ -1,0 +1,15 @@
+{
+  "source_commit": "bee9767d92de2df158c12d977dbb4236f9182b4a",
+  "cmake_cache_sha256": "6da590c78459a60b1d36d9f69c5bdf69dfd33ccdd01858f2f49d15e65b165bde",
+  "actual_build_cache_values": {
+    "BUILD_TESTING": "OFF",
+    "CATH_EXPERIMENTAL_CHAIN_SNAPSHOT": "OFF",
+    "CATH_PQ_RELEASE_HEIGHT": "4657",
+    "CATH_WALLET_PQ_BACKUP_LAB": "OFF",
+    "CATH_WALLET_PQ_MAINNET_CANDIDATE": "ON",
+    "CATH_WALLET_PQ_MAINNET_RELEASE": "ON",
+    "CATH_WALLET_PQ_MIGRATION_LAB": "OFF",
+    "CATH_WALLET_PQ_STAKE_LAB": "OFF"
+  },
+  "verified": true
+}

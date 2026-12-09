@@ -1,0 +1,15 @@
+{
+  "owned_ports_closed": {
+    "5136": true,
+    "5638": true,
+    "5639": true
+  },
+  "owned_vm_deleted": true,
+  "owned_adb_identity_deleted": true,
+  "test_app_uninstalled": true,
+  "test_package_absent_after_uninstall": true,
+  "controller_exit": 0,
+  "actual_process_exit_observed": true,
+  "host_trust_store_modified": false,
+  "public_sdk_deleted_or_changed": false
+}

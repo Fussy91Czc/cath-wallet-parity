@@ -1,0 +1,72 @@
+{
+  "schema": "cath-android-focused-test-execution-v1",
+  "source_commit": null,
+  "status": "failed",
+  "steps": [
+    {
+      "name": "badge-mock-configure",
+      "exit_code": 0,
+      "seconds": 0.465,
+      "log_file": "final-badge-mock-configure.log",
+      "log_sha256": "69cfdaccd1ea8ccc5f82a638ec3553849bcf3c6232e06c0ce2d10f7cca4179b4"
+    },
+    {
+      "name": "badge-mock-build",
+      "exit_code": 0,
+      "seconds": 5.226,
+      "log_file": "final-badge-mock-build.log",
+      "log_sha256": "8214a32d463b29f5e1d59c368335549e9a58ade87494e2bd8d9bc91ad459715d"
+    },
+    {
+      "name": "badge-mock-test",
+      "exit_code": 0,
+      "seconds": 0.032,
+      "log_file": "final-badge-mock-test.log",
+      "log_sha256": "29e2171dc6333ec4aa47f2a2e6b979df3a758df056cb6b95cd554046d72e3521"
+    },
+    {
+      "name": "migration-mock-configure",
+      "exit_code": 0,
+      "seconds": 0.465,
+      "log_file": "final-migration-mock-configure.log",
+      "log_sha256": "696c42e2130d8c26fbb1eef30569e712fe38839dc4539437c46c8168c17ce4de"
+    },
+    {
+      "name": "migration-mock-build",
+      "exit_code": 0,
+      "seconds": 8.133,
+      "log_file": "final-migration-mock-build.log",
+      "log_sha256": "4ff13eb1b5673e72ae5ef3bb616265beb380b4696afdd1573212109c5e2f0700"
+    },
+    {
+      "name": "migration-mock-test",
+      "exit_code": 0,
+      "seconds": 1.217,
+      "log_file": "final-migration-mock-test.log",
+      "log_sha256": "af25a5d2e263251d6894b82970345d22b5b138067454c1b42aad2b17fc53962b"
+    },
+    {
+      "name": "ui-configure",
+      "exit_code": 0,
+      "seconds": 2.27,
+      "log_file": "final-ui-configure.log",
+      "log_sha256": "9148c864e19db2be2bdaac42fba5d5e2cfe652d1bfd456eeef627ec9fb4c364c"
+    },
+    {
+      "name": "ui-build",
+      "exit_code": 0,
+      "seconds": 10.791,
+      "log_file": "final-ui-build.log",
+      "log_sha256": "ff8fe178e2cb70c9afb1b2861b70aefb506f62ef42a2fa6e058b989530fe6cae"
+    },
+    {
+      "name": "ui-test",
+      "exit_code": 8,
+      "seconds": 6.581,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "4293acfb8af0aee933b5f5e06664318f8ce69ce02b9a3ba4edeb748a1cffea85"
+    }
+  ],
+  "source_fingerprint": "a955e69b67d472c233e1e5124221d2eff7ceca87da6013c21f5a8e054e8da9ef",
+  "failure": "ui-test failed"
+}

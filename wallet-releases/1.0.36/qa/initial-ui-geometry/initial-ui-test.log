@@ -1,0 +1,20 @@
+Internal ctest changing into directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests
+Test project /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests
+    Start  3: pq-recovery-file-selection-and-privacy-lock
+1/4 Test  #3: pq-recovery-file-selection-and-privacy-lock ...   Passed    0.87 sec
+    Start  4: pq-migration-journal
+2/4 Test  #4: pq-migration-journal ..........................   Passed    0.53 sec
+    Start  5: pq-migration-scan
+3/4 Test  #5: pq-migration-scan .............................   Passed    0.01 sec
+    Start 21: pq-dormant-ui-three-languages
+4/4 Test #21: pq-dormant-ui-three-languages .................***Failed    5.16 sec
+Dormant/review, amount/fee labels, wrapped disclosure and fresh new-batch consent passed "cs" 360
+
+
+75% tests passed, 1 tests failed out of 4
+
+Total Test time (real) =   6.56 sec
+
+The following tests FAILED:
+	 21 - pq-dormant-ui-three-languages (Failed)
+Errors while running CTest

@@ -1,0 +1,174 @@
+[1/158] Copying MobileSettings.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/MobileSettings.qml
+[2/158] Copying AdsPage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/AdsPage.qml
+[3/158] Copying Main.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/Main.qml
+[4/158] Copying BookButton.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/BookButton.qml
+[5/158] Automatic UIC for target cath_pq_release_schedule
+[6/158] Copying BookField.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/BookField.qml
+[7/158] Copying NativePage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/NativePage.qml
+[8/158] Building CXX object CMakeFiles/cath_pq_release_schedule.dir/cath_pq_release_schedule.cpp.o
+[9/158] Automatic MOC and UIC for target randomx
+[10/158] Copying MiningPage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/MiningPage.qml
+[11/158] Copying NodePage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/NodePage.qml
+[12/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/randomx_autogen/mocs_compilation.cpp.o
+[13/158] Linking CXX static library libcath_pq_release_schedule.a
+[14/158] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/argon2_ssse3.c.o
+[15/158] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/argon2_avx2.c.o
+[16/158] Automatic UIC for target cath_pq_android_crypto
+[17/158] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/argon2_ref.c.o
+[18/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/aes_hash.cpp.o
+[19/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/bytecode_machine.cpp.o
+[20/158] Building CXX object CMakeFiles/cath_pq_android_crypto.dir/pqsetupcrypto.cpp.o
+[21/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/cpu.cpp.o
+[22/158] Building CXX object CMakeFiles/cath_pq_android_crypto.dir/pqpaymentv6.cpp.o
+[23/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/soft_aes.cpp.o
+[24/158] Building CXX object CMakeFiles/cath_pq_android_crypto.dir/pqbackup.cpp.o
+[25/158] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/virtual_memory.c.o
+[26/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/dataset.cpp.o
+[27/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/allocator.cpp.o
+[28/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/vm_interpreted.cpp.o
+[29/158] Building CXX object CMakeFiles/cath_pq_android_crypto.dir/pqstakewire.cpp.o
+[30/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/assembly_generator_x86.cpp.o
+[31/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/instruction.cpp.o
+[32/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/randomx.cpp.o
+[33/158] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/argon2_core.c.o
+[34/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/blake2_generator.cpp.o
+[35/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/vm_compiled.cpp.o
+[36/158] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/reciprocal.c.o
+[37/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/superscalar.cpp.o
+[38/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/vm_interpreted_light.cpp.o
+[39/158] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/blake2/blake2b.c.o
+[40/158] Linking CXX shared library pq-android-lib\libcathpqsetup_arm64-v8a.so
+[41/158] Copying LocalExplorerPage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/LocalExplorerPage.qml
+[42/158] Copying SettingsPage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/SettingsPage.qml
+[43/158] Copying PostQuantumProtection.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/PostQuantumProtection.qml
+[44/158] Copying PostQuantumSetup.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/PostQuantumSetup.qml
+[45/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/instructions_portable.cpp.o
+[46/158] Copying BiblePage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/BiblePage.qml
+[47/158] Copying LanguageSwitch.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/LanguageSwitch.qml
+[48/158] Copying BooksPage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/BooksPage.qml
+[49/158] Copying StakingPage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/StakingPage.qml
+[50/158] Copying ConfessionalPage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/ConfessionalPage.qml
+[51/158] Copying AltarPage.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/AltarPage.qml
+[52/158] Copying AltarSymbol.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/AltarSymbol.qml
+[53/158] Copying PostQuantumBadge.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/PostQuantumBadge.qml
+[54/158] Copying PostQuantumVisibility.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/PostQuantumVisibility.qml
+[55/158] Copying PostQuantumMigration.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/PostQuantumMigration.qml
+[56/158] Copying PostQuantumPayment.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/PostQuantumPayment.qml
+[57/158] Copying PostQuantumStake.qml to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/PostQuantumStake.qml
+[58/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/virtual_machine.cpp.o
+[59/158] Copying assets/bible-cover.jpg to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/assets/bible-cover.jpg
+[60/158] Copying assets/devnet-summary.json to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/assets/devnet-summary.json
+[61/158] Copying assets/payment-demo.json to D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/build-android/CathWallet/assets/payment-demo.json
+[62/158] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/vm_compiled_light.cpp.o
+[63/158] Linking CXX static library vendor\randomx\librandomx.a
+[64/158] Automatic MOC and UIC for target cath-wallet
+[65/158] Running rcc for resource qmake_CathWallet
+[66/158] Running rcc for resource pq_brand
+[67/158] Running AUTOMOC file extraction for target cath-wallet
+[68/158] Generating .rcc/qmlcache/cath-wallet_qmlcache_loader.cpp
+[69/158] Running rcc for resource cath_languages
+[70/158] Running rcc for resource cath-wallet_raw_qml_0
+[71/158] Running moc --collect-json for target cath-wallet
+[72/158] Automatic QML type registration for target cath-wallet
+[73/158] Generating .rcc/qmlcache/cath-wallet_BookButton_qml.cpp
+[74/158] Generating .rcc/qmlcache/cath-wallet_AdsPage_qml.cpp
+[75/158] Generating .rcc/qmlcache/cath-wallet_MobileSettings_qml.cpp
+[76/158] Generating .rcc/qmlcache/cath-wallet_BookField_qml.cpp
+[77/158] Generating .rcc/qmlcache/cath-wallet_MiningPage_qml.cpp
+[78/158] Generating .rcc/qmlcache/cath-wallet_Main_qml.cpp
+[79/158] Generating .rcc/qmlcache/cath-wallet_NodePage_qml.cpp
+[80/158] Generating .rcc/qmlcache/cath-wallet_LocalExplorerPage_qml.cpp
+[81/158] Generating .rcc/qmlcache/cath-wallet_NativePage_qml.cpp
+[82/158] Generating .rcc/qmlcache/cath-wallet_SettingsPage_qml.cpp
+[83/158] Generating .rcc/qmlcache/cath-wallet_PostQuantumProtection_qml.cpp
+[84/158] Generating .rcc/qmlcache/cath-wallet_PostQuantumSetup_qml.cpp
+[85/158] Generating .rcc/qmlcache/cath-wallet_LanguageSwitch_qml.cpp
+[86/158] Generating .rcc/qmlcache/cath-wallet_BiblePage_qml.cpp
+[87/158] Generating .rcc/qmlcache/cath-wallet_BooksPage_qml.cpp
+[88/158] Generating .rcc/qmlcache/cath-wallet_StakingPage_qml.cpp
+[89/158] Generating .rcc/qmlcache/cath-wallet_ConfessionalPage_qml.cpp
+[90/158] Generating .rcc/qmlcache/cath-wallet_AltarPage_qml.cpp
+[91/158] Generating .rcc/qmlcache/cath-wallet_AltarSymbol_qml.cpp
+[92/158] Generating .rcc/qmlcache/cath-wallet_PostQuantumBadge_qml.cpp
+[93/158] Generating .rcc/qmlcache/cath-wallet_PostQuantumVisibility_qml.cpp
+[94/158] Generating .rcc/qmlcache/cath-wallet_PostQuantumMigration_qml.cpp
+[95/158] Generating .rcc/qmlcache/cath-wallet_PostQuantumPayment_qml.cpp
+[96/158] Generating .rcc/qmlcache/cath-wallet_PostQuantumStake_qml.cpp
+[97/158] Building CXX object CMakeFiles/cath-wallet.dir/wallet.cpp.o
+[98/158] Building CXX object CMakeFiles/cath-wallet.dir/mobiletools.cpp.o
+D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/source/wallet/android/mobiletools.cpp:42:29: warning: 'registerNativeMethods' is deprecated: Use the overload with a const JNINativeMethod[] instead. [-Wdeprecated-declarations]
+    QJniEnvironment env;env.registerNativeMethods(extras,methods,1);
+                            ^
+L:/Dev/Qt-LKCT-Android-673-v2/6.7.3/android_arm64_v8a/include/QtCore/qjnienvironment.h:80:5: note: 'registerNativeMethods' has been explicitly marked deprecated here
+    QT_DEPRECATED_VERSION_X_6_2("Use the overload with a const JNINativeMethod[] instead.")
+    ^
+L:/Dev/Qt-LKCT-Android-673-v2/6.7.3/android_arm64_v8a/include/QtCore/qtdeprecationmarkers.h:143:44: note: expanded from macro 'QT_DEPRECATED_VERSION_X_6_2'
+# define QT_DEPRECATED_VERSION_X_6_2(text) QT_DEPRECATED_X(text)
+                                           ^
+L:/Dev/Qt-LKCT-Android-673-v2/6.7.3/android_arm64_v8a/include/QtCore/qtdeprecationmarkers.h:27:33: note: expanded from macro 'QT_DEPRECATED_X'
+#  define QT_DEPRECATED_X(text) Q_DECL_DEPRECATED_X(text)
+                                ^
+L:/Dev/Qt-LKCT-Android-673-v2/6.7.3/android_arm64_v8a/include/QtCore/qcompilerdetection.h:1000:36: note: expanded from macro 'Q_DECL_DEPRECATED_X'
+#  define Q_DECL_DEPRECATED_X(x) [[deprecated(x)]]
+                                   ^
+1 warning generated.
+[99/158] Building CXX object CMakeFiles/cath-wallet.dir/cath-wallet_autogen/mocs_compilation.cpp.o
+[100/158] Building CXX object CMakeFiles/cath-wallet.dir/main.cpp.o
+[101/158] Building CXX object CMakeFiles/cath-wallet.dir/devwallet.cpp.o
+[102/158] Building CXX object CMakeFiles/cath-wallet.dir/walletcontacts.cpp.o
+[103/158] Building CXX object CMakeFiles/cath-wallet.dir/walletads.cpp.o
+[104/158] Building CXX object CMakeFiles/cath-wallet.dir/preferences.cpp.o
+[105/158] Building CXX object CMakeFiles/cath-wallet.dir/nodebridge.cpp.o
+[106/158] Building CXX object CMakeFiles/cath-wallet.dir/paymentvoice.cpp.o
+[107/158] Building CXX object CMakeFiles/cath-wallet.dir/desktopstartup.cpp.o
+[108/158] Building CXX object CMakeFiles/cath-wallet.dir/mining.cpp.o
+[109/158] Building CXX object CMakeFiles/cath-wallet.dir/confessional.cpp.o
+[110/158] Building CXX object CMakeFiles/cath-wallet.dir/randomx_mobile.cpp.o
+[111/158] Building CXX object CMakeFiles/cath-wallet.dir/biblereader.cpp.o
+[112/158] Building CXX object CMakeFiles/cath-wallet.dir/embedded_miner.cpp.o
+[113/158] Building CXX object CMakeFiles/cath-wallet.dir/walletupdates.cpp.o
+[114/158] Building CXX object CMakeFiles/cath-wallet.dir/walletbooks.cpp.o
+[115/158] Building CXX object CMakeFiles/cath-wallet.dir/pqstakejournal.cpp.o
+[116/158] Building CXX object CMakeFiles/cath-wallet.dir/nativewallet.cpp.o
+[117/158] Building CXX object CMakeFiles/cath-wallet.dir/pqstatusbadge.cpp.o
+[118/158] Building CXX object CMakeFiles/cath-wallet.dir/pqstake.cpp.o
+[119/158] Building CXX object CMakeFiles/cath-wallet.dir/pqjournal.cpp.o
+[120/158] Building CXX object CMakeFiles/cath-wallet.dir/pqpayment.cpp.o
+[121/158] Building CXX object CMakeFiles/cath-wallet.dir/pqmigrationscan.cpp.o
+[122/158] Building CXX object CMakeFiles/cath-wallet.dir/pqmigration.cpp.o
+[123/158] Building CXX object CMakeFiles/cath-wallet.dir/cathnode.cpp.o
+[124/158] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_pq_brand.cpp.o
+[125/158] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_cath_languages.cpp.o
+[126/158] Building CXX object CMakeFiles/cath-wallet.dir/localexplorer.cpp.o
+[127/158] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_qmake_CathWallet.cpp.o
+[128/158] Building CXX object CMakeFiles/cath-wallet.dir/pqsetup.cpp.o
+[129/158] Building CXX object CMakeFiles/cath-wallet.dir/cath-wallet_qmltyperegistrations.cpp.o
+[130/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_qmlcache_loader.cpp.o
+[131/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_AdsPage_qml.cpp.o
+[132/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_MobileSettings_qml.cpp.o
+[133/158] Building CXX object CMakeFiles/cath-wallet.dir/cathpeer.cpp.o
+[134/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_BookField_qml.cpp.o
+[135/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_BookButton_qml.cpp.o
+[136/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_Main_qml.cpp.o
+[137/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_MiningPage_qml.cpp.o
+[138/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_NodePage_qml.cpp.o
+[139/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_LocalExplorerPage_qml.cpp.o
+[140/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_NativePage_qml.cpp.o
+[141/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_SettingsPage_qml.cpp.o
+[142/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumProtection_qml.cpp.o
+[143/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumSetup_qml.cpp.o
+[144/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_LanguageSwitch_qml.cpp.o
+[145/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_BiblePage_qml.cpp.o
+[146/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_BooksPage_qml.cpp.o
+[147/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_StakingPage_qml.cpp.o
+[148/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_ConfessionalPage_qml.cpp.o
+[149/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_AltarPage_qml.cpp.o
+[150/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_AltarSymbol_qml.cpp.o
+[151/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumBadge_qml.cpp.o
+[152/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumVisibility_qml.cpp.o
+[153/158] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_cath-wallet_raw_qml_0.cpp.o
+[154/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumMigration_qml.cpp.o
+[155/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumPayment_qml.cpp.o
+[156/158] Building CXX object CMakeFiles/cath-wallet.dir/pqbackupandroidio.cpp.o
+[157/158] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumStake_qml.cpp.o
+[158/158] Linking CXX shared module libcath-wallet_arm64-v8a.so

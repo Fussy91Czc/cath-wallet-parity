@@ -1,0 +1,246 @@
+{
+  "files": [
+    {
+      "bytes": 103,
+      "path": "wallet-releases/1.0.36/CATH-Wallet-Android-arm64-1.0.36-SHA256SUMS.txt",
+      "sha256": "96120988121e10920714ba4bd9c121c8e9f5f6977b92101386ad9ab2b9c09aae"
+    },
+    {
+      "bytes": 5076,
+      "path": "wallet-releases/1.0.36/android-build.json",
+      "sha256": "f2c05597ed78691b0df194aabc351cb8fd8b88f48b9b33141719f38b208cdaf2"
+    },
+    {
+      "bytes": 5092,
+      "path": "wallet-releases/1.0.36/android-install-smoke.json",
+      "sha256": "6d1a0fa14c355828b43288c3ffc04e1ef704b4c8f50ed406a82e156b902b79fb"
+    },
+    {
+      "bytes": 71113,
+      "path": "wallet-releases/1.0.36/android-install-smoke/new36-unlocked-overview.png",
+      "sha256": "52be38c7e4418afd269f2cbd909f2ee7f1ef5804874c199aa49ca0b9e77d5ac4"
+    },
+    {
+      "bytes": 71138,
+      "path": "wallet-releases/1.0.36/android-install-smoke/old35-unlocked-overview.png",
+      "sha256": "06262d9a66071c2b0ef5d4b044d591cf6a8881e9462ec591c8d76d560a15febf"
+    },
+    {
+      "bytes": 46627,
+      "path": "wallet-releases/1.0.36/qa/android-install/android-install-smoke-raw.json",
+      "sha256": "1aa43a2d59328a38babcedb5c4ae2eb91b28e24c44393a4b9be2ea04e0a1f24d"
+    },
+    {
+      "bytes": 389,
+      "path": "wallet-releases/1.0.36/qa/android-install/cleanup.json",
+      "sha256": "e19c7ee5e2736a96028645f127e82cd6a6ce756d23de51f9d3ac5214da7c7776"
+    },
+    {
+      "bytes": 69,
+      "path": "wallet-releases/1.0.36/qa/android-install/controller-exit.json",
+      "sha256": "00498d29a3b30ea98a0b6dea94a0a56cea5c410e9245353d043e3a8a4ddb7b46"
+    },
+    {
+      "bytes": 4128,
+      "path": "wallet-releases/1.0.36/qa/android-install/finalize.py",
+      "sha256": "ae0376a05a3e8c898b2af178da541bbfc3f9afe8fc84243a11715e713403af7e"
+    },
+    {
+      "bytes": 19597,
+      "path": "wallet-releases/1.0.36/qa/android-install/qa_driver.py",
+      "sha256": "0038b557e9d70d2cc5cd4844abeb68025726cd515699c822b510e412b2cc2863"
+    },
+    {
+      "bytes": 540,
+      "path": "wallet-releases/1.0.36/qa/build-flags.json",
+      "sha256": "74172107c25e768d9751efc60b20c96c4c15a04a47e4a6ff5f91bb388b88af60"
+    },
+    {
+      "bytes": 2290,
+      "path": "wallet-releases/1.0.36/qa/initial-ui-geometry/focused-tests-progress.json",
+      "sha256": "b19e48aa2382b9780e395c74d25e0e1b1002e5706c46b42da29933e39e23e747"
+    },
+    {
+      "bytes": 965,
+      "path": "wallet-releases/1.0.36/qa/initial-ui-geometry/initial-ui-test.log",
+      "sha256": "4293acfb8af0aee933b5f5e06664318f8ce69ce02b9a3ba4edeb748a1cffea85"
+    },
+    {
+      "bytes": 1069,
+      "path": "wallet-releases/1.0.36/qa/logs/android-baseline-signature-verification.log",
+      "sha256": "726575e85684a61bbf2a939e9f08b21e1581d3967422047a0cb0f71ce62e428c"
+    },
+    {
+      "bytes": 15617,
+      "path": "wallet-releases/1.0.36/qa/logs/android-build.log",
+      "sha256": "611eb41f43c781890a63d8e21748dd3581420da08fa8c7e75a556a8b2d9ad652"
+    },
+    {
+      "bytes": 28721,
+      "path": "wallet-releases/1.0.36/qa/logs/android-configure.log",
+      "sha256": "bf259ca4d6a33dea005cf0840ecf950b454a4b460319d9c687e4d7d893f966b3"
+    },
+    {
+      "bytes": 2173,
+      "path": "wallet-releases/1.0.36/qa/logs/android-package-metadata.log",
+      "sha256": "c43d0496add2bea5ce7fa9df32c65cc8c04621658c277ceb789a1aa103dc5ed6"
+    },
+    {
+      "bytes": 4030,
+      "path": "wallet-releases/1.0.36/qa/logs/android-package.log",
+      "sha256": "0af333a396fd6009459e9f80d4dcb792ecb2cc239e54fc66852a3c0f1174cb91"
+    },
+    {
+      "bytes": 48,
+      "path": "wallet-releases/1.0.36/qa/logs/android-prepare-apk.log",
+      "sha256": "30ebe00aba0fcd23466a52aadc7b1193dcea0a3b4c8d6e6c84d3201f2bf5cfc7"
+    },
+    {
+      "bytes": 122,
+      "path": "wallet-releases/1.0.36/qa/logs/android-sign.log",
+      "sha256": "db34e38c4662d172bd12f437e12963932db934301f746b2adc0471c37c01468a"
+    },
+    {
+      "bytes": 1069,
+      "path": "wallet-releases/1.0.36/qa/logs/android-signature-verification.log",
+      "sha256": "726575e85684a61bbf2a939e9f08b21e1581d3967422047a0cb0f71ce62e428c"
+    },
+    {
+      "bytes": 2173,
+      "path": "wallet-releases/1.0.36/qa/logs/android-signed-package-metadata.log",
+      "sha256": "c43d0496add2bea5ce7fa9df32c65cc8c04621658c277ceb789a1aa103dc5ed6"
+    },
+    {
+      "bytes": 0,
+      "path": "wallet-releases/1.0.36/qa/logs/android-zipalign-verification.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "wallet-releases/1.0.36/qa/logs/android-zipalign.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2849,
+      "path": "wallet-releases/1.0.36/qa/logs/badge-controller-last-test.log",
+      "sha256": "5cc671725c97c655813c306b39064cc5355cbaee90ef46723458d856847ce294"
+    },
+    {
+      "bytes": 22,
+      "path": "wallet-releases/1.0.36/qa/logs/final-badge-mock-build.log",
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "bytes": 157,
+      "path": "wallet-releases/1.0.36/qa/logs/final-badge-mock-configure.log",
+      "sha256": "785bcbf33c77a7a4ffc41dfe05c779a1da1eab7cda1b19330bf416518be4b86d"
+    },
+    {
+      "bytes": 378,
+      "path": "wallet-releases/1.0.36/qa/logs/final-badge-mock-test.log",
+      "sha256": "2b7d402b73985c5444e8319e2293b643ecef84329a805cce334cfbc124907281"
+    },
+    {
+      "bytes": 22,
+      "path": "wallet-releases/1.0.36/qa/logs/final-migration-mock-build.log",
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "bytes": 161,
+      "path": "wallet-releases/1.0.36/qa/logs/final-migration-mock-configure.log",
+      "sha256": "4fddd5b16971e61a7a13f94f09c0a992829148d442704bdb38f3f0e4f626aca5"
+    },
+    {
+      "bytes": 505,
+      "path": "wallet-releases/1.0.36/qa/logs/final-migration-mock-test.log",
+      "sha256": "edae45688af56e4138b42b34c81cb52b07145770b45c046488d6da37f49efb75"
+    },
+    {
+      "bytes": 385,
+      "path": "wallet-releases/1.0.36/qa/logs/final-ui-build.log",
+      "sha256": "caf54ba46849c34ac7f7ceeeebe61b953cabf0172e3bda3f8371c02d3591bc27"
+    },
+    {
+      "bytes": 121531,
+      "path": "wallet-releases/1.0.36/qa/logs/final-ui-configure.log",
+      "sha256": "1e1c65944346f67f332f4d43af14e41cc84a3665dad70935905de0ee0a905dcc"
+    },
+    {
+      "bytes": 765,
+      "path": "wallet-releases/1.0.36/qa/logs/final-ui-test.log",
+      "sha256": "18403a0fdfc5b651e8d2c6f5e8b739b164c5bf6b1d554d17ba20827ee266197c"
+    },
+    {
+      "bytes": 183,
+      "path": "wallet-releases/1.0.36/qa/logs/lrelease-de.log",
+      "sha256": "eb3201fe595233b80dec56edb6a89772079396530030c3df032b0dc47e0ab040"
+    },
+    {
+      "bytes": 183,
+      "path": "wallet-releases/1.0.36/qa/logs/lrelease-en.log",
+      "sha256": "d887a911a31bb3cd63e5b75f9db56435eaf08a8af0259c2da6db78b403dbd79d"
+    },
+    {
+      "bytes": 5167,
+      "path": "wallet-releases/1.0.36/qa/logs/migration-controller-last-test.log",
+      "sha256": "7d1c05f2aad870c64f2a5e5326347f86b10f64c04fa6c62304e196c7381717bf"
+    },
+    {
+      "bytes": 7176,
+      "path": "wallet-releases/1.0.36/qa/logs/ui-last-test.log",
+      "sha256": "7c0d4d1e3e48c09a6d2c8d1a61e18b19394d1edeb2a043b070f1a7c28e127342"
+    },
+    {
+      "bytes": 636,
+      "path": "wallet-releases/1.0.36/qa/source-binding.json",
+      "sha256": "b8dce21ea1fe09cd445be269fe2f6e3acd196ecd873d69f5d9578bcf6864764c"
+    },
+    {
+      "bytes": 57646,
+      "path": "wallet-releases/1.0.36/qa/ui-captures/pq-migration-cs-entry-360.png",
+      "sha256": "6daca7693f598f519ff598883740b17cafe21d058b2acdf321dc38e0dd191db7"
+    },
+    {
+      "bytes": 53370,
+      "path": "wallet-releases/1.0.36/qa/ui-captures/pq-migration-cs-review-360.png",
+      "sha256": "303c23edcbde11f4eb77ca8ca78d89292d560adfd9d2feb1813133b51cc88b71"
+    },
+    {
+      "bytes": 64118,
+      "path": "wallet-releases/1.0.36/qa/ui-captures/pq-migration-de-entry-360.png",
+      "sha256": "900a140fb33b361af9d91c54510af875e6731ba8a1ca7e5d09d6a471db24e59c"
+    },
+    {
+      "bytes": 57853,
+      "path": "wallet-releases/1.0.36/qa/ui-captures/pq-migration-de-review-360.png",
+      "sha256": "a473299c8aa65044a08dc53ff3ac31337af75eed1728e76067356ae97a548c98"
+    },
+    {
+      "bytes": 51586,
+      "path": "wallet-releases/1.0.36/qa/ui-captures/pq-migration-en-entry-360.png",
+      "sha256": "073ed0ee9b03bc66de04a9b580b0a5f5af7045bbd37b9dd25d40af12872a4e63"
+    },
+    {
+      "bytes": 49696,
+      "path": "wallet-releases/1.0.36/qa/ui-captures/pq-migration-en-review-360.png",
+      "sha256": "80154e2ca651b98bcb51116eeb9099e5bf1f040f3b5a3bccb0429b47fb2d1974"
+    },
+    {
+      "bytes": 1773,
+      "path": "wallet-releases/1.0.36/qa/ui-visual-review.json",
+      "sha256": "5cc8c50e86566b263c8ab2e2ea744f64634d7bf3b0f72ec5441961f68b6668ec"
+    },
+    {
+      "bytes": 4745,
+      "path": "wallet-releases/1.0.36/regression-tests.json",
+      "sha256": "89dffd6e962d690a355ba5d0a44b945bc2a2be697f35842ffecdfae7f8fe2c7a"
+    },
+    {
+      "bytes": 137934,
+      "path": "wallet-releases/1.0.36/source-136-manifest.json",
+      "sha256": "da49bbe1d99825e46d9ba5620220fc1acd253d2040d8b8a8e06fe2698dfcfc30"
+    }
+  ],
+  "schema": "cath-android-136-evidence-export-v1",
+  "source_commit": "bee9767d92de2df158c12d977dbb4236f9182b4a"
+}

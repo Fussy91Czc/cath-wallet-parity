@@ -1,0 +1,12 @@
+{
+  "schema": "cath-android-136-source-binding-v1",
+  "source_commit": "bee9767d92de2df158c12d977dbb4236f9182b4a",
+  "source_fingerprint": "a1d5cd99815eb8bbb45e8a20f1b1b93b8051f714884a61c1a1cd4f71b457b118",
+  "files": 621,
+  "manifest_sha256": "da49bbe1d99825e46d9ba5620220fc1acd253d2040d8b8a8e06fe2698dfcfc30",
+  "all_file_paths_sha256_bytes_git_blobs_equal": true,
+  "linux_posix_modes_normalized_and_verified": true,
+  "windows_git_modes_bound_by_manifest": "NTFS doesnotpersistPOSIXchmod; gitmodeidentities validatedinmanifest; allfilebytesandblobsmatch",
+  "tests_source_unchanged": true,
+  "source_unchanged_during_tests": true
+}

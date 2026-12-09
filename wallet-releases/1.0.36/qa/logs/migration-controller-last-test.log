@@ -1,0 +1,89 @@
+Start testing: Dec 09 17:47 CET
+----------------------------------------------------------
+1/2 Testing: public_migration_mock_qt
+1/2 Test: public_migration_mock_qt
+Command: "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/migration-mock/cath_public_migration_mock"
+Directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/migration-mock
+"public_migration_mock_qt" start time: Dec 09 17:47 CET
+Output:
+----------------------------------------------------------
+********* Start testing of Tests *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : Tests::initTestCase()
+PASS   : Tests::existingStatus(missing)
+PASS   : Tests::existingStatus(pool)
+PASS   : Tests::existingStatus(confirmed-with-unused-budget)
+PASS   : Tests::newBatchRequiresFreshExplicitReview()
+PASS   : Tests::firstBatchCancelThenExplicitSendNoRepeat()
+PASS   : Tests::statusAfterVisibilityRevocationNeverReactivatesApproval()
+PASS   : Tests::stopBetweenReviewAndPendingApproveThenRestart()
+PASS   : Tests::stopAfterJournalCommitBeforeRelayCallback()
+PASS   : Tests::equalCapsRejectedBeforeWalletTransport()
+PASS   : Tests::reviewShowsActualDebitAndUnsentAmount(change-is-not-spent)
+PASS   : Tests::reviewShowsActualDebitAndUnsentAmount(reported-large-batch)
+PASS   : Tests::manualScanDoesNotStayCurrentAcrossHeightOrObservedTipChanges()
+PASS   : Tests::refusesZeroPrincipalEvenUnderValidCaps()
+PASS   : Tests::newConsentAfterExhaustedPlan(active-exhausted)
+PASS   : Tests::newConsentAfterExhaustedPlan(stopped-confirmed)
+PASS   : Tests::newConsentAfterExhaustedPlan(paused-confirmed)
+PASS   : Tests::staleHistoryCannotOpenOrApproveNewConsent()
+PASS   : Tests::changedTipAndStopCancelNewPreparation()
+PASS   : Tests::reopenedWalletCanContinueWithSignedHistoricalOwner()
+PASS   : Tests::missingOrInvalidHistoricalConsentCannotPrepareOrSend()
+PASS   : Tests::historicalConsentMustStillVerifyAtApproval()
+PASS   : Tests::historicalConsentCannotAuthenticateAlteredOriginalBudget()
+PASS   : Tests::tipChangeAfterConsentLeavesHistoricalJournalUntouched()
+PASS   : Tests::nativeStateChangeDuringConsentCannotCommitAnUnsentBatch(native-sync)
+PASS   : Tests::nativeStateChangeDuringConsentCannotCommitAnUnsentBatch(native-busy)
+PASS   : Tests::nativeStateChangeDuringConsentCannotCommitAnUnsentBatch(other-payment)
+PASS   : Tests::nativeStateChangeDuringConsentCannotCommitAnUnsentBatch(pq-stake)
+PASS   : Tests::replacementBudgetWhileApprovingCannotChangeTheSavedPlan()
+PASS   : Tests::lockingDuringHistoricalAuthenticationCancelsPreparation()
+PASS   : Tests::firstMigrationStillRequiresLiveBackupProof()
+PASS   : Tests::proofRevocationCancelsNewPreparation()
+PASS   : Tests::cleanupTestCase()
+Totals: 33 passed, 0 failed, 0 skipped, 0 blacklisted, 703ms
+********* Finished testing of Tests *********
+<end of output>
+Test time =   0.71 sec
+----------------------------------------------------------
+Test Passed.
+"public_migration_mock_qt" end time: Dec 09 17:47 CET
+"public_migration_mock_qt" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: public_migration_existing_journal
+2/2 Test: public_migration_existing_journal
+Command: "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/migration-mock/cath_public_migration_journal"
+Directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/migration-mock
+"public_migration_existing_journal" start time: Dec 09 17:47 CET
+Output:
+----------------------------------------------------------
+********* Start testing of JournalTest *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : JournalTest::initTestCase()
+PASS   : JournalTest::budgetAndApproval()
+PASS   : JournalTest::isolatedAndAtomic()
+PASS   : JournalTest::canonicalProgressAndStop()
+PASS   : JournalTest::processDeathBeforeAndDuringQueue()
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(active-exhausted)
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(paused)
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(stopped)
+PASS   : JournalTest::newConsentRejectsStopRaceAndInvalidLimits()
+PASS   : JournalTest::newConsentRejectsAggregateOverflow()
+PASS   : JournalTest::replacementConsentNeverRevivesHistoricalWireOrUnusedAllowance()
+PASS   : JournalTest::malformedV2ConsentFailsClosed()
+SKIP   : JournalTest::fullFilesystemKeepsOriginal() Supply an isolated small test filesystem for the ENOSPC regression
+   Loc: [/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/source/wallet/android/tests/test_pqjournal.cpp(374)]
+PASS   : JournalTest::cleanupTestCase()
+Totals: 13 passed, 0 failed, 1 skipped, 0 blacklisted, 478ms
+********* Finished testing of JournalTest *********
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"public_migration_existing_journal" end time: Dec 09 17:47 CET
+"public_migration_existing_journal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 09 17:47 CET

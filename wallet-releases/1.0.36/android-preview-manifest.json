@@ -1,0 +1,69 @@
+{
+  "schema": "cath-android-136-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "version": "1.0.36",
+  "tag": "cath-wallet-android-v1.0.36-preview",
+  "prerelease": true,
+  "make_latest": false,
+  "latest_stable_must_remain": "cath-wallet-v1.0.27",
+  "artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.36.apk",
+    "bytes": 47075505,
+    "sha256": "f100a44429d6e842e53f97f6b197a622130898f31d1cf49ee698c571f49f1522",
+    "checksums_name": "CATH-Wallet-Android-arm64-1.0.36-SHA256SUMS.txt",
+    "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.36.apk"
+  },
+  "android": {
+    "package": "eu.lajkto.cathwallet",
+    "version_name": "1.0.36",
+    "version_code": 136,
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "source": {
+    "commit": "bee9767d92de2df158c12d977dbb4236f9182b4a",
+    "files": 621,
+    "manifest_sha256": "da49bbe1d99825e46d9ba5620220fc1acd253d2040d8b8a8e06fe2698dfcfc30"
+  },
+  "evidence": {
+    "build": {
+      "path": "wallet-releases/1.0.36/android-build.json",
+      "sha256": "f2c05597ed78691b0df194aabc351cb8fd8b88f48b9b33141719f38b208cdaf2"
+    },
+    "regression": {
+      "path": "wallet-releases/1.0.36/regression-tests.json",
+      "sha256": "89dffd6e962d690a355ba5d0a44b945bc2a2be697f35842ffecdfae7f8fe2c7a"
+    },
+    "upgrade": {
+      "path": "wallet-releases/1.0.36/android-install-smoke.json",
+      "sha256": "6d1a0fa14c355828b43288c3ffc04e1ef704b4c8f50ed406a82e156b902b79fb"
+    }
+  },
+  "qualification": {
+    "status": "passed",
+    "build_review": "passed",
+    "regression_review": "passed",
+    "upgrade_review": "passed",
+    "reviewer": "ChatGPT /root",
+    "screenshots_reviewed": {
+      "old35-unlocked-overview.png": true,
+      "new36-unlocked-overview.png": true
+    }
+  },
+  "license": {
+    "path": "LICENSE",
+    "asset_name": "CATH-Wallet-LICENSE.txt",
+    "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b"
+  },
+  "distribution": {
+    "mode": "android_preview",
+    "feed_changed_by_mirror_workflow": false,
+    "feed_promotion": "separate_root_deployment_after_qa",
+    "windows_channel": "1.0.31",
+    "linux_channels": "1.0.34",
+    "debian13_hold_retained": true
+  },
+  "release_notes": {
+    "path": "Android-1.0.36-Release-Notes.md",
+    "status": "ready"
+  }
+}

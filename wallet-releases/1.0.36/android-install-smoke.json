@@ -1,0 +1,147 @@
+{
+  "schema": "cath-android-install-smoke-v1",
+  "result": "passed",
+  "method": "adb-install-r",
+  "source_commit": "bee9767d92de2df158c12d977dbb4236f9182b4a",
+  "artifacts": {
+    "old": {
+      "package": "eu.lajkto.cathwallet",
+      "version_name": "1.0.35",
+      "version_code": 135,
+      "sha256": "0ab0b45e18bf3f1f00691d79b20c745f6589e0a0cc192c64522337836cf96d07",
+      "bytes": 47059121,
+      "filename": "CATH-Wallet-Android-arm64-1.0.35.apk"
+    },
+    "new": {
+      "name": "CATH-Wallet-Android-arm64-1.0.36.apk",
+      "bytes": 47075505,
+      "sha256": "f100a44429d6e842e53f97f6b197a622130898f31d1cf49ee698c571f49f1522",
+      "package": "eu.lajkto.cathwallet",
+      "version_code": 136,
+      "version_name": "1.0.36",
+      "min_sdk": 26,
+      "target_sdk": 34,
+      "abi": "arm64-v8a",
+      "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb",
+      "apk_windows": "D:/LajkTo/Dev/CATH-Android-136-QA-dd80fq6q/CATH-Wallet-Android-arm64-1.0.36.apk",
+      "source_commit": "bee9767d92de2df158c12d977dbb4236f9182b4a",
+      "build_receipt_sha256": "f2c05597ed78691b0df194aabc351cb8fd8b88f48b9b33141719f38b208cdaf2",
+      "filename": "CATH-Wallet-Android-arm64-1.0.36.apk"
+    },
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb",
+    "same_original_publisher_certificate": true
+  },
+  "checks": [
+    {
+      "id": "old35_installed",
+      "status": "pass",
+      "package": {
+        "version": "1.0.35",
+        "code": "135",
+        "firstInstallTime": "2026-12-09 17:41:32",
+        "uid": "10209",
+        "path": "/data/user/0/eu.lajkto.cathwallet"
+      }
+    },
+    {
+      "id": "new36_installed",
+      "status": "pass",
+      "package": {
+        "version": "1.0.36",
+        "code": "136",
+        "firstInstallTime": "2026-12-09 17:41:32",
+        "uid": "10209",
+        "path": "/data/user/0/eu.lajkto.cathwallet"
+      },
+      "installed_apk_sha256": "f100a44429d6e842e53f97f6b197a622130898f31d1cf49ee698c571f49f1522"
+    },
+    {
+      "id": "install_identity_preserved",
+      "status": "pass",
+      "fields": [
+        "uid",
+        "path",
+        "firstInstallTime"
+      ]
+    },
+    {
+      "id": "encrypted_wallet_preserved_before_open",
+      "status": "pass",
+      "keys_hash_inode_bytes_equal": true
+    },
+    {
+      "id": "original_password_address_contact",
+      "status": "pass",
+      "same_password": true,
+      "same_address": true,
+      "same_self_contact": true,
+      "zero_funds": true
+    },
+    {
+      "id": "actual_gui_unlock",
+      "status": "pass",
+      "foreground_activity": "eu.lajkto.cathwallet/.CathActivity",
+      "overview_tabs_visible": true
+    },
+    {
+      "id": "guest_cleanup",
+      "status": "pass",
+      "test_app_removed": true,
+      "owned_emulator_stopped": true,
+      "host_trust_changed": false,
+      "shared_sdk_changed": false
+    }
+  ],
+  "images": {
+    "old35-unlocked-overview.png": {
+      "sha256": "06262d9a66071c2b0ef5d4b044d591cf6a8881e9462ec591c8d76d560a15febf",
+      "bytes": 71138,
+      "actual_installed_apk": true
+    },
+    "new36-unlocked-overview.png": {
+      "sha256": "52be38c7e4418afd269f2cbd909f2ee7f1ef5804874c199aa49ca0b9e77d5ac4",
+      "bytes": 71113,
+      "actual_installed_apk": true
+    }
+  },
+  "scope": {
+    "synthetic_zero_funds_wallet_only": true,
+    "apk_modified_or_test_resigned": false,
+    "physical_device_test": false,
+    "user_wallet_access": false,
+    "updater_http_flow_retested": false,
+    "guest_network_egress_blocked": true
+  },
+  "raw_execution": {
+    "receipt": "android-install-smoke-raw.json",
+    "sha256": "1aa43a2d59328a38babcedb5c4ae2eb91b28e24c44393a4b9be2ea04e0a1f24d",
+    "actual_process_exit": {
+      "pid": 5232,
+      "exit_code": 0,
+      "actual_process_exit_observed": true
+    },
+    "action_failure_count": 0,
+    "controller": "qa_driver.py",
+    "controller_sha256": "0038b557e9d70d2cc5cd4844abeb68025726cd515699c822b510e412b2cc2863"
+  },
+  "cleanup": {
+    "owned_ports_closed": {
+      "5136": true,
+      "5638": true,
+      "5639": true
+    },
+    "owned_vm_deleted": true,
+    "owned_adb_identity_deleted": true,
+    "test_app_uninstalled": true,
+    "test_package_absent_after_uninstall": true,
+    "controller_exit": 0,
+    "actual_process_exit_observed": true,
+    "host_trust_store_modified": false,
+    "public_sdk_deleted_or_changed": false
+  },
+  "limitations": [
+    "Old1.0.35 and new1.0.36 show the same pre-existing SwiftShader diagonal rendering artifacts in this Android15 emulator. Actual physical-device rendering was not tested.",
+    "This qualification uses Android install-r; the unchanged in-app HTTPS download/installer flow was qualified for1.0.34 to1.0.35 and was not repeated here.",
+    "CS/EN/DE migration-form screenshots are separate production-QML component fixtures with a synthetic model, not screenshots of a funded wallet."
+  ]
+}
