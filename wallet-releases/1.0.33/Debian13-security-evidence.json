@@ -1,0 +1,77 @@
+{
+  "schema": "cath-debian13-static-security-review-v1",
+  "observed_date_utc": "2026-12-09",
+  "classification": "unresolved",
+  "release_allowed": false,
+  "scope": "static archive provenance and read-only Defender state; no payload execution",
+  "defender": {
+    "threat_id": 2147983715,
+    "name": "Trojan:Linux/CoinMiner.MK!MTB",
+    "severity_id": 5,
+    "initial_detection_utc": "2026-12-09T05:59:17.827Z",
+    "last_status_change_utc": "2026-12-09T05:59:38.453Z",
+    "action_success": true,
+    "threat_status_id": 3,
+    "is_active": false,
+    "did_threat_execute": false,
+    "original_flagged_copy_present": false,
+    "exact_flagged_copy_hash_verified": false,
+    "antivirus_enabled": true,
+    "real_time_protection_enabled": true,
+    "signature_version": "1.465.8.0",
+    "signature_updated_utc": "2026-12-08T18:03:31.000Z"
+  },
+  "archived_rpc": {
+    "path": "./opt/cath-wallet/bin/cath-wallet-rpc",
+    "bytes": 18606728,
+    "sha256": "aefc744cd0074da9520dcf3fbb09bac5d97eb66b9c921d2a4240b17c28d48476",
+    "identical_in_versions": ["1.0.27", "1.0.31", "1.0.33"],
+    "exact_quarantined_copy_identity": "unverified"
+  },
+  "packages": [
+    {
+      "name": "CATH-Wallet-1.0.27-Debian13-amd64.deb",
+      "bytes": 8580960,
+      "sha256": "093402dc9508dce08b4d91db8373d20e3ebe96c3d008d425ade9d62bacf39090",
+      "public_https_status": 200,
+      "public_full_download_hash_matches_local_archive": true
+    },
+    {
+      "name": "CATH-Wallet-1.0.31-Debian13-amd64.deb",
+      "bytes": 8609568,
+      "sha256": "d1101ff63e52013a235faa6134f7f30bbd8aedf4e1fbc487aba29cd47796d91b",
+      "public_https_status": 200,
+      "public_full_download_hash_matches_local_archive": true
+    },
+    {
+      "name": "CATH-Wallet-1.0.33-Debian13-amd64.deb",
+      "bytes": 8611688,
+      "sha256": "18069636654c4bf82bf1ee1ccc8d8d6067f1c6703fc179427e2eb2ab300c1bb7",
+      "publication_state": "private_candidate"
+    }
+  ],
+  "comparison_1_0_31_to_1_0_33": {
+    "payload_entries_old": 129,
+    "payload_entries_new": 129,
+    "compared_attributes": ["name", "type", "mode", "uid", "gid", "size", "linkname", "sha256"],
+    "excluded_attributes": ["mtime"],
+    "only_changed_payload": "./opt/cath-wallet/bin/cath-wallet",
+    "old_gui_sha256": "8dc31ddf30d37a1b2de61ddc77b83dd4598dcb1f63ef3a2fc2997c494f8ead10",
+    "new_gui_sha256": "978c1ac0976224caadb4f48b906d8c9bd6b4fab690c0c84e94020beb743e9a37",
+    "control_entries_both": [".", "./control"],
+    "only_control_text_delta": "Version: 1.0.31-1 -> Version: 1.0.33-1"
+  },
+  "unresolved": [
+    "Exact quarantined extraction bytes cannot be independently hashed without restoration, which was not performed.",
+    "No Microsoft verdict or updated-signature clearance is included.",
+    "Source-commit-to-RPC-binary reproducibility is not established by archive lineage.",
+    "Historical Debian13 packages before 1.0.27 have not been examined."
+  ],
+  "review_actions": {
+    "payload_executed": false,
+    "quarantine_restored": false,
+    "security_settings_modified": false,
+    "external_submission_sent": false,
+    "production_modified": false
+  }
+}
