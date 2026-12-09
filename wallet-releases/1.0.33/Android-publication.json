@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "official_https": [
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.33.apk",
+      "bytes": 47038641,
+      "sha256": "05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486",
+      "https_fully_verified": true
+    },
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt",
+      "bytes": 103,
+      "sha256": "551c46c5ed63ea9be95a736ab60bdb64ff6d5b725d1a23c9e6b88d8d9899f865",
+      "https_fully_verified": true
+    }
+  ],
+  "github": {
+    "release_id": 474893183,
+    "url": "https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-android-v1.0.33-preview",
+    "tag": "cath-wallet-android-v1.0.33-preview",
+    "prerelease": true,
+    "target_commit": "1e224497dd4fb6abb1a717b2859053b63b8a8454",
+    "workflow_run_id": 48263858543,
+    "workflow_url": "https://github.com/Fussy91Czc/cath-wallet-parity/actions/runs/48263858543",
+    "workflow_conclusion": "success",
+    "asset_digests": [
+      {
+        "name": "CATH-Wallet-Android-arm64-1.0.33-SHA256SUMS.txt",
+        "bytes": 103,
+        "digest": "sha256:551c46c5ed63ea9be95a736ab60bdb64ff6d5b725d1a23c9e6b88d8d9899f865"
+      },
+      {
+        "name": "CATH-Wallet-Android-arm64-1.0.33.apk",
+        "bytes": 47038641,
+        "digest": "sha256:05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486"
+      },
+      {
+        "name": "CATH-Wallet-LICENSE.txt",
+        "bytes": 1497,
+        "digest": "sha256:b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b"
+      }
+    ]
+  },
+  "distribution": {
+    "mode": "opt_in_preview",
+    "default_android_feed": "1.0.32",
+    "default_feed_promoted": false,
+    "mainnet_page_sha256": "658264b4dc02dc31296096ff25179246c7300feaafb60686aca9cc3ae62da85a",
+    "common_latest_stable": "cath-wallet-v1.0.27"
+  },
+  "qualification": {
+    "evidence": "android-runtime-qa.json",
+    "full_original_harness_exit": 1,
+    "auxiliary_gui_rpc_probe": "inconclusive_authentication",
+    "root_final_visual_review": true,
+    "exact_publisher_signed_package_replacement": true,
+    "in_app_download_installer_end_to_end": false
+  },
+  "protected_files_unchanged": true
+}

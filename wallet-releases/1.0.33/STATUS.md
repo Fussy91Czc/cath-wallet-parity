@@ -11,7 +11,7 @@ ověřené kroky aktualizace a zbývající podmínky vydání.
 | Debian 11 Legacy | **1.0.33** | Skutečný aktualizátor 1.0.31, správný archiv, zachování testovací peněženky a GUI | Další jiné distribuce nejsou tímto testem kvalifikované |
 | Linux AppImage | **1.0.33** | Skutečný aktualizátor 1.0.31, správný AppImage, zachování dat a GUI v extract-and-run | FUSE mounting nebyl ověřen |
 | Windows x64 | **1.0.31 preview** | Kandidát .33: přesné balíčky, offline zachování klíčového souboru/adresy/kontaktu, vestavěný GUI layout test | Běžné odemčení po aktualizaci a celý aktualizátor/nahrazení/restart v odděleném Windows profilu nebo runneru |
-| Android ARM64 | **1.0.32 preview** | Podepsaný kandidát .33: přesný `adb install-r` z veřejné .32, zachování klíčů/adresy/kontaktu a vizuálně ověřené odemčení; kvalifikován pro omezené preview | Zveřejnění .33, celý in-app download/installer, dodatečný RPC probe (HTTP 401) a fyzické telefony; celý harness skončil exit 1 |
+| Android ARM64 | **1.0.32 v aktualizátoru; samostatné preview 1.0.33** | Přesný podepsaný `adb install-r` z veřejné .32, zachování klíčů/adresy/kontaktu a vizuálně ověřené odemčení | Celý in-app download/installer, dodatečný RPC probe (HTTP 401) a fyzické telefony; celý původní harness skončil exit 1 |
 | Debian 13 | **Kanál pozastaven** | Statická shoda prověřovaného RPC v archivech .27/.31/.33 a přesný rozsah nálezu Defenderu | Bezpečnostní rozhodnutí k analyzovanému souboru, potom izolovaný upgrade a GUI |
 | macOS / iOS | Bez vydaného balíčku | Tato sada je nekvalifikuje | Platformní sestavení, podpisy a instalační/upgrade testy |
 
@@ -32,7 +32,7 @@ AppImage; pro nainstalovaný Ubuntu DEB použij výslovný odkaz na oficiální 
 
 Android má vlastní kontrolu podpisu a systémové potvrzení instalace. Peněženku
 kvůli aktualizaci neodinstalovávej ani nemaž její data. Podepsaný kandidát 1.0.33 prošel výše vymezeným ověřením aktualizace;
-veřejný kanál v okamžiku tohoto záznamu ještě nabízí 1.0.32.
+[preview 1.0.33 je zveřejněné na GitHubu](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-android-v1.0.33-preview) pro samostatnou volbu a instalaci přes existující aplikaci. Běžný aktualizátor zatím nabízí 1.0.32; nový APK odkaz nebyl přidán do jeho HTML feedu.
 [Podrobný Android report včetně neúspěšné dodatečné automatické kontroly](Android-upgrade-verification.md).
 
 U Debianu 13 starý aktualizátor nyní nenajde žádný balíček a může zobrazit
@@ -61,6 +61,8 @@ výběr vstupů, podpis, odeslání a obnova částečné platby zůstávají po
 Společná produkční platba ani soukromá PQ migrace nejsou touto prací aktivované.
 
 ## Podklady
+
+- [Zveřejnění přesného Android APK a zachování původního feedu](Android-publication.json)
 
 - [Linux upgrade](Linux-upgrade-verification.md)
 - [Android: podepsaná aktualizace a meze ověření](Android-upgrade-verification.md)
