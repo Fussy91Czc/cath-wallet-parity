@@ -1,0 +1,39 @@
+{
+  "schema": "cath-android-134-parent-visual-review-v1",
+  "status": "confirmed",
+  "reviewer": "ChatGPT /root",
+  "reviewed_at_utc": "2026-12-09 12:07:15 UTC",
+  "images_reviewed": [
+    "old33-verified-update-ready.png",
+    "system-update-confirmation.png",
+    "system-update-result.png",
+    "new34-unlocked-overview.png"
+  ],
+  "images": {
+    "old33-verified-update-ready.png": {
+      "sha256": "f0945abe83d1323d399c6442b057f468cfbc16ba1ae25bc432676ec2883d8ee6",
+      "bytes": 57613,
+      "observation": "Installed version 1.0.33, verified update ready and Install verified update are visible in the original wallet."
+    },
+    "system-update-confirmation.png": {
+      "sha256": "a36ffb96b928d8c46bc2099c94b86b5eed868fbee5eaba4c9f29d1455e0a6dde",
+      "bytes": 17821,
+      "observation": "Android asks whether to update CATH Wallet Mainnet; the normal Update action is visible."
+    },
+    "system-update-result.png": {
+      "sha256": "6be8b292578fb100efd394bf9e90a62194b516f3918cf452e9b7807ad12f5688",
+      "bytes": 141749,
+      "observation": "Android reports App installed for CATH Wallet Mainnet, with Done and Open actions."
+    },
+    "new34-unlocked-overview.png": {
+      "sha256": "26ddc3d2077070d8b48f1a412534ceeb9f35920b9d27650b596e7a3e9207f511",
+      "bytes": 71561,
+      "observation": "Version v1.0.34, Close book, Overview and My wallets are visible. No password/unlock form remains. Balances show checking/unverified in the isolated fixture; zero funds are a separate native check, not inferred from the screenshot."
+    }
+  },
+  "limitations": [
+    "SwiftShader diagonal rendering artifacts are present already in the unmodified .33 baseline and remain in .34.",
+    "This visual review establishes observed update and unlocked overview states, not clean physical-phone rendering or any real funded migration."
+  ],
+  "execution_review_scope": "Visual review only. Completion and cleanup exit status are reviewed separately in the final QA receipt."
+}

@@ -1,0 +1,1 @@
+{"action": "guest_commands", "commands": [["sh", "-c", "'dumpsys activity activities | grep mResumedActivity'"], ["pidof", "eu.lajkto.cathwallet"], ["su", "0", "iptables", "-S", "CATH_QA_OUT"], ["su", "0", "ip6tables", "-S", "OUTPUT"]]}

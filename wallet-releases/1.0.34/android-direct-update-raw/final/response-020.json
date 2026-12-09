@@ -1,0 +1,6 @@
+{
+  "results": [
+    "--------- beginning of main\n12-09 13:02:15.775  1900  3854 D DownloadManager: [2] Starting\n12-09 13:02:17.047  1900  3854 D DownloadManager: [2] Finished with status SUCCESS",
+    "sha256sum: /data/user/0/eu.lajkto.cathwallet/cache/cath-update.apk: No such file or directory"
+  ]
+}

@@ -1,0 +1,6 @@
+Owned QA driver cleanup finished
+Traceback (most recent call last):
+  File "D:\LajkTo\Dev\CATH-Android-134-QA\pq-resume-134-urpo803g\fussai-in-app-134-36n6gykp\qa_driver.py", line 153, in <module>
+    if emu.poll() is not None: raise RuntimeError('emulator exited before readiness')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: emulator exited before readiness

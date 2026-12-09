@@ -1,0 +1,6 @@
+{
+  "results": [
+    "--------- beginning of main\n12-09 13:02:15.775  1900  3854 D DownloadManager: [2] Starting\n12-09 13:02:17.047  1900  3854 D DownloadManager: [2] Finished with status SUCCESS\n12-09 13:02:18.186  1900  1918 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/CATH-Wallet-Android-arm64-1.0.34.apk via provider delete",
+    "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92  /data/user/0/eu.lajkto.cathwallet/cache/cath-update.apk"
+  ]
+}

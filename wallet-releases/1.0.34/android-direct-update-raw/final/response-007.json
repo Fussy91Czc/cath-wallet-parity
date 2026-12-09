@@ -1,0 +1,116 @@
+{
+  "nodes": [
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/decor_content_parent",
+      "bounds": "[0,0][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/content",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,48][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Settings",
+      "resource-id": "",
+      "bounds": "[300,27][379,70]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Čeština (CS)",
+      "resource-id": "",
+      "bounds": "[157,77][203,120]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "English (EN)",
+      "resource-id": "",
+      "bounds": "[207,77][253,120]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Deutsch (DE)",
+      "resource-id": "",
+      "bounds": "[257,77][303,120]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/statusBarBackground",
+      "bounds": "[0,0][390,24]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/navigationBarBackground",
+      "bounds": "[0,820][390,844]",
+      "clickable": "false",
+      "password": "false"
+    }
+  ]
+}

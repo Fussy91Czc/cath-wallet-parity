@@ -1,0 +1,130 @@
+[
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[10,323][380,521]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[26,339][364,505]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/content",
+    "bounds": "[26,339][364,505]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/parentPanel",
+    "bounds": "[26,339][364,505]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/topPanel",
+    "bounds": "[26,339][364,389]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/title_template",
+    "bounds": "[26,339][364,389]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/icon",
+    "bounds": "[50,357][82,389]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "CATH Wallet Mainnet",
+    "content-desc": "",
+    "resource-id": "android:id/alertTitle",
+    "bounds": "[90,359][340,387]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/customPanel",
+    "bounds": "[26,389][364,443]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/custom",
+    "bounds": "[26,389][364,443]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[26,389][364,443]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "App installed.",
+    "content-desc": "",
+    "resource-id": "com.android.packageinstaller:id/install_success",
+    "bounds": "[50,397][146,419]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/buttonPanel",
+    "bounds": "[26,443][364,505]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[26,443][364,505]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "Done",
+    "content-desc": "",
+    "resource-id": "android:id/button2",
+    "bounds": "[224,447][288,501]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "Open",
+    "content-desc": "",
+    "resource-id": "android:id/button1",
+    "bounds": "[288,447][352,501]",
+    "clickable": "true",
+    "password": "false"
+  }
+]

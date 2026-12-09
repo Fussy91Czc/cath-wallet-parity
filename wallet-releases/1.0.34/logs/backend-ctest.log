@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /home/sentinelx/lajkto-engine/cath-android-134-ui-7mvvjve2/migration-mock
+Test project /home/sentinelx/lajkto-engine/cath-android-134-ui-7mvvjve2/migration-mock
+    Start 1: public_migration_mock_qt
+1/2 Test #1: public_migration_mock_qt ............   Passed    0.38 sec
+    Start 2: public_migration_existing_journal
+2/2 Test #2: public_migration_existing_journal ...   Passed    0.44 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.83 sec

@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "result": "PASS_OPERATOR_ASSISTED_CONTROLLED_QA",
+  "created_at_utc": "2026-12-09T12:09:52.378558+00:00",
+  "source_commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+  "execution": {
+    "controller_exit": 0,
+    "controller_job_id": "job_3b1c20f59ea5",
+    "controller_started_at_utc": "2026-12-09T11:58:51.594911+00:00",
+    "controller_finished_at_utc": "2026-12-09T12:07:23.035042+00:00",
+    "controller_action_failed_count": 0,
+    "fully_unattended_run": false,
+    "operator_continuation_after_replay_stop": true,
+    "finite_replay_exit": 1,
+    "finite_replay_job_id": "job_956dadd82ff5",
+    "finite_replay_limit": "Replay stopped before download because a scroll placed the update button at a different vertical coordinate; no HTTPS request had occurred. Operator read the actual screenshot and continued the same controller and fixture. This exit1 is retained, not reclassified."
+  },
+  "artifacts": {
+    "old": {
+      "filename": "CATH-Wallet-Android-arm64-1.0.33.apk",
+      "package": "eu.lajkto.cathwallet",
+      "version_name": "1.0.33",
+      "version_code": 133,
+      "bytes": 47038641,
+      "sha256": "05bd63e792655ce497ce4d0acfdabf158aa1d1bf65652f1271f600e3ad636486"
+    },
+    "new": {
+      "filename": "CATH-Wallet-Android-arm64-1.0.34.apk",
+      "package": "eu.lajkto.cathwallet",
+      "version_name": "1.0.34",
+      "version_code": 134,
+      "bytes": 47046833,
+      "sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92"
+    },
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb",
+    "same_original_publisher_certificate": true,
+    "downloaded_cached_and_installed_apk_hashes_equal_new_sha256": true
+  },
+  "scope": {
+    "synthetic_zero_funds_wallet_only": true,
+    "apk_modified_or_test_resigned": false,
+    "physical_device_test": false,
+    "production_feed_changed_by_test": false,
+    "actual_mainnet_transaction": false,
+    "funded_pq_migration_exercised": false,
+    "synthetic_v1_journal_across_android_update_exercised": false
+  },
+  "environment": {
+    "android_api": 35,
+    "system_image": "google_apis/x86_64 with ARM64 translation",
+    "resolution": [
+      390,
+      844
+    ],
+    "graphics": "SwiftShader",
+    "dedicated_ports": [
+      5124,
+      5624,
+      5625,
+      8454
+    ],
+    "https_original_hostname": "lajkto.eu",
+    "tls_certificate_and_hostname_verification_enabled": true,
+    "apk_pinned_signer_verification_enabled": true,
+    "temporary_qa_ca": "Guest-only CA and hosts namespace binds; host trust unchanged; guest VM destroyed."
+  },
+  "checks": [
+    {
+      "id": "initial_public_33",
+      "status": "pass",
+      "detail": "Exact official .33 SHA/size installed as initial baseline; package version 1.0.33/code133."
+    },
+    {
+      "id": "actual_old_wallet_update_button",
+      "status": "visual_pass",
+      "detail": "Actual old Check for updates UI tap produced HTTPS GET /cath/mainnet/; old UI offered 1.0.34."
+    },
+    {
+      "id": "actual_download_manager",
+      "status": "pass",
+      "detail": "DownloadManager download 2 logged Starting and Finished with status SUCCESS; exact signed .34 payload delivered over HTTPS."
+    },
+    {
+      "id": "old_wallet_candidate_verifier",
+      "status": "visual_pass",
+      "detail": "Unmodified old app displayed verified update ready and Install verified update; cached APK SHA equals candidate."
+    },
+    {
+      "id": "system_install_source_permission",
+      "status": "visual_pass",
+      "detail": "System permission screen identified CATH Wallet Mainnet 1.0.33; Allow from this source was enabled through UI."
+    },
+    {
+      "id": "actual_system_installer",
+      "status": "visual_pass",
+      "detail": "System Update confirmation and App installed result; PackageManager installer is com.google.android.packageinstaller."
+    },
+    {
+      "id": "version_and_install_identity",
+      "status": "pass",
+      "detail": "1.0.34/code134 installed; UID, dataDir and firstInstallTime unchanged."
+    },
+    {
+      "id": "encrypted_wallet_preserved_before_open",
+      "status": "pass",
+      "detail": "Original encrypted keys SHA, owner, inode and size compared equal before opening the new native wallet engine."
+    },
+    {
+      "id": "native_identity_contact_password",
+      "status": "pass",
+      "detail": "Same RAM-only password reopened .34 native wallet; original address, self contact and zero balance matched."
+    },
+    {
+      "id": "actual_gui_unlock",
+      "status": "visual_pass",
+      "detail": "Cold .34 GUI launch; original password entered in unique named Qt field; Unlock wallet clicked; post-unlock backup prompt dismissed with Not now; overview shown."
+    },
+    {
+      "id": "final_foreground",
+      "status": "pass",
+      "detail": "CathActivity was current focus, focused app and top resumed activity with process PID4730."
+    },
+    {
+      "id": "guest_isolation_and_cleanup",
+      "status": "pass",
+      "detail": "Own-AVD identity and IPv4/IPv6 egress guards verified before every action; app uninstalled, emulator/ADB/TLS stopped, ports closed, VM and ephemeral server keys removed."
+    }
+  ],
+  "installation_identity": {
+    "before": {
+      "version": "1.0.33",
+      "code": "133",
+      "firstInstallTime": "2026-12-09 12:59:54",
+      "uid": "10209",
+      "path": "/data/user/0/eu.lajkto.cathwallet"
+    },
+    "after": {
+      "version": "1.0.34",
+      "code": "134",
+      "firstInstallTime": "2026-12-09 12:59:54",
+      "uid": "10209",
+      "path": "/data/user/0/eu.lajkto.cathwallet"
+    },
+    "installer_package": "com.google.android.packageinstaller"
+  },
+  "encrypted_keys_before_first_new_native_open": {
+    "sha256": "378256b4d97ccb5ce4f8abdcdf50538d6e4fc424e7aa6c28561d0fcf1c8dbf63",
+    "owner_uid": 10209,
+    "inode": 360918,
+    "bytes": 1702,
+    "matches_old_in_memory_checkpoint": true
+  },
+  "native_wallet_checks": {
+    "version": [
+      "1.0.34",
+      134
+    ],
+    "first_install_time_uid_path_preserved": true,
+    "encrypted_key_bytes_inode_preserved_before_open": true,
+    "same_native_address_synthetic_contact_zero_funds": true
+  },
+  "gui_password_entry": {
+    "synthetic_password_entered": true
+  },
+  "final_foreground": {
+    "results": [
+      "mCurrentFocus=Window{92dcbee u0 eu.lajkto.cathwallet/eu.lajkto.cathwallet.CathActivity}\n  mFocusedApp=ActivityRecord{513d7b7 u0 eu.lajkto.cathwallet/.CathActivity t14}",
+      "topResumedActivity=ActivityRecord{513d7b7 u0 eu.lajkto.cathwallet/.CathActivity t14}\n  ResumedActivity: ActivityRecord{513d7b7 u0 eu.lajkto.cathwallet/.CathActivity t14}",
+      "4730"
+    ]
+  },
+  "cleanup": {
+    "checked_at_utc": "2026-12-09T12:08:00.875490+00:00",
+    "owned_ports_closed": {
+      "5124": true,
+      "5624": true,
+      "5625": true,
+      "8454": true
+    },
+    "owned_emulator_processes_remaining": 0,
+    "owned_vm_deleted": true,
+    "test_app_uninstalled": true,
+    "test_package_absent_after_uninstall": true,
+    "guest_airplane_mode_before_stop": "1",
+    "guest_wifi_before_stop": "disabled",
+    "private_test_server_keys_deleted": true,
+    "host_trust_store_modified": false,
+    "public_sdk_deleted_or_changed": false,
+    "controller_exit": 0
+  },
+  "images": {
+    "old33-verified-update-ready.png": {
+      "sha256": "f0945abe83d1323d399c6442b057f468cfbc16ba1ae25bc432676ec2883d8ee6",
+      "bytes": 57613,
+      "width": 390,
+      "height": 844,
+      "qa_png_integrity": "pass_all_chunk_crc32"
+    },
+    "system-update-confirmation.png": {
+      "sha256": "a36ffb96b928d8c46bc2099c94b86b5eed868fbee5eaba4c9f29d1455e0a6dde",
+      "bytes": 17821,
+      "width": 390,
+      "height": 844,
+      "qa_png_integrity": "pass_all_chunk_crc32"
+    },
+    "system-update-result.png": {
+      "sha256": "6be8b292578fb100efd394bf9e90a62194b516f3918cf452e9b7807ad12f5688",
+      "bytes": 141749,
+      "width": 390,
+      "height": 844,
+      "qa_png_integrity": "pass_all_chunk_crc32"
+    },
+    "new34-unlocked-overview.png": {
+      "sha256": "26ddc3d2077070d8b48f1a412534ceeb9f35920b9d27650b596e7a3e9207f511",
+      "bytes": 71561,
+      "width": 390,
+      "height": 844,
+      "qa_png_integrity": "pass_all_chunk_crc32"
+    }
+  },
+  "visual_review": {
+    "qa_agent_review": "confirmed_functional_states_with_disclosed_rendering_limit",
+    "parent_independent_review": {
+      "schema": "cath-android-134-parent-visual-review-v1",
+      "status": "confirmed",
+      "reviewer": "ChatGPT /root",
+      "reviewed_at_utc": "2026-12-09 12:07:15 UTC",
+      "images_reviewed": [
+        "old33-verified-update-ready.png",
+        "system-update-confirmation.png",
+        "system-update-result.png",
+        "new34-unlocked-overview.png"
+      ],
+      "images": {
+        "old33-verified-update-ready.png": {
+          "sha256": "f0945abe83d1323d399c6442b057f468cfbc16ba1ae25bc432676ec2883d8ee6",
+          "bytes": 57613,
+          "observation": "Installed version 1.0.33, verified update ready and Install verified update are visible in the original wallet."
+        },
+        "system-update-confirmation.png": {
+          "sha256": "a36ffb96b928d8c46bc2099c94b86b5eed868fbee5eaba4c9f29d1455e0a6dde",
+          "bytes": 17821,
+          "observation": "Android asks whether to update CATH Wallet Mainnet; the normal Update action is visible."
+        },
+        "system-update-result.png": {
+          "sha256": "6be8b292578fb100efd394bf9e90a62194b516f3918cf452e9b7807ad12f5688",
+          "bytes": 141749,
+          "observation": "Android reports App installed for CATH Wallet Mainnet, with Done and Open actions."
+        },
+        "new34-unlocked-overview.png": {
+          "sha256": "26ddc3d2077070d8b48f1a412534ceeb9f35920b9d27650b596e7a3e9207f511",
+          "bytes": 71561,
+          "observation": "Version v1.0.34, Close book, Overview and My wallets are visible. No password/unlock form remains. Balances show checking/unverified in the isolated fixture; zero funds are a separate native check, not inferred from the screenshot."
+        }
+      },
+      "limitations": [
+        "SwiftShader diagonal rendering artifacts are present already in the unmodified .33 baseline and remain in .34.",
+        "This visual review establishes observed update and unlocked overview states, not clean physical-phone rendering or any real funded migration."
+      ],
+      "execution_review_scope": "All four original screenshots and the completed canonical execution/cleanup receipt reviewed independently; original execution outcomes unchanged.",
+      "execution_receipt_review": {
+        "status": "confirmed",
+        "original_receipt_sha256": "081ddcc4290b9ad390e1a82e65c9b54011db6d2c8c6bb32df06b036713acb648",
+        "all_11_raw_evidence_hashes_checked": true,
+        "actual_final_controller_exit": 0,
+        "raw_progress_has_no_action_failed": true,
+        "native_preservation_and_gui_entry_steps_present": true,
+        "cleanup_receipt_reviewed": true,
+        "prior_failed_or_incomplete_attempts_retained": true
+      }
+    }
+  },
+  "limitations": [
+    "Physical phone and live production feed not tested. Controlled HTTPS kept the original hostname and TLS verification; exact original publisher signature remained enforced.",
+    "Severe diagonal SwiftShader rendering artifacts were visible in the unchanged official .33 baseline and .34; this does not qualify clean rendering on a physical Android device.",
+    "GUI balance text remained checking/unverified under the network guard. Zero funds and address/contact preservation were verified by the offline native wallet engine, not inferred from that text.",
+    "No funded PQ migration, actual mainnet transfer or synthetic v1 Android journal replay was performed. Separate controller/journal regressions cover migration state transitions.",
+    "Operator assistance was required; finite coordinate replay stopped with exit1 and is retained as history. The final live controller completed with exit0 and no failed actions."
+  ],
+  "prior_attempts": [
+    {
+      "id": "avdmanager-preparation",
+      "status": "failed_preparation",
+      "detail": "Existing image index not visible to avdmanager; clean owned AVD configuration used instead, without copying user data."
+    },
+    {
+      "id": "boot-timeout",
+      "job_id": "job_6951d346a860",
+      "status": "timeout",
+      "timeout_seconds": 60,
+      "wallet_installed": false
+    },
+    {
+      "id": "disk-space-preparation",
+      "job_id": "job_42fc00b57329",
+      "status": "failed_preparation",
+      "controller_exit": 1,
+      "wallet_installed": false,
+      "detail": "Owned AVD moved from constrained D: to owned C: temp; own D: AVD deleted."
+    },
+    {
+      "id": "initial-actual-flow",
+      "job_id": "job_e03950e997fb",
+      "status": "incomplete_gui_selector",
+      "controller_exit": 0,
+      "explicit_stop": true,
+      "native_preservation_passed": true,
+      "gui_unlock_passed": false,
+      "detail": "Initial helper expected EditText but actual labelled Qt field is VirtualChild. Owned test app/VM were stopped; clean fixture rerun with corrected exact-field selector."
+    }
+  ],
+  "raw_evidence": {
+    "qa_driver.py": {
+      "file": "qa_driver.py",
+      "sha256": "8ab0139127e74514680dadfe864c1ace1c883d4e41cd8c380417420c4febfb02",
+      "bytes": 18969
+    },
+    "workflow_phase1.py": {
+      "file": "workflow_phase1.py",
+      "sha256": "8763bff86012582b942ebcf8ce6a2a2b863877a56009f26db6cc22944d6f33f9",
+      "bytes": 4746
+    },
+    "run.log": {
+      "file": "run.log",
+      "sha256": "b2f1446b34a414b799abf2fcef978c0d75016eb64b324c0b693bb103e8afb65d",
+      "bytes": 47120
+    },
+    "run.exit": {
+      "file": "run.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "bytes": 1
+    },
+    "direct-update-progress.json": {
+      "file": "direct-update-progress.json",
+      "sha256": "4252552a3130e73daf8eaf72b34d7e9149b077019761f21e00083cfd83c3e424",
+      "bytes": 80183
+    },
+    "https-requests.jsonl": {
+      "file": "https-requests.jsonl",
+      "sha256": "675a75ec9004522f20d480aa3f7f625924823210d58fb43fe09b75576e089780",
+      "bytes": 313
+    },
+    "workflow.log": {
+      "file": "workflow.log",
+      "sha256": "690af3046a26d49daf2905bc5fd99c1251d363a76916ee2e8daf6f8e4d5406c2",
+      "bytes": 1178
+    },
+    "workflow-phase1.exit": {
+      "file": "workflow-phase1.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "bytes": 1
+    },
+    "workflow-error.json": {
+      "file": "workflow-error.json",
+      "sha256": "519d7e63fcc679b7b3293f890007408a363c56fa6989d67df3eab1ab17066f0b",
+      "bytes": 229
+    },
+    "workflow-progress.json": {
+      "file": "workflow-progress.json",
+      "sha256": "59da0450ac640b26f6bf44469a5feea0a79699428bcf4a8417fb9522daf03c8a",
+      "bytes": 599
+    },
+    "cleanup.json": {
+      "file": "cleanup.json",
+      "sha256": "008d35043a66a22d563391c9f11d2f0161813abff20a3c6601a5bcdbcf2ad6aa",
+      "bytes": 540
+    }
+  }
+}

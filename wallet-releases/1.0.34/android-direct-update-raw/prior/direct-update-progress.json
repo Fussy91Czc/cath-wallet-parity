@@ -1,0 +1,2977 @@
+{
+  "test": "actual old wallet download and Android installer",
+  "production_feed_changed": false,
+  "apk_modified": false,
+  "historical_harness_unchanged": true,
+  "steps": [
+    {
+      "step": "offline_clone_booted_and_egress_guarded",
+      "avd": "cathupgrade134qa",
+      "adb_port": 5124,
+      "emulator_port": 5624,
+      "writable_system_launch": true
+    },
+    {
+      "step": "root_and_namespace_inspection",
+      "root": "",
+      "remount": "not repeated after bootstrap timeout; temporary namespace bind planned",
+      "conscrypt_store": "drwxr-xr-x 2 root shell 4096 1970-01-01 01:00 /apex/com.android.conscrypt/cacerts",
+      "namespace_tools": "/system/bin/nsenter"
+    },
+    {
+      "step": "push_ca",
+      "result": {
+        "push": "D:\\LajkTo\\Dev\\CATH-Android-134-QA\\pq-resume-134-urpo803g\\fussai-in-app-134-36n6gykp\\tls\\qa-ca.pem: 1 file pushed, 0 skipped. 7.0 MB/s (1188 bytes in 0.000s)"
+      }
+    },
+    {
+      "step": "reverse_tls",
+      "result": {
+        "reverse": "443"
+      }
+    },
+    {
+      "step": "guest_commands",
+      "result": {
+        "results": [
+          "",
+          "",
+          "",
+          "namespace:362\n-rw-r--r-- 1 root root u:object_r:system_security_cacerts_file:s0  1188 2026-12-09 12:47 /apex/com.android.conscrypt/cacerts/349449fa.0\nnamespace:562\n-rw-r--r-- 1 root root u:object_r:system_security_cacerts_file:s0  1188 2026-12-09 12:47 /apex/com.android.conscrypt/cacerts/349449fa.0\nnamespace:1717\n-rw-r--r-- 1 root root u:object_r:system_security_cacerts_file:s0  1188 2026-12-09 12:47 /apex/com.android.conscrypt/cacerts/349449fa.0",
+          "",
+          "",
+          "",
+          "",
+          "127.0.0.1       localhost\n::1             ip6-localhost\n127.0.0.1 lajkto.eu"
+        ]
+      }
+    },
+    {
+      "step": "attach_candidate",
+      "result": {
+        "sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92",
+        "bytes": 47046833,
+        "source_commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+        "attached": true
+      }
+    },
+    {
+      "step": "install_old",
+      "result": {
+        "package": {
+          "version": "1.0.33",
+          "code": "133",
+          "firstInstallTime": "2026-12-09 12:47:26",
+          "uid": "10209",
+          "path": "/data/user/0/eu.lajkto.cathwallet"
+        },
+        "launch": "Starting: Intent { cmp=eu.lajkto.cathwallet/.CathActivity }\nStatus: ok\nLaunchState: COLD\nActivity: eu.lajkto.cathwallet/.CathActivity\nTotalTime: 3131\nWaitTime: 3145\nComplete"
+      }
+    },
+    {
+      "step": "prepare_wallet",
+      "result": {
+        "synthetic_wallet": true,
+        "zero_funds": true,
+        "self_contact": true
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "old33-cover",
+      "png_sha256": "2974e1b1c2e178d0d0c2d082dbe367949b2611cee6e22134ab72407ccf9d1aba",
+      "bytes": 5249
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Settings",
+            "resource-id": "",
+            "bounds": "[300,27][379,70]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina (CS)",
+            "resource-id": "",
+            "bounds": "[157,77][203,120]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English (EN)",
+            "resource-id": "",
+            "bounds": "[207,77][253,120]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch (DE)",
+            "resource-id": "",
+            "bounds": "[257,77][303,120]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Open wallet",
+            "resource-id": "",
+            "bounds": "[144,568][244,611]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          337,
+          48
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "old33-settings-top",
+      "png_sha256": "c0b116e6ec099af49672dfce733485bd58db3adb98a5f4520225913759d03d42",
+      "bytes": 90928
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Show toolbar",
+            "resource-id": "",
+            "bounds": "[0,24][389,67]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Post-quantum protection inactive or unverified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+            "resource-id": "",
+            "bounds": "[26,157][355,243]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Protect",
+            "resource-id": "",
+            "bounds": "[26,256][355,299]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Remind me when I open the wallet",
+            "resource-id": "",
+            "bounds": "[26,312][355,351]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,364][355,379]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Keep the amount private",
+            "resource-id": "",
+            "bounds": "[26,424][201,463]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow a public amount",
+            "resource-id": "",
+            "bounds": "[26,540][190,579]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Check post-quantum balance",
+            "resource-id": "",
+            "bounds": "[26,817][355,819]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Prepare one batch without sending",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow screenshots",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[354,94][363,759]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "swipe",
+      "result": {
+        "swiped": [
+          320,
+          740,
+          320,
+          280
+        ]
+      }
+    },
+    {
+      "step": "feed34",
+      "result": {
+        "local_feed": "1.0.34"
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "old33-settings-updater",
+      "png_sha256": "cd67fe9736147530790d34b68237792b8e155b4da8c2f3a69a6f3b0759c19c14",
+      "bytes": 82908
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Show toolbar",
+            "resource-id": "",
+            "bounds": "[0,24][389,67]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Post-quantum protection inactive or unverified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Protect",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Remind me when I open the wallet",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Keep the amount private",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow a public amount",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Check post-quantum balance",
+            "resource-id": "",
+            "bounds": "[26,231][355,274]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Prepare one batch without sending",
+            "resource-id": "",
+            "bounds": "[26,458][355,501]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow screenshots",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[354,94][363,759]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "swipe",
+      "result": {
+        "swiped": [
+          320,
+          740,
+          320,
+          280
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "old33-settings-update-controls",
+      "png_sha256": "703d712b30e60f1a9422df7c42ce54301a11f9d617e944fa937872b905e7e4d4",
+      "bytes": 55791
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Show toolbar",
+            "resource-id": "",
+            "bounds": "[0,24][389,67]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Post-quantum protection inactive or unverified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Protect",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Remind me when I open the wallet",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Keep the amount private",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow a public amount",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Check post-quantum balance",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Prepare one batch without sending",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow screenshots",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[354,94][363,759]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          194,
+          139
+        ]
+      }
+    },
+    {
+      "step": "swipe",
+      "result": {
+        "swiped": [
+          320,
+          280,
+          320,
+          480
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "old33-update-offer",
+      "png_sha256": "0b049e1fda1c196fd83bc614c4a0b2a297938be517f0d31347b3359aa3877dce",
+      "bytes": 58462
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Show toolbar",
+            "resource-id": "",
+            "bounds": "[0,24][389,67]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Post-quantum protection inactive or unverified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Protect",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Remind me when I open the wallet",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Keep the amount private",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow a public amount",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Check post-quantum balance",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Prepare one batch without sending",
+            "resource-id": "",
+            "bounds": "[26,138][355,181]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow screenshots",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[354,94][363,759]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          194,
+          487
+        ]
+      }
+    },
+    {
+      "step": "guest_commands",
+      "result": {
+        "results": [
+          "Can't find service: download",
+          "Wifi is enabled\nWifi scanning is only available when wifi is enabled\n==== ClientModeManager instance: ConcreteClientModeManager{id=80050 iface=wlan0 role=ROLE_CLIENT_PRIMARY} ====\nWifi is connected to \"AndroidWifi\"\nWifiInfo: SSID: \"AndroidWifi\", BSSID: 02:15:b2:00:00:01, MAC: 02:15:f8:00:00:00, IP: /10.0.2.22, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>\"AndroidWifi\"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>\nsuccessfulTxPackets: 0\nsuccessfulTxPacketsPerSecond: 0.0\nretriedTxPackets: 0\nretriedTxPacketsPerSecond: 0.0\nlostTxPackets: 0\nlostTxPacketsPerSecond: 0.0\nsuccessfulRxPackets: 4\nsuccessfulRxPacketsPerSecond: 1.7360770292645185E-15\nNetworkCapabilities: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.22, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 AdminUids: [10171] SSID: \"AndroidWifi\" UnderlyingNetworks: Null]"
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "old33-download-state",
+      "png_sha256": "5734b826870464090fc9f6d18ce807ed92910196cbf235e43739fe50279717f1",
+      "bytes": 57636
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Show toolbar",
+            "resource-id": "",
+            "bounds": "[0,24][389,67]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Post-quantum protection inactive or unverified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Protect",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Remind me when I open the wallet",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Keep the amount private",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow a public amount",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Check post-quantum balance",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Prepare one batch without sending",
+            "resource-id": "",
+            "bounds": "[26,138][355,181]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow screenshots",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[354,94][363,759]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "guest_commands",
+      "result": {
+        "results": [
+          "No result found.",
+          "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92  /data/user/0/eu.lajkto.cathwallet/cache/cath-update.apk",
+          "-rw------- 1 u0_a209 u0_a209_cache 47046833 2026-12-09 12:49 /data/user/0/eu.lajkto.cathwallet/cache/cath-update.apk"
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "old33-verified-update-ready",
+      "png_sha256": "0937aa8496d5f0f2654776382875ffe82bb67fccd005eaff7667f57bebc461f3",
+      "bytes": 57727
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Show toolbar",
+            "resource-id": "",
+            "bounds": "[0,24][389,67]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Post-quantum protection inactive or unverified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Protect",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Remind me when I open the wallet",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Keep the amount private",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow a public amount",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Check post-quantum balance",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Prepare one batch without sending",
+            "resource-id": "",
+            "bounds": "[26,138][355,181]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow screenshots",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[354,94][363,759]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "guest_commands",
+      "result": {
+        "results": [
+          "--------- beginning of main\n12-09 12:47:12.558  1717  1717 I DownloadManager: Upgrading downloads database from version 0 to version 114, which will destroy all old data\n12-09 12:49:52.653  1717  4751 D DownloadManager: [1] Starting\n12-09 12:49:53.777  1717  4751 D DownloadManager: [1] Finished with status SUCCESS\n12-09 12:49:55.007  1717  1730 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/CATH-Wallet-Android-arm64-1.0.34.apk via provider delete",
+          "cat: /data/user/0/eu.lajkto.cathwallet/shared_prefs/cath_updater.xml: No such file or directory"
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          194,
+          487
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "system-install-source-permission",
+      "png_sha256": "b980f73a60e533214a78191fb92d5dec6d4e0926616887a544440bfbda22a27e",
+      "bytes": 35944
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,200][390,596]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[24,216][366,328]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "CATH Wallet Mainnet",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[97,282][293,306]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "1.0.33",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[174,312][216,328]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,344][390,404]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "Allow from this source",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[24,362][234,386]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,344][390,404]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "Your phone and personal data are more vulnerable to attack by unknown apps. By installing apps from this source, you agree that you are responsible for any damage to your phone or loss of data that may result from their use.",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[24,460][374,556]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,200]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[4,28][52,76]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Navigate up",
+            "resource-id": "",
+            "bounds": "[16,40][40,64]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[8,32][48,72]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[56,40][276,64]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "Install unknown apps",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[24,138][366,182]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          348,
+          374
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "system-install-source-allowed",
+      "png_sha256": "fc68bd2741bf771629c8c8e44a5fc9271fba1471f50939e7df71f56f111fcccc",
+      "bytes": 35614
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,200][390,596]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[24,216][366,328]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "CATH Wallet Mainnet",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[97,282][293,306]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "1.0.33",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[174,312][216,328]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,344][390,404]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "Allow from this source",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[24,362][234,386]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,344][390,404]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "Your phone and personal data are more vulnerable to attack by unknown apps. By installing apps from this source, you agree that you are responsible for any damage to your phone or loss of data that may result from their use.",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[24,460][374,556]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,200]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[4,28][52,76]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Navigate up",
+            "resource-id": "",
+            "bounds": "[16,40][40,64]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[8,32][48,72]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[56,40][276,64]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "Install unknown apps",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[24,138][366,182]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          28,
+          52
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "old33-return-from-permission",
+      "png_sha256": "625b0d1ce4bfe699b0b2a0bd07d1a2aed6703de131c7d65756ac7875ab8e4d0c",
+      "bytes": 57624
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Show toolbar",
+            "resource-id": "",
+            "bounds": "[0,24][389,67]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Post-quantum protection inactive or unverified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Protect",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Remind me when I open the wallet",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Keep the amount private",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow a public amount",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Check post-quantum balance",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Prepare one batch without sending",
+            "resource-id": "",
+            "bounds": "[26,138][355,181]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Allow screenshots",
+            "resource-id": "",
+            "bounds": "[0,0][0,0]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[354,94][363,759]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          194,
+          487
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "system-update-confirmation",
+      "png_sha256": "cc0214112be9c565c47a33803efdba3ddc602c75dd4c1608db93c5dfdde57de9",
+      "bytes": 18211
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[10,323][380,521]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/parentPanel",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/topPanel",
+            "bounds": "[26,339][364,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/title_template",
+            "bounds": "[26,339][364,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/icon",
+            "bounds": "[50,357][82,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "CATH Wallet Mainnet",
+            "content-desc": "",
+            "resource-id": "android:id/alertTitle",
+            "bounds": "[90,359][340,387]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/customPanel",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/custom",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "Do you want to update this app?",
+            "content-desc": "",
+            "resource-id": "com.android.packageinstaller:id/install_confirm_question_update",
+            "bounds": "[50,397][279,419]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/buttonPanel",
+            "bounds": "[26,443][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,443][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "Cancel",
+            "content-desc": "",
+            "resource-id": "android:id/button2",
+            "bounds": "[217,447][283,501]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "Update",
+            "content-desc": "",
+            "resource-id": "android:id/button1",
+            "bounds": "[283,447][352,501]",
+            "clickable": "true",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          318,
+          474
+        ]
+      }
+    },
+    {
+      "step": "package",
+      "result": {
+        "package": {
+          "version": "1.0.33",
+          "code": "133",
+          "firstInstallTime": "2026-12-09 12:47:26",
+          "uid": "10209",
+          "path": "/data/user/0/eu.lajkto.cathwallet"
+        }
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "system-update-result",
+      "png_sha256": "78394e5f4c01900675765224ddf841068d85224420b94c81d94b549fb45a8467",
+      "bytes": 145112
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[10,323][380,521]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/parentPanel",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/topPanel",
+            "bounds": "[26,339][364,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/title_template",
+            "bounds": "[26,339][364,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/icon",
+            "bounds": "[50,357][82,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "CATH Wallet Mainnet",
+            "content-desc": "",
+            "resource-id": "android:id/alertTitle",
+            "bounds": "[90,359][340,387]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/customPanel",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/custom",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "App installed.",
+            "content-desc": "",
+            "resource-id": "com.android.packageinstaller:id/install_success",
+            "bounds": "[50,397][146,419]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/buttonPanel",
+            "bounds": "[26,443][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,443][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "Done",
+            "content-desc": "",
+            "resource-id": "android:id/button2",
+            "bounds": "[224,447][288,501]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "Open",
+            "content-desc": "",
+            "resource-id": "android:id/button1",
+            "bounds": "[288,447][352,501]",
+            "clickable": "true",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "package",
+      "result": {
+        "package": {
+          "version": "1.0.34",
+          "code": "134",
+          "firstInstallTime": "2026-12-09 12:47:26",
+          "uid": "10209",
+          "path": "/data/user/0/eu.lajkto.cathwallet"
+        }
+      }
+    },
+    {
+      "step": "guest_commands",
+      "result": {
+        "results": [
+          "package:/data/app/~~6F6sW-M9RCuZASt8R6KUqg==/eu.lajkto.cathwallet-A2hnRc5ema14YbqODJXX4Q==/base.apk",
+          "versionCode=134 minSdk=26 targetSdk=34\n    versionName=1.0.34\n    lastUpdateTime=2026-12-09 12:53:38\n    installerPackageName=com.google.android.packageinstaller\n    initiatingPackageName=com.google.android.packageinstaller\n      firstInstallTime=2026-12-09 12:47:26"
+        ]
+      }
+    },
+    {
+      "step": "guest_commands",
+      "result": {
+        "results": [
+          "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92  /data/app/~~6F6sW-M9RCuZASt8R6KUqg==/eu.lajkto.cathwallet-A2hnRc5ema14YbqODJXX4Q==/base.apk",
+          "708e286dbb408f91ee5904d97e102df45e33f02db12d1094abb58f4cd70efbbd  /data/user/0/eu.lajkto.cathwallet/files/native-mainnet/cath.keys",
+          "10209:353307:1701"
+        ]
+      }
+    },
+    {
+      "step": "check_preservation",
+      "result": {
+        "version": [
+          "1.0.34",
+          134
+        ],
+        "first_install_time_uid_path_preserved": true,
+        "encrypted_key_bytes_inode_preserved_before_open": true,
+        "same_native_address_synthetic_contact_zero_funds": true
+      }
+    },
+    {
+      "step": "launch",
+      "result": {
+        "launch": "Starting: Intent { cmp=eu.lajkto.cathwallet/.CathActivity }\nWarning: Activity not started, intent has been delivered to currently running top-most instance.\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: com.google.android.packageinstaller/com.android.packageinstaller.InstallSuccess\nTotalTime: 0\nWaitTime: 10\nComplete"
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "new34-cover",
+      "png_sha256": "5645f6ebc385f7d6c5a82843f2b440d285cd7d99cd23c9fa945d0588844d17ef",
+      "bytes": 145010
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[10,323][380,521]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/parentPanel",
+            "bounds": "[26,339][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/topPanel",
+            "bounds": "[26,339][364,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/title_template",
+            "bounds": "[26,339][364,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/icon",
+            "bounds": "[50,357][82,389]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "CATH Wallet Mainnet",
+            "content-desc": "",
+            "resource-id": "android:id/alertTitle",
+            "bounds": "[90,359][340,387]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/customPanel",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/custom",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,389][364,443]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "App installed.",
+            "content-desc": "",
+            "resource-id": "com.android.packageinstaller:id/install_success",
+            "bounds": "[50,397][146,419]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/buttonPanel",
+            "bounds": "[26,443][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[26,443][364,505]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "Done",
+            "content-desc": "",
+            "resource-id": "android:id/button2",
+            "bounds": "[224,447][288,501]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "Open",
+            "content-desc": "",
+            "resource-id": "android:id/button1",
+            "bounds": "[288,447][352,501]",
+            "clickable": "true",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          256,
+          474
+        ]
+      }
+    },
+    {
+      "step": "guest_commands",
+      "result": {
+        "results": [
+          ""
+        ]
+      }
+    },
+    {
+      "step": "launch",
+      "result": {
+        "launch": "Starting: Intent { cmp=eu.lajkto.cathwallet/.CathActivity }\nStatus: ok\nLaunchState: COLD\nActivity: eu.lajkto.cathwallet/.CathActivity\nTotalTime: 817\nWaitTime: 820\nComplete"
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "new34-cold-cover",
+      "png_sha256": "5b87cd8cee62ca906148070f2e3e9480434bac5a985d2714ee3bdee05f67ebb6",
+      "bytes": 5308
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "new34-cold-cover-ready",
+      "png_sha256": "82895e2e10f7004f84cb0db3c1dd0a5381c774d8c25dee28f597ae31f64f0bb0",
+      "bytes": 167488
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Settings",
+            "resource-id": "",
+            "bounds": "[300,27][379,70]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "\u010ce\u0161tina (CS)",
+            "resource-id": "",
+            "bounds": "[157,77][203,120]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "English (EN)",
+            "resource-id": "",
+            "bounds": "[207,77][253,120]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Deutsch (DE)",
+            "resource-id": "",
+            "bounds": "[257,77][303,120]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          194,
+          590
+        ]
+      }
+    },
+    {
+      "step": "snapshot",
+      "label": "new34-unlock-form",
+      "png_sha256": "5c6feb0a91bd12fcf1e7dd6d0e006b9fb7b8c0757fa439e05c3dd0b0d0051c68",
+      "bytes": 33188
+    },
+    {
+      "step": "snapshot",
+      "result": {
+        "nodes": [
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,0][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/decor_content_parent",
+            "bounds": "[0,0][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/content",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,24][390,820]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "",
+            "bounds": "[0,48][390,844]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Show toolbar",
+            "resource-id": "",
+            "bounds": "[0,24][389,67]",
+            "clickable": "true",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "Wallet password",
+            "resource-id": "",
+            "bounds": "[26,225][355,270]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/statusBarBackground",
+            "bounds": "[0,0][390,24]",
+            "clickable": "false",
+            "password": "false"
+          },
+          {
+            "text": "",
+            "content-desc": "",
+            "resource-id": "android:id/navigationBarBackground",
+            "bounds": "[0,820][390,844]",
+            "clickable": "false",
+            "password": "false"
+          }
+        ]
+      }
+    },
+    {
+      "step": "action_failed",
+      "action": "type_wallet_password",
+      "error": "AssertionError",
+      "message": "Expected exactly one labelled wallet-password field"
+    },
+    {
+      "step": "tap",
+      "result": {
+        "tapped": [
+          190,
+          247
+        ]
+      }
+    },
+    {
+      "step": "guest_commands",
+      "result": {
+        "results": [
+          "UI hierchary dumped to: /data/local/tmp/cath-direct-qa-focus.xml",
+          "<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation=\"0\"><node index=\"0\" text=\"\" resource-id=\"\" class=\"android.widget.FrameLayout\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,0][390,844]\"><node index=\"0\" text=\"\" resource-id=\"android:id/decor_content_parent\" class=\"android.view.ViewGroup\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,0][390,820]\"><node index=\"0\" text=\"\" resource-id=\"android:id/content\" class=\"android.widget.FrameLayout\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,24][390,565]\"><node index=\"0\" text=\"\" resource-id=\"\" class=\"android.view.ViewGroup\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"true\" password=\"false\" selected=\"false\" bounds=\"[0,24][390,565]\"><node index=\"0\" text=\"\" resource-id=\"\" class=\"android.view.ViewGroup\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"true\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,24][390,565]\"><node index=\"0\" text=\"\" resource-id=\"\" class=\"android.view.View\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"true\" focused=\"true\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,24][390,565]\" /><node index=\"1\" text=\"\" resource-id=\"\" class=\"android.view.View\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,24][390,565]\" /></node><node index=\"1\" text=\"\" resource-id=\"\" class=\"android.view.View\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"false\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,48][390,589]\"><node index=\"7\" text=\"\" resource-id=\"\" class=\"android.view.View$VirtualChild\" package=\"eu.lajkto.cathwallet\" content-desc=\"Show toolbar\" checkable=\"false\" checked=\"false\" clickable=\"true\" enabled=\"true\" focusable=\"true\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,24][389,67]\" /><node index=\"21\" text=\"\" resource-id=\"\" class=\"android.view.View$VirtualChild\" package=\"eu.lajkto.cathwallet\" content-desc=\"Wallet password\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"true\" focused=\"true\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[26,225][355,270]\" /></node></node></node></node><node index=\"1\" text=\"\" resource-id=\"android:id/statusBarBackground\" class=\"android.view.View\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,0][390,24]\" /><node index=\"2\" text=\"\" resource-id=\"android:id/navigationBarBackground\" class=\"android.view.View\" package=\"eu.lajkto.cathwallet\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,820][390,844]\" /></node></hierarchy>",
+          ""
+        ]
+      }
+    }
+  ]
+}

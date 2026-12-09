@@ -1,0 +1,224 @@
+{
+  "schema": "cath-build-evidence-index-v1",
+  "source_commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+  "artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.34.apk",
+    "bytes": 47046833,
+    "sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92",
+    "package": "eu.lajkto.cathwallet",
+    "version_code": 134,
+    "version_name": "1.0.34",
+    "min_sdk": 26,
+    "target_sdk": 34,
+    "abi": "arm64-v8a",
+    "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "build_receipt_sha256": "eb600e97e0b21ebf3eca7d2db82b92d35ffdaadc3cd37fe0bff324ee0351e601",
+  "regression_receipt_sha256": "a69866edee0f1dadce6300a2ef753edba41a67ca4a2c9199cd62de4930db6a13",
+  "files": [
+    {
+      "name": "android-baseline-signature-verification.log",
+      "bytes": 1112,
+      "sha256": "afe4efbdf2a5c2f8559c6d071f92cf45c7707ad80cc003728e228472a1bee1e6"
+    },
+    {
+      "name": "android-build-initial-wrapper-timeout.json",
+      "bytes": 972,
+      "sha256": "63d9d76d8b4b7a24b83884ed64ba1cb117a3c2638efcd6903dc838cea1e94962"
+    },
+    {
+      "name": "android-build-initial-wrapper-timeout.log",
+      "bytes": 16009,
+      "sha256": "aa45e0f078a5de2d50a7a0a711774b53d22cc610138057e52e030664bac93615"
+    },
+    {
+      "name": "android-build-progress.json",
+      "bytes": 1845,
+      "sha256": "e4c7c6430b0289184137eaacd6039bfd023920935a854ea01941d14ec8e29d90"
+    },
+    {
+      "name": "android-build.json",
+      "bytes": 6295,
+      "sha256": "eb600e97e0b21ebf3eca7d2db82b92d35ffdaadc3cd37fe0bff324ee0351e601"
+    },
+    {
+      "name": "android-build.log",
+      "bytes": 23,
+      "sha256": "71aa391ec7d7e291b419a7f40fba91919e14ac2394ab4e8b66ed126e267d70f6"
+    },
+    {
+      "name": "android-configure.log",
+      "bytes": 29366,
+      "sha256": "85523251710012238883e2ed6a52d121f54cda9cf02fdccdf6503b73077b4b26"
+    },
+    {
+      "name": "android-deploy.log",
+      "bytes": 1205,
+      "sha256": "39921891db2ee103cb0523b6139a0a3a59bf21434d559cbb2ab27d6409a71d8a"
+    },
+    {
+      "name": "android-package-metadata.log",
+      "bytes": 2173,
+      "sha256": "74f37bd1c20c83b62d33a1d103284b0806905ef87b7a318d06df1c31eec6ddc0"
+    },
+    {
+      "name": "android-package-prepare-missing.json",
+      "bytes": 1469,
+      "sha256": "19da8aed46cbe141c15bde008a65224d034febf732a0181f6bc3310ff74bc1bd"
+    },
+    {
+      "name": "android-package-prepare-missing.log",
+      "bytes": 175,
+      "sha256": "017905c98b3d7db04f629b1cfb72f278348ce6df4874fe4d0f0774e0cefded68"
+    },
+    {
+      "name": "android-package-wrapper-missing.json",
+      "bytes": 1315,
+      "sha256": "f398a6f91c8470e950fca759d1c033d301717565898beedc777b7f8da2092c33"
+    },
+    {
+      "name": "android-package-wrapper-missing.log",
+      "bytes": 187,
+      "sha256": "850317a0a346ee06614d4ef2bb00dd4a5a4c69f3ab4a3f148183e455106e1029"
+    },
+    {
+      "name": "android-package.log",
+      "bytes": 4544,
+      "sha256": "c8f94c91a6915633911bfec16024801befc1281609c5a47884a00803c8a33015"
+    },
+    {
+      "name": "android-prepare-apk.log",
+      "bytes": 48,
+      "sha256": "30ebe00aba0fcd23466a52aadc7b1193dcea0a3b4c8d6e6c84d3201f2bf5cfc7"
+    },
+    {
+      "name": "android-sign-retry.log",
+      "bytes": 136,
+      "sha256": "bfaacb583135f754486c3f71d693c763d968b4fff4428ac835ca2c8704690670"
+    },
+    {
+      "name": "android-sign.log",
+      "bytes": 877,
+      "sha256": "6287fa5f3023b3b09adb58845fdd0dece5ed834599217ba3c7a7ffdbadeb608e"
+    },
+    {
+      "name": "android-signature-verification.log",
+      "bytes": 1083,
+      "sha256": "3a80da51ff36b663a744e6fece2c90417bfaa500b4145e977f5b71a490d9f9ff"
+    },
+    {
+      "name": "android-signed-package-metadata.log",
+      "bytes": 2173,
+      "sha256": "74f37bd1c20c83b62d33a1d103284b0806905ef87b7a318d06df1c31eec6ddc0"
+    },
+    {
+      "name": "android-signing-passfile-retry.json",
+      "bytes": 2523,
+      "sha256": "64be1620f9dd0a7def42e5d1b6b408ea988336ebc673261364971709f00695c1"
+    },
+    {
+      "name": "android-zipalign-verification.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "android-zipalign.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "backend-build.log",
+      "bytes": 1542,
+      "sha256": "93305f4ded7175980df3ad8f4c7b7634ce607ab0c32496a7d5c1654568de78cf"
+    },
+    {
+      "name": "backend-configure.log",
+      "bytes": 646,
+      "sha256": "4caa5f92f50d77320ddedd5a6be2cb776bf2a6fc63f20af296f870f4855f9890"
+    },
+    {
+      "name": "backend-ctest.log",
+      "bytes": 511,
+      "sha256": "911c292810d49ddc6afba0922d67c83160a3759b5ee4fceb4204de9d6970e8db"
+    },
+    {
+      "name": "backend-regression.json",
+      "bytes": 2314,
+      "sha256": "52aa6192e82c8e069a5dcf9a39b50780648ad118006c05f9ba21ff43e565f29f"
+    },
+    {
+      "name": "journal-build.log",
+      "bytes": 421,
+      "sha256": "1900d5ee70cfb40b998889bb03cf0b13fa278e0b6b310903dcb6ecf1e70939d8"
+    },
+    {
+      "name": "journal-ctest.log",
+      "bytes": 367,
+      "sha256": "5619fc3a9952fa1c265563ec1260090a6a73860a401d965ed010629741a384f3"
+    },
+    {
+      "name": "lrelease-de.log",
+      "bytes": 188,
+      "sha256": "a8fb5cf9b386dd75979f2f5bd0dd4d9da7e6108c44e6e34542b18215533d51a7"
+    },
+    {
+      "name": "lrelease-en.log",
+      "bytes": 188,
+      "sha256": "a5dfebaaadca9321a1028429a245ce6e79ff4c58ab6cf12594acad118625f5c1"
+    },
+    {
+      "name": "regression-tests.json",
+      "bytes": 1705,
+      "sha256": "a69866edee0f1dadce6300a2ef753edba41a67ca4a2c9199cd62de4930db6a13"
+    },
+    {
+      "name": "source-134-manifest.json",
+      "bytes": 136452,
+      "sha256": "cfca973ad0537ab614d3b49b83ca6f0c28f98fcc83e4321a5d87417221e4b012"
+    },
+    {
+      "name": "ui-configure.log",
+      "bytes": 2463,
+      "sha256": "a4eb2e597cb10f0ed975757e7def83530e7b5f7184c13ee7ed5f1925963db7f9"
+    },
+    {
+      "name": "ui-linux-build.log",
+      "bytes": 733,
+      "sha256": "2ee983d307b40964d516621ba473077f482fbde98a31f47488e85a452991990e"
+    },
+    {
+      "name": "ui-linux-configure.log",
+      "bytes": 123099,
+      "sha256": "1d0707c84af7d6f196954fbfbd8c2a9d682caedb4a2d50c0682015f790d832bb"
+    },
+    {
+      "name": "ui-linux-ctest.log",
+      "bytes": 378,
+      "sha256": "7db8f2efcd4af8dfb5236c3d9363f738899c202a46aebfdf667a1da3f0c9a88e"
+    },
+    {
+      "name": "ui-regression-drvfs-configure-failure.json",
+      "bytes": 2632,
+      "sha256": "6b1c637794177cbfe5b80eb3ad26bf19fca491fde27bf4c57ecf63af9cb38847"
+    },
+    {
+      "name": "ui-regression.json",
+      "bytes": 3548,
+      "sha256": "7e9a2960c4b5b58b939f727c7f337dd27c1abfdc556f350b33c020d5c52900b5"
+    }
+  ],
+  "preserved_attempt_log_aliases": [
+    {
+      "receipt": "android-package-wrapper-missing.json",
+      "recorded_log_file": "android-package.log",
+      "preserved_log_file": "android-package-wrapper-missing.log"
+    },
+    {
+      "receipt": "android-package-prepare-missing.json",
+      "recorded_log_file": "android-package.log",
+      "preserved_log_file": "android-package-prepare-missing.log"
+    }
+  ],
+  "scope": "Build, signature and four synthetic regression tests; actual .33 to .34 in-app updater qualification is owned separately by android_134_upgrade_qa.",
+  "raw_regression_stage_log_references_verified": 13
+}

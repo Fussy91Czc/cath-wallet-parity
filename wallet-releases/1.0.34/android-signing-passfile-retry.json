@@ -1,0 +1,82 @@
+{
+  "schema": "cath-android-build-v1",
+  "source": {
+    "commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+    "files": 615,
+    "manifest_sha256": "cfca973ad0537ab614d3b49b83ca6f0c28f98fcc83e4321a5d87417221e4b012",
+    "unchanged_during_build": true
+  },
+  "stages": [
+    {
+      "step": "configure",
+      "exit_code": 0,
+      "seconds": 38.25,
+      "log_sha256": "85523251710012238883e2ed6a52d121f54cda9cf02fdccdf6503b73077b4b26",
+      "log_file": "android-configure.log"
+    },
+    {
+      "step": "build",
+      "exit_code": 0,
+      "seconds": 0.172,
+      "log_sha256": "71aa391ec7d7e291b419a7f40fba91919e14ac2394ab4e8b66ed126e267d70f6",
+      "log_file": "android-build.log"
+    },
+    {
+      "step": "deploy",
+      "exit_code": 0,
+      "seconds": 5.125,
+      "log_sha256": "39921891db2ee103cb0523b6139a0a3a59bf21434d559cbb2ab27d6409a71d8a",
+      "log_file": "android-deploy.log"
+    },
+    {
+      "step": "prepare-apk",
+      "exit_code": 0,
+      "seconds": 0.296,
+      "log_sha256": "30ebe00aba0fcd23466a52aadc7b1193dcea0a3b4c8d6e6c84d3201f2bf5cfc7",
+      "log_file": "android-prepare-apk.log"
+    },
+    {
+      "step": "package",
+      "exit_code": 0,
+      "seconds": 68.235,
+      "log_sha256": "c8f94c91a6915633911bfec16024801befc1281609c5a47884a00803c8a33015",
+      "log_file": "android-package.log"
+    },
+    {
+      "step": "baseline-signature-verification",
+      "exit_code": 0,
+      "seconds": 1.331,
+      "log_file": "android-baseline-signature-verification.log",
+      "log_sha256": "afe4efbdf2a5c2f8559c6d071f92cf45c7707ad80cc003728e228472a1bee1e6"
+    },
+    {
+      "step": "package-metadata",
+      "exit_code": 0,
+      "seconds": 0.136,
+      "log_file": "android-package-metadata.log",
+      "log_sha256": "74f37bd1c20c83b62d33a1d103284b0806905ef87b7a318d06df1c31eec6ddc0"
+    },
+    {
+      "step": "zipalign",
+      "exit_code": 0,
+      "seconds": 2.387,
+      "log_file": "android-zipalign.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "sign",
+      "exit_code": 2,
+      "seconds": 0.368,
+      "log_file": "android-sign.log",
+      "log_sha256": "6287fa5f3023b3b09adb58845fdd0dece5ed834599217ba3c7a7ffdbadeb608e"
+    }
+  ],
+  "status": "failed",
+  "published": false,
+  "regression_receipt": {
+    "file": "regression-tests.json",
+    "sha256": "a69866edee0f1dadce6300a2ef753edba41a67ca4a2c9199cd62de4930db6a13"
+  },
+  "failure_type": "RuntimeError",
+  "failure": "sign failed with exit 2"
+}

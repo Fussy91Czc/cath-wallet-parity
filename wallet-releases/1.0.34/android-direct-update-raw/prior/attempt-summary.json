@@ -1,0 +1,9 @@
+{
+  "status": "INCOMPLETE_GUI_HARNESS_SELECTOR",
+  "controller_exit": 0,
+  "explicit_stop": true,
+  "action_failed": "type_wallet_password expected EditText but actual exact-labelled field is Qt VirtualChild",
+  "native_preservation_passed": true,
+  "gui_unlock_passed": false,
+  "cleanup": "owned emulator/app stopped and removed"
+}

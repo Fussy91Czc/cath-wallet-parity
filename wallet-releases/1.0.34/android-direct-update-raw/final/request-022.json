@@ -1,0 +1,1 @@
+{"action": "guest_commands", "commands": [["logcat", "-d", "-s", "DownloadManager"], ["su", "0", "sha256sum", "/data/user/0/eu.lajkto.cathwallet/cache/cath-update.apk"]]}

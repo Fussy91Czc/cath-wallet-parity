@@ -1,0 +1,54 @@
+{
+  "schema": "cath-android-regression-v1",
+  "source_commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "pq-dormant-ui-three-languages",
+      "exit_code": 0,
+      "log_sha256": "7db8f2efcd4af8dfb5236c3d9363f738899c202a46aebfdf667a1da3f0c9a88e"
+    },
+    {
+      "name": "pq-migration-journal",
+      "exit_code": 0,
+      "log_sha256": "5619fc3a9952fa1c265563ec1260090a6a73860a401d965ed010629741a384f3"
+    },
+    {
+      "name": "public_migration_mock_qt",
+      "exit_code": 0,
+      "log_sha256": "911c292810d49ddc6afba0922d67c83160a3759b5ee4fceb4204de9d6970e8db"
+    },
+    {
+      "name": "public_migration_existing_journal",
+      "exit_code": 0,
+      "log_sha256": "911c292810d49ddc6afba0922d67c83160a3759b5ee4fceb4204de9d6970e8db"
+    }
+  ],
+  "test_environment": "Qt6 Linux offscreen for component test; real C++ migration controller with synthetic RPC and journal",
+  "real_wallet_access": false,
+  "real_transaction_signing_or_relay": false,
+  "journal_stages": [
+    {
+      "step": "journal-build",
+      "exit_code": 0,
+      "seconds": 7.989,
+      "log_sha256": "1900d5ee70cfb40b998889bb03cf0b13fa278e0b6b310903dcb6ecf1e70939d8"
+    },
+    {
+      "step": "journal-ctest",
+      "exit_code": 0,
+      "seconds": 0.72,
+      "log_sha256": "5619fc3a9952fa1c265563ec1260090a6a73860a401d965ed010629741a384f3"
+    }
+  ],
+  "raw_receipts": {
+    "ui": {
+      "file": "ui-regression.json",
+      "sha256": "7e9a2960c4b5b58b939f727c7f337dd27c1abfdc556f350b33c020d5c52900b5"
+    },
+    "backend": {
+      "file": "backend-regression.json",
+      "sha256": "52aa6192e82c8e069a5dcf9a39b50780648ad118006c05f9ba21ff43e565f29f"
+    }
+  }
+}

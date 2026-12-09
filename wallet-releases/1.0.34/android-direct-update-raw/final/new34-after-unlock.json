@@ -1,0 +1,122 @@
+[
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,0][390,844]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/decor_content_parent",
+    "bounds": "[0,0][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/content",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,48][390,844]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Show toolbar",
+    "resource-id": "",
+    "bounds": "[0,24][389,67]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Post-quantum protection inactive or unverified. Backup not yet verified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+    "resource-id": "",
+    "bounds": "[26,481][355,588]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Post-quantum protection inactive or unverified. Backup not yet verified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+    "resource-id": "",
+    "bounds": "[30,254][359,361]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Set up or verify a backup",
+    "resource-id": "",
+    "bounds": "[30,493][359,536]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Not now",
+    "resource-id": "",
+    "bounds": "[30,547][359,590]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/statusBarBackground",
+    "bounds": "[0,0][390,24]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/navigationBarBackground",
+    "bounds": "[0,820][390,844]",
+    "clickable": "false",
+    "password": "false"
+  }
+]

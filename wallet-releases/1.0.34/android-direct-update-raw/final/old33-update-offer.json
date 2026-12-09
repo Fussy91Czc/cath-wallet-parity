@@ -1,0 +1,186 @@
+[
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,0][390,844]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/decor_content_parent",
+    "bounds": "[0,0][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/content",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,24][390,820]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,48][390,844]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Show toolbar",
+    "resource-id": "",
+    "bounds": "[0,24][389,67]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Post-quantum protection inactive or unverified. The coloured shield appears only after confirmed funds on the post-quantum key are verified.",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Protect",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Remind me when I open the wallet",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Keep the amount private",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Allow a public amount",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Check post-quantum balance",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Prepare one batch without sending",
+    "resource-id": "",
+    "bounds": "[26,99][355,142]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Čeština",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "English",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Deutsch",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "Allow screenshots",
+    "resource-id": "",
+    "bounds": "[0,0][0,0]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/statusBarBackground",
+    "bounds": "[0,0][390,24]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "content-desc": "",
+    "resource-id": "android:id/navigationBarBackground",
+    "bounds": "[0,820][390,844]",
+    "clickable": "false",
+    "password": "false"
+  }
+]

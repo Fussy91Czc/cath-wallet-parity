@@ -1,0 +1,72 @@
+{
+  "task": "Android .34 migration resume UI/translation regression",
+  "main_baseline": "3fd178ee459e7baf04348a4e30d45539197ec241",
+  "real_wallet_access": false,
+  "stages": [
+    {
+      "step": "lrelease-en",
+      "exit_code": 0,
+      "seconds": 0.168,
+      "log": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/logs/lrelease-en.log",
+      "log_sha256": "a5dfebaaadca9321a1028429a245ce6e79ff4c58ab6cf12594acad118625f5c1"
+    },
+    {
+      "step": "lrelease-de",
+      "exit_code": 0,
+      "seconds": 0.067,
+      "log": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/logs/lrelease-de.log",
+      "log_sha256": "a8fb5cf9b386dd75979f2f5bd0dd4d9da7e6108c44e6e34542b18215533d51a7"
+    },
+    {
+      "step": "ui-configure",
+      "exit_code": 1,
+      "seconds": 2.524,
+      "log": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/logs/ui-configure.log",
+      "log_sha256": "a4eb2e597cb10f0ed975757e7def83530e7b5f7184c13ee7ed5f1925963db7f9"
+    }
+  ],
+  "status": "failed",
+  "patched_files": [
+    {
+      "path": "wallet/android/PostQuantumMigration.qml",
+      "sha256": "1be186e8c3505ca592a96bd089be08743f4b92a486d745aa15c24cdfb27973bf",
+      "bytes": 10356
+    },
+    {
+      "path": "wallet/android/tests/test_pq_dormant_ui.cpp",
+      "sha256": "a3507628ec4957e77110a370ec61d3ecb8f8ca11f593ae30b728598e06ade193",
+      "bytes": 12131
+    },
+    {
+      "path": "wallet/android/translations/cath_en.ts",
+      "sha256": "d88a17982cb8d5977717ba0c906dbaa01909183ae3584a4601582315b6adfeb9",
+      "bytes": 240001
+    },
+    {
+      "path": "wallet/android/translations/cath_de.ts",
+      "sha256": "c4a5faa35ea82d48a360517473e6ab3636830c654cd996990f18a58aecf921bb",
+      "bytes": 251881
+    },
+    {
+      "path": "wallet/android/CMakeLists.txt",
+      "sha256": "25f2679cab39331f1b093968cbc97ac9ccc8bac00e2f0ade00f74200a484a8a9",
+      "bytes": 29175
+    }
+  ],
+  "qm": [
+    {
+      "path": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/source/wallet/android/translations/cath_en.qm",
+      "relative_path": "wallet/android/translations/cath_en.qm",
+      "sha256": "5804de163ba4ced50231460c4a4a034410c0375bbec047eeb07ef76b688cf4e8",
+      "bytes": 206680
+    },
+    {
+      "path": "/mnt/d/LajkTo/Dev/CATH-Android-134-QA/pq-resume-134-urpo803g/source/wallet/android/translations/cath_de.qm",
+      "relative_path": "wallet/android/translations/cath_de.qm",
+      "sha256": "d4b457dd321ad7fca004dea384ece4031a90c91921eb29c2bcbc68da1140e0dc",
+      "bytes": 228168
+    }
+  ],
+  "failure_type": "RuntimeError",
+  "failure": "ui-configure failed with exit 1"
+}

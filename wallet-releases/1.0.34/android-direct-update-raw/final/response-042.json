@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,0][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/decor_content_parent",
+      "bounds": "[0,0][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/content",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,24][390,820]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "",
+      "bounds": "[0,48][390,844]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Show toolbar",
+      "resource-id": "",
+      "bounds": "[0,24][389,67]",
+      "clickable": "true",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "Wallet password",
+      "resource-id": "",
+      "bounds": "[26,225][355,270]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/statusBarBackground",
+      "bounds": "[0,0][390,24]",
+      "clickable": "false",
+      "password": "false"
+    },
+    {
+      "text": "",
+      "content-desc": "",
+      "resource-id": "android:id/navigationBarBackground",
+      "bounds": "[0,820][390,844]",
+      "clickable": "false",
+      "password": "false"
+    }
+  ]
+}
