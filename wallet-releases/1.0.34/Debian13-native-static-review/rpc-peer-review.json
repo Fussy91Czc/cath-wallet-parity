@@ -5,12 +5,21 @@
   "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
   "findings": [
     {
-      "topic": "binding",
+      "topic": "generic binding helper (stricter CATH main entrypoint follows)",
       "refs": [
         "src/rpc/rpc_args.cpp:92-108",
         "src/rpc/rpc_args.cpp:148-196"
       ],
       "finding": "Default loopback 127.0.0.1 and ::1; IPv6 disabled by default; nonloopback requires confirm-external-bind; default CORS list empty."
+    },
+    {
+      "topic": "CATH startup restriction follow-up",
+      "refs": [
+        "src/wallet/wallet_rpc_server.cpp:5399-5415",
+        "src/wallet/wallet_rpc_server.cpp:4983-5057",
+        "src/wallet/wallet2.cpp:1384-1417"
+      ],
+      "finding": "Actual main entrypoint rejects nonliteral-loopback daemon syntax, nonloopback RPC bind, IPv6, test/stagenet, proxy and direct wallet-file/from-json; requires explicit wallet-dir. The later authorized unrestricted set_daemon handler does not reapply this startup guard. This corrects the earlier description limited to generic rpc_args."
     },
     {
       "topic": "authentication",

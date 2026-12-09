@@ -1,0 +1,42 @@
+{
+  "schema": "cath-debian13-134-observation-execution-v1",
+  "root_receipt_sha256": "67eb08de7d89015b02f8be7c6d9742a45b16b8f727882cf19e86b9d615ba35c2",
+  "script_sha256": "244d7f2295a9e7bc2293ecd00be22435c88f6f02967b530502daec7f96dc6bac",
+  "rpc_sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba",
+  "host_namespaces": {
+    "user": "user:[4026531837]",
+    "mnt": "mnt:[4026532213]",
+    "pid": "pid:[4026532215]",
+    "net": "net:[4026531833]",
+    "ipc": "ipc:[4026532201]",
+    "uts": "uts:[4026532214]"
+  },
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5",
+    "120",
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--net",
+    "--ipc",
+    "--uts",
+    "--fork",
+    "--kill-child=SIGKILL",
+    "/bin/bash",
+    "-euc",
+    "\nmount --make-rprivate /\nroot=\"$1\"\nstage=\"$2\"\nmount --bind \"$root\" \"$root\"\nmount --bind \"$stage/work\" \"$root/work\"\nmount --bind \"$stage/out\" \"$root/qa-out\"\nmount -t tmpfs -o size=128m,mode=1777,nosuid,nodev tmpfs \"$root/tmp\"\nmount -t tmpfs -o size=8m,mode=755,nosuid tmpfs \"$root/dev\"\nfor name in null zero random urandom; do\n  touch \"$root/dev/$name\"\n  mount --bind \"/dev/$name\" \"$root/dev/$name\"\ndone\nln -s /proc/self/fd \"$root/dev/fd\"\nmkdir \"$root/dev/shm\"\nmount -t tmpfs -o size=64m,mode=1777,nosuid,nodev tmpfs \"$root/dev/shm\"\nmount -t proc -o ro,nosuid,nodev,noexec proc \"$root/proc\"\nip link set lo up\nip -j address > \"$stage/out/interfaces-before-pivot.json\"\nip -j route > \"$stage/out/routes-before-pivot.json\"\ncd \"$root\"\npivot_root . .oldroot\numount -l /.oldroot\nmount -o remount,bind,ro /\nexec /usr/bin/setpriv --bounding-set=-all --inh-caps=-all --ambient-caps=-all --no-new-privs /usr/bin/env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 TMPDIR=/tmp /usr/bin/python3 -B /analysis.py --inside\n",
+    "cath-offline-analysis",
+    "/home/sentinelx/lajkto-engine/cath-debian13-134-analysis-root-otnnhxsp/root",
+    "/home/sentinelx/lajkto-engine/cath-debian13-134-observation-sm8oc31f"
+  ],
+  "stage": "/home/sentinelx/lajkto-engine/cath-debian13-134-observation-sm8oc31f",
+  "antivirus_finding_unresolved": true,
+  "release_clearance": false,
+  "exit_code": 1,
+  "namespace_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observation_sha256": "e2917512f331e25044906e014e98fdc2fddb6457a3d702743c3d17cd437bedf6"
+}

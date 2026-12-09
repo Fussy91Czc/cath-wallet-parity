@@ -1,0 +1,17 @@
+{
+  "schema": "cath-debian13-134-unpacked-analysis-root-v1",
+  "status": "prepared",
+  "root": "/home/sentinelx/lajkto-engine/cath-debian13-134-analysis-root-otnnhxsp/root",
+  "release_sha256": "85db0e6a65df5e63f8fc362ea469eac0f123df5b639a7eefdd08435cac082e83",
+  "packages_index_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac",
+  "packages_inventory_sha256": "ec638d5cf65c093f80fc1c99291d869374f2bcc50585a351e80714d29a639452",
+  "signature_log_sha256": "9fb1e564bc75479f3a55496684b8d72b3c91d182d32a8bba3324354de4ae04c0",
+  "script_sha256": "4fa6d071b3ec2775a989e2f3383fec37f7c2bdc18082e09efbae0e7a590a42de",
+  "package_count": 352,
+  "package_scripts_executed": false,
+  "cath_payload_executed": false,
+  "host_packages_installed": false,
+  "host_security_changed": false,
+  "clean_install_claimed": false,
+  "limitation": "Unpacked authenticated Debian13 packages, not configured dpkg installation; numeric ownership intentionally remapped to preparing user."
+}

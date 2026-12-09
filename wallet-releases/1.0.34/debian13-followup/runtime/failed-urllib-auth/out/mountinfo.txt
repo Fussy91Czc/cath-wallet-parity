@@ -1,0 +1,11 @@
+291 171 8:48 /home/sentinelx/lajkto-engine/cath-debian13-134-analysis-root-otnnhxsp/root / ro,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered
+292 291 8:48 /home/sentinelx/lajkto-engine/cath-debian13-134-observation-sm8oc31f/work /work rw,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered
+293 291 8:48 /home/sentinelx/lajkto-engine/cath-debian13-134-observation-sm8oc31f/out /qa-out rw,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered
+294 291 0:83 / /tmp rw,nosuid,nodev,relatime - tmpfs tmpfs rw,size=131072k,uid=995,gid=990
+295 291 0:84 / /dev rw,nosuid,relatime - tmpfs tmpfs rw,size=8192k,mode=755,uid=995,gid=990
+296 295 0:6 /null /dev/null rw,nosuid,relatime - devtmpfs none rw,size=29820488k,nr_inodes=7455122,mode=755
+297 295 0:6 /zero /dev/zero rw,nosuid,relatime - devtmpfs none rw,size=29820488k,nr_inodes=7455122,mode=755
+298 295 0:6 /random /dev/random rw,nosuid,relatime - devtmpfs none rw,size=29820488k,nr_inodes=7455122,mode=755
+299 295 0:6 /urandom /dev/urandom rw,nosuid,relatime - devtmpfs none rw,size=29820488k,nr_inodes=7455122,mode=755
+300 295 0:85 / /dev/shm rw,nosuid,nodev,relatime - tmpfs tmpfs rw,size=65536k,uid=995,gid=990
+317 291 0:86 / /proc ro,nosuid,nodev,noexec,relatime - proc proc ro

@@ -1,0 +1,61 @@
+{
+  "schema": "cath-debian13-134-static-package-v1",
+  "status": "static_checks_passed_runtime_not_qualified",
+  "release_hold": true,
+  "antivirus_clearance_claimed": false,
+  "payload_executed": false,
+  "original_rpc_written_to_filesystem": false,
+  "gui_source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "native_source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "script_sha256": "94b13dcbba116ce9ec2ddd390c8e5bb9de881538d90d63f9f2ce408d0d15d752",
+  "inputs": [
+    {
+      "name": "CATH-Wallet-1.0.31-Debian13-amd64.deb",
+      "bytes": 8609568,
+      "sha256": "d1101ff63e52013a235faa6134f7f30bbd8aedf4e1fbc487aba29cd47796d91b"
+    },
+    {
+      "name": "cath-wallet",
+      "bytes": 13922200,
+      "sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7"
+    },
+    {
+      "name": "cath-wallet-rpc-regtest",
+      "bytes": 18569864,
+      "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+    }
+  ],
+  "packages": [
+    {
+      "name": "CATH-Wallet-1.0.34-Debian13-amd64.deb",
+      "bytes": 10119904,
+      "sha256": "524b78a39daf24594a60ec1cc35bb0dbccf72fb4bd024676c492ea24f290f45b",
+      "purpose": "held candidate",
+      "changed_payload_paths": [
+        "./opt/cath-wallet/bin/cath-wallet",
+        "./opt/cath-wallet/bin/cath-wallet-rpc"
+      ],
+      "metadata_and_other_payloads_preserved": true,
+      "control_change": "Version only",
+      "inventory": {
+        "name": "CATH-Wallet-1.0.34-Debian13-amd64.deb.inventory.json",
+        "sha256": "f4325bbacdda66fa6b820f9addf97125ab8e0f8c912857e993224ddb52de9957"
+      }
+    },
+    {
+      "name": "CATH-Wallet-1.0.31-Debian13-amd64-QA-rebuilt-rpc.deb",
+      "bytes": 8575860,
+      "sha256": "3409c9dd997c1cd4caad73762b98d38e4737c3fc5cf5054c959021f77f2420e0",
+      "purpose": "private QA fixture: public .31 GUI with rebuilt RPC substituted before any execution",
+      "changed_payload_paths": [
+        "./opt/cath-wallet/bin/cath-wallet-rpc"
+      ],
+      "metadata_and_other_payloads_preserved": true,
+      "control_change": "unchanged",
+      "inventory": {
+        "name": "CATH-Wallet-1.0.31-Debian13-amd64-QA-rebuilt-rpc.deb.inventory.json",
+        "sha256": "a15637b90888f2963fcbb6f2dd8dfd532b6e209f59e0cf0705d485a14aae0595"
+      }
+    }
+  ]
+}

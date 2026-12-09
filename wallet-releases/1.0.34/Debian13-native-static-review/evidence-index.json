@@ -1,20 +1,24 @@
 {
   "artifacts": {
     "Debian13-native-static-review.md": {
-      "bytes": 18494,
-      "sha256": "4d2d2b336cefdce004f30444456aa431d777a10127f66066199931edbecd5b1e"
+      "bytes": 19507,
+      "sha256": "5eae52326748a5e58214183675f5d17035c7be793009df0bb9dcc957efee58d6"
     },
     "Debian13-native-static-review/collection-notes.json": {
       "bytes": 1254,
       "sha256": "c6c59e98088220b79aedfe0a373df005be2c3aebb613eec39260b9a7499112d7"
+    },
+    "Debian13-native-static-review/entry-guard.json": {
+      "bytes": 12211,
+      "sha256": "ca94df895c65690ee75044d221e238ef4aa458477565673970278c4fd13993fd"
     },
     "Debian13-native-static-review/fresh-rpc-elf.json": {
       "bytes": 18659,
       "sha256": "b760fe20ddaa25c89f4aaa159ac822063be51338b552855f36223a64bec3ac82"
     },
     "Debian13-native-static-review/rpc-peer-review.json": {
-      "bytes": 4079,
-      "sha256": "eb05fed74658f12788b28b4c418df11b8102b359d704c55fff1f15dfc635313d"
+      "bytes": 4731,
+      "sha256": "d62abd4f9eacbd0d6d10df2998646d905345a7b0681a26ab752402db270c9610"
     },
     "Debian13-native-static-review/source-excerpts.json": {
       "bytes": 155748,

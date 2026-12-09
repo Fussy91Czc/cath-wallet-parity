@@ -1,0 +1,417 @@
+{
+  "schema": "cath-debian13-independent-runtime-review-v1",
+  "reviewer_workstream": "release_audit",
+  "status": "completed-bounded-observation-independently-reviewed",
+  "payload_executed_by_this_reviewer": false,
+  "additional_runtime_test_started": false,
+  "source_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "antivirus_finding_unresolved": true,
+  "false_positive_verdict": false,
+  "release_clearance": false,
+  "input_evidence": {
+    "execution": {
+      "path": "debian13-followup/runtime/completed/execution.json",
+      "bytes": 2431,
+      "sha256": "598b422a83a9d473eb094a9eb04460485ced23ff08ecf45dfea9f73a30d8349c"
+    },
+    "observation": {
+      "path": "debian13-followup/runtime/completed/out/observation.json",
+      "sha256": "6b1dd19667110ad4a9f60e89206b17b0a920d161d38110f78ae0b97649e4131f"
+    },
+    "executed_script": {
+      "path": "debian13-followup/runtime/completed/analysis.py",
+      "bytes": 16890,
+      "sha256": "98dc7b58920cdcb7ae866ca32fe887f96226af02ff789282b1fd80e4d8899129",
+      "also_matched_reviewed_local_script": true
+    },
+    "root_receipt": {
+      "bytes": 992,
+      "sha256": "67eb08de7d89015b02f8be7c6d9742a45b16b8f727882cf19e86b9d615ba35c2"
+    },
+    "verified_artifacts": [
+      {
+        "name": "interfaces-before-pivot.json",
+        "bytes": 541,
+        "sha256": "c8179206892ab0a0500b9ec92ce95be7735a24ced53dad215018c1482f18157b"
+      },
+      {
+        "name": "mountinfo.txt",
+        "bytes": 1275,
+        "sha256": "5a2c6d60e234b2f0c043e79e33ed2acf5c07f816ac1881b9d2623e5cae3a4919"
+      },
+      {
+        "name": "private-process.log",
+        "bytes": 6591,
+        "sha256": "eba0fb8e4e317d8fbce4d0704c50f2313735f58b8cb0a78c92859862f2254410"
+      },
+      {
+        "name": "private-trace.30",
+        "bytes": 19113,
+        "sha256": "987435596ded56f2b1de95072fc4aaf712f860fa6854c854d9cdfd45b08bb33e"
+      },
+      {
+        "name": "private-trace.31",
+        "bytes": 91391,
+        "sha256": "5db1a1fb6c6cfd33248ab52e0f740b3885c1ea03d486392dc373472e5002b4ee"
+      },
+      {
+        "name": "process-samples.json",
+        "bytes": 10063,
+        "sha256": "3bcf6098fed313587b1d7e16a21079db022a8af7c05b00e70b19e79a484849fa"
+      },
+      {
+        "name": "routes-before-pivot.json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ],
+    "raw_trace_files_kept_private": true
+  },
+  "checks": {
+    "rpc_after_run": {
+      "bytes": 18569864,
+      "sha256": "ee2e0b7fc985c92b16c2a940da1da6be7e8744145039a6c8e7ac7eadf75e58ba"
+    },
+    "synthetic_encrypted_keys_after": {
+      "bytes": 1694,
+      "sha256": "2684bb2b93a72d5b44b677d9a8c64b37cc4a288e9cd45e64fe6b8cab1e4f375c"
+    },
+    "namespace_ids": {
+      "host": {
+        "user": "user:[4026531837]",
+        "mnt": "mnt:[4026532213]",
+        "pid": "pid:[4026532215]",
+        "net": "net:[4026531833]",
+        "ipc": "ipc:[4026532201]",
+        "uts": "uts:[4026532214]"
+      },
+      "observed": {
+        "user": "user:[4026532216]",
+        "mnt": "mnt:[4026532219]",
+        "pid": "pid:[4026532222]",
+        "net": "net:[4026532223]",
+        "ipc": "ipc:[4026532221]",
+        "uts": "uts:[4026532220]"
+      },
+      "all_six_different": true
+    },
+    "mounts": [
+      {
+        "mountpoint": "/",
+        "options": "ro,relatime",
+        "filesystem": "ext4"
+      },
+      {
+        "mountpoint": "/work",
+        "options": "rw,relatime",
+        "filesystem": "ext4"
+      },
+      {
+        "mountpoint": "/qa-out",
+        "options": "rw,relatime",
+        "filesystem": "ext4"
+      },
+      {
+        "mountpoint": "/tmp",
+        "options": "rw,nosuid,nodev,relatime",
+        "filesystem": "tmpfs"
+      },
+      {
+        "mountpoint": "/dev",
+        "options": "rw,nosuid,relatime",
+        "filesystem": "tmpfs"
+      },
+      {
+        "mountpoint": "/dev/null",
+        "options": "rw,nosuid,relatime",
+        "filesystem": "devtmpfs"
+      },
+      {
+        "mountpoint": "/dev/zero",
+        "options": "rw,nosuid,relatime",
+        "filesystem": "devtmpfs"
+      },
+      {
+        "mountpoint": "/dev/random",
+        "options": "rw,nosuid,relatime",
+        "filesystem": "devtmpfs"
+      },
+      {
+        "mountpoint": "/dev/urandom",
+        "options": "rw,nosuid,relatime",
+        "filesystem": "devtmpfs"
+      },
+      {
+        "mountpoint": "/dev/shm",
+        "options": "rw,nosuid,nodev,relatime",
+        "filesystem": "tmpfs"
+      },
+      {
+        "mountpoint": "/proc",
+        "options": "ro,nosuid,nodev,noexec,relatime",
+        "filesystem": "proc"
+      }
+    ],
+    "inherited_fds_only_standard_descriptors": true,
+    "inherited_stdout_stderr_are_test_namespace_log": true,
+    "capability_assertions_passed": true,
+    "no_new_privileges_assertion_passed": true,
+    "network_interfaces": [
+      "lo"
+    ],
+    "ipv4_routes_empty": true,
+    "ipv6_route_rows_only_loopback": true,
+    "default_anonymous_rpc_http_status": 401,
+    "private_login_mode": "0400",
+    "authenticated_client": "Digest challenge and authenticated request on the same HTTP connection",
+    "synthetic_wallet": {
+      "created": true,
+      "same_password_reopened": true,
+      "address_sha256": "411f40e2aa31a8580a9c4325d4665c7344902f0ef3101d7249bfeea5247bb1b7",
+      "encrypted_keys_sha256_before": "2684bb2b93a72d5b44b677d9a8c64b37cc4a288e9cd45e64fe6b8cab1e4f375c",
+      "encrypted_keys_sha256_after": "2684bb2b93a72d5b44b677d9a8c64b37cc4a288e9cd45e64fe6b8cab1e4f375c",
+      "balance": 0,
+      "idle_observation_seconds": 20
+    },
+    "controller_exit_code": 0
+  },
+  "observations": {
+    "syscall_counts": {
+      "execve": 1,
+      "access": 1,
+      "openat": 54,
+      "newfstatat": 88,
+      "socketpair": 2,
+      "statx": 17,
+      "write": 279,
+      "mkdir": 2,
+      "ftruncate": 2,
+      "socket": 4,
+      "setsockopt": 37,
+      "bind": 1,
+      "listen": 1,
+      "getsockname": 1,
+      "accept": 25,
+      "clone3": 1,
+      "getpeername": 24,
+      "recvfrom": 56,
+      "sendto": 23,
+      "shutdown": 13,
+      "pwrite64": 3,
+      "fdatasync": 1,
+      "connect": 3,
+      "getsockopt": 3,
+      "rename": 5,
+      "writev": 4
+    },
+    "execs": [
+      {
+        "trace": "private-trace.30",
+        "syscall": "execve",
+        "path": "/opt/cath-wallet-rpc",
+        "result": "0"
+      }
+    ],
+    "process_creation": [
+      {
+        "trace": "private-trace.30",
+        "syscall": "clone3",
+        "thread_flag": true,
+        "result": "31"
+      }
+    ],
+    "addressed_network_calls": [
+      {
+        "trace": "private-trace.30",
+        "syscall": "bind",
+        "family": "AF_INET",
+        "ipv4": [
+          "127.0.0.1"
+        ],
+        "ipv6": [],
+        "ports": [
+          18083
+        ],
+        "unix_paths": [],
+        "result": "0"
+      },
+      {
+        "trace": "private-trace.31",
+        "syscall": "connect",
+        "family": "AF_INET",
+        "ipv4": [
+          "127.0.0.1"
+        ],
+        "ipv6": [],
+        "ports": [
+          18081
+        ],
+        "unix_paths": [],
+        "result": "-1 EINPROGRESS (Operation now in progress)"
+      },
+      {
+        "trace": "private-trace.31",
+        "syscall": "connect",
+        "family": "AF_INET",
+        "ipv4": [
+          "127.0.0.1"
+        ],
+        "ipv6": [],
+        "ports": [
+          18081
+        ],
+        "unix_paths": [],
+        "result": "-1 EINPROGRESS (Operation now in progress)"
+      },
+      {
+        "trace": "private-trace.31",
+        "syscall": "connect",
+        "family": "AF_INET",
+        "ipv4": [
+          "127.0.0.1"
+        ],
+        "ipv6": [],
+        "ports": [
+          18081
+        ],
+        "unix_paths": [],
+        "result": "-1 EINPROGRESS (Operation now in progress)"
+      }
+    ],
+    "final_connection_error_checks": [
+      {
+        "trace": "private-trace.31",
+        "socket_error": "ECONNREFUSED",
+        "return": "0"
+      },
+      {
+        "trace": "private-trace.31",
+        "socket_error": "ECONNREFUSED",
+        "return": "0"
+      },
+      {
+        "trace": "private-trace.31",
+        "socket_error": "ECONNREFUSED",
+        "return": "0"
+      }
+    ],
+    "successful_write_sync_fd_targets": {
+      "/work/rpc.log": 183,
+      "/qa-out/private-process.log": 89,
+      "{eventfd-count=0, eventfd-id=119, eventfd-semaphore=0}": 1,
+      "/work/monero-wallet-rpc.18083.login": 2,
+      "{eventfd-count=0, eventfd-id=124, eventfd-semaphore=0}": 2,
+      "{eventfd-count=0, eventfd-id=125, eventfd-semaphore=0}": 2,
+      "/work/.shared-ringdb/lock.mdb": 1,
+      "/work/.shared-ringdb/data.mdb": 4,
+      "/work/wallets/synthetic.keys.new": 1,
+      "/work/wallets/synthetic.new": 4
+    },
+    "selected_sensitive_path_accesses": [],
+    "mining_term_counts_in_trace": {
+      "start_mining": 0,
+      "stop_mining": 0,
+      "rpc_access_submit_nonce": 0,
+      "stratum": 0
+    },
+    "cpu_samples": {
+      "idle_reopened_wallet": {
+        "samples": 10,
+        "processes": {
+          "1:python3": {
+            "first_user_ticks": 28,
+            "last_user_ticks": 28,
+            "delta_user_ticks": 0,
+            "delta_system_ticks": 0,
+            "thread_counts": [
+              1
+            ]
+          },
+          "26:strace": {
+            "first_user_ticks": 12,
+            "last_user_ticks": 12,
+            "delta_user_ticks": 0,
+            "delta_system_ticks": 1,
+            "thread_counts": [
+              1
+            ]
+          },
+          "30:cath-wallet-rpc": {
+            "first_user_ticks": 182,
+            "last_user_ticks": 182,
+            "delta_user_ticks": 0,
+            "delta_system_ticks": 0,
+            "thread_counts": [
+              2
+            ]
+          }
+        }
+      },
+      "idle_without_wallet": {
+        "samples": 10,
+        "processes": {
+          "1:python3": {
+            "first_user_ticks": 27,
+            "last_user_ticks": 27,
+            "delta_user_ticks": 0,
+            "delta_system_ticks": 0,
+            "thread_counts": [
+              1
+            ]
+          },
+          "26:strace": {
+            "first_user_ticks": 0,
+            "last_user_ticks": 0,
+            "delta_user_ticks": 0,
+            "delta_system_ticks": 1,
+            "thread_counts": [
+              1
+            ]
+          },
+          "30:cath-wallet-rpc": {
+            "first_user_ticks": 9,
+            "last_user_ticks": 9,
+            "delta_user_ticks": 0,
+            "delta_system_ticks": 1,
+            "thread_counts": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "clock_ticks_per_second": 100,
+    "configured_idle_seconds": 20,
+    "trace_observed_seconds": 24.371577978134155,
+    "trace_syscall_parse_unmatched_lines": 0,
+    "raw_http_bodies_credentials_or_wallet_bytes_emitted": false
+  },
+  "cleanup": {
+    "tracer_exit_code": -9,
+    "trace_exit_markers": [],
+    "forced_sigkill_after_five_second_wait": true,
+    "graceful_shutdown_verified": false
+  },
+  "preparatory_attempts": [
+    {
+      "path": "debian13-followup/runtime/failed-url-form",
+      "outcome": "Stopped before wallet/login creation: CATH main startup guard rejected http://127.0.0.1:18081. Corrected to literal 127.0.0.1:18081; guard retained."
+    },
+    {
+      "path": "debian13-followup/runtime/failed-urllib-auth",
+      "outcome": "Verified private login and anonymous 401 but reconnecting urllib Digest client failed authentication before wallet creation. Same-connection Digest test client completed the original scenario with authentication still enabled."
+    }
+  ],
+  "conclusion": "The observed native RPC scenario completed with synthetic zero-balance wallet creation and same-password reopening; address and encrypted-key hashes were preserved. Recorded payload syscalls show one initial RPC exec, one additional thread, loopback-only bind/connection attempts (all three daemon attempts finally ECONNREFUSED), and expected test-wallet/login/log/ring database writes. No unexpected child executable or sustained idle CPU use appeared in these records. This does not resolve the reproduced Defender detection or qualify a GUI package for release.",
+  "limitations": [
+    "Twenty seconds of scheduled idle observation, sampled once per second; counter deltas span the first through last samples in each phase, not a continuous whole-program CPU profile.",
+    "User namespace uses --map-root-user, not a separately provisioned host UID or virtual machine; host kernel is shared.",
+    "Capabilities were dropped and old root detached, but resource limits are per-process/per-UID and not an aggregate cgroup limit.",
+    "Payload and controller share the same mapped UID; writable test output paths are not tamper-proof against an actively hostile payload.",
+    "strace records selected syscall classes with 128-byte string limits, not every in-memory computation or all possible delayed/network-dependent behavior.",
+    "Tracer was forcibly killed during cleanup; no normal process-exit marker or graceful RPC shutdown was verified.",
+    "No real daemon, live blockchain, real wallet/funds, private PQ migration, full graphical unlock or old-to-new GUI/package upgrade was tested.",
+    "Raw traces and process log remain private because they may contain synthetic credentials and wallet data.",
+    "Defender CoinMiner finding remains unresolved; no quarantine restored, AV settings changed or external submission performed."
+  ]
+}
