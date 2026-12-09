@@ -1,0 +1,9 @@
+{
+  "scope": "isolated Linux regression; Android privacy-curtain session modeled by the real PqSetup class; no actual user wallet",
+  "version": "1.0.27",
+  "suites_passed": 34,
+  "pq_height": 4657,
+  "staking_height": 10000,
+  "linux_gui_sha256": "28292c8b7e6c604e2317649dbe8732d1c8d60eead8fa350b35f59e5913b8f0e8",
+  "production_ledger_changed": false
+}

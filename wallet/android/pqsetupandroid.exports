@@ -1,4 +1,4 @@
 {
-    global: _ZN13cath_pq_setup*;
+    global: _ZN13cath_pq_setup*; _ZN15cath_pq_payment*; _ZN20cath_pq_stake_wallet*;
     local: *;
 };

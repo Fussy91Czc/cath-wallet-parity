@@ -18,6 +18,7 @@ public final class CathActivity extends QtActivity {
         current = new WeakReference<>(this);
         applyCapture();
         super.onCreate(state);
+        if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false);
         if(WalletExtras.alerts() && !getSharedPreferences(PREFS,MODE_PRIVATE).getBoolean("alertsAsked",false)) {
             getSharedPreferences(PREFS,MODE_PRIVATE).edit().putBoolean("alertsAsked",true).apply();
             WalletExtras.permission(this);
@@ -30,6 +31,13 @@ public final class CathActivity extends QtActivity {
         super.onRequestPermissionsResult(request,perms,results);
         if(request==WalletExtras.CAMERA && results.length>0 && results[0]==PackageManager.PERMISSION_GRANTED)WalletExtras.scan();
     }
+    @Override public void onPause() {
+        // Do not let the system capture an open wallet in Recent Apps even
+        // when the user has opted in to normal foreground screenshots.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        super.onPause();
+    }
+    @Override public void onResume() { super.onResume(); applyCapture(); }
     @Override public void onStop() { super.onStop(); WalletSecurity.cancel(); }
     private void applyCapture() {
         if (getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean("screenshots", false))

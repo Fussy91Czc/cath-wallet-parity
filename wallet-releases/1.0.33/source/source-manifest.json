@@ -1,0 +1,4940 @@
+{
+  "schema": "cath-wallet-gui-source-snapshot-v1",
+  "version": "1.0.33",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "public_base_commit": "a759204c544ac8fe12fb62700d34cd5c15367b1a",
+  "snapshot_files": 615,
+  "snapshot_bytes": 9364655,
+  "changed_or_added_files": 386,
+  "removed_files": [],
+  "shared_exact_android_linux_source": true,
+  "public_baseline_source": {
+    "version": "1.0.27",
+    "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.27-source.zip",
+    "bytes": 4828687,
+    "sha256": "d1beeb0f4235c7132fdb0168ba6c296bb52fc646bab28dfb1296d86b6dcd7cbf"
+  },
+  "linux_build_gui_sha256": "ee929eeb70ac71c6b863375df62280e1908b33e36c7e57341bc96e77ae13a29a",
+  "files": [
+    {
+      "path": "wallet/android/AdsPage.qml",
+      "bytes": 2561,
+      "sha256": "40a023adec5a4285fb2a908014baa834fadf788d11893f61afa0934ff9b0646d",
+      "git_blob_sha1": "07c65307a160125f99f047f50d7d4803aeb0f0de",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/AltarPage.qml",
+      "bytes": 4464,
+      "sha256": "7bc6be7698a92ddbb8c63d47b68b7100118a1a1abb7b0fb0ffceb44757f0f994",
+      "git_blob_sha1": "c93c2183d4166645c151336d2446e22c74e0a2f8",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/AltarSymbol.qml",
+      "bytes": 2269,
+      "sha256": "1b394132461cea2dbf6650112205dcbcaf546efe07339dd6df477a5b18e1b7c1",
+      "git_blob_sha1": "43efe7368e9f04657e30c54d4e06678158400336",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/BiblePage.qml",
+      "bytes": 7986,
+      "sha256": "98e6b7d0ff6b5ff90cf1f584c9aaba42440a60b67abdf4aec976d6cac19411b2",
+      "git_blob_sha1": "209507ceb5d65638ace272631941b9126de63f91",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/BookButton.qml",
+      "bytes": 1349,
+      "sha256": "5aa51bee6c951db655872ceb4b86d5903f22b38f97b23f9efd5989215c7776de",
+      "git_blob_sha1": "0c5a39ceea9e6af4dc33159f7d32506b0c6a7989",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/BookField.qml",
+      "bytes": 500,
+      "sha256": "7d1523aeb871323578acbfda34b258159f06890013e580e4f6e451b181bcc09f",
+      "git_blob_sha1": "32298544d6caa4271d57f30c12192bc18a0b643a",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/BooksPage.qml",
+      "bytes": 5893,
+      "sha256": "a06f4aa5c8f697d5ee0411680a50046e0eb8ad4b31a9091afe135a6456b2ee83",
+      "git_blob_sha1": "c14d9708d75ba970ed68deab5705405eb5591da5",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/CMakeLists.txt",
+      "bytes": 29175,
+      "sha256": "7d7f68b045e679a9bccf3d28b2b86a7b8b6b1da3a0313290fd64c2134e488a17",
+      "git_blob_sha1": "dba6d6204651ff0bf07a5ed2d45d72cb566965e1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/ConfessionalPage.qml",
+      "bytes": 3577,
+      "sha256": "0cb97c054e1b020f036b160b83cbaf69cb99d8e1a8231df3be489413af5c4ca2",
+      "git_blob_sha1": "8cbe0dbac860f1d16161db5abaf6f2f653ad7b0f",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/LICENSE",
+      "bytes": 1497,
+      "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b",
+      "git_blob_sha1": "9bf3840d8a20572d219922a4a4662d60c727a099",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/LICENSE-UPSTREAM.txt",
+      "bytes": 2729,
+      "sha256": "271a86f102ea65c0170d35ea15ffe728dc382763441ea25700f3582b5e907972",
+      "git_blob_sha1": "a4b17c56da110dba8c6efb5cf6dca83618346d71",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/LICENSES.md",
+      "bytes": 1591,
+      "sha256": "28ccc6a77f244f2f1a96f452a9b8adcdf4cb914a00162c452abc53d07133e8b0",
+      "git_blob_sha1": "c89f55998ea51e8754fd2ad07b6dc10e6c4f6542",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/LanguageSwitch.qml",
+      "bytes": 1168,
+      "sha256": "880326b3694b19d7fd3faf6c8509b6157a8061430bde5099271a165cf94b881d",
+      "git_blob_sha1": "59c7e90d18e926a926d8cdba33766780ad6b7df7",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/LocalExplorerPage.qml",
+      "bytes": 4022,
+      "sha256": "c74fc88568a21de8a05cb31f4d8eac1f1ca8468ca182533582d17f7f4a533983",
+      "git_blob_sha1": "276f4c90a0fcf7b684df7290c6bdeb3b41b44179",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/Main.qml",
+      "bytes": 24474,
+      "sha256": "84dc679a426710214551fab0f3d235f50be825e0ac6b9308ddf9955c61fa6a6e",
+      "git_blob_sha1": "4793be280f8f12b3e77e8f3e794570b94f2f47ff",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/MiningPage.qml",
+      "bytes": 5949,
+      "sha256": "02580c75cabf926e3b9a5de68752a34444c3580dbc35543238ef6fbc93306c66",
+      "git_blob_sha1": "bf4a3774de3085dd592d0be61d545bda17f96a58",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/MobileSettings.qml",
+      "bytes": 5976,
+      "sha256": "b8ff9490067da2c11de99b553d89ebb8afbc2bb02b34f53fc66d7fb281ef729c",
+      "git_blob_sha1": "7973198e252572d785566ada68c832dc5081947c",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/NativePage.qml",
+      "bytes": 62299,
+      "sha256": "35330400369433801d70e86e7cc1523580838821ad5a42678c1aef655cb0642b",
+      "git_blob_sha1": "8761ffdcc406afc4bfcffcf9da8cd4e7f2033711",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/NodePage.qml",
+      "bytes": 7110,
+      "sha256": "8df3951e5ee6c89273877044e10d7e34670e12b18f9bea8d902fb5ff62399282",
+      "git_blob_sha1": "c2a46788d2301ce906605315dff670647251f0a9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PATCHLOG.md",
+      "bytes": 14549,
+      "sha256": "61b3855cc6dc9fd9ef025befba349598a30b77dcd7589bee6de7e452b43494a6",
+      "git_blob_sha1": "7890296ca9ddf061d814cecfe23e3a8531619523",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/PQ-PATCH-1.0.28.md",
+      "bytes": 1308,
+      "sha256": "1d234c9fdc64d502b6982313862475dcd733b601ce92df531fe2e2298dd51735",
+      "git_blob_sha1": "e3cf68436c7cd0b686c99ea6d82ea9abfa0539bb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PQ-PREVIEW-1.0.24.md",
+      "bytes": 1822,
+      "sha256": "32987193fe8fd9464dc23e193e4612083d718adab8873fd83e9fbfbd88becc77",
+      "git_blob_sha1": "2bbfb26e95ab12e3e5af073d6a6c1e2958bdddc4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PQ-PREVIEW-1.0.25.md",
+      "bytes": 1130,
+      "sha256": "58cc8e99553aa028d2266a07c35d7179585bd625644ab15ef3f4d80459de7433",
+      "git_blob_sha1": "47e743aa38449e1ae0b0c738913e8e577842d595",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PQ-PRIORITY-PRIVATE-AND-NEW-WALLETS-20261207.md",
+      "bytes": 2416,
+      "sha256": "0dce369b6e5df7f98a58946e96561464552917fcb48f355bcdf53ef5b69f9224",
+      "git_blob_sha1": "928fa2c10d229178d1a483b3fc177a3c4f26b040",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PostQuantumBadge.qml",
+      "bytes": 2980,
+      "sha256": "353daf6fb32b69dd0fd808e0473eda9324a97d6158b541eda4aefefef2a8e23e",
+      "git_blob_sha1": "7b86db215a19ec519b1dd5af11b1c82657d8fd44",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/PostQuantumMigration.qml",
+      "bytes": 9298,
+      "sha256": "b26123c53169ed6d7b2df2b9754787e7b373200b0cd01b148d36f4f65600ccee",
+      "git_blob_sha1": "8d0026eb3561f570ef15dfabb537aa84d644cca9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PostQuantumPayment.qml",
+      "bytes": 7184,
+      "sha256": "60145ebd651450ab00b04b895897f6c65b88fb22618ece79f5712e193ecea47b",
+      "git_blob_sha1": "c6aa8bdb4d4042393dce7a7aec1bed9e471c0609",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PostQuantumProtection.qml",
+      "bytes": 4412,
+      "sha256": "432a89ce02c9365f7ae1314655c02f39a639110f666d0193fd987beebfbbbf4f",
+      "git_blob_sha1": "246a74e9eb1d1868fe7bc9e4f766b64b91e0f51f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PostQuantumSetup.qml",
+      "bytes": 12815,
+      "sha256": "b3bc749cee7ced9b2e423b58464bf87da0f45da9e9c7086d7efd142400dc0366",
+      "git_blob_sha1": "d4ad590166414e8d0cc6eb3995b8308ae8df203f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PostQuantumStake.qml",
+      "bytes": 7166,
+      "sha256": "627a5b0f340d26882cc6203acd3b6307b9b9a9c23606e6c4c81978532f8bd4fe",
+      "git_blob_sha1": "b6db0245ef696d79e838b285be35ad167b673fd2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/PostQuantumVisibility.qml",
+      "bytes": 2955,
+      "sha256": "b12b5678230b31453500b4ca5da58dfe62369df453dd47146fe3f047f480d03f",
+      "git_blob_sha1": "fb33993a31f4e8174173a514dbb3a7da7c318277",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/README.md",
+      "bytes": 3439,
+      "sha256": "94d93f940ca1b7bf097b61e6173d05e24b1216e3bbc9904067f1c8d102614dc1",
+      "git_blob_sha1": "ce5d62df2b19d6cce54188b4d53bdaabae6ad7e7",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/SettingsPage.qml",
+      "bytes": 10956,
+      "sha256": "6535083f9ef397250baf0c2d63c56b9ed2f7317d5139daa68cc164962e7b57da",
+      "git_blob_sha1": "d756fb0e7b1aa78905e45df02b23e626a5600305",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/StakingPage.qml",
+      "bytes": 5269,
+      "sha256": "6d0607c4dcfc02d5fcd89ab478269b9a1905158530f64df7be25d0e955c009fe",
+      "git_blob_sha1": "b238ab68f2ae12983732ae04248e1cfa2faea888",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/addressqr.cpp",
+      "bytes": 2645,
+      "sha256": "5b2378de0d7607eb306fb018f33639aac8bd99a39a7b11232d70942a95afe8ea",
+      "git_blob_sha1": "7e6b853201fb08c12d35ef0cf5775f83ded87b20",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/addressqr.h",
+      "bytes": 246,
+      "sha256": "3b3ff8005e2533f8f904682f2c65ef3a960f86c4429316c6c0ffaaa487a3e323",
+      "git_blob_sha1": "f829ac0b08b8e27d61649a7c8cd2f1d96df84b9f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/altarcatalog.h",
+      "bytes": 698,
+      "sha256": "7a5622d58e033431aefe008fcedc7df0e95f3e6340c299242be214cff11d16b7",
+      "git_blob_sha1": "92fe25d00e2f978097e96c0be478d95c354f2321",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/AndroidManifest.xml",
+      "bytes": 3708,
+      "sha256": "dcc358c22f46fa10aeb452087fede976bb435ae1c2a861a37c49325438186010",
+      "git_blob_sha1": "141a9e6b56e15c2fd59dc4627271ebf10e85e1b7",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/LICENSE-LIBSODIUM.txt",
+      "bytes": 823,
+      "sha256": "dea1855c9809f3faf22aa4a1fba20ec8af5a5587f23115012e5b98279cedc4af",
+      "git_blob_sha1": "62510f35e28a5fb42fdd499b804e9176b6cf5522",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/LICENSE-LKCT.txt",
+      "bytes": 2729,
+      "sha256": "271a86f102ea65c0170d35ea15ffe728dc382763441ea25700f3582b5e907972",
+      "git_blob_sha1": "a4b17c56da110dba8c6efb5cf6dca83618346d71",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/LICENSE-OPENSSL.txt",
+      "bytes": 10141,
+      "sha256": "657443fd2340ed2d45d44ceb57df718bc810abcc060a9032f93759c4afab9fa2",
+      "git_blob_sha1": "4b795af43432317729abd8c400f25dcc8c49d287",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/LICENSE-RANDOMX.txt",
+      "bytes": 1561,
+      "sha256": "7d85758a95990168395d0940b2a103b6be0c2eba3995f00cbb59d23a86c2214e",
+      "git_blob_sha1": "b1572ae82433af4b6985acc80f8fdc7c8d1768b4",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/LICENSE-ZXING.txt",
+      "bytes": 13320,
+      "sha256": "3f62881f0566227a24b12e5a754cc79f39aaa94883038e95c94812e1f50af42f",
+      "git_blob_sha1": "510991edab065c65cbbad6a78355f230542348dc",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/cs.json",
+      "bytes": 323992,
+      "sha256": "ee2b2ddcbff0f79a198b7e2b173f88125aef6fbd53adb071069044b5300f65be",
+      "git_blob_sha1": "8c9d54b64ab6b6f6200f09518b2827d2a14c7059",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/de.json",
+      "bytes": 355219,
+      "sha256": "c368179823ba030371736cc759b50bbff4de0bd07cf1ab719ce4a38f8b02ff23",
+      "git_blob_sha1": "7bef2d3d7eee14d3f474c541a31c591e0b97d6c4",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/druhy-breh.jpg",
+      "bytes": 676542,
+      "sha256": "eeaed3412bbb78d1f6259a7409e165d9c13861180be844191cc70e66e8383a9b",
+      "git_blob_sha1": "9d9b9dcf066bf6996f9274c3a1f08874221a9494",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/en.json",
+      "bytes": 328096,
+      "sha256": "033d0e5ae11e3e2f52f6ea158fa3c714b3c832bef2ec53510242219ffacbf5b4",
+      "git_blob_sha1": "1727c431e84ce739ad88682a975b1d5fd76eed21",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/file0.jpg",
+      "bytes": 477321,
+      "sha256": "5e618d734fc532d7e5d70474e8e51b3397255f30aeb0e0f549902682cf64bd20",
+      "git_blob_sha1": "9b36beca75fc51acea359b7ddb583fe113e3c983",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/file1.jpg",
+      "bytes": 478361,
+      "sha256": "87ba815572e9b7131d5af1e6da735ee47cd829f6fe06fc8bcb94bb1767a5cfa0",
+      "git_blob_sha1": "b74fb7744adb2c0c8e3aa70d83dfca4ee212ae8c",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/obalka-cs.jpg",
+      "bytes": 76382,
+      "sha256": "a812a91c20747fbc0003c881f330c68dca4b7b001ce0825cb837a9bc98695252",
+      "git_blob_sha1": "734b3ba5ed2eb0928ecf296f9a1b65a2c2cfe4b1",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/obalka-de.jpg",
+      "bytes": 77559,
+      "sha256": "8833dba84596a2e7ff1894a4a62a9a6501e24c79e3ecb83cce7c19513b67a56d",
+      "git_blob_sha1": "a1d5a623979e3a50e449ac4692de4a424993ef54",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/assets/biblia/obalka-en.jpg",
+      "bytes": 77036,
+      "sha256": "e7cfe1efcf66f179cf7b1ae0bb0c2f540adc919fa0a38ffffdf982faeba97460",
+      "git_blob_sha1": "a5c6568f4040b4a5ee34591829a97c8ff6f3ca42",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/libs/ZXing-LICENSE.txt",
+      "bytes": 13320,
+      "sha256": "3f62881f0566227a24b12e5a754cc79f39aaa94883038e95c94812e1f50af42f",
+      "git_blob_sha1": "510991edab065c65cbbad6a78355f230542348dc",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/libs/zxing-core-3.5.3.jar",
+      "bytes": 607650,
+      "sha256": "8d8064c1636fdaef7189dd9055c7d59950a8940a12f2293956446ec3c109fd82",
+      "git_blob_sha1": "5730b5193c6b93971032f20030d76e473d125100",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/android/res/drawable-nodpi/cath_launcher.jpg",
+      "bytes": 10746,
+      "sha256": "7f856430fd6b054e98dc716c80439b20f75d8fc49c2d8457f18461ead7674003",
+      "git_blob_sha1": "4b7544a162fa5701bcf1dc30a8b1df6dacd155e8",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/res/raw/cath_payment.wav",
+      "bytes": 33118,
+      "sha256": "6fbbc06574cac48e554bdef77614e16c1b296307c9ce4a6a01f7b4d07c7db5a6",
+      "git_blob_sha1": "53b3be4bb5bfda7cfd95768a354d8453cd4ae893",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/android/res/values/mining.xml",
+      "bytes": 291,
+      "sha256": "4dd737b61a0d0f457fd135acca006f523c3e4d34a55ddc306c50c6555dcda780",
+      "git_blob_sha1": "035cfdbfc21e80825fd70b930210bc4198c724b0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/res/values-cs/mining.xml",
+      "bytes": 305,
+      "sha256": "0780bdb86be74d3f79bd17f6227e687876dcd15ff59b4fcfde2ae97d59d3374b",
+      "git_blob_sha1": "23f5f43a08616c9d8fb9ce49dd20885b711b3aa8",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/res/values-de/mining.xml",
+      "bytes": 290,
+      "sha256": "236dedbdffe40e673aff4b06c47dfcd3287d34ae65a58325fc31193b3f855ee5",
+      "git_blob_sha1": "891bd238df0c66a0089d5702297dfed55e324e34",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/res/xml/cath_network.xml",
+      "bytes": 336,
+      "sha256": "73bbdea7452664e06a1b7df2883a944dc3953321ed04202d2f8de3d3350ed2de",
+      "git_blob_sha1": "537d8cbfda9e85b7e7f09ce44baad937fbe9fb2b",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/CathActivity.java",
+      "bytes": 4069,
+      "sha256": "5b47735e34e2cb5af227435f7ba7555d7665bc5751f396635f2cda4f786e6eed",
+      "git_blob_sha1": "933195e25fc55595d9d05855676c26ab0bcb4c66",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/CathMiningService.java",
+      "bytes": 4076,
+      "sha256": "903fb99b4d3ef972ffef4c8ec39f42ba73f1f6ff3510a9b101f133b078d9d5dc",
+      "git_blob_sha1": "8dba546650d1717412208ec1149db029de7f2f91",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/CathSyncService.java",
+      "bytes": 6158,
+      "sha256": "f49af697c14aff2cbc1cbfd86fbf821d9e515a3e5d7583e5256bd085bef26115",
+      "git_blob_sha1": "4d5d81a6cce6f891c489b13e2944716db33c4f15",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/CathUpdateProvider.java",
+      "bytes": 5423,
+      "sha256": "a9c80f59de4211729e8c43d9887d82f3d2f7bf4c87f087905b7e672559c97fb7",
+      "git_blob_sha1": "e9f14cd5ed11441e0a5fe585a3a497387239c096",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/ChainSnapshotDocuments.java",
+      "bytes": 1094,
+      "sha256": "27b78cfbb307b762d0bcf3fb34dd18779605466ed1b1653041ba4186442113c8",
+      "git_blob_sha1": "d39b70cae1b4e0650b496b776b53b4aa265ae170",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/MiningDeviceState.java",
+      "bytes": 2412,
+      "sha256": "4cd5315711e5b392bdb3becb966cabe472725c9d9b18cc563275a4d74d256d6c",
+      "git_blob_sha1": "b39710b597f1898d0fb8105ce88a51508e2a4c9a",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/PqBackupDocuments.java",
+      "bytes": 2470,
+      "sha256": "a26491ab661653570ca2b0776675a5298a0596a025851f02a23dd6142fd99a53",
+      "git_blob_sha1": "f9c2a8d1950d7a9731a6ae75785bd2d0bdf2afdd",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/SeedEnvelope.java",
+      "bytes": 2195,
+      "sha256": "4d89d1b293f6bbf53be72433fcc31101d7122b3d4a5b951449dfc135df7651e9",
+      "git_blob_sha1": "4ec20468c8e83b84be7b0c06e8c4933ac5e1d18c",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/WalletDownload.java",
+      "bytes": 3874,
+      "sha256": "97669d4465e59ff303a13ea77ababd4401d43f3b495a093b1cc9b71506930f9a",
+      "git_blob_sha1": "2c49a111654bc520d070ece082372f7aaf452048",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/WalletExtras.java",
+      "bytes": 10922,
+      "sha256": "5b9c68c900d695ef2480c42c613d140bbda07eacfef55f99f19ad20c248ec794",
+      "git_blob_sha1": "4d8aa7abb1d5082efeca87444eabe5b58cbbfe2d",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/WalletScanner.java",
+      "bytes": 3259,
+      "sha256": "91b838483cc7614e605f2ae5f58f10a34080547880c0f35fe668349256ec18ad",
+      "git_blob_sha1": "2e55036b5919b93a0fb4f8298f2117ffce30c4bc",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/android/src/eu/lajkto/cathwallet/WalletSecurity.java",
+      "bytes": 14805,
+      "sha256": "28dc4b7bbdcdd6758919bcf1412f8726bb96d19138796fb334269ea8ce8738c0",
+      "git_blob_sha1": "497c2010f95a85c937f273ca51339c91be418407",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/assets/bible-cover.jpg",
+      "bytes": 136083,
+      "sha256": "37993f3813a504a9942469bf3f5e3487c514b129099af5fa4509c46dc4f57235",
+      "git_blob_sha1": "dc4520d92ddb51713bf97b9158997b5e90536111",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/assets/cath-coin-logo.png",
+      "bytes": 148169,
+      "sha256": "00c69c4420ddd2b2589a710e0e6bb0f007548cd1368d5fa556e0d0e7b0b95bb2",
+      "git_blob_sha1": "9614d8f18c27542898350da04933de214c0798d3",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/assets/cath-coin.ico",
+      "bytes": 98789,
+      "sha256": "224cd00397ec27a25174b4c76fa7e1f0c765f8b4c4b062cb078bd3b4c53cc3ac",
+      "git_blob_sha1": "2469c91bc7d7a7bd5e22dd83fde53cf9e3172e18",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/assets/cath-wallet.rc",
+      "bytes": 758,
+      "sha256": "2621a0ef8b542bb44db79804f391ad323df2ee57275b39ec8218da21bad808de",
+      "git_blob_sha1": "0482aecbb4f83830202beca14ecd1d00f2e64e30",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/assets/devnet-summary.json",
+      "bytes": 115,
+      "sha256": "d7c81076ff6bb4bde9379275eda714321566201284ab8d87c4769b8d3258a90d",
+      "git_blob_sha1": "3a0ab81c4ef2bcbe363d7d266924aee46d09f2a3",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/assets/payment-demo.json",
+      "bytes": 737,
+      "sha256": "ea081eaa5c49dcdee02ccdbe951720f6e7ab327b427b0ff76df088a7542c0342",
+      "git_blob_sha1": "04c1fcc264059e153f956e9a7b9ee2c54b8737be",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/assets/pq-shield-confirmed.png",
+      "bytes": 106502,
+      "sha256": "b06907a9ceca8b498bd193ece67bd8d618c80765fe4e40b3389ff7c853b6e36f",
+      "git_blob_sha1": "27bb1298d39de09d2fd2468d89cf267312480300",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/assets/pq-shield-inactive.png",
+      "bytes": 53559,
+      "sha256": "927c3056a9c606334187f2bdc7022034d4cac9aaf5e1f5bc3fdefcd19055e5e5",
+      "git_blob_sha1": "1a6eaad61057f14946ae5534fdaec590c66ca5f9",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/backgroundprivacy.h",
+      "bytes": 758,
+      "sha256": "b386766139c3af4b04a025968599442b40e8a263ac62524fa4001988e205ca7d",
+      "git_blob_sha1": "6c4b29859de8ea25021093a7e0c4155af97a8194",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/biblereader.cpp",
+      "bytes": 988,
+      "sha256": "8538dae62637b3be563baaed8161feecd3841db3f4999d1cd59a6ad026820fba",
+      "git_blob_sha1": "7032a0fffa44d68993b09f2f911ec865f4372fe0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/biblereader.h",
+      "bytes": 384,
+      "sha256": "43bebdd03c595d898f7f1baebd4eee3c8f91594fc58f9fd38695f70074814afd",
+      "git_blob_sha1": "fd079162a5d7e2599b5a30b84fa7b62adbc5d767",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/cath_pq_release_schedule.cpp",
+      "bytes": 446,
+      "sha256": "afe680924e1a9ba45a1f8a1d78b8d77efb3af1f7e99b090577b7aebf63e8d976",
+      "git_blob_sha1": "237a482e3751fd98214e59a51a8a43da8993675f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/cath_pq_schedule.h",
+      "bytes": 1988,
+      "sha256": "b01ca02a331030bba0a83861ae6516f4813e511a40c0eac51275b75b9141e514",
+      "git_blob_sha1": "bfbe76a8c9e344e787ef8f91c7b51ba5ebe416eb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/cathnetwork.h",
+      "bytes": 3037,
+      "sha256": "08adb8c7f708d6c023249fac452021ac239a9df5a27117e6905d310b61a9a836",
+      "git_blob_sha1": "d6c3d951425af56ce02a8d2b585c97072534d91a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/cathnode.cpp",
+      "bytes": 34486,
+      "sha256": "c416640c2a0119351276cda5507559b2590d0040b5bb2b4b746a9e3ccc16915a",
+      "git_blob_sha1": "72f8b3bbddd113dc1a281917528d5383a6399f76",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/cathnode.h",
+      "bytes": 6137,
+      "sha256": "526ffdb4c41f4608b06a60fc725acf1d90da707729e7e082f7a7eb95bfe64300",
+      "git_blob_sha1": "0dd90048c4c22bf3e72949e90fde860ce588a860",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/cathnodemanifest.h",
+      "bytes": 5562,
+      "sha256": "36b0a8663ba0a43ff7afa2ba5f121f546aaee328cb86027839d1f321d2f5b655",
+      "git_blob_sha1": "3bac78e270b0f9d2c73e0bbae6826d93154ac26a",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/cathpeer.cpp",
+      "bytes": 43747,
+      "sha256": "fbc3ca26afaf9b02652d31fce6c93ca30f6a1d99125f7ac3d8c34dbec389ad7b",
+      "git_blob_sha1": "dec5526f1df51dcd541e8745491a9c7db42e3baf",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/cathpeer.h",
+      "bytes": 1980,
+      "sha256": "f4729c7d4c203c1821de3116c6216cf8ac0873fc1a2a8510c3fa77f15c81586b",
+      "git_blob_sha1": "440093e5e9651daab39da2deca3a0bd0221559bb",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/chainsnapshot.cpp",
+      "bytes": 15699,
+      "sha256": "6cf64207f38f3aedb0ee389c112308e6d502cd3b7fb921157e27b26d2b0cd791",
+      "git_blob_sha1": "276eb9d9cb6855bb19fc368b33e80c29a07a8d32",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/chainsnapshot.h",
+      "bytes": 1178,
+      "sha256": "b86be89986ad0f21de883b9677f34d7d94986d5caa4fd047545df2fac61a3ce4",
+      "git_blob_sha1": "172bbd16d44489dd999cc941105d63c0a1989a25",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/chainsnapshotandroid.cpp",
+      "bytes": 7171,
+      "sha256": "1aa0d45338a11dc98f1d136caa08e322e162d4b4d5b44bceea57f6e1d99cdf87",
+      "git_blob_sha1": "974c9bd54b701d66e119c0474b2dbdf158480310",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/chainsnapshotandroid.h",
+      "bytes": 839,
+      "sha256": "4d35d840003d031eac05770b144598fe5e03f1d062cc259193e6eb885d5b94f8",
+      "git_blob_sha1": "1ad038642503f84b306910ef1156cd5762ac0962",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/classicalgorithm.h",
+      "bytes": 91,
+      "sha256": "114b85a5952e21ded2dd156ad9382e49059fb907db00b5b14095dcbb8711e90c",
+      "git_blob_sha1": "ba04f724ca19ced4a3215c4e5ebb17a121b773c7",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/classicwork.h",
+      "bytes": 5795,
+      "sha256": "eab10ed13e9790b97a21950e9ad4012442b8f2c5655a523dc50bc88d9ade2727",
+      "git_blob_sha1": "396a89607c433198cc821ccace52ee98acb312d4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/confessional.cpp",
+      "bytes": 5986,
+      "sha256": "1e70b926f3338c19ff77a280b57206791660ca68653ff4b27b2c1569827a4437",
+      "git_blob_sha1": "52fde2ee87d95207a1e4aed2f1359c3e235a80c5",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/confessional.h",
+      "bytes": 1472,
+      "sha256": "97734a450e94ade6b0e6bfe11854a8b467e87289d07260a1439d5a637864f2d6",
+      "git_blob_sha1": "2671c7575752b1a13dc98ef3115a0c4d7418c121",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/desktopstartup.cpp",
+      "bytes": 3041,
+      "sha256": "762328313b9bf8643c16d6a4f774085ef6da5cf7668c2e2d62ffb937417369a0",
+      "git_blob_sha1": "1aa990bd6789b1e10970c5fc81f69afdde86bfef",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/desktopstartup.h",
+      "bytes": 534,
+      "sha256": "3ed4b71df509b324b00fe8135a9f333539abd1e0106114d75285c6bb3248e37a",
+      "git_blob_sha1": "5128457342ddb37e466b37fc7746f5480b40af07",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/devwallet.cpp",
+      "bytes": 13555,
+      "sha256": "89d8423dc54d1b73da4eed6ac4d6074249faad1c8241f11b47db8c738d1186a2",
+      "git_blob_sha1": "83293ed6698bb4ddd07a156e8edb21a78c8018cf",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/devwallet.h",
+      "bytes": 1582,
+      "sha256": "203219ad00711242389ad3199aa2a507461f30e8692cf0d8023f732a0021b215",
+      "git_blob_sha1": "ac585fb6f7fadf9fa4de31d0e538b33c7f17c802",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/embedded_miner.cpp",
+      "bytes": 33508,
+      "sha256": "b7b343171aaa4450cd4b71e744a3334821d1e3fd697a64d23c96c77d8b465d16",
+      "git_blob_sha1": "4bc555be57985c15af217b408703693db7e52efa",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/embedded_miner.h",
+      "bytes": 1178,
+      "sha256": "ccc63cad6c824062a8d5b4defc3b1310e9cbbc001a82ea75a6316ec29cd2c820",
+      "git_blob_sha1": "08bc0e933608bfb7cb478ab61336175c27cd82bc",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/localexplorer.cpp",
+      "bytes": 6991,
+      "sha256": "e17ac626cd6c2ce7516f55faddeeff9803afc1a05ef7d36ee71494066c67e3f6",
+      "git_blob_sha1": "19932cf240e1e15ad4daba8dbab6d4e65ed2e871",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/localexplorer.h",
+      "bytes": 1444,
+      "sha256": "dd9994777b91a6584f35b31ab59851c80482a26541a976b3951cab4177c9f1b3",
+      "git_blob_sha1": "6d271011a86f6e7f10c805962c61aa3f3e0eb5b5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/main.cpp",
+      "bytes": 21207,
+      "sha256": "70bba9050aec0dd875def4bae3f753e9fed5e2c850861fbf1efe4d6536365968",
+      "git_blob_sha1": "c1a1a07678a2a9ceac6d417536c1834011a0e66f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/mining.cpp",
+      "bytes": 8518,
+      "sha256": "e0d61b1cea36c33fd387838abff47fd2b81ea6b74116b8b7100a19c226f23467",
+      "git_blob_sha1": "84bb3e89b3b65a9404268eb0819cb8c1802c089c",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/mining.h",
+      "bytes": 3998,
+      "sha256": "8ce7ced5e95f506ba81672dddf5f22a6278ec1dad8a15e2ca1051d28212a8aba",
+      "git_blob_sha1": "23747395d0c2055ddf7726c4ca467961ab28116d",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/mobiletools.cpp",
+      "bytes": 17295,
+      "sha256": "8cd25c6aa9d4053622ffac5102178da4af81652979d560054b79d4b8cab0585a",
+      "git_blob_sha1": "057ae8ec676b2bb1c6d80c26bd0ba2349a68e3a2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/mobiletools.h",
+      "bytes": 3831,
+      "sha256": "5a8ef5aab451f6dd54533775ca2b47fb7d036a028d31dc4ebbbfc258e21e4b85",
+      "git_blob_sha1": "205ede96c7fb33edcb4941a5226ee5469196fb91",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/nativewallet.cpp",
+      "bytes": 88934,
+      "sha256": "2b36f003d6b2e970a05ee8279011409cf97124886b8934b2ff464f1017932336",
+      "git_blob_sha1": "b763a7b3a63fd1885760d1ed32de77bb01214b0e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/nativewallet.h",
+      "bytes": 13182,
+      "sha256": "2798a51990fb5a2a65c24fb08ab01fc6fe4d72724ab1a97dd45144aac6122ad8",
+      "git_blob_sha1": "093a95a0ca18546ec42b4bc6cf7ce1fabecea86d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/nodebridge.cpp",
+      "bytes": 15582,
+      "sha256": "6d29162117f9ed548232a169529f94321fde8b230f600c93e1b4a14afb8d724b",
+      "git_blob_sha1": "0b7081523b3e206aee0ce4a379535ff305d29022",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/nodebridge.h",
+      "bytes": 1428,
+      "sha256": "63edcebc5e385037f9524d1b40a8f60748708da9d4cb60aeada49f85450ff0a2",
+      "git_blob_sha1": "37e8e52a120c6e479878d36eb0dc60cdefb9d2dd",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/paymentattachment.h",
+      "bytes": 4435,
+      "sha256": "558dea3fd9acf5b74f3122b9d94ca69788a455015036401a33005614738832d5",
+      "git_blob_sha1": "47b8dcd38c3565956ab2abc0e8210bb9fc65bebb",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/paymentvoice.cpp",
+      "bytes": 24570,
+      "sha256": "cc212be6dd2d6a2cf85e9bc70dc30233d711cc3e83b58398f76ecbd63617b596",
+      "git_blob_sha1": "6f01c9d8a85e3683b4d863a7e23e622d17ee04c0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/pqbackup.cpp",
+      "bytes": 5856,
+      "sha256": "df35fcde726319446969acf688e94d6ad1d7b62eba542d7fba254823a6b96a29",
+      "git_blob_sha1": "4bd2df3fbda8e188d93a753f059f1811b29a4452",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/pqbackup.h",
+      "bytes": 654,
+      "sha256": "61b9462a8b87bdfb2e2b1b50f55398a8e1d29caaff75792c9b72c04a5cc323ae",
+      "git_blob_sha1": "bd87b32406239dab70db016c619edcbb1fc98fb0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/pqbackupandroidio.cpp",
+      "bytes": 2493,
+      "sha256": "b1f78a3e1110011b71265ad90487c72ee01d7dfa992dc456638b3b716c645d21",
+      "git_blob_sha1": "57192833583e89a836ece48fc7326d0500852f68",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/pqbackupandroidio.h",
+      "bytes": 273,
+      "sha256": "d4129a722aa6295823f03d36fcfecc5afdfbfb684632f27e18c6f5132b1328d6",
+      "git_blob_sha1": "664f9f72e610cf83d10b782356adb25e75165ec3",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/pqenvelope.h",
+      "bytes": 3542,
+      "sha256": "d15d331435a2a2e789b834a560201ba9e245bb76658775f4043967661d6fe396",
+      "git_blob_sha1": "cc90de6489c346bb6d2d4747c17c85165d5c89b3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqjournal.cpp",
+      "bytes": 15967,
+      "sha256": "e715f7e628d9c9e9bbc5928cc3b28bbb5829ae13dad699f4c878136e24c2b71b",
+      "git_blob_sha1": "460aa08a2b8815ac7941d2ce8772513f83253acf",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqjournal.h",
+      "bytes": 2850,
+      "sha256": "273747ec26054c43d42089d12624b2394638b93b28ea4b4a63e5e664d082c4bc",
+      "git_blob_sha1": "a65a12651e51e756a2edc029dd1917ae9822aad3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqmigration.cpp",
+      "bytes": 25058,
+      "sha256": "ccd9d9f065fc5859cb54e909da1c5f12e191032987a7f5ec42727967de4de56c",
+      "git_blob_sha1": "2bbd67202b3c516979e5737f1c3dc6bb139efed5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqmigration.h",
+      "bytes": 2825,
+      "sha256": "5f4a4fdb3ac112f72c5c83eaf19f32bb64825caa4dbc3efb91c11528b367fb95",
+      "git_blob_sha1": "966416728df839ff87e7ee9b6fb9cdd51b7031bb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqmigrationscan.cpp",
+      "bytes": 9355,
+      "sha256": "629e35c1816a23898e48cebf5c71126f8dd227720116a142cbd16c0e3a174e47",
+      "git_blob_sha1": "b9090092b8459fab6eaf7eb4ce3aa7fc13bd2762",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqmigrationscan.h",
+      "bytes": 775,
+      "sha256": "33f343e0dbaa6481752fca248bb7bee3eaebcc8d0808351cfdc61f4814595a4b",
+      "git_blob_sha1": "4a107c4ee89ce0907191f58308c66f96421fc061",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqpayment.cpp",
+      "bytes": 18051,
+      "sha256": "03fd7f5a853eaab6e008e08f29614bbe8e5dde704242e201079e2b8f13d23cc9",
+      "git_blob_sha1": "8aa2ee36bd201f4cf4a420b9ff291d4881b32d01",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqpayment.h",
+      "bytes": 1801,
+      "sha256": "7f037ae5eef54d1db61978dce7ec2ae179a990e7530d3001d007b8863e7c44a5",
+      "git_blob_sha1": "0f193041b321d84a70aab7c3ca889ee3a3fa763f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqpaymentv6.cpp",
+      "bytes": 5385,
+      "sha256": "b71f2c236d67805e5ca29c8459cf2ff047b8e702d3bc1b3e408b2c8d43481aa0",
+      "git_blob_sha1": "7e616ba5f35ea1cfaffcb02bc265550f2068b81c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqpaymentv6.h",
+      "bytes": 930,
+      "sha256": "e0c64a8cb0df52194f65df80adcbf411319b5c9feb204027e36d50e09095ed77",
+      "git_blob_sha1": "8f1df8b27e168516df9d454c2fba759e8339bcbd",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqpolicy.h",
+      "bytes": 2204,
+      "sha256": "6444247573796583c2842ffe2c86eb7009d28848ce6ca37ea5039a741ff2a347",
+      "git_blob_sha1": "73c17d04206ff02ec81882771eadceb7f719a2fd",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqsetup.cpp",
+      "bytes": 11382,
+      "sha256": "192b4c39a150b133b63b86c747337b094c45757c45f1d060077ed6d57c827aec",
+      "git_blob_sha1": "db80a6e32ce9d69ddbf186a2c1070e33bfc16eff",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqsetup.h",
+      "bytes": 2435,
+      "sha256": "6b5abc13d8f211ed78347ddd5b88e579a8523c349aec5db8e5188d643a2f5ef6",
+      "git_blob_sha1": "98a9375161c2f2a5aeead7a2814c44253f4f292b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqsetupandroid.cmake",
+      "bytes": 2647,
+      "sha256": "03d0a92d89ffb4bdfd4f6051cdce72c872f429f2c0c152de6977559ee4df9f7c",
+      "git_blob_sha1": "fafd97958d992cd2dd570badbd8f74a50d55a41a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqsetupandroid.exports",
+      "bytes": 103,
+      "sha256": "c7fe43baeaa25bab0bc7c993191aadc6ef86cbbf0880b8fece3a4553ed7ef404",
+      "git_blob_sha1": "a490009b39bf827890e053dd5dedca060a098c59",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqsetupcrypto.cpp",
+      "bytes": 1855,
+      "sha256": "0ab501427140d2da44d33ec461addc86e6f8df11508e2e46dfc701abd1d1c90b",
+      "git_blob_sha1": "dfa74d1b97c24278dfbbeb4392ec7304439b9611",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/pqsetupcrypto.h",
+      "bytes": 356,
+      "sha256": "62eaad346e6430568ced571e373f52daa81c8344d3f05465c19344a48288181a",
+      "git_blob_sha1": "fc32a0836739b8f1744f9774b95309559e3d3cab",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/pqstake.cpp",
+      "bytes": 17762,
+      "sha256": "3f669c4be03c09e446caea0fa0289a2f06a3d4458f35bda463be4f276da09c3c",
+      "git_blob_sha1": "100f6bc2231b257144f2e98e9d33c0cb69dfedde",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqstake.h",
+      "bytes": 1905,
+      "sha256": "86822f0c19712fc36edf7cc1bd29a7821ff68830cf5e746025e65ea680e1004f",
+      "git_blob_sha1": "8b055e01cd008556ee219c28fc88b52b40a8175c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqstakejournal.cpp",
+      "bytes": 5201,
+      "sha256": "716cf5f829569f33d1243fac59418114a8a91937d2f2e48bb6c587d13a7131f6",
+      "git_blob_sha1": "c5723277b4e99f3f7f1bc3d0505f2a8e945d62c0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqstakejournal.h",
+      "bytes": 431,
+      "sha256": "57c75ffb9f7bbba6bc98ff83a1e97e961bcae2af48a11170638653934d2d90ef",
+      "git_blob_sha1": "b71e14733a8c9b42d346256f86c653a9b0afad7f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqstakewire.cpp",
+      "bytes": 8793,
+      "sha256": "5c424db3b8fe620e166d2cc28f9b38cd2c91bac0a01726c3fbbd62c418612449",
+      "git_blob_sha1": "6dc08eec080e449993f15a6981abb26e4041867c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqstakewire.h",
+      "bytes": 1231,
+      "sha256": "609ccaf5982f02e3bbfad548f871ac9b85235314f353b3ec62a93ecdee2fc3a4",
+      "git_blob_sha1": "a827dd5ec843f3f8a6ee8794243b3955ad00d7c1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqstatusbadge.cpp",
+      "bytes": 5243,
+      "sha256": "1438f3bb296aab9861106af719c08ba58f0e51edc9cba2415ff72761b659e3e5",
+      "git_blob_sha1": "4df7c84e806603613d795551eb17d0e8485179b9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/pqstatusbadge.h",
+      "bytes": 1003,
+      "sha256": "12346d020a34f928d1df44e7819dea9f473676b9fd88c31160793f05b1ade389",
+      "git_blob_sha1": "2e941b96a7ca59bf8779c33210d3d98adf3d7726",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/preferences.cpp",
+      "bytes": 3460,
+      "sha256": "d141198ef0216e832fbdd24b53578250f56231164c3f20a55d182b31fca57051",
+      "git_blob_sha1": "9b3194890d49f83fcd1b782c7d3415181cfa196f",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/preferences.h",
+      "bytes": 1303,
+      "sha256": "dce05f2eea7106a65653c73ff4864a890379db0035f5f1f4409086e793971fdf",
+      "git_blob_sha1": "0d20a9a759c63b3e78b45e2374b39b38642d64ed",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/randomx_mobile.cpp",
+      "bytes": 14608,
+      "sha256": "380df83b5dd24884ce589e57c3bba8a716561d8810d71d8517006afdde16a30d",
+      "git_blob_sha1": "e16befba376e738e2b1816375d530697b6afa0e7",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/randomx_mobile.h",
+      "bytes": 1504,
+      "sha256": "2525208205b521a428e6738855cdedfb06c7f5aba32ce3bd34162a8f01bf3a68",
+      "git_blob_sha1": "c4185b6a71bfc442c474a327ae9222a81661e570",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/randomx_policy.h",
+      "bytes": 4716,
+      "sha256": "e80a378709149ae2bbb60851839dfcbe28bcf5d821fcd6176e47d588e9f91c5a",
+      "git_blob_sha1": "2db049e7db637bf4af665ade60e22b6161a339d1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/splitpayment.h",
+      "bytes": 3125,
+      "sha256": "4f68fa98f3210e671b9b43ef6b9641ca5444be282a5b5b09de60c97648897150",
+      "git_blob_sha1": "9ab9f0383fbb76bd9a85ace18066a6563445e58f",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/PQ-BACKUP-LAB.md",
+      "bytes": 2575,
+      "sha256": "96e2a2590141228d71bd3d43082259b6ec6e8e9ba563a21d75e7e2871762ad7a",
+      "git_blob_sha1": "61d53b354711e2f16a481bb7fd1e583879eb4500",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/android/device_proof.cpp",
+      "bytes": 3879,
+      "sha256": "80a8464f185c8228f013a1e26da36e60567b50c9a6776f7c2827463ffe24f044",
+      "git_blob_sha1": "a7ef73d66e5f841b0f9714f40d2fff14460272de",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/android/genesis_control.cpp",
+      "bytes": 2383,
+      "sha256": "0547c28ed7c33a25523eaa4cd55c558014f9795ad930ad67324b1b6902440069",
+      "git_blob_sha1": "59181566c558a5e2f9a88f7b2266c65bfb1acf4c",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/chainsnapshot_qa_cli.cpp",
+      "bytes": 1015,
+      "sha256": "7598e399060bad37bbe388ae5e4dd5ac40d351ceb07fc788ee4f7ac89884bf27",
+      "git_blob_sha1": "3d346e3ae2b1521880276469dcfe89f63fca5520",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/fixtures/cath-node-updates-v1.json",
+      "bytes": 1240,
+      "sha256": "2071f643102a067d342f9a1fc2b90ed847d8eb250a492208e36ec27f395ed9e1",
+      "git_blob_sha1": "bf7c33dc46628aa70532d03181690f7d7cfbc2a9",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/CMakeLists.txt",
+      "bytes": 1516,
+      "sha256": "17e139e805d65b337077b5b6cab6b5eec79a43257cf9ff7dd6339a62e1db85d6",
+      "git_blob_sha1": "48e81b65c103a1108d2cccc998fb6c35b06b79c0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/main.cpp",
+      "bytes": 9385,
+      "sha256": "eea259ff8398d825a7812210017275bd6b8dc70d3092e08ebce11b5e0eb25b3c",
+      "git_blob_sha1": "9f1321006715993633b86095cccdc7402fb66ed2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/nativewallet.h",
+      "bytes": 32,
+      "sha256": "f40c3fcf18a2774cdd0f54fe15bb19e697edff2184b428eb2030d76453fdcc0e",
+      "git_blob_sha1": "d70406a13f03d5d199aa41e431d640ad74c5ce35",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/pqsetup.h",
+      "bytes": 32,
+      "sha256": "f40c3fcf18a2774cdd0f54fe15bb19e697edff2184b428eb2030d76453fdcc0e",
+      "git_blob_sha1": "d70406a13f03d5d199aa41e431d640ad74c5ce35",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/preferences.h",
+      "bytes": 32,
+      "sha256": "f40c3fcf18a2774cdd0f54fe15bb19e697edff2184b428eb2030d76453fdcc0e",
+      "git_blob_sha1": "d70406a13f03d5d199aa41e431d640ad74c5ce35",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/stubs.h",
+      "bytes": 2125,
+      "sha256": "7253575d22791e3e3e659df505457ab983487d6a056bf7c129fc5476d273f647",
+      "git_blob_sha1": "67a0e1a8f3aa0116f886f9ff0519a42946c20968",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/qt_lab2_backup_fixture.cpp",
+      "bytes": 3203,
+      "sha256": "9cb35e299c4f5a3841e6694ff0e046beb6c202d7c876d643836eb4ed58782aba",
+      "git_blob_sha1": "6b17c3cb913e16a704123ab8deb50bc1ba7cc382",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/qt_lab2_nodes.py",
+      "bytes": 4747,
+      "sha256": "f2ef688bb5426424a2e39397dba78f2794df612aab02ac965d4c065745f971e8",
+      "git_blob_sha1": "938891291018b0ef2870a05d3cace793b48391e2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/receipt-activation-fix-127.json",
+      "bytes": 355,
+      "sha256": "dac564c8b61b05f5946ed673afb3b7dc40780aaec8c04c2adb3477039c16297a",
+      "git_blob_sha1": "324b1ca2e43ed4ce4abeb43a494402012f57f22e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/receipt-dormant-preview-125.json",
+      "bytes": 374,
+      "sha256": "d3071cd2fd1a7e69d7c4aedf9435f2eddf23c6f03247dfbfe7c129800f4bccc5",
+      "git_blob_sha1": "690c08af5147f63d9b846f326815d5e6d272ce37",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/receipt-pq-onboarding-129.json",
+      "bytes": 564,
+      "sha256": "8da4e94d8abea20064ec648a0a3bf521dfae8805b9f4fb66ae4fa2e47c99a147",
+      "git_blob_sha1": "7a4806f4ef823b7ab9ce0b008a8970b10b1d395c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/stake_gui_e2e/README.md",
+      "bytes": 1912,
+      "sha256": "ca21c0e24f06b4bd422f429916c86c18e6f9741b39a56f536d7569f9276f5147",
+      "git_blob_sha1": "949f3415c6d2df5b61d6fad074956b153cf38397",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/stake_gui_e2e/driver.cpp",
+      "bytes": 12929,
+      "sha256": "0d969253f84d43b54b0a3e23d5c71a0f8382b8d52398c1bff50fd0ebf1e5e46f",
+      "git_blob_sha1": "a22cc298ab4380b20634385d662d6544d2de5dff",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/stake_gui_e2e/receipt-20261205.json",
+      "bytes": 4989,
+      "sha256": "dbdf05d1892449ab8aebfe992226ef87daabda2cf7ee990d02f66e5e1458ddf8",
+      "git_blob_sha1": "e20c1cd44df5441854c0818565cfaaf1b1eedb4a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/stake_gui_e2e/run.py",
+      "bytes": 12727,
+      "sha256": "99c87b148eee891f13e6baa5307c4d9b1cd205fc0aad63bca762103bb1ddea66",
+      "git_blob_sha1": "de3225829ff4abe5d5f309f00c7ae15557027219",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_addressqr.cpp",
+      "bytes": 922,
+      "sha256": "7797abbd21e2d7aed87e414dae08caf3e9ee78643f99302f844f725276365546",
+      "git_blob_sha1": "a8c782ca6fe1e7c647c18e8d5163e81b1c086e9d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_amountvisibility.cpp",
+      "bytes": 3545,
+      "sha256": "7dc2f01290c49bf91d2d8231389773f75541b9ee0899ce5c9ebc1f977ab35e22",
+      "git_blob_sha1": "90da1e1a5349e4e21782906a80d49ecad46a26a3",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_backgroundprivacy.cpp",
+      "bytes": 650,
+      "sha256": "a4bd370887929b3a34b2caf6954c372d500bf5d166b5e38ad8ecc47a1ac9b07c",
+      "git_blob_sha1": "4cf2a3c512a41485a87112473b2d5f5601a2d503",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_books.cpp",
+      "bytes": 5587,
+      "sha256": "027268786eb040b63c6a4307da77d36cb0f4af0a22f7e839cb52e4aba18e6a51",
+      "git_blob_sha1": "b270ad562163fa4d26877589bf9ac7dc1eccff85",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_cathnode.cpp",
+      "bytes": 9289,
+      "sha256": "c6ad841c0a76869a7637872a1a0c2c7578e54c28fd06de002481859f2d1c2640",
+      "git_blob_sha1": "21a9751ac7450cc98b8f84b2a597f5ddcfbeebe0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_cathpeer.cpp",
+      "bytes": 16168,
+      "sha256": "b9b425835adfc72da1f9653aeb997fe64c87c5706288a9eb2301b347a7bec8f3",
+      "git_blob_sha1": "3843ce042df17eba66d31775b09e097155a6b9be",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_chainsnapshot.cpp",
+      "bytes": 8731,
+      "sha256": "9b7754a5896d9a91dbea72287111f13f7fbbb2cf732dd8e7bf48ef1adb4ba7f5",
+      "git_blob_sha1": "6cec90f18f7861506e09cd96a914d04300960aa9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_desktopstartup.cpp",
+      "bytes": 1175,
+      "sha256": "6982cb4ae9417cd6771a2560ddc33c2fe877c702166a36cae15d263cae07c335",
+      "git_blob_sha1": "af3703a40ae2f0bf1b6a920ddaabc6eceea6f3c0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_devwallet.cpp",
+      "bytes": 5775,
+      "sha256": "00353b6f910cdf2cc8017e6b682a885788b77bd26e348a8ac5c1c2f60f64e16b",
+      "git_blob_sha1": "05a12182542e8154d9e261839ca741050de0ab79",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_draft.cpp",
+      "bytes": 1675,
+      "sha256": "1b20e6cfa6a0a3f94d4af95e6ddc201d4f553a60c370637a2b02f295bca6d6b2",
+      "git_blob_sha1": "acd5299c71643fda6128938ed794746e98fb501f",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_localexplorer.cpp",
+      "bytes": 10110,
+      "sha256": "7dcc7a3a93d03d258982154957b4a941c88e7ec4852d4fe8937e59f4cc686725",
+      "git_blob_sha1": "363ad69e99452494cd643065fe881bb788e99892",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_miner.cpp",
+      "bytes": 8142,
+      "sha256": "e59e708356bfd9a584d8b554cf81b3150787443b2a4b9e1a49353eacf436825b",
+      "git_blob_sha1": "7ef592692f57fd971abf68e6c40418bcde7faaeb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_native.cpp",
+      "bytes": 48606,
+      "sha256": "4089dc0174a63866f8017064b7d42449fa51db39e37ffa2b25a7c92aef2da080",
+      "git_blob_sha1": "5603e6d560aacd58a938f03723bab39b9b0b0dbf",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_nodebridge.cpp",
+      "bytes": 10341,
+      "sha256": "ad174b848800eef63abbdfc83bc5a06682558f5870c6900a01d4c3ac3f9ab6dd",
+      "git_blob_sha1": "5780b4315f81e47b747da62845c95820b9b6b5c9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_paymentattachment.cpp",
+      "bytes": 5648,
+      "sha256": "e235f3fa241b2b41320d245a2c97c13efb4cab96407febf26f43fcb6d3dc193a",
+      "git_blob_sha1": "d30dee49082c13fc6d50e1e28d9f86ef2cb92360",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_paymentjournal.cpp",
+      "bytes": 6402,
+      "sha256": "a7a660631da3381a3254611ce37b7e6b8c263ff8253447f9534a2c670fdc4b23",
+      "git_blob_sha1": "fb0af19f75d792cdb369de332240d36b1e90dee3",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_pq_backup.cpp",
+      "bytes": 5829,
+      "sha256": "2369d060bb089374299b964889bb360bac3077f49fd94225399eb2afe4586e77",
+      "git_blob_sha1": "f0299bc7ee1d58e33bd6e01377cae6ecaf777201",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_pq_dormant_ui.cpp",
+      "bytes": 6015,
+      "sha256": "b1984152656de93450487bcdab9734c9ee58208096cccb128cfa22f195759e1c",
+      "git_blob_sha1": "c3c4388785293c4810240f7fa48f62b444a526e1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_pq_recovery_ui.cpp",
+      "bytes": 8969,
+      "sha256": "8f63dc280d62cac987349fc1a497a800ffcba37d34895444c4eef81e14e3d993",
+      "git_blob_sha1": "89dce919b1cae5fd3ae6eca50d0d7de58c1baec0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_pqjournal.cpp",
+      "bytes": 10726,
+      "sha256": "017a5b23bd50681af68348c4c4d24202c34a0530cfb3bf5e9844a9ed27930495",
+      "git_blob_sha1": "c438a96930b074251f55a8d147b1e03d8822e088",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_pqmigrationscan.cpp",
+      "bytes": 6220,
+      "sha256": "719da59000e33988383a3c618285d7ad14ed340a8df239472c1b4ed5a53f45ec",
+      "git_blob_sha1": "38a087e5af29c7467c7ecc2552c8f57790720cf1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_pqpayment_profile.cpp",
+      "bytes": 6199,
+      "sha256": "0abad988b4dee763bc7aafc850dff428c2e4a6996ac2195ed353396e7905f40d",
+      "git_blob_sha1": "0ec9dddb3596c2f2384860d8ea6a6be518df7c3f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_pqpolicy.cpp",
+      "bytes": 3419,
+      "sha256": "aed09b7ea481f7686ca36ea2f0459000f997d75eba38fbb3dc850703fffe5360",
+      "git_blob_sha1": "32412229a61c5e3755a142d35b357940b4f0c6d2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_pqsetup.cpp",
+      "bytes": 9830,
+      "sha256": "160eae149f6b1cdc17227f19841035de4068314d3bb46c2a7e210dd1676237e2",
+      "git_blob_sha1": "15428659f73975a53a8700bcd74683601b143f7d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_pqstake.cpp",
+      "bytes": 7051,
+      "sha256": "23e12c215f5a4220f84cdd5cfb9c629bee155dabf7e84fd7cead2cff0b8fbf35",
+      "git_blob_sha1": "f8b6c7b43cfb3ee71616606126902fe729721dab",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_protection.cpp",
+      "bytes": 4269,
+      "sha256": "f4f02a5adb6acd6c2930c386e769ceee76b54d46f19beacd45df1ce2a16ea575",
+      "git_blob_sha1": "1109f36bb694e6357e6bf18a3d00abbe23035f2c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tests/test_voicelimits.cpp",
+      "bytes": 1841,
+      "sha256": "1da9891bbe14e04716a411a2ac7476de0c60353ef21f72c4cd7bc45ac796d946",
+      "git_blob_sha1": "a93456872aad8a18aa9ff1217ad326a280da92de",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tests/test_walletrelease.cpp",
+      "bytes": 2128,
+      "sha256": "157ce432e0a102bf7e9e4750f26eb3e6fcfd7e0c974a4aede35ef8166fe7d840",
+      "git_blob_sha1": "559f0463d125d1d1d367aa4a98aabe5caa35ddad",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tools/ads-campaigns.json",
+      "bytes": 29,
+      "sha256": "f7f41dd8808dfd9e5df961b0e8334564f58cb9b4b96268ba652d1b5c298bbac1",
+      "git_blob_sha1": "07379530ef42b6a3dc23160d77628adc892d072e",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tools/build_android_pq_openssl.sh",
+      "bytes": 1437,
+      "sha256": "2ae767a072d13666e4a80cf36ba12911ad7d29bfb273abc4653c38b5138228ef",
+      "git_blob_sha1": "d0b1a0c17998de3bdd7d064bcd519d210b60ed52",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/tools/import_bible.py",
+      "bytes": 4725,
+      "sha256": "39bc50bec3a01d6af8edff3d7faeeff5fd9223a46ae7a9833c77fa114fc72d9f",
+      "git_blob_sha1": "ba387662d57574e1f20b9580f0862989da3833a6",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tools/payment-voice/payment-voice.php",
+      "bytes": 10324,
+      "sha256": "c20b48dea0ea38849ba6752e35f85fcbbb08445eb3ed261a5fc5cfeea0f4e136",
+      "git_blob_sha1": "32445080afb3a257db608b35af69c886a335dc7d",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tools/payment-voice/qa_regtest.py",
+      "bytes": 5783,
+      "sha256": "eec5ac4e398b682721ea0ffb67ec4337ab4f7aeeffbd4ea2b97b5d9be891b51c",
+      "git_blob_sha1": "bed4dc6a2a152e33f11734b1623940e61afb0298",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tools/payment-voice/qa_voice_transport.py",
+      "bytes": 13611,
+      "sha256": "3059e21df7df10d3dba04cb4b84bf68ca8dd71e1b689200ff81063961f0a2cbc",
+      "git_blob_sha1": "39df4fe458714abde67391ea0ca0b9b0c83b9dce",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tools/payment-voice/verify_spend.c",
+      "bytes": 3693,
+      "sha256": "1a9ba7750ed317ff16f8853dfd552ba929362504c905be751fe0ed83570c5068",
+      "git_blob_sha1": "7d6613f8c4e110951a38438c4d1acae8c40bf1d4",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/tools/prepare_android.py",
+      "bytes": 3910,
+      "sha256": "758c773a5409daa232f535c20f8be8790c9e89a1173f2d74385ea29db0cb8bfd",
+      "git_blob_sha1": "28cb3c8bcfad758dc7bb28d10e9e9f379416093e",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/translations/cath_de.qm",
+      "bytes": 226396,
+      "sha256": "ddad17be5449fc613232fd4232d5250304be104f86dba902dee8a9e99e7aed3c",
+      "git_blob_sha1": "48229a930fa9c49fcd6ff48438e58b971a2bdd63",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/translations/cath_de.ts",
+      "bytes": 250346,
+      "sha256": "fbab9dfe62983dd9fed35061cf46e3d650bc60f34e0f7c66273e61471159fede",
+      "git_blob_sha1": "3660bd98cf95df523f85b0307a1f3b3b36b41a9a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/translations/cath_en.qm",
+      "bytes": 205146,
+      "sha256": "0521239ae0518fb35d0767ffbf114813a868e172512f2c3fcd2986bdaaf3cb1b",
+      "git_blob_sha1": "2ba2e881851ef4bcc42789652e9d051a69f11fde",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/translations/cath_en.ts",
+      "bytes": 238603,
+      "sha256": "90655d2093657c6ff9e090e328fda0aadfd2a40c393a869fd85feb4ec6720aa5",
+      "git_blob_sha1": "d9a3ffe82ce5eb1a6368a3c44f71acb943e0d483",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/variablesymbol.h",
+      "bytes": 1547,
+      "sha256": "46f72d357b8198a23692ad2a57a5360a7e959e9860adc7f60a4a96e3012b9de5",
+      "git_blob_sha1": "bc2b6fb49aed770dd20196c96d351cc5c20fce09",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/LICENSE-LKCT.txt",
+      "bytes": 2729,
+      "sha256": "271a86f102ea65c0170d35ea15ffe728dc382763441ea25700f3582b5e907972",
+      "git_blob_sha1": "a4b17c56da110dba8c6efb5cf6dca83618346d71",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/amount_format.h",
+      "bytes": 3086,
+      "sha256": "43ec2a4f190b902170e3e0fcc9a41d2f89c410d600cffe9d69884d9575366f43",
+      "git_blob_sha1": "9657b86ee60c650dfc717ceacc8074a7c4fe6bbb",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/qrcodegen/QrCode.cpp",
+      "bytes": 28562,
+      "sha256": "0bc2f1d4208463156f9558520af4f00a215ee183ea9426f611ab54e7c62b5691",
+      "git_blob_sha1": "b9de86215e204a2ec3d33f15e18f40e59409617a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/qrcodegen/QrCode.hpp",
+      "bytes": 20659,
+      "sha256": "6961ccf04acda6dd6da2e542b28634ccab5ac8073163f9cb64e7713eb39712d5",
+      "git_blob_sha1": "7341e410292001e3f6ab1c95c3511cdf29cf9bae",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/randomx/CMakeLists.txt",
+      "bytes": 9311,
+      "sha256": "1b0b4474f95691da85a0d69ee4ffdd61018ce6003eb8b429bdae42b199095234",
+      "git_blob_sha1": "a17ac3ea96e9773765c80266ba607717c5af5764",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/LICENSE",
+      "bytes": 1561,
+      "sha256": "7d85758a95990168395d0940b2a103b6be0c2eba3995f00cbb59d23a86c2214e",
+      "git_blob_sha1": "b1572ae82433af4b6985acc80f8fdc7c8d1768b4",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/README.md",
+      "bytes": 9597,
+      "sha256": "1941287987981a4bce8a41e05ea65c215d0ad0b62a5e45df1f726c81cf9c24a2",
+      "git_blob_sha1": "2c9bdd318b099afb6f25f0d0ef19af99ffbd1456",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/aes_hash.cpp",
+      "bytes": 13182,
+      "sha256": "01901c2b7511c00547969039317ce370ebb8d75d35f55c26a3e117dbe77b063c",
+      "git_blob_sha1": "a3b7395bc3cc46f57a513cdfa0e8fddd7cf13840",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/aes_hash.hpp",
+      "bytes": 1943,
+      "sha256": "322ee47cf6587da3cb4648db2d7c3f14ee82e9d2b7e92030e685c3546efbfe4f",
+      "git_blob_sha1": "9f75f73ae706043e9e57a667cbe5e381f622338d",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/allocator.cpp",
+      "bytes": 2321,
+      "sha256": "d78c7a28a3de027f885a99cddb0fad9a61cc49a0783f1ba367e6d3f3fda34128",
+      "git_blob_sha1": "bcee0f6b648a23f62f3c1c2182ee5890d686016a",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/allocator.hpp",
+      "bytes": 1827,
+      "sha256": "4b8ed62b772fca75cbfe2d3a18eb1c6823576df4e9371c6988b1f0d3005f7bb8",
+      "git_blob_sha1": "d7aa3f95d7b8776c874dae3582d25d4c889a16b1",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/argon2.h",
+      "bytes": 8693,
+      "sha256": "f4a952bbdb27fd4ade4fc1c9c0128a2502c7e36bc360f458b3070efb4c56d9c8",
+      "git_blob_sha1": "9052f42a5bd86864c4a2a981b88bb3268b59ebb8",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/argon2_avx2.c",
+      "bytes": 5704,
+      "sha256": "2f92b2688de14a29a0c5778e53e19443f56b14315563d10bebaf0cd5d86705cc",
+      "git_blob_sha1": "2135303262754299347918703c02e91ee02153cd",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/argon2_core.c",
+      "bytes": 11806,
+      "sha256": "0a61aa1a747f53ac9d108c9ad5110681bf802643f347158f414df5fac8b17fab",
+      "git_blob_sha1": "f2e7f3d1a8c5398b9509f0877bd46a4630e28ca9",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/argon2_core.h",
+      "bytes": 5944,
+      "sha256": "e8c7a6c0010e169d96cbc7b7116f82aa500f84bc60b05f12d2344bf7364c148e",
+      "git_blob_sha1": "def27c6dace74a73f42553ecafd4ece44706e99d",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/argon2_ref.c",
+      "bytes": 6667,
+      "sha256": "5c2f9e59e7b7f7b252a219f46dcae28f67c7e35f03a7e489eae7ed82ddffd21e",
+      "git_blob_sha1": "dc4a8049b5e1c76aeba0d602a7fb8163e79e2647",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/argon2_ssse3.c",
+      "bytes": 5863,
+      "sha256": "087d0112497fdc359fed8697c8ea76e429f9910a2f3eab92d9ff398412e8e707",
+      "git_blob_sha1": "778edd7de6c76e65b78b04ea523fdb6bd64769f3",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/configuration.asm",
+      "bytes": 1438,
+      "sha256": "e32986858ab7399d32a4b6eb3d130037f34c205d1da7415713ad9f6fd3105e76",
+      "git_blob_sha1": "794d7ad0192350c2920e571590d56585e18ac5e0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_epilogue_linux.inc",
+      "bytes": 138,
+      "sha256": "0187b457c75dbf5890af8b34050a44eb9cd8f1d53799babf214800d4722cdeb3",
+      "git_blob_sha1": "eaacae5473c24b4a56d0c2caffb4d25195a8e0d8",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_epilogue_store.inc",
+      "bytes": 565,
+      "sha256": "4b06910eb5a0b1b03dde396042077dbc57343ad00a8ab786d38340ac55c2d79f",
+      "git_blob_sha1": "b94fa4d993e95a208898e51724beb99cf811e8cb",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_epilogue_win64.inc",
+      "bytes": 545,
+      "sha256": "0017295562d15b1228f8c8e8581a1da1d048cbb1ce8ebd5026871201d70dfc02",
+      "git_blob_sha1": "8d70a0a3f1fec9006534f0147198988c5d46d490",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_loop_load.inc",
+      "bytes": 716,
+      "sha256": "4bf2934b9a1a2378628b09fe14816ca91caf99ce166ab2880c6c04030d0d30f6",
+      "git_blob_sha1": "c29332313c8192c7418c0c73c777b4dbf9f0dd80",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_loop_store.inc",
+      "bytes": 457,
+      "sha256": "6de190449920c7469cdaf86fbb06efda16f866362cae4e21020af80865656d8e",
+      "git_blob_sha1": "1ba1635c6b38cb1a073aa73ca5f576ea86da75e8",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_prologue_linux.inc",
+      "bytes": 751,
+      "sha256": "f7f3b83b547e3589861878d585d4a3a2c63bd719b8d26beeb93dd7069e7657fa",
+      "git_blob_sha1": "033584a7eb8ae75c625a83f98b788c3e2caf3ed8",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_prologue_win64.inc",
+      "bytes": 1151,
+      "sha256": "3b6f48877edb2343d4ee74ea0eca0fe3956e6a71116c4093ecb4c923c99a25c7",
+      "git_blob_sha1": "10f21d3750e80ddf13238c58ec33540315a578ae",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_read_dataset.inc",
+      "bytes": 569,
+      "sha256": "105076a39f38947a4bd686ca4a34d7b50faacced795bc5c5e078b1c01c88164b",
+      "git_blob_sha1": "9c61092f9c63cd20b974317bd6bd12e251336fc9",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_read_dataset_sshash_fin.inc",
+      "bytes": 269,
+      "sha256": "a036daeccc0dd8fe6d880068c785f9df98874bf764fc7e6d5a11249b5689e1b4",
+      "git_blob_sha1": "f5a067d2ca9727f205a4be67ed6021b3d65820b2",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_read_dataset_sshash_init.inc",
+      "bytes": 557,
+      "sha256": "d63679f3106daed137453bbc3809b8f4e1e7abd7b103c6bd3356ed6508953b3e",
+      "git_blob_sha1": "9491f3d2f789adee743bcfdfb224ec0dc61356d6",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_sshash_constants.inc",
+      "bytes": 581,
+      "sha256": "ac099ab22ebc891e8c9a4dc0d98fa22c8fe48f9e6143fe9c7090d93e2ecebd61",
+      "git_blob_sha1": "53dc1755cb78bc7cff0cb63bfdd1e66646453dd0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_sshash_load.inc",
+      "bytes": 227,
+      "sha256": "c5a85a7a2ad8e31c78905b5591f14d18ea5293c9576c7bc1f08c63c2e55ac6e6",
+      "git_blob_sha1": "535135691c3f0bc21c9060a57c5257c44991b112",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_sshash_prefetch.inc",
+      "bytes": 82,
+      "sha256": "84efa421595bbfe89655cf2d055565214d730d08025d2c334e53ecba6f6235c1",
+      "git_blob_sha1": "26efb51590e17416a81a5bca110fe164a3501622",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/program_xmm_constants.inc",
+      "bytes": 221,
+      "sha256": "5a7275138872f53b3312c3bb4fb834842c1d04a1bca91fcfa9be33072eaea4fe",
+      "git_blob_sha1": "296237a45c9d4cffa99754c6b2c68093046b5cdb",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/asm/randomx_reciprocal.inc",
+      "bytes": 78,
+      "sha256": "374837203e27902d778be47837d3c00d0713eb8ab3ab0c9b87abbe470acf2519",
+      "git_blob_sha1": "e1f22fdc64d5afa0ad37314adc9d9eea75adb429",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/assembly_generator_x86.cpp",
+      "bytes": 23658,
+      "sha256": "1d7534db165eecbbe7418389e2182754e10f61614b9f8939c9dd7a7a5e288ea8",
+      "git_blob_sha1": "1ce31dd55ea6684dc20b73b1c5e554d9b0a46ec0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/assembly_generator_x86.hpp",
+      "bytes": 3490,
+      "sha256": "d2243ea7e1bb10e8696dc6523ea6715f3227c144ea6ce39cede83e62e45176ef",
+      "git_blob_sha1": "e9623988512b8d019fec66a207a88bdd0e68d122",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2/blake2-impl.h",
+      "bytes": 2630,
+      "sha256": "53a14224755794ab8ad8107b46c3988ef2e286cc5deae6a8e58f635c057db083",
+      "git_blob_sha1": "617f7c8a3db78074864479c8d55dea625d67ec71",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2/blake2.h",
+      "bytes": 4188,
+      "sha256": "cda3a6be40c12e29bae4ee34838e887145e2524a170a51f58727f788d357f56f",
+      "git_blob_sha1": "3d15be13687a561477e7653fe06f1fb3ce9de389",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2/blake2b.c",
+      "bytes": 12512,
+      "sha256": "71284511ea05c25665bdd47114ff7e63a478f2773c3af557ca2fb56db29de721",
+      "git_blob_sha1": "b9f1b565c3be53d6d1ebd0a5434ddf5a4f7a3ff4",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2/blamka-round-avx2.h",
+      "bytes": 7676,
+      "sha256": "099bd60fc5978c782b46a72acee73ff16f8b6c2c317ec77e9174d22799dde921",
+      "git_blob_sha1": "4838261790ffdaeb30542d38914b06658fb6fc46",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2/blamka-round-ref.h",
+      "bytes": 3819,
+      "sha256": "fb5066c13e1144dbabcce2a813eca0d15fbb2e20b71b58b02a05602ca61a4d48",
+      "git_blob_sha1": "f1fb50bf8d4b16afb7dced5cdd4c28399ba4aece",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2/blamka-round-ssse3.h",
+      "bytes": 10029,
+      "sha256": "48fba2c681dd8423acc1a5bad33f4e5b179e25462b3b1f53061d3054d38d2982",
+      "git_blob_sha1": "f2d3b5d05b8df28ab10f75930f0eac09742281f0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2/endian.h",
+      "bytes": 2525,
+      "sha256": "72ec4133549838be4e0574d344fc9b57627c97060c57f9f73ddd0f4d96a2a2de",
+      "git_blob_sha1": "c7afed261abe664561797418b88b787fcc8d2227",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2_generator.cpp",
+      "bytes": 2356,
+      "sha256": "6aba8e4565e38583fa1243d2ad75a2fcf2aea33de1350ce8b790abd5cfacd920",
+      "git_blob_sha1": "3f2d028c3d7db6cad99034af07b924a5b241e4e7",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/blake2_generator.hpp",
+      "bytes": 1814,
+      "sha256": "a74baa4c6207d8c9e003243c930e9ad35989d95cd3afc6c8768ce36870fca0a7",
+      "git_blob_sha1": "5e7f61f25041ff8ccadbfc825508551e3a6b079c",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/bytecode_machine.cpp",
+      "bytes": 13071,
+      "sha256": "daace726eca1e4f78b08383d613db2e5ddaa3cde860e35f93da34dd1c5da9280",
+      "git_blob_sha1": "1d00d0959ec08804e9e041f4aabb590919d8fbe4",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/bytecode_machine.hpp",
+      "bytes": 10159,
+      "sha256": "0403c4f6c924649f7c55a2b5c18f8d3268d04a57782c94e02c058ad6fea92d0a",
+      "git_blob_sha1": "5e82e0d3713269ffd6bb1c37968af1e0150c9fa5",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/common.hpp",
+      "bytes": 10090,
+      "sha256": "e26ff6ebd19fc771ddbc3045a78056dd9e5302d7e43ced175bbfe57c5a13e472",
+      "git_blob_sha1": "9dbea0bbe650e0e87a7b61be82843e845671cfd5",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/configuration.h",
+      "bytes": 4612,
+      "sha256": "637719f77c263cab40ca306ca0326ef37d6f6eb12564c7feb5c74c0426c74051",
+      "git_blob_sha1": "84400ddce3119ae69ffb987e0156dd7561195d50",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/cpu.cpp",
+      "bytes": 2527,
+      "sha256": "2f3c67316ecd9e116fdb781e842dfd0714d16a5c19fdcbfacaab06d10c5874c8",
+      "git_blob_sha1": "44ac402ce326d1bda302e712f8c71fad731e1c90",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/cpu.hpp",
+      "bytes": 1767,
+      "sha256": "44e5de2d9c94b0873cb9de6c1273251dee1035262ed07db2300d33b705c3d9a3",
+      "git_blob_sha1": "516dd47a282cc15f1e0cdd86b6abb431a28724c0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/dataset.cpp",
+      "bytes": 7277,
+      "sha256": "a4ca8710e549002e9d27327b0b3313e89b1d99674bf914b2c47859ce2d753da6",
+      "git_blob_sha1": "7ebf1bca42afc851fc757a7e55ce99e211d851c2",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/dataset.hpp",
+      "bytes": 3906,
+      "sha256": "45a0c981c4615a52ae16003611153793fbcf65a8aac4046afe4b9fb2433cd182",
+      "git_blob_sha1": "d01911f9a82836d72067d3e09b16dd00cce031bc",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/instruction.cpp",
+      "bytes": 11194,
+      "sha256": "afe99f70c99d59021c21376ab8721c06ad543136e937092dd1559e991a36757b",
+      "git_blob_sha1": "12e6f49b971c24a73c1a826dbc616204056ee161",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/instruction.hpp",
+      "bytes": 4518,
+      "sha256": "aa66ada9914850ab00641a7fd31be02705218baa8caaa6819c9607681ecfc7d4",
+      "git_blob_sha1": "b1863b5edb2ce6ff8f2b85612ba6bc21f58e328f",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/instruction_weights.hpp",
+      "bytes": 2810,
+      "sha256": "cdc3025870d64d53685a434a2744ebaca6510e3bee8dc0ec8a46d6e962f06e4a",
+      "git_blob_sha1": "f6c887349db2381a7f77110d8dbcdf60c42cc21c",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/instructions_portable.cpp",
+      "bytes": 4975,
+      "sha256": "bd2b2f8c3753b955e1932688c70c2c2966b7c467f8139ce5a53c94276404323e",
+      "git_blob_sha1": "d74672714982282771371a6332bfb22b0abd287b",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/intrin_portable.h",
+      "bytes": 19145,
+      "sha256": "ce09d4406a7c4f0b70eacb3dd93fc061921cc0336dfc70253294df62efdfe353",
+      "git_blob_sha1": "50020c3e2fb312994f3dd633103b93301045b432",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler.hpp",
+      "bytes": 2642,
+      "sha256": "e05c9aa39d6fb9979297d0e543af70978fb05b22bdb60f7c747c21d1fc0aa049",
+      "git_blob_sha1": "5b76fa5f9ed6f42a797d7cf70a61436b3d6df902",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_a64.cpp",
+      "bytes": 32388,
+      "sha256": "ad38b975bec4fc190d3217cafa926d8295c710cf91badbe0dfc91c96dceb6958",
+      "git_blob_sha1": "2de66d0ccef94c480dc2b990c39cb3eed7c2649e",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_a64.hpp",
+      "bytes": 4707,
+      "sha256": "db34c287bc63f8ed57dac6e1416579f2d2b9d7a6d2d8e7c26a266f6630fd9184",
+      "git_blob_sha1": "f8484c083f1fc2653e7a851284e3a31d6f629795",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_a64_static.S",
+      "bytes": 14217,
+      "sha256": "91585823fc8ac9492be4bd7e87226e349dbcd6dc71fd5d6fe2be7e965dc781bd",
+      "git_blob_sha1": "bad9db886cc62a105ef4a084f2fcc2248a7b8df4",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_a64_static.hpp",
+      "bytes": 2563,
+      "sha256": "6450cc9f96c2a1df4e1c5f9f3a585458e1cdb87b1b22bb1bd1feb7c9b9416faa",
+      "git_blob_sha1": "a9b922e29c1c62325093848a67bd4eec142fb096",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_fallback.hpp",
+      "bytes": 2453,
+      "sha256": "fb17f5f61a9c136e1f6e537bd09056a719fc6c14b02e15126876c5aaaad7ea4a",
+      "git_blob_sha1": "57a6dbf99cf60f3f26f8135f56358e7129a23a42",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_rv64.cpp",
+      "bytes": 41552,
+      "sha256": "a6f7037bdff2e91e420ffee6941af53fb9e612557b1b33bb1eabada5ccd78612",
+      "git_blob_sha1": "91f42f0962cda87044606b109dde805436a8b5b9",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_rv64.hpp",
+      "bytes": 2474,
+      "sha256": "c17087b089fa54b1e4cf9399b65ca773ea93e69ce6c688b71b77451156ddd7c2",
+      "git_blob_sha1": "aaae57e3646a3520c104264a21eee47fd9a5f3d5",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_rv64_static.S",
+      "bytes": 26996,
+      "sha256": "7f3f0d0e821d9cb4a4463f93779c3c305039ab6204853c6da1f219983d76c7a5",
+      "git_blob_sha1": "240bbf5f4c384eaba8c4312bd46ca7050ff60b0a",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_rv64_static.hpp",
+      "bytes": 2321,
+      "sha256": "528376776d8ba68cfa7aaa001535f535e4583e3a254c1c6d8283e16c84c50be8",
+      "git_blob_sha1": "656623c74c9e8ee69094cf0c66b884b8e9b8dbfc",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_x86.cpp",
+      "bytes": 27084,
+      "sha256": "9122b0973a436768b709c339ae66782bef847d8c9d27542f905d2cfc0af1d83c",
+      "git_blob_sha1": "785ce5f590375e49920550be766f3c95658b8589",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_x86.hpp",
+      "bytes": 4626,
+      "sha256": "802e8ac6e11eab2d1bc5623a71bad800f97b6ccdda1205468fe7eb545e529e9b",
+      "git_blob_sha1": "e95685f9cf42fa35145d642e820095179efb3144",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_x86_static.S",
+      "bytes": 6278,
+      "sha256": "79a2ced5007d53e2801be9f7e56bc0a6ce6b9bc7478d8a48c811765201ec5909",
+      "git_blob_sha1": "9193b21a108e69ce7b07c62b1f27063db4caed33",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_x86_static.asm",
+      "bytes": 6074,
+      "sha256": "af44689a7912f0a4160477a1ab11724075942ab1d8f203bf6539a0ea6067a91b",
+      "git_blob_sha1": "a37c716cc662b0b141ef9c14d657acddde18912e",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/jit_compiler_x86_static.hpp",
+      "bytes": 2185,
+      "sha256": "988d5c0c7cf8dacb0732101fe07265b2fde0acda6b1c416a423e6787bd03145e",
+      "git_blob_sha1": "fe32a8b785cb5347c050ee7c9b383fae9dfe77cc",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/program.hpp",
+      "bytes": 2448,
+      "sha256": "f1bb872181288c3bf4460039796f4ef708490dcf9d3cba6d0d4da00c72c1a9d4",
+      "git_blob_sha1": "d0f680523056f5afb378ae5ef11ebbf335952eda",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/randomx.cpp",
+      "bytes": 13886,
+      "sha256": "beecda2d37d2963d997eb27d78210ba40265ccec3f1df3b7ee74acf982521a9d",
+      "git_blob_sha1": "a08968e6aaf7179547f4fab9f7ee764d2f634906",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/randomx.h",
+      "bytes": 12438,
+      "sha256": "ba6784194be25810f0c25d4b767907e9aa133cb3cf8ba605ce94ab593856f4c3",
+      "git_blob_sha1": "313bcd2e0b60f7d7cfb5d937970c3b1834d04265",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/reciprocal.c",
+      "bytes": 2369,
+      "sha256": "74ca2a807079030a66dff4399336f02bfdd012149b169669f27f12ebc1dd9b3d",
+      "git_blob_sha1": "074d1846ba74a550d814599c2231c09e26915df6",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/reciprocal.h",
+      "bytes": 1857,
+      "sha256": "453c067a3ea8542f1276be8bc25a89d37f52375362160d0520b7eaaf37eec90a",
+      "git_blob_sha1": "90bd9b6be19882bc70d484fd561930b45d1ce8b7",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/soft_aes.cpp",
+      "bytes": 29703,
+      "sha256": "72fff42b099b43413e14f2b793d70f546e21a2737d67bae1311c98f0159fef36",
+      "git_blob_sha1": "3e82fa2efec44f028c81d5a25bdc013e906949ff",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/soft_aes.h",
+      "bytes": 2005,
+      "sha256": "91f50fa8d8a942d7fe78ad48d588f87e9eb62800ee68e1c6298cdc1c86e5fff2",
+      "git_blob_sha1": "254f8d63009cc4af99440bae9ac694e721b6e99b",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/superscalar.cpp",
+      "bytes": 35794,
+      "sha256": "7640fea4dd6c7cb98913b2183a755592c7c264ebfa0d39b92074c616a918758c",
+      "git_blob_sha1": "4e9fd78d3f712d4cf8833b224dcb604f2dd3894d",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/superscalar.hpp",
+      "bytes": 3694,
+      "sha256": "7c12c3c2dadcbbe37693ff3020d7d1f1e63ce5411eb95fd9ec64ada266dbe729",
+      "git_blob_sha1": "bc101c453110f45ce5e81996f5c9f9ff2ae8ba68",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/superscalar_program.hpp",
+      "bytes": 2492,
+      "sha256": "741696ef4c24b222b38bfc96c23ce72f00808ec4e18fcc9194d834d64ec5fcb1",
+      "git_blob_sha1": "7bcd484ba060efef5823ae61b997ca894eac2b72",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/affinity.cpp",
+      "bytes": 3744,
+      "sha256": "22159ea587869ee150430c9e43daad16610db82028d54fce01d587528260506e",
+      "git_blob_sha1": "b090d479912d04b7910c8ffe63cc7c4989fd8642",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/affinity.hpp",
+      "bytes": 1828,
+      "sha256": "e9f744bc9748ac3db9436541af7854d2edd9c525f440ebdca316fccca012ffc1",
+      "git_blob_sha1": "db9e9a972e94c837ce6b86b59f90c3e3cd0991ee",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/api-example1.c",
+      "bytes": 649,
+      "sha256": "92811fd134b31af0388a85acf6da478dbf105815dc79497e9fa531e4368edea5",
+      "git_blob_sha1": "e5f85267f14c5ce21b5747e0b9efab247b8c7f47",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/api-example2.cpp",
+      "bytes": 1517,
+      "sha256": "a470f8ce11fd8de3e552b80a294f8912544fd6b12ed4fd722dce460b8c5c10ab",
+      "git_blob_sha1": "610aaa896b5da93a8879ddec12f28814ea0ed896",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/benchmark.cpp",
+      "bytes": 14300,
+      "sha256": "968934374102ec721ed177857aac7501e2ccaa7b4535dd3942b462fefe0995f7",
+      "git_blob_sha1": "bd9d487b65f331a928d47f09817bfb918dad7186",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/code-generator.cpp",
+      "bytes": 5041,
+      "sha256": "d068459bf7a8de2eb0887b147b62133d6ff0cceb93f7fb620ba436299a8a468c",
+      "git_blob_sha1": "79123208d19d0008e06aaaa04cb21ecc58c32976",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/jit-performance.cpp",
+      "bytes": 1211,
+      "sha256": "4a6212bc53ed83a71dcda3fbb25c5badc51d51ded83f723a202ab15850cbfc1c",
+      "git_blob_sha1": "71c0169c486916ae4786701cf9ae3284ade1d946",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/perf-simulation.cpp",
+      "bytes": 20227,
+      "sha256": "29308001ab4f57121b79e4f2d62f8b963ce13e7b67c29939f818006db428f869",
+      "git_blob_sha1": "27f34d8c4ffc8eb937197cb26d0ad7b23fd6441c",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/riscv64_zba.s",
+      "bytes": 123,
+      "sha256": "52a358e513a475731ae77c4d6d50fb436b2a564e3932c0b76f8772b64ebfd822",
+      "git_blob_sha1": "e1947e7a6a2a66d83917e94b1a41f12d7b55baf1",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/riscv64_zbb.s",
+      "bytes": 120,
+      "sha256": "1de58c009db5eb2b333bccb8c00c76a2cf472172cf9d0d64cdf7bea40a99be54",
+      "git_blob_sha1": "d922043f0d3ac791d3a47d895eb3a9ce4d789fc5",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/rng-tests.cpp",
+      "bytes": 2475,
+      "sha256": "0affbf804ac8f3e725ee2229ef53164c73600800b71d450eea220384f6610d9d",
+      "git_blob_sha1": "fed47614476797f35e1491258898756015708143",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/runtime-distr.cpp",
+      "bytes": 4765,
+      "sha256": "b852ee2a132b0246d7dc0e293022da0f948267fdad5cc58ea855d4a766f70ac9",
+      "git_blob_sha1": "b7663d07e1706666ab1d1d9f55dd5f5523402c94",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/scratchpad-entropy.cpp",
+      "bytes": 1456,
+      "sha256": "a5fc7990af737e90129555853fa5ee9f4f484706bfe232706ca4da00d7e484d9",
+      "git_blob_sha1": "ecb3c7d6c2e63a1b6125661def484459414992f1",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/stopwatch.hpp",
+      "bytes": 2720,
+      "sha256": "49689c244ba66332b24ec1b2110c809f2b5f4d09d8a27a6756bc192a98679651",
+      "git_blob_sha1": "d1e4912c510d1a4f8821d2f155e86f0f2420aa92",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/superscalar-avalanche.cpp",
+      "bytes": 1382,
+      "sha256": "095450c5afdd748d2835ee23918c7d4cd3587e8800c95615f390b843737809e1",
+      "git_blob_sha1": "d9f916cddf1b82a7b78eadc3296651069a325d8b",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/superscalar-init.cpp",
+      "bytes": 2111,
+      "sha256": "1dee9c068bbcf1c3735fc6d33b90325d37db30fe25cfa7f5d3e40a1ba058067c",
+      "git_blob_sha1": "15554bbd67693d90ffcf3391bb2a28af4a6518bd",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/superscalar-stats.cpp",
+      "bytes": 1890,
+      "sha256": "5e723362d71d24f1872ad17516a35fd75ad3a8f45d8c085d37e59570136a7c0c",
+      "git_blob_sha1": "50924e5ba65b20f02ca827a86bb95d2ff39074b2",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/tests.cpp",
+      "bytes": 44047,
+      "sha256": "419bc48d069c4b766560d89e553977af3822b11a91515f125cec87a80743482f",
+      "git_blob_sha1": "1dd5c06e031390ea85974fd0a004f132b3c05a61",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/tests/utility.hpp",
+      "bytes": 3893,
+      "sha256": "540b2d98fe3c3f69fd68081c17b7b6d13a24d3ed88b12f99c76270ace7037716",
+      "git_blob_sha1": "ceb33d9fd7c789bbdbc4a96bfd1eb6db240512c4",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/virtual_machine.cpp",
+      "bytes": 5734,
+      "sha256": "0be785afbefcd054a6cad3c48ff13f7182bbeb7ffe8b7f5409bcc0f9125367fa",
+      "git_blob_sha1": "2d5d2beadd71049e06c68d073f0092c75cf76a62",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/virtual_machine.hpp",
+      "bytes": 3159,
+      "sha256": "93df7c8279dbc1942adf74473bc722234c25275e37812bc490f5e7598401c235",
+      "git_blob_sha1": "02979a2cdb02ad5e618b554b3183e1421764ee83",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/virtual_memory.c",
+      "bytes": 7530,
+      "sha256": "544b6e87127c05adf3b35dcefa5967c0c76c5c7824da50121059a4cac2a4dda0",
+      "git_blob_sha1": "d2cdcda0f613a5d16aaac558e77b28ffecba8c8f",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/virtual_memory.h",
+      "bytes": 1895,
+      "sha256": "2031a9b823658d40cc47bd95ec4334036f95cc2e94dca620096e56d3629dbf15",
+      "git_blob_sha1": "5e8e31d534b1cc46067f58078edd494f367c5834",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/vm_compiled.cpp",
+      "bytes": 3466,
+      "sha256": "dc49183c0b864c93e555149296f5b132f9951779a54b7291abcbe2dbace69fc9",
+      "git_blob_sha1": "060abec332e3d9ffa5e2492f3b26c82b71657a12",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/vm_compiled.hpp",
+      "bytes": 3266,
+      "sha256": "c75e7af8c02738e9cc13899291ed8d4add11e41c48856c1bea15190b0e2f7a51",
+      "git_blob_sha1": "f7ceb0a62bd692b802f5869fd3a942281d338ba2",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/vm_compiled_light.cpp",
+      "bytes": 3024,
+      "sha256": "3bcce854e8c79d8fa403760c799789c758a3eed17bdb00ed0033627d1362f6d7",
+      "git_blob_sha1": "98dff34cad6e51df6748b04adfc6ef7d845eb2a0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/vm_compiled_light.hpp",
+      "bytes": 3296,
+      "sha256": "cd01998bf897b01f2d34e5b64c8478e398ad74b2f327351c3ed56e6b68775856",
+      "git_blob_sha1": "bed4ce14469097649ac749bc0fe94915bb02b1a6",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/vm_interpreted.cpp",
+      "bytes": 4767,
+      "sha256": "0f87679abed6c6e6230fda7a6860775413e86f3fe5a5799d1019f50ecb181ade",
+      "git_blob_sha1": "64243c3ec3191a6927bdf0efd3501af2ffde1311",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/vm_interpreted.hpp",
+      "bytes": 3117,
+      "sha256": "4a69a48c264515c6febfdd11a8b919b091beade35abe0231a2ad8a90d3921bab",
+      "git_blob_sha1": "2fac2eddb6dbed489a088d109ec90a4ff8b65f7a",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/vm_interpreted_light.cpp",
+      "bytes": 2377,
+      "sha256": "bdc605edd7c20612ede85a2f2fc75748a435b3342dd49bc4946ba443dde43c01",
+      "git_blob_sha1": "c54b32f6465a3ba7c4e51c3931ba6fbb6d60ba45",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/randomx/src/vm_interpreted_light.hpp",
+      "bytes": 2712,
+      "sha256": "c9e17fc8e2ca933d82506fca33cf099e4e2d2396e1da62b561438e1665dc4bab",
+      "git_blob_sha1": "02d678f6e418f4325fc7b23b95e36b2daf163994",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/CMakeLists.txt",
+      "bytes": 3892,
+      "sha256": "779a10998db13e6cce780eb3f9c5c58089f3cb1ed0cdfd31c109e32f40476423",
+      "git_blob_sha1": "b48b2d09e2fd726a2863701b4910777b384445a9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/LICENSE",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "git_blob_sha1": "8f71f43fee3f78649d238238cbde51e6d7055c82",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/CMakeLists.txt",
+      "bytes": 20145,
+      "sha256": "65ecadf6e75d78318cf87c6766aef6ea51ae35ec06f92c5ecea5c613ec6e600b",
+      "git_blob_sha1": "fb19617bb8d451fe60f2813a9d421a842b2865bc",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/Version.h.in",
+      "bytes": 459,
+      "sha256": "675b0b3a0abca7a0c5ee6f827ac7f4ceffed521514036c72db2bdd4096a53484",
+      "git_blob_sha1": "09105fca9cdc7ed90dbd26c59467d769de5d6fd4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/ZXingConfig.cmake.in",
+      "bytes": 343,
+      "sha256": "f291c7450d3aa1ffbb62d5bd6d6e89e2d925b5dd39b50e26a60b1999df91df5a",
+      "git_blob_sha1": "290af1861ad97cdbbe5bab8c555cbe50159810c3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Barcode.cpp",
+      "bytes": 6705,
+      "sha256": "f4657184e6760b26c8272caa2e1f62f33a565d2d0957bfdee33e1801adfe99f5",
+      "git_blob_sha1": "41b2137d36e3153be80a678e1ca849482a4ba7d4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Barcode.h",
+      "bytes": 6127,
+      "sha256": "d73cbd8e1e12fb4cca5dccc64a7edf87ccefe6fabf76972ef7c39508b1a48370",
+      "git_blob_sha1": "051205ae41a2ca85827b7e9ed9c948f0307abbcd",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BarcodeFormat.cpp",
+      "bytes": 3033,
+      "sha256": "cbde0e0b1a2341ceeab1ab85bcc66f60435b47c696f7d45c21cc7204ee969c1b",
+      "git_blob_sha1": "ba9a2937cf5054c533a97c68c3b03614f443b9c3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BarcodeFormat.h",
+      "bytes": 2785,
+      "sha256": "b4490caae326d147be6cd14fca2b013e0cfe29a20e7c7d0e1b9c23fdb1e7f623",
+      "git_blob_sha1": "1b2927241074a59d356a17a0918cd674c05c4e5f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BinaryBitmap.cpp",
+      "bytes": 2682,
+      "sha256": "8ce2f5ab6d14b954f068c1267c8dbac9f02ec741b98df69a1c63d5e5267accfc",
+      "git_blob_sha1": "8b4914e9bf3590b7b84eea5186755582810ab3d0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BinaryBitmap.h",
+      "bytes": 1429,
+      "sha256": "1fca6de1010aa18ce4718a5d413ad935ae68c25b365264747fa7a73d3c6e54e2",
+      "git_blob_sha1": "1a44be09ef42b6646bb257a18ad87a4ced8f2e28",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitArray.cpp",
+      "bytes": 884,
+      "sha256": "7d9cda8e46a5b464114b79ed12855d7fa2dde1d0e56be8b9e36856fc304663d8",
+      "git_blob_sha1": "240bca5f09f778ae272aa856d7cb9063abac1df9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitArray.h",
+      "bytes": 4901,
+      "sha256": "8484e1a25bc94dbadbb4d7ecf7a90387088bba91ffbedcdc93918026d68e1228",
+      "git_blob_sha1": "c9e38c87eb4b3337e3a0580c5fd16a113837c028",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitHacks.h",
+      "bytes": 6080,
+      "sha256": "cf1ef02241e4061c52e8b212f68f31a67370175046106a859688695bf160aa3a",
+      "git_blob_sha1": "20b42315136a05b3ed5e0c9f3d22462e7926792c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitMatrix.cpp",
+      "bytes": 4324,
+      "sha256": "d009bac5522e5b82d36e54af5f6dc6fb2deb1845d0d6232740e20ceb824a707f",
+      "git_blob_sha1": "f03cde747130d7feed3cee923b8e91880150bb9b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitMatrix.h",
+      "bytes": 5538,
+      "sha256": "9a09a794332d16af776125f852bb4e3d18d18b11d62856c691463cc3f8244564",
+      "git_blob_sha1": "821a035e795f70fc553e911abbca1231053305da",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitMatrixCursor.h",
+      "bytes": 5803,
+      "sha256": "209848f396869f86fee842ac2895fdb36b2b441ca1519940264899663dc50f5b",
+      "git_blob_sha1": "a7fae30dc971f55d8aa450bb66fc5d224441aa72",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitMatrixIO.cpp",
+      "bytes": 2711,
+      "sha256": "bb9a16d0e96dd2dd00c12caaae8c4184cb992caec033c2a29d25ef401c69fb1e",
+      "git_blob_sha1": "08678084aff52f0bf2d2d613f71369fa72bccfdf",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitMatrixIO.h",
+      "bytes": 622,
+      "sha256": "ca8a0dea2158be927a4ae4db3106a8e989285686905451abff10e231d9c41459",
+      "git_blob_sha1": "d4b695c7d5ce094ae5be8bf35086c55781abb603",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitSource.cpp",
+      "bytes": 1753,
+      "sha256": "e4139eb8b66d5c8367814d7e3098177b797828e3aa3007b41daddc5e06c9e792",
+      "git_blob_sha1": "3693e5260769278564252565df49b458706f6650",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/BitSource.h",
+      "bytes": 1870,
+      "sha256": "40f452de73c468b15667b416d89d1e6c4bbc9b9129788d17bb31f13c3934e5cd",
+      "git_blob_sha1": "9e9bbe977f1fed2b283700638e92dd6a51ea65ea",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ByteArray.h",
+      "bytes": 1215,
+      "sha256": "2b1afe6a0a7b6bf22b38ac6cc409ef7c8db5930fad98735a001a5dba5f641cc2",
+      "git_blob_sha1": "6cb603e7b4adfb6a89a3730c2fbfdd5030d2d435",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ByteMatrix.h",
+      "bytes": 715,
+      "sha256": "ec1e1accb18fea1fa06d541816a12cb08b31546eb98be529aea9eb418713cac7",
+      "git_blob_sha1": "a7fde0f3e8a45ce6f877a2da6e79039a5f40d077",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/CharacterSet.cpp",
+      "bytes": 2855,
+      "sha256": "345fa60b4583cd1e96e90c4828b30cfde9b817c352af109b4279b9414c55cc7d",
+      "git_blob_sha1": "fd778a546107aed59e59b903415c4c85b351e2e0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/CharacterSet.h",
+      "bytes": 723,
+      "sha256": "556a9f5067485afaf8f74e7e600ae93a04187b469dd27db3eb510a7aded7f1f4",
+      "git_blob_sha1": "a39f3475612d211983655994f94a243b06ad1610",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ConcentricFinder.cpp",
+      "bytes": 8619,
+      "sha256": "2b75fe202b66f205016359b953b05c890ef8c96103bad92160b9166b13264607",
+      "git_blob_sha1": "e21f65e6644f803417c8fd4b1b4a6b4d71edde51",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ConcentricFinder.h",
+      "bytes": 4105,
+      "sha256": "516429c0ef217240edd94e916f875e255104846841f6d739effd974180d29f9b",
+      "git_blob_sha1": "68f29b6d451710226f85b75502016339d712faa0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Content.cpp",
+      "bytes": 6515,
+      "sha256": "85541bfdfbc8c3819fe57f72bc0f75af5ab1efba87cd416b2650c46653d760d2",
+      "git_blob_sha1": "d0f2e80a161c3270372617b494c2b043613c6743",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Content.h",
+      "bytes": 2147,
+      "sha256": "f95cab3ccd8c6bf9e98ced1c6ba3a70c94771bf5e621cdd924ce8c1b03286c75",
+      "git_blob_sha1": "99e5a01e7140061ac8e4bbbe2fc27d48f3365bba",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/DecodeHints.cpp",
+      "bytes": 766,
+      "sha256": "020cc7f0fe6d5cbf25bc3047f20e33a9899cf0af96c2c7ca4387858d1e9a370d",
+      "git_blob_sha1": "9a54d8d2fb57e07c6c10406539ade95377300402",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/DecodeHints.h",
+      "bytes": 235,
+      "sha256": "e3780c5fa4c26895c551281ead1ac3c5f10e3acc7e536f40edbfb5584b3d4b35",
+      "git_blob_sha1": "f3276baa0a7fcb4277667ddb3f1684d4b8a6c718",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/DecoderResult.h",
+      "bytes": 2780,
+      "sha256": "b1a525c3dcf1a5e319fa6b06c0fea3b2ad3aad1402c1626e971cb5a6e0a716d0",
+      "git_blob_sha1": "de068c4263ece41a84736d3afb0d164c907b6f6b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/DetectorResult.h",
+      "bytes": 1168,
+      "sha256": "4c7c22b5ef835402eedc01e226fd89b0f6dace73a39b58dac7bbad61cf74ba74",
+      "git_blob_sha1": "fe15d04ec3ce498f9b67b06980b8057758a0dec6",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ECI.cpp",
+      "bytes": 2406,
+      "sha256": "c14487e66504a17874753e05371e8ff5f5241be4fdc96c20558bb669d81f9b00",
+      "git_blob_sha1": "83afb88b16ed8516be9d34717165314a00a24361",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ECI.h",
+      "bytes": 1404,
+      "sha256": "9d3ef62a6d1ffb252802191253e117ba81f4b1e84a36215f7b271bae3c50e9aa",
+      "git_blob_sha1": "691f478007f7ba97c20ed49e772ef3d760b55487",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Error.cpp",
+      "bytes": 621,
+      "sha256": "8446e0b0544162d779758dc942566d0acfd7ed5b717066aa4b79c919a11395a4",
+      "git_blob_sha1": "c46a6c62323986a770db36b06e2e1b756ae20cfb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Error.h",
+      "bytes": 2926,
+      "sha256": "1208580cb82bad748c6780192c7a763c9b39f411e731e24bf71586d33a4eb0e9",
+      "git_blob_sha1": "fbccf9faa75d03e7602000c5396e22bb1797a18e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Flags.h",
+      "bytes": 4452,
+      "sha256": "5280bdce3d60cb4c4e5eab14462d0a0bb8e2754709aaa30bf5a215a3a35d45ee",
+      "git_blob_sha1": "c5f2e2a8ab64d83bc73ddba3af50b1051ea71339",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GTIN.cpp",
+      "bytes": 7758,
+      "sha256": "83838ba25626bbe41ada4f70142f1add6af3fda97f9ac1f2297dc272a0e2bc99",
+      "git_blob_sha1": "5ee06a9de707247e41b0083099c19f3920edc1ee",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GTIN.h",
+      "bytes": 1433,
+      "sha256": "4e5bf7c137e44f0c6d32ff6d09ac17ee0f0eca424cf29b93c26b8aaca5afa35c",
+      "git_blob_sha1": "9148844ff3dc2f7aff9776eae9f570a0bbb31421",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Generator.h",
+      "bytes": 3025,
+      "sha256": "1330022f4b91c18f2a6dc4334989de3b667c16d42b31e409056ac3847619b606",
+      "git_blob_sha1": "a5083e9d1516ddd33e26f117d8af8b0982fa8e45",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GenericGF.cpp",
+      "bytes": 2349,
+      "sha256": "1beba0aeeff559238284915a53f46ba6213ba26394f21b6aab3b72fe47ac9b4c",
+      "git_blob_sha1": "d6c03ab056645da7ae198a55de250728ce3a27bb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GenericGF.h",
+      "bytes": 3060,
+      "sha256": "6f4630db7d1c88a491d676e510c76fbbfbb8137da4358439a325abc5e347d219",
+      "git_blob_sha1": "4f25b62564516355d29e444c090ac5742d6c96ad",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GenericGFPoly.cpp",
+      "bytes": 4629,
+      "sha256": "6966c985c443a8d5695eddd0a20baee8790c6907a19c3796484e1aec1bfb97c6",
+      "git_blob_sha1": "a624e487e23d97aa8a4c712ae07db6c6516e92b1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GenericGFPoly.h",
+      "bytes": 3742,
+      "sha256": "7019f34be6df3a09462cb6214785745bb4cecb7e7633d0e66e409cc6ecd8ac28",
+      "git_blob_sha1": "331cf5bcd7992ebb907c43cf04888a422d49ad19",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GlobalHistogramBinarizer.cpp",
+      "bytes": 5477,
+      "sha256": "bde8b3902bb7feb505f1dbc937d9d57b3b8826a068c49619ae9334eece2ac2ec",
+      "git_blob_sha1": "fb0b3ec26e2cca3abc2b794024d94d48f13e789c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GlobalHistogramBinarizer.h",
+      "bytes": 966,
+      "sha256": "2bd8becc4349d458a609cc8b5ffe6cf89b3def4fa2ad430b3eedae04453c0cc3",
+      "git_blob_sha1": "8a0bcfa4e9e136ff99561be0bba50446ecccd270",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GridSampler.cpp",
+      "bytes": 2763,
+      "sha256": "9091e131b9487cc6a25eb5852132b5d975adea7cdb80548aed1eb0cf2fee1e13",
+      "git_blob_sha1": "626ce025e35bedfa18e5d1626b2a34cf486e92d5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/GridSampler.h",
+      "bytes": 1744,
+      "sha256": "e41e43116c5f28110a04d7ba06a752e8ae00add4522a15cae35f682c512a682c",
+      "git_blob_sha1": "654b866024e5fdcf5370315cdf6ab75c02bf5f09",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/HRI.cpp",
+      "bytes": 6500,
+      "sha256": "a8e7c67ec6e122bf19b3bc04a18a58b153e3cbb61c554356d0c36668e7e211e9",
+      "git_blob_sha1": "f264b608f8b3d724b430f384e17b0b1b7b6eae9c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/HRI.h",
+      "bytes": 278,
+      "sha256": "ebcf247d44cb7606f826fc1d84119e8c1017e88dca756e4b17c89825a4925ddc",
+      "git_blob_sha1": "0929af0c02427f11923e996cd3fe6adbf0392255",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/HybridBinarizer.cpp",
+      "bytes": 10547,
+      "sha256": "a690777f97cd7ed70374006f19be2d07b72732bcdf448afd54cfec753f57c05c",
+      "git_blob_sha1": "33562817a0a787a75eeb952123eb624b8bb57cd9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/HybridBinarizer.h",
+      "bytes": 1486,
+      "sha256": "3c96c7f700b4298487e5ac62953b0b0f3d3c3a20feb43bd47df7cdf05b252e27",
+      "git_blob_sha1": "3175fa63c9d873172d236a092bdd48307c251a4f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ImageView.h",
+      "bytes": 5061,
+      "sha256": "90b6d9107e339011656afde84871b5436ef671521907c9f23ec1b2b7f03ae5dc",
+      "git_blob_sha1": "4d145eb6b6c581d8697b1a994af1f74dfd46564c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/LogMatrix.h",
+      "bytes": 2199,
+      "sha256": "64698fbc83662a13bc90e9ffee6c5d1f20e1d6c5c8087259b9d5cc1de79863ae",
+      "git_blob_sha1": "6d9914b27d8dcaedead7b373ac6062ca69c9d706",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Matrix.h",
+      "bytes": 2242,
+      "sha256": "738afce299fa9af80e62fc2e06bc6199d6f1f96c97cc27dfcc76c558e31c80b7",
+      "git_blob_sha1": "b6f8bc21500ca68fbd169ad1645fab3dda6be6c0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/MultiFormatReader.cpp",
+      "bytes": 2722,
+      "sha256": "ba0ecb54096d0a3ec29c9c61aafef27cc437be22a7b2618a0249388ff189dc59",
+      "git_blob_sha1": "fedc9e3a9982810ece40184a34423b90bbfb8db8",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/MultiFormatReader.h",
+      "bytes": 723,
+      "sha256": "a600c2611dee54fb363c91e6a0ae6f77e46a933e5526b2bed6c958fa8c713150",
+      "git_blob_sha1": "17e3229e7ac4b6edc72742e6788d0c132224ea4f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/MultiFormatWriter.cpp",
+      "bytes": 2812,
+      "sha256": "97672e96ff536996e8006f9c6d3f44f8b44c95f884fcf44fa03d40573ade43c6",
+      "git_blob_sha1": "e8d48471cc66051e7ce27a8fb56193760b1fce4e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/MultiFormatWriter.h",
+      "bytes": 1320,
+      "sha256": "c69044ec9795ce772cb392e0fa3672035f27084c76c0cdac6573cb149e473710",
+      "git_blob_sha1": "f63ca03edb1d3fd533c438d8328d8d229dbfd647",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Pattern.h",
+      "bytes": 11870,
+      "sha256": "3b89dde99dc15f7d174b33abf29c30d9c36eba259865a761e0b7dbdae461a158",
+      "git_blob_sha1": "891060b45e99a1a65249ad2dcd47886855a5e118",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/PerspectiveTransform.cpp",
+      "bytes": 2305,
+      "sha256": "9118262c97b28acd038643b58e457c98ec297c3f29e7dec7bca88b780f87f098",
+      "git_blob_sha1": "f3d1aaa2e90b70dc7136f34808f8a935d7ea441e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/PerspectiveTransform.h",
+      "bytes": 1383,
+      "sha256": "44b43b80d02ee95393b400e9a997dc6b53729a4b6d7c832219f73b2d63c24d4b",
+      "git_blob_sha1": "cc85fcb20c1c38098243e63742ba2a711d6454b4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Point.h",
+      "bytes": 3101,
+      "sha256": "a33a6e61876e9551852dd11ed648b1174aad6d03118129441142e2a1a9dd739b",
+      "git_blob_sha1": "e1146f8056a31b22ee87c0abe9ea12022f06c97f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Quadrilateral.h",
+      "bytes": 5253,
+      "sha256": "07a6e5a804e433d9c24158d9c59edeca5862237438fa969e1dc38bd47f3e4460",
+      "git_blob_sha1": "7f557daf1776104d1fee081dbea096987bcdbfbf",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Range.h",
+      "bytes": 1831,
+      "sha256": "78dfe09e00e362d98deccc7363637e43c84246cda4cc79dcd9b8771281b23ce2",
+      "git_blob_sha1": "50401578073044f9d81c0da166f7a3e184563bf8",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ReadBarcode.cpp",
+      "bytes": 7160,
+      "sha256": "1e36fe6fdc85612e7bc904fafcbb5adb496752d5bc8498f70ad945bffa02ec1c",
+      "git_blob_sha1": "88c0ac2e20541c9ddf6850a9554299d1836523d2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ReadBarcode.h",
+      "bytes": 837,
+      "sha256": "b0c42b856c1ddd956ca92b49e20d715f1a2faf2329317370e2645d0f61a014de",
+      "git_blob_sha1": "d932398ad70b3dc195842b9c4e1a85d5d5ba2197",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Reader.h",
+      "bytes": 932,
+      "sha256": "1830f64f366570b447de46324c3c6d4eba2a8e0d7dc7702dec5f0b0f4c75e6a1",
+      "git_blob_sha1": "fdac2d02cf5a454645ab957f4d1cf4fb71f616a1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ReaderOptions.h",
+      "bytes": 7034,
+      "sha256": "befa616016189a2e84baf27a062dd9c67b20157e1e0cde0b9e6d04eb98849b99",
+      "git_blob_sha1": "97c1bb0b9e710194b60ff5f0d1bc1eb434cc802a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ReedSolomonDecoder.cpp",
+      "bytes": 3820,
+      "sha256": "7017f5de9d5d2a65a0883c4e5f2fea15887d214f79318dff39dcedfb48da5ba8",
+      "git_blob_sha1": "e521f4cb7ef7aec82dab8eebd1171a31d9f564fb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ReedSolomonDecoder.h",
+      "bytes": 1412,
+      "sha256": "3d05584229fb9406e19c954f49546216f0b4928d375c63ad3f817fb790b22820",
+      "git_blob_sha1": "7772adb9a8ead3049393b006100b6a2cd2dba570",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ReedSolomonEncoder.cpp",
+      "bytes": 1620,
+      "sha256": "f6726889d6b2c399cd44cdf6d803e48f0ccc318ebb70c5bcb8b17ee4716b905e",
+      "git_blob_sha1": "94741f1258ce137122975ce1753071023afe636c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ReedSolomonEncoder.h",
+      "bytes": 841,
+      "sha256": "e403c0d3777301f95934e0c02c3437cea2c3b6614afeee7495f1dbdb849766e1",
+      "git_blob_sha1": "ad1feee017058f68ce1343512966e31d2d2b3267",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/RegressionLine.h",
+      "bytes": 4882,
+      "sha256": "b0652bca12e1fdc92b4e024743654dcf637a9aa039bcb56ae88f8c95bb45637c",
+      "git_blob_sha1": "13571e1d184fea1a3e1d9516c7d36ee896a924c9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Result.h",
+      "bytes": 229,
+      "sha256": "5dffb5887612e1b8f18cd94f534b3e943e40aef179b897ec474567eb393f31f9",
+      "git_blob_sha1": "6022ec72a819dfced624988637835d56f193ebc2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ResultPoint.cpp",
+      "bytes": 364,
+      "sha256": "e5438cf75727f5668044daefae5af9752de647c6de88858a6691a3a7dae31a26",
+      "git_blob_sha1": "134216aa0128c768e1949d00ac838854ad9139e0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ResultPoint.h",
+      "bytes": 841,
+      "sha256": "c9b2aa66d849fe3aadc275eee8c0d76b3b7a0d20cf8e34b8a7b7dc544262cb67",
+      "git_blob_sha1": "067b648f11778a923ecef0fab5fdb8062e382fc3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Scope.h",
+      "bytes": 769,
+      "sha256": "40bb95b4b044e4605c4d69d7d0e98162f603c26a75dcd4285e91a776e19b3d08",
+      "git_blob_sha1": "40506fa0775ee52c118e003899e2125070184cf0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/StructuredAppend.h",
+      "bytes": 230,
+      "sha256": "01eb512c3eeca00f7538455fc51e27c0c60794fc071e155b395d27d4195bbc2f",
+      "git_blob_sha1": "105d5ebd6568abf25bc1ceb39602a2287ac86420",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/TextDecoder.cpp",
+      "bytes": 6654,
+      "sha256": "81fa8b34a79a141aa9ad89b7f935e72010792c65f2277c405f45b58600c996a9",
+      "git_blob_sha1": "216c6c999405f3db61702aa89743f02584c838f6",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/TextDecoder.h",
+      "bytes": 1112,
+      "sha256": "07aa139afe7ae1c5552566740a65ee3c49a753af44b426753184406a54e5256a",
+      "git_blob_sha1": "531614a779c20b2d0d3b4150eb05841ce7129b48",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/TextEncoder.cpp",
+      "bytes": 1289,
+      "sha256": "34614b912995441350ee7b6e8ebf670e694a8200958fe1baf4283054d5f6e32d",
+      "git_blob_sha1": "7951cf8b0657122945d6d125acbc18b7fd29cacf",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/TextEncoder.h",
+      "bytes": 660,
+      "sha256": "774cef2fead5bd07e9738910bf008884974767462ee2cec632ba0fc53c9b5ccb",
+      "git_blob_sha1": "15c8567158686f1c6083507a46a0ebceb50ae700",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/TextUtfEncoding.cpp",
+      "bytes": 635,
+      "sha256": "e0a754e03cba1de1bce785471c590bb390a23c6397e345f8cd7f64ffc1158764",
+      "git_blob_sha1": "084ec76b40066d542b2db7df30ae7cb78ced9340",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/TextUtfEncoding.h",
+      "bytes": 547,
+      "sha256": "676557cd05fc18b472867f964864baefbef95535c44df6368329f0582ba23d1a",
+      "git_blob_sha1": "4eeff813cb48f28c2bdb62ae57779d35ebd5b299",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ThresholdBinarizer.h",
+      "bytes": 1357,
+      "sha256": "253e0e3c04e1110a61cc9115b022ce75b8f9d50e8431be7846f4ba464d773d94",
+      "git_blob_sha1": "c24636aa9b58de68b905364967217206e7c89231",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/TritMatrix.h",
+      "bytes": 528,
+      "sha256": "147dae578b479c1e3da563d3f37af501b2579843121c5e774320ecce943ac41e",
+      "git_blob_sha1": "8e70ff9fb160dd60e4f22444a20efe3bd77bc988",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Utf.cpp",
+      "bytes": 7559,
+      "sha256": "5f6bd4a37d8576517badf61d18d5abf22707e9718155e36078f571c123e0e569",
+      "git_blob_sha1": "d15be3376549c3a29ccb0ae9eed072b45e85ea03",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/Utf.h",
+      "bytes": 461,
+      "sha256": "01eacf55b740e515195c35f961c512e12a4ca9d83c78944bf6bcb880d4de2b82",
+      "git_blob_sha1": "bb31a1c94ba0d06ca2a97af9cecee0ed99137c91",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/WhiteRectDetector.cpp",
+      "bytes": 6798,
+      "sha256": "598b57de7dff4598948330878c074bcefdace3b4c71fdaab5c99a0de5a0909f3",
+      "git_blob_sha1": "9644a271a90365fe5edd0064f5199971df395861",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/WhiteRectDetector.h",
+      "bytes": 1264,
+      "sha256": "aa65ad3939e03074d3bc0c0ef6d98bfb1af093248010c292534768178075d820",
+      "git_blob_sha1": "db4d11f0c5d6debc6dda79ec936a4185537a4673",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/WriteBarcode.cpp",
+      "bytes": 13823,
+      "sha256": "42863cf93cb6e9d81acb2a4a2139de96000afc10dab5c49a668c676ec9a4168e",
+      "git_blob_sha1": "8b26843959e7cd4c6515ebbd2aad620d0380b6fd",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/WriteBarcode.h",
+      "bytes": 3736,
+      "sha256": "8425588698499f77c8902678e96bd32fff656a9c7a143b385fee82d8c8e1104b",
+      "git_blob_sha1": "6f149b2523627ff3e297c0d6b00bd4b1512e7280",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ZXAlgorithms.h",
+      "bytes": 4341,
+      "sha256": "3318f3df33d006de550f73521c4a0e6072e4062549f8573d8b30611f4b794f18",
+      "git_blob_sha1": "66898363eb0efa91898935a3542958e99965e865",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ZXConfig.h",
+      "bytes": 834,
+      "sha256": "df862db2223154bedbe2aae734dca79391a2f510f67431ea70e564cb3b0e6d09",
+      "git_blob_sha1": "d00d3df94234feb966a9252acef950ce24b00ee2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ZXTestSupport.h",
+      "bytes": 184,
+      "sha256": "94490d6d447733bc05a07ec58e75cc5624dccf85845d528ba83caf98455178ba",
+      "git_blob_sha1": "b42a5121b9c3579edf44f7f909841ac4fd975598",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ZXVersion.h",
+      "bytes": 201,
+      "sha256": "8b7adf51ae28bdb57e01c411141f7f2bd9420682aa2de2ff49ea957c51b83304",
+      "git_blob_sha1": "e7abadb28eb17e4b1fc662b0ab3de57db3dfb0d2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ZXingC.cpp",
+      "bytes": 10683,
+      "sha256": "fc6b286ab071ca0e9b4995795f02c64d553e882a64a2cdae10d2f25998021805",
+      "git_blob_sha1": "9f2d342ecfa38aac92ac0d75893ff03aab0de027",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ZXingC.h",
+      "bytes": 11847,
+      "sha256": "e750da9df963a1788690df3627bbb542318bc703c8157039ba022b9677a31241",
+      "git_blob_sha1": "282f52857438ae97622402d604b78a74a738efab",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ZXingCpp.cpp",
+      "bytes": 1198,
+      "sha256": "f211360517de53ff9616bc3d3f60d4068258b5b452871a6f124f5d8296d3bee1",
+      "git_blob_sha1": "d5fa34609bfc693c08646a6ed39516b8d4554a61",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/ZXingCpp.h",
+      "bytes": 466,
+      "sha256": "99cdee8d223f4e59b8d90e504f7aae8bb77a1da8c7c1baede8ca1623447475af",
+      "git_blob_sha1": "dd115823e06f3a7312649ef3edfd8e3826551f02",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZDecoder.cpp",
+      "bytes": 11776,
+      "sha256": "2920a395617cd3bddc528da31ba6b0a0d1b308d3e8742ebb72bc5002dbc2563f",
+      "git_blob_sha1": "f38fbe3fef7c4009a1fa60a10a516d21e1d0ead6",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZDecoder.h",
+      "bytes": 287,
+      "sha256": "627df256ddffdb34f67308a63bfd1e482bc177a629119c3265a4b09b9c4f21ca",
+      "git_blob_sha1": "d8580a40a7bf415e80ff24b412420dd91e664495",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZDetector.cpp",
+      "bytes": 13726,
+      "sha256": "93344c2a618031cc86deab8dcadc9d8f1d0ac78e137288ff931c4476f2ec42a8",
+      "git_blob_sha1": "51975958d62d6c7870caa22b603edc6d2427ea9b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZDetector.h",
+      "bytes": 472,
+      "sha256": "7426d8991b2e604288fdd1d20a39352491ddb95a14b7528520626d74a34ae1cb",
+      "git_blob_sha1": "009f3409a6d81a15df67ac7f2d7625319f46dba4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZDetectorResult.h",
+      "bytes": 1384,
+      "sha256": "0338dfdcff88e71beaf6f3d9afbee6dae8f9f9326f549f2a4c64c3983b732da6",
+      "git_blob_sha1": "37e60a1554ffd99cb63c986b93762b71ce6e6737",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZEncoder.cpp",
+      "bytes": 10206,
+      "sha256": "4d64445270364e5378008c2ad9370592961fec1a136109c69ca424e4b3d4f99b",
+      "git_blob_sha1": "00b31084638768e05464428733463fd77c369f76",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZEncoder.h",
+      "bytes": 765,
+      "sha256": "f460e0c6696e364cd93c62d4809912d341d25a464af545da2b723d9de460ea42",
+      "git_blob_sha1": "b5cd7ff4650cfed3aad4c9491763da575b661e21",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZEncodingState.h",
+      "bytes": 912,
+      "sha256": "1a3f4c5e8da2b84375d7652e414bd082db2dd00a73f6aa42e80201d5e489ab75",
+      "git_blob_sha1": "039a9d791a61a9a04d300da62fedcbfff6c7b9d4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZHighLevelEncoder.cpp",
+      "bytes": 13985,
+      "sha256": "9540fcfc19ab68cb23804c081cd24fdf6c053db5c3f548f4800c1ca23fa9294e",
+      "git_blob_sha1": "f17b5df63732a92abf79fd500d9faaa732a774a7",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZHighLevelEncoder.h",
+      "bytes": 727,
+      "sha256": "dd4d5fdac097900a592311636ac4a0719b57e105d6d90bf8262e1ceaefd3f782",
+      "git_blob_sha1": "5152a0938c2dfec1a0ffb7e5a7d654b1bf8525c5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZReader.cpp",
+      "bytes": 1635,
+      "sha256": "3ba7c20a5ac25e0650a31e9d51117449a6d1e7f6fc75a4f8a08dca3a62195e56",
+      "git_blob_sha1": "ade0979a5ae7cfb0cd4775287418f27cdc8a76e2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZReader.h",
+      "bytes": 412,
+      "sha256": "e5e9b04e397c0a2c2b4f0948ffaf23072aef7374cbc4264effff1cdc5811596d",
+      "git_blob_sha1": "3153d772f0c4fdab255dfbc2b8a374e340503c34",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZToken.cpp",
+      "bytes": 989,
+      "sha256": "a8a195aad4ef4b560ba8aa2868aa8d3bd58cf7bc348142c8163532e2f4212a07",
+      "git_blob_sha1": "3ea839ef0203ff875d515f08059622a3cf37ff4b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZToken.h",
+      "bytes": 655,
+      "sha256": "302246f09d020060dfbadc8380d93b21ed2b9abb16e881350299eda7765bb240",
+      "git_blob_sha1": "24b2081c12478624617c16769ecd1a00dd133f2c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZWriter.cpp",
+      "bytes": 874,
+      "sha256": "f4368c2a4b238492289edc5095f170987f86ce0cb12d00bca77efe0ed25ecc6c",
+      "git_blob_sha1": "43552339f3924ad85c743c765995fb0c9de49725",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/aztec/AZWriter.h",
+      "bytes": 847,
+      "sha256": "52d43552b84c61e20d7c6c9f3b2688875e9634e61127b256901dcbb3214d997d",
+      "git_blob_sha1": "13e5c67c049c98e1ca9b5f98ff381ad3366c7cac",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMBitLayout.cpp",
+      "bytes": 5373,
+      "sha256": "f1e218c138bbefbb32a96ccb4ebabe62155d4403972be5fd1794400807adfdea",
+      "git_blob_sha1": "c0b0cddc7c52eafedada8ab3b1e1b702bdf922c5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMBitLayout.h",
+      "bytes": 404,
+      "sha256": "5212964158dc78ade534362dd646b65b6a96099218c3c35fe5e82e3952ec5685",
+      "git_blob_sha1": "92f8e291f3ad2fff5433d01989c9d62ffba85563",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMDataBlock.cpp",
+      "bytes": 2301,
+      "sha256": "c284659113afed33a84c6c12c33c5138ca6a4a01d9c3f2f7fc4eeddf720cd7d1",
+      "git_blob_sha1": "ea1c872d7c0779b19bb44d56503c66c0d03aea8a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMDataBlock.h",
+      "bytes": 1278,
+      "sha256": "2c5b1d0b1871da5aee295e55f05dba077225b2fb7d0a433a42851e1259d57c17",
+      "git_blob_sha1": "bc2a8b86a296da5840154d2df76cd8ed0837dffa",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMDecoder.cpp",
+      "bytes": 15428,
+      "sha256": "70ea239057f9da5c4353a8dca46f40ec84f1a002da0b3e7b9face5de4a3ce0c9",
+      "git_blob_sha1": "7bbf157ff2d5c4aadacfd56d7854b13c9b5ecbf3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMDecoder.h",
+      "bytes": 276,
+      "sha256": "a2547a8b468bf940316551f777092257a64d50f6047167094eb4ccf2cc68e01e",
+      "git_blob_sha1": "c2a1a28606393506f3b82a081f9221a7b272d025",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMDetector.cpp",
+      "bytes": 33476,
+      "sha256": "c0bb00b33efa4feb3313c7aa51985e489ec726da5a4fcd4c143ed829c4174221",
+      "git_blob_sha1": "24e287ede9c0ce292c0d3a86a7fe035168a8d1f4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMDetector.h",
+      "bytes": 545,
+      "sha256": "1ac480498d94b358fd43c484081292eef9e7073382e9926e1afc101bbdaa7898",
+      "git_blob_sha1": "52668698be55f184fb8f747e706229de0421a451",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMECEncoder.cpp",
+      "bytes": 7268,
+      "sha256": "2406ab3b0b040736233f66a1441593b4d699c3fa8ae70d8283977f425ac696c3",
+      "git_blob_sha1": "22af05fcb9e74baab12fd83904947740afc7bdce",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMECEncoder.h",
+      "bytes": 554,
+      "sha256": "4a258804d293907e49457ec3c28323688c539870457f5508421d84d9f31ab044",
+      "git_blob_sha1": "d0cafee2a1369773c32064d3253951742fd45398",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMEncoderContext.h",
+      "bytes": 2572,
+      "sha256": "3694c35ca5ca76fd217c5c9e1c1be7ac09c74631368cf0af61e658f078c6b2d1",
+      "git_blob_sha1": "fa1b0f9fc551c292eb9d17d53fb3cdd0267204e2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMHighLevelEncoder.cpp",
+      "bytes": 25962,
+      "sha256": "18667936d6e28e878516efbd633a106a3121714f452b039721f194c671ec7a63",
+      "git_blob_sha1": "5e982826309ff6cb3815f2e49119e6fb7ba2bbfd",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMHighLevelEncoder.h",
+      "bytes": 592,
+      "sha256": "313209ada61891f09dddd0f5e95df69d1105bc082cc3ef2a247970b961bb573d",
+      "git_blob_sha1": "8f1e58970757ad87172a8b647379312352b598d4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMReader.cpp",
+      "bytes": 1403,
+      "sha256": "495f3b89c6c46c1d625fb506fb56b5b969183801b66659977b01d02d9ce75fae",
+      "git_blob_sha1": "1244c3d0dbabb4e826345e6f53600e57e2846c26",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMReader.h",
+      "bytes": 457,
+      "sha256": "b4fe9a27438022b822f306ac37f9af73c0e9c469ac77e06c439dd0aaa77b6a90",
+      "git_blob_sha1": "4022870de1ed09a4a4dbcf933201b1c486510de8",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMSymbolInfo.cpp",
+      "bytes": 3522,
+      "sha256": "7774681d0183e0bbf60cf98336d3f9edc5d7da865caa2461f4fb47c613b23635",
+      "git_blob_sha1": "9247dd260956d50f5c575565b4728c33e855830c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMSymbolInfo.h",
+      "bytes": 2468,
+      "sha256": "72ec359bc64649207216008bb4ef0eb49315b0b4861a41d28d2c3cefc983dc15",
+      "git_blob_sha1": "29367852376c5eb991b09a9b13786dfa88ec884b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMSymbolShape.h",
+      "bytes": 246,
+      "sha256": "0a805a7e1331d27f6c1d4fd22a266ea1aa13fe65a38e55968670eea3809aebe1",
+      "git_blob_sha1": "4192e83887adf74ae6a1ef3119d87f9fec830dc9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMVersion.cpp",
+      "bytes": 3186,
+      "sha256": "172f1d41e0c7d66b0b47538a391ab8a005175a7884e7d8fb4c5b7145476050cd",
+      "git_blob_sha1": "79426eeb41efc72f991b9612cbd0d115c24751d8",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMVersion.h",
+      "bytes": 2246,
+      "sha256": "14d77074298a990d904a8e72a7d9a99a636686ddfc17e42a82dd87268d77976a",
+      "git_blob_sha1": "ad9837a78b0b033a53fe9bd5e5e27a2f544c07f1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMWriter.cpp",
+      "bytes": 3364,
+      "sha256": "53f438ffc20e1fb682d1443e1853bbfd6f0f01f681366721be6de96074b89025",
+      "git_blob_sha1": "a6723843c3423f0a741079a909d98c163c22b1b5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/datamatrix/DMWriter.h",
+      "bytes": 1096,
+      "sha256": "9cdd6a55fbc258e746ba4bed79805728f420092ef79a8cdafce06bdfb9da6433",
+      "git_blob_sha1": "896f0036e808b035b625f4210dc12f82d6d1091d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzint/stubs.c",
+      "bytes": 2225,
+      "sha256": "84ef43e9ce9d6d358c471493b857528b6788d5bd89edb282e1e7922a25cbba34",
+      "git_blob_sha1": "dfe8914ce1824cd2ed95cad0130532174f1997b9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/README.md",
+      "bytes": 607,
+      "sha256": "c41aa86bd9318765354cafa3ded522db11aed9e7ff9a8e1fc86427fd20ee5fdb",
+      "git_blob_sha1": "626f51b58921ef86da127d36a6173785b61d9a76",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci.c",
+      "bytes": 56583,
+      "sha256": "55871f5d8f1fedf2422912515f01223b404833bcd9c7cbaedfd890fc05aedd12",
+      "git_blob_sha1": "26fd7ff9e37c10c2957d389f7cc2dd61c2ece696",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci.h",
+      "bytes": 7758,
+      "sha256": "1239d7c775caf1b2ad707633d7908fcfdb5b4ddeb2ad83e48ebed27154733cfd",
+      "git_blob_sha1": "79cf6d6f0a4fef8f0cb8d6ac108551509a6b2f40",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci_big5.h",
+      "bytes": 261105,
+      "sha256": "08d2a1473479a5984427b22b64008167c9444433e7b07d0a709088fad1c221ac",
+      "git_blob_sha1": "e8d7e10f00343d5980389f80f7849beffa174831",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci_common.h",
+      "bytes": 1037,
+      "sha256": "9c386b54cef02a9e8ab22c464ec75f0b9e9c453ac1c5184a8f2de1afb8c24924",
+      "git_blob_sha1": "577569e8267eb3e5675ff7a48a05d4c0d67b7217",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci_gb18030.h",
+      "bytes": 16519,
+      "sha256": "aefe7ea3579280e86917e6cd739de4928d5f0f20df87b91739620417f0be6795",
+      "git_blob_sha1": "a1b7be050a605d32f6b6739050b0482222837d32",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci_gb2312.h",
+      "bytes": 158530,
+      "sha256": "552d8c7233a9c07d364ff26605ab83ae368ffa944316ff21d7ff544bf13c261d",
+      "git_blob_sha1": "755de60bba5fd9600125eb6e4e3f6b9a6664788f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci_gbk.h",
+      "bytes": 271655,
+      "sha256": "287ec92bc9ee140ea373c33147a179dd95cc8f51def276ba02b74e68a1aa564e",
+      "git_blob_sha1": "47edf147c94391de97ed7687614f0507da5b3264",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci_ksx1001.h",
+      "bytes": 195926,
+      "sha256": "459a61917026b003d08506a56a5f04213c79932991a8d4fb3db6c551e7e53c76",
+      "git_blob_sha1": "e7d0e001cdca967cbfeb8254a57c133dd9d0c166",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci_sb.h",
+      "bytes": 57278,
+      "sha256": "44c9a6dfaf49acf37386d05b372f238d682771b1bc9579f1bce0611ac3e79cde",
+      "git_blob_sha1": "73b50fb40272335a09fccb25740896ac6cf9907d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/libzueci/zueci_sjis.h",
+      "bytes": 152478,
+      "sha256": "2fe418441588c051b51f04accce7d88188c7376bbaaadea92493741dfd2ff6e7",
+      "git_blob_sha1": "d56cf27d1bddbd875c55380c295b9c53a337be5b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/maxicode/MCBitMatrixParser.cpp",
+      "bytes": 4791,
+      "sha256": "b8c7700ee016b7e402fbada59bdcb94e30311033df537c4ac65e56cf8be5a09f",
+      "git_blob_sha1": "6b9ee368f7e86bddcb95821a83fd53bb84893ed3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/maxicode/MCBitMatrixParser.h",
+      "bytes": 442,
+      "sha256": "e2e9a97eab999258cf93e4ed89e7a32e92ea5c8cf3a4ff1a09df797d501402a8",
+      "git_blob_sha1": "16c8867cdfacd94c7c9063e22249c9d5065d28c5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/maxicode/MCDecoder.cpp",
+      "bytes": 10510,
+      "sha256": "02cfa3a5ac9524dcab5741b2b36bca5a764f2866f434910364064d444d7a024d",
+      "git_blob_sha1": "cb860c69fd2509340e766a158b69128a30d486c7",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/maxicode/MCDecoder.h",
+      "bytes": 272,
+      "sha256": "bf755eca4d627a39f7e47fdc2264e84aabd2a2b0c5e228b0acf052653aa3987f",
+      "git_blob_sha1": "066c332e3d541f159d2943b5042efd511ffce737",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/maxicode/MCReader.cpp",
+      "bytes": 1947,
+      "sha256": "9eb1a5f9c7a2e1bacafb05492a2d1596d1a91b9b49cc09bddf918573c92e3722",
+      "git_blob_sha1": "c27023f6f2421dc75b41bd3a1257a399e6525fde",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/maxicode/MCReader.h",
+      "bytes": 342,
+      "sha256": "1205e552c812b752bda9ad7fa034c41b30d727163f1249958197258b1010f227",
+      "git_blob_sha1": "9307afc1050d4f8e61cec239ab65086c0f6ffb3b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCodabarReader.cpp",
+      "bytes": 3458,
+      "sha256": "4b17970af18e718c7d4ec451565d0a9894e115f1b9b8a7b81fab78fad1d5ac60",
+      "git_blob_sha1": "d503b47d89823f90656288ac79f081e3c5705272",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCodabarReader.h",
+      "bytes": 394,
+      "sha256": "55743400dfbbe7377e77303b8999d45792c6237d1be4fe2f2d53a14f02799414",
+      "git_blob_sha1": "6960fbca8cee75367acaa3de70bfac70639c2da6",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCodabarWriter.cpp",
+      "bytes": 4414,
+      "sha256": "45322dda7cd209df7004c65610886e5764126b266d399bacbf7fb818df6af5fc",
+      "git_blob_sha1": "922ee70483fcf974364234baeb9b7fc9a6714942",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCodabarWriter.h",
+      "bytes": 639,
+      "sha256": "eea94bc75e465c2948c49e7ee9e520598ab7c1f0a26e674f7751d2e108bae301",
+      "git_blob_sha1": "10914313a701587a957819bfda0d618229a14f0c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode128Patterns.cpp",
+      "bytes": 2918,
+      "sha256": "135e46d87ddf8965b419250a2a14ce8fb624d5210e70a3212949a24a8815b80f",
+      "git_blob_sha1": "4500398e1ea9599d3f5f5daaf0addc305686a609",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode128Patterns.h",
+      "bytes": 274,
+      "sha256": "3aa55e559cf2a012fb6bb6e7b55be6865527418224f5ca0a5d6ed132c2485418",
+      "git_blob_sha1": "09099a9f4a59ff4a9e029843ade1392f78175375",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode128Reader.cpp",
+      "bytes": 7234,
+      "sha256": "8bd40b21e8883cc505f8fa14796b1edcc7ea7bd294ee1732bf4c647b031c49e7",
+      "git_blob_sha1": "bacb033694a80276044b4b7a55dd61b80e277a7c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode128Reader.h",
+      "bytes": 388,
+      "sha256": "38ffa21208fd74f3d2e5862831693d2833a8a82f90c32b495f916612d3512fbe",
+      "git_blob_sha1": "c5e4b4dc72eedc40c9eddb3a9543661504b5e904",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode128Writer.cpp",
+      "bytes": 7399,
+      "sha256": "d25e98b328913a6a1841ee676d118939f644e5cbc1eed22bd1b3002f3a482a95",
+      "git_blob_sha1": "1f7b583194a2a8ba40b929828c85935ce9e2d56f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode128Writer.h",
+      "bytes": 650,
+      "sha256": "988d3cda78f2b9b4a66e51126abaf662f93d71fd2581649a12f124e35d07ed59",
+      "git_blob_sha1": "386bf5cefcd3659ef32f5452b654029576d786a7",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode39Reader.cpp",
+      "bytes": 5472,
+      "sha256": "99f62ce5d414f3fcf3bcc953e9fffd3babc0ccb5f4f58491e38744a6884368a2",
+      "git_blob_sha1": "411a2dda766c5b79edf80ed21278a140a51521b5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode39Reader.h",
+      "bytes": 606,
+      "sha256": "d5ea2f2e59e87de5d0d2813054213cef56741cb7c94bf5be5cc6b2a937a21824",
+      "git_blob_sha1": "c8db8aff718bdf97f68fe13a26d18dade056e1eb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode39Writer.cpp",
+      "bytes": 5619,
+      "sha256": "c3d09d9ba36db8cf7469c4e7d409ab2fd936ff458a34bc7af3ea851584bf24f7",
+      "git_blob_sha1": "3e02253e7b75a2896155f804238d23b8cb035b58",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode39Writer.h",
+      "bytes": 648,
+      "sha256": "3a08221a9133924ab97077c9ef989778b3c91c4ddee7d03bda9db6a7ee788b4c",
+      "git_blob_sha1": "20194b572f2292252cf1875b3c4b69f33f5a9c25",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode93Reader.cpp",
+      "bytes": 4631,
+      "sha256": "b6cbe4d1c8990ed8926ab84cd3089d34723360d4c44692a7f72ef5af0c45d87f",
+      "git_blob_sha1": "969e951bf4ec286c652b1dc39b4284f012ced70e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode93Reader.h",
+      "bytes": 387,
+      "sha256": "5e3e663bc218cf4bb556aeee0b5d9ed035c5231a2553d5630742f858eff2233b",
+      "git_blob_sha1": "83692cdedda6947b78e4681da46ad541d9d98291",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode93Writer.cpp",
+      "bytes": 5550,
+      "sha256": "594e3ad8cb5f24bc6ba2d120281adad056277e1c7a6849c3f78ca12bc8b9a074",
+      "git_blob_sha1": "7c4b6637c25ac30c51f3160846707e9def46fe01",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODCode93Writer.h",
+      "bytes": 588,
+      "sha256": "2c67693ba371b0d16872ecdc409cc1cb68f58570f4e0e123b2abd16c4ea43434",
+      "git_blob_sha1": "40654c8ccfce9118a83af495ae4434cfbc02ff10",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDXFilmEdgeReader.cpp",
+      "bytes": 7205,
+      "sha256": "c27adfe136b976d5f2516d28cb3d13ede5aee706e1095a903b20f5bda7fa997a",
+      "git_blob_sha1": "7b197dd576bcc042d63c07dd93cfa7195cd2a380",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDXFilmEdgeReader.h",
+      "bytes": 591,
+      "sha256": "e1ec58cbf3f59ab5dcbb868cedd199bc7cf417aa5188baa4c02ae64d48010922",
+      "git_blob_sha1": "999e42f75c09c6b12ca763842da2fefb0285dc2c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarCommon.cpp",
+      "bytes": 5576,
+      "sha256": "ae8b55cc251a21a43fab9f4e928c72b16b80dd57e81bc2cbbe149221b32dd21d",
+      "git_blob_sha1": "5c63800c478ad941b19c0b601cd55a4e0b1f6523",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarCommon.h",
+      "bytes": 5423,
+      "sha256": "dc690bc4798754f692c06961ca86bcfc1334e28e209e2fb1007c479783cbba2b",
+      "git_blob_sha1": "cb937ebb17d7c0873c7cc61603a567fcafff6dfc",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarExpandedBitDecoder.cpp",
+      "bytes": 6238,
+      "sha256": "fbbc5b7857831f46f41d6607e522535ac397dde560876212dc9aa4b5f3465236",
+      "git_blob_sha1": "d467928fe9aa732d469568504553979ddb7796d0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarExpandedBitDecoder.h",
+      "bytes": 283,
+      "sha256": "fd8933031ea5f8da2e153c9c0924e46520eb69a0662c445eab07be0b2e64f8a1",
+      "git_blob_sha1": "71653a6659d48e15a3ba005e256973bcf1b1fd2a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarExpandedReader.cpp",
+      "bytes": 12606,
+      "sha256": "81ff3148326a2c8cbbe86e09d8a3209993636abfae777a9208d60d32a90df109",
+      "git_blob_sha1": "19c63ba59d57e7036b9b2aae2c04b74b9004b0b6",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarExpandedReader.h",
+      "bytes": 576,
+      "sha256": "da26980f254cf4bcc91f44bd9043fcdbc268d069e28e71b01f3d35c3ea631048",
+      "git_blob_sha1": "f10ed77b777c621b31a7933b184b8bb66a21075c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarLimitedReader.cpp",
+      "bytes": 6454,
+      "sha256": "23ae2c4503c376d16a7263a08251f155bd41c7f2374d18552f4323801fda53bf",
+      "git_blob_sha1": "db57feb0245ace2c7224ab651d32d897badcf91a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarLimitedReader.h",
+      "bytes": 441,
+      "sha256": "20db875908cd894e4e3b2c8e27bc9cfad9a13ab24f9cfce6cff3410ce21c9179",
+      "git_blob_sha1": "e290406a6b4e78e0d31d23117b64f53594c18a2a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarReader.cpp",
+      "bytes": 7245,
+      "sha256": "9ceb84348abfee161a4b5bb5244288472f58eccdce912772bce054b3302d274e",
+      "git_blob_sha1": "ec1a9b6611576e228b1d5f24e429d685b2340ee0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarReader.h",
+      "bytes": 554,
+      "sha256": "e4ca2098bbc58063f38d5acf8cd28909573177afab79ccea003e32537e1b702a",
+      "git_blob_sha1": "81d7da44c9d23f0a3090ef1db2ae4164440aed7a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODEAN13Writer.cpp",
+      "bytes": 1876,
+      "sha256": "fe319c1329c4a1247fe6094e5a2eab3ba3760791c2949c0e725d1a09fa6d48a7",
+      "git_blob_sha1": "40183750c0dd9d75de276a31290618705fb72c30",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODEAN13Writer.h",
+      "bytes": 639,
+      "sha256": "7b5b2e9112f931afe0572fe8340fb703118dd4ff12a72c22ec4596c5d886ce26",
+      "git_blob_sha1": "c9086941d62e273416a350f13c1e80f43acbb6f1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODEAN8Writer.cpp",
+      "bytes": 1515,
+      "sha256": "4d7f694babbc5ee1676e936f0d8f2124a2dc41c2988c754fa09c758c2b673cf7",
+      "git_blob_sha1": "14ca0ee4fa1563c16a4b0642cc7de8b071d51792",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODEAN8Writer.h",
+      "bytes": 637,
+      "sha256": "0b60d8b42912c48a8f477799e989fd8db3d8dbc80ee09e80d0923c7a7666166c",
+      "git_blob_sha1": "8c42ea969c097fa68e0cfa670b618e0bb734b7ce",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODITFReader.cpp",
+      "bytes": 2961,
+      "sha256": "14eb300c25df7695972a4a2d70b29ba36f4502117f5d56161492cc4b2ff12116",
+      "git_blob_sha1": "5de056da30377d64f70337424ec0c3344ba54c36",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODITFReader.h",
+      "bytes": 1036,
+      "sha256": "66c32150631a5fd315514f59adf442f303294c6631adc2e1b08d300099fec682",
+      "git_blob_sha1": "4744851022b6f953e5ab8b3d643e0e192fc6a01a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODITFWriter.cpp",
+      "bytes": 2172,
+      "sha256": "fd4a3627b97d97ce08473429d9848a945472111efd9f9ec53c7f88e2f4861069",
+      "git_blob_sha1": "6a2f7c566a0550c3f4fb7855268211f516d9d38b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODITFWriter.h",
+      "bytes": 638,
+      "sha256": "2df1c2b802809c9ef507fe944de94686cee58c711b126b434b107812a9589754",
+      "git_blob_sha1": "f4cab9bb39d43adc6750e73b6771569466351ddf",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODMultiUPCEANReader.cpp",
+      "bytes": 10710,
+      "sha256": "3c31faacfdf0e0debbc1da574ae9b3637ec21f83e2f7122e7e8328508a0fc97a",
+      "git_blob_sha1": "7dae62c5d356ae9eb1536e0ca5ee7a566b49299a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODMultiUPCEANReader.h",
+      "bytes": 462,
+      "sha256": "07b3ad5f48cfaa8c0a72103b0e5cbf169527e1627803679a2cc85cc646d05618",
+      "git_blob_sha1": "40ccba15a39b44907918b6aeb80eb7851c5c31a3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODReader.cpp",
+      "bytes": 9980,
+      "sha256": "a661bc6a5becf22719fd55bbeaa6a4973435732e277120fed9e90f2e9f4e1c42",
+      "git_blob_sha1": "555ae308e06eeaab166d61169491b0460c74cc88",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODReader.h",
+      "bytes": 590,
+      "sha256": "567bd4c4e1f5338e42aeaf1fe75135b22a48051105d4fb0c157ba583978b5140",
+      "git_blob_sha1": "99939cd82fb581dae83dcfa7a035a58012c618cc",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODRowReader.h",
+      "bytes": 7485,
+      "sha256": "c2088b07c2d9cbc3b911d83187d9f9f0696118f44a5c319fb80aca5dbe6ac3e0",
+      "git_blob_sha1": "fe503cb0c12d60b9e2868f8f380d530dfa4c219f",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODUPCAWriter.cpp",
+      "bytes": 874,
+      "sha256": "b286223037d938548206264fef091dee654cf501ca05ffbd6ef4a45387bd8033",
+      "git_blob_sha1": "5ce6a4371bcac9423a9d525511c59f1680ac3a18",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODUPCAWriter.h",
+      "bytes": 640,
+      "sha256": "314ce0144ef942bb15fdac4302d2d899bced50299272be7e9e3b056d1061e8ee",
+      "git_blob_sha1": "22dacdac2095a5a5687905bd06f511dcf2744f00",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODUPCEANCommon.cpp",
+      "bytes": 2309,
+      "sha256": "3901af82edf80299a793baf294d9611aed0a73624ec4c73953445876780d07fe",
+      "git_blob_sha1": "7a9b4a8daa507a9814fca56fcf72344fc5dbf7d2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODUPCEANCommon.h",
+      "bytes": 3074,
+      "sha256": "2179c559843e0ee422eee6fdbdb1c4e59b51081057a1e8b0068e5c9aef878928",
+      "git_blob_sha1": "52369435d9e2d8515780acb498e20c16feda12e0",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODUPCEWriter.cpp",
+      "bytes": 1621,
+      "sha256": "7de7a3163970bb03f36f2ea59d395a41639c3fb4e132d8654d945e220d5028f0",
+      "git_blob_sha1": "58a292d88df53bf48b61bc2019ed7393564ac81e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODUPCEWriter.h",
+      "bytes": 632,
+      "sha256": "81ac21fbbb7ef2f0acb0a18252e58ed66fba088a89cef58ce9bce1a4bd9a15e3",
+      "git_blob_sha1": "90fd7b0b8c606533d412a1b333d20fe93fb3d957",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODWriterHelper.cpp",
+      "bytes": 1669,
+      "sha256": "f9f6a1adab634f874e849e15b9beedfd444ca373348bd7703aca7c1b57d04602",
+      "git_blob_sha1": "e0f0a33bf8bb4d6f980b5a42681008a78e52cfdd",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/oned/ODWriterHelper.h",
+      "bytes": 1259,
+      "sha256": "794851c135208edcbc04d4e87287af32c1486a7ede1d84a84c61327c88a21979",
+      "git_blob_sha1": "e6b20e02bb1c099471d084e6bcbe59485ccbfd38",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/CustomData.h",
+      "bytes": 253,
+      "sha256": "2e0aaf678f699f7af556e50c0f84b25e976147b6811471c6c71ac8d2247a41de",
+      "git_blob_sha1": "6578af52609701cc747e0f6fa6c789f32fba9c34",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFBarcodeMetadata.h",
+      "bytes": 1005,
+      "sha256": "a34e6c4d0a040594c6cfc546b65bfda0e9b86c1494ac8ab978dc6ecb8774295a",
+      "git_blob_sha1": "335a7eb6f290c8d2347ed15313fd5e4b156617d8",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFBarcodeValue.cpp",
+      "bytes": 1030,
+      "sha256": "dee9ea2341d84237fe0cdde471e945bd417dd1ec8911238afd5fb398da520a05",
+      "git_blob_sha1": "da608efb7d353548833fa6febc160a60bf9d7022",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFBarcodeValue.h",
+      "bytes": 676,
+      "sha256": "5c67783ce2df67eeb1f898fe632f172ab43a6fe0fcb4f05ec6b775d062a66ac4",
+      "git_blob_sha1": "c15c0f365c4720f271f51f3d2f6f0aa66e4fddf7",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFBoundingBox.cpp",
+      "bytes": 3422,
+      "sha256": "5fdf1f93c4d8202bce1f673077798c455bc8b873f333d0f623e8caecd52339f5",
+      "git_blob_sha1": "bd9ea35cc83ea9a9028c0da72874eb8bbde5171e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFBoundingBox.h",
+      "bytes": 1494,
+      "sha256": "54c90f259cb516a4bfc65a40bb2dec7ac56ffd75a51539e4b63971d365067924",
+      "git_blob_sha1": "fe2f7344e59c64973c7568abc63bf9f06f6b3df9",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFCodeword.h",
+      "bytes": 1168,
+      "sha256": "ce20a15accf933eb4eebb5dd6a64b11b6ee8422c8364d2bc36c5503b5cb6f40b",
+      "git_blob_sha1": "bc351e0c9c4c810d9efd1c5f0c382cea7b572fd2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFCodewordDecoder.cpp",
+      "bytes": 43100,
+      "sha256": "3ff570326dd9c23ce64c8c77b8637ad2947b27f1acfb6cc19115218b48f080f3",
+      "git_blob_sha1": "73067052c9d4afca3ff53691bf055bd152f29e67",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFCodewordDecoder.h",
+      "bytes": 985,
+      "sha256": "a125b8173e5455cc7ff30fa1328f8ae21dedd4241d9755a12cb67dff4f59b1e0",
+      "git_blob_sha1": "cb661ff10b247a268593a495e410cfeb1db35691",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFCompaction.h",
+      "bytes": 244,
+      "sha256": "852ee4289ec36285cc8668be9d9d392f6002888d359bcab2a0c3980e7762d6a7",
+      "git_blob_sha1": "b8ac5d7b0239d2bb42a1628a27f126448eae7236",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDecoder.cpp",
+      "bytes": 23745,
+      "sha256": "f98de5a0ad2936c077d24340d64bb5fb8262545e5084912cb3063ba2b69fbe9c",
+      "git_blob_sha1": "ce8d13711a843798d2be0c52b161648b66feb6fb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDecoder.h",
+      "bytes": 302,
+      "sha256": "66f40533a7eca297bf1d660595726b15e5ac9e740466727641a26713fe1d4090",
+      "git_blob_sha1": "d37d4b9f204cf0eb49a6e42d15278aa90c225bb2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDecoderResultExtra.h",
+      "bytes": 2273,
+      "sha256": "21afbf5bbc17b6cfed13becdbec95ed8142f6b04d9a4bb3d4433986e7a241897",
+      "git_blob_sha1": "13108a37af508103e732d16fb31483a6fe96f746",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDetectionResult.cpp",
+      "bytes": 9579,
+      "sha256": "3484552870f0a0959f2904ae28a7c74c695de1c528e9febc92b5c1f690dac481",
+      "git_blob_sha1": "b9f97b305a20f177999fce220ae5247760ccb3c4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDetectionResult.h",
+      "bytes": 1731,
+      "sha256": "0010cc64c06ad1692f4bc37a636b38725e9ca59fc48ca08bccd5b1a995173463",
+      "git_blob_sha1": "b5dedc64d920d52dc20836cdbd155390da33e6c3",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDetectionResultColumn.cpp",
+      "bytes": 9787,
+      "sha256": "f9ed1a07f969dd4f0e9c0ef5cc3438ad08608183be8eb1c0133ba757f757d696",
+      "git_blob_sha1": "4386746fda8ee6b33266dde6b42b4970fd2af149",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDetectionResultColumn.h",
+      "bytes": 1873,
+      "sha256": "4c66c785b8f489307165f4003bd7dda4a7116faf3383d1da2eede338b6de4805",
+      "git_blob_sha1": "0df6d7fc73e5fc55585b94fe6b66347afeaa9e13",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDetector.cpp",
+      "bytes": 13204,
+      "sha256": "a678e8be16706f57c8cb50f28f6061fb346cb10f546c888e6762f91fffc9b81c",
+      "git_blob_sha1": "8926823db96bdc4f76a21481b8716557bb021348",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFDetector.h",
+      "bytes": 845,
+      "sha256": "4fd3c0495a1aa56f210fb107c305c2f2c1ececddfbea813b879dc7290cffd817",
+      "git_blob_sha1": "81d22c34c174544a7dfc44eb2369aa6fcef53556",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFEncoder.cpp",
+      "bytes": 40213,
+      "sha256": "77795b9c7ffcf9562791c45d19016dfdcfff1e1ebdd3b53e6297a93458c742fa",
+      "git_blob_sha1": "a5b884e4981e38dd4b61a8b06876e0e34602ae10",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFEncoder.h",
+      "bytes": 3877,
+      "sha256": "9ceeb33c34f8a96d8ec6d6c8f7a35fec98b0d73dda68c6fa7b0bb1991f5e6631",
+      "git_blob_sha1": "47b53d28faf05c4611cfd4943195aea288220f48",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFHighLevelEncoder.cpp",
+      "bytes": 14374,
+      "sha256": "a00e48b11df2bdc1e2e99f6ccb7684467146dd6864bc3842aff9cf501d80735e",
+      "git_blob_sha1": "600f5c741a42e6dd8fc143e298cdc1bec93e05b2",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFHighLevelEncoder.h",
+      "bytes": 566,
+      "sha256": "b7ff156a3a94204d56dd4fa2bfa4aedf0e39540caf3bb755283a81a31bcd30b6",
+      "git_blob_sha1": "83ee69e268596db72260a9f7a23f14cc886427cf",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFModulusGF.cpp",
+      "bytes": 1187,
+      "sha256": "8090101f17abc882b33c649a43081bb2829e46cc3e822a8991cc758506a9016b",
+      "git_blob_sha1": "3859c1c7e449749a1eb0e30bb7ef2ec9e326c21b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFModulusGF.h",
+      "bytes": 1790,
+      "sha256": "b0932bcf3f5fb99823322f5899c8deb62d0bfa28c42f289793073c8a7b8ff2b9",
+      "git_blob_sha1": "3ee80bc0507bd077a375889907a611aff157f817",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFModulusPoly.cpp",
+      "bytes": 5467,
+      "sha256": "d14a9b100dfd5ecb94e88447d9d731b710a83b4c5938a50f78fdefb18decfe64",
+      "git_blob_sha1": "bcd2a6b89424d2ddf1cafd3b91bcfdcd87106b23",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFModulusPoly.h",
+      "bytes": 1809,
+      "sha256": "bfa47aa4d138db36656f45588259bee4750573817a9ac7b2211a908bc23885ec",
+      "git_blob_sha1": "0de1c9132a4f68418a47746a936e4eab6225af01",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFReader.cpp",
+      "bytes": 10329,
+      "sha256": "52f82d95dfbe9fed388bf0aa09f9a118a57a74c118b14adbba8a92dc8103b0f4",
+      "git_blob_sha1": "a624daf3a34df95ef570d2790e823c41d360a265",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFReader.h",
+      "bytes": 534,
+      "sha256": "79da7b089f83ce69e3f67cb96ffd5405321019f352c82385e97ad15317f3c41d",
+      "git_blob_sha1": "8bdabff34712e5585fc7804874fd451aa0613296",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFScanningDecoder.cpp",
+      "bytes": 27910,
+      "sha256": "ca0e738cfc65b99389cd653ae46525bd8fd9e7f1f6cb548e15e7f3d6cea4a26a",
+      "git_blob_sha1": "2fd4f1fcfe2ace438de101bf86df46c770ea444a",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFScanningDecoder.h",
+      "bytes": 802,
+      "sha256": "5cacece86ef7b91d08b9c9defba9b96321d555470bc74a5f0101cadb94d3b26d",
+      "git_blob_sha1": "9e3460ef20b5bd33a7edc9105aae770ce821248d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFWriter.cpp",
+      "bytes": 3975,
+      "sha256": "1ca4c5adb5b4958b57cadcc08b392e0904e1e0fd3df39484e79666b750059e7f",
+      "git_blob_sha1": "bd00f3f3951cc517c58ac8238bdc227e6debf336",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/PDFWriter.h",
+      "bytes": 1437,
+      "sha256": "53267708b4fd2bc5ad1b4dc398f0d6af946eb0caa2296e84acb25a7879d72435",
+      "git_blob_sha1": "a352002bdd15ef6f232e1886933c6997e04f351b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/ZXBigInteger.cpp",
+      "bytes": 16493,
+      "sha256": "747409810fde0d48d17e295fe85d112011517e20769df0821ec1ffe249865097",
+      "git_blob_sha1": "2ce84ccbc67c0fc9536219686db0c357cb8aa744",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/ZXBigInteger.h",
+      "bytes": 2076,
+      "sha256": "0fb3730c2191a4289cb04f50bf270755133862166fa1f6aff6b79e8b30ad485e",
+      "git_blob_sha1": "9bda684e439e7c78ba95f780150325d84ec4fd7e",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/pdf417/ZXNullable.h",
+      "bytes": 2223,
+      "sha256": "8b03e6707808b28225e27802762d913fafa2cd7ad15f2fe44c442892c089e549",
+      "git_blob_sha1": "694087eb3d6b3b3d74b804d7047721d2a576f079",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRBitMatrixParser.cpp",
+      "bytes": 10072,
+      "sha256": "468e8cce0b15d07b8cc2c65b256f1baee48051e5c603693093d8a18318bf0132",
+      "git_blob_sha1": "3cf4ee11dd1e6e0f25c6a9293c79b48dce5cbcf1",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRBitMatrixParser.h",
+      "bytes": 1174,
+      "sha256": "222e74a44490b5c9dc6408ded0a94a8b3725edc6d68fd6bf3b66204300ab37ab",
+      "git_blob_sha1": "e695472b84d6c07979e92bd90b5b436b64d55227",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRCodecMode.cpp",
+      "bytes": 3197,
+      "sha256": "408d36a267e47acc6a118b4531ee65aac769c5bc9fb186473d30f1da18785124",
+      "git_blob_sha1": "b0e546a01363db3999e7209146609266490e1c1d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRCodecMode.h",
+      "bytes": 1652,
+      "sha256": "b3c27148ff4391f092b16d2e6754e980bdbeda9a328b24340005efeab0c2363d",
+      "git_blob_sha1": "eff1e18b4297c691ac8fd759029716fba86e8085",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRDataBlock.cpp",
+      "bytes": 2614,
+      "sha256": "74d1d7128c679eaeabda3f4fecdfff60f0ccefa3492ada1bfaca92c0dbbdf9f5",
+      "git_blob_sha1": "cedd8a303ab274fdc15d1904a0b1b04eb0f3303c",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRDataBlock.h",
+      "bytes": 1434,
+      "sha256": "9fbaa644ae7d43af2dd17a2b640c0998615eff32bc12e0974eeeb83c5abdb42b",
+      "git_blob_sha1": "1e7c8e990809a221d12be1559f28cff61b4cb314",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRDataMask.h",
+      "bytes": 1392,
+      "sha256": "c21108e571113373894a64fa82b77871c9d7c65fd552f44204ac4f6cd35a23db",
+      "git_blob_sha1": "d8f057a897a6bd298d70f375b30a7cc9f60cdee6",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRDecoder.cpp",
+      "bytes": 12639,
+      "sha256": "424ed3918de6a3708dca92af23e161f4fc52efdb0fff7b1b41eb765c101d7264",
+      "git_blob_sha1": "6ec7d87ed4704b2735f4acfa1c2f081d10fe3b87",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRDecoder.h",
+      "bytes": 268,
+      "sha256": "041d2fcad9f07e1b27e90c8d1f6f35112cbdaa940c874ddddf8ba0172d482b42",
+      "git_blob_sha1": "2b724fc17295d7d155aa63a1775fd9db098e4739",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRDetector.cpp",
+      "bytes": 28997,
+      "sha256": "47f544671381569d688391e5586dbe1a7a6a80a1e3afb2c662d2ab0310ba113a",
+      "git_blob_sha1": "37476843bc041a6fa8f8c6e4cd38be1f619ce9d5",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRDetector.h",
+      "bytes": 1058,
+      "sha256": "b617e0ed82839195f95df81c2aa403eeec52519ac3de3a187526406efcd244ce",
+      "git_blob_sha1": "be767e6d304873985991a47add632dde856e3547",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRECB.h",
+      "bytes": 1361,
+      "sha256": "82d1ce15c3f9b54640b2136c9a0954cdd14097acd9455a28270a312ba6e7cf52",
+      "git_blob_sha1": "6829e695b242e726dbb5afdb18ac50e0cfea0921",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QREncodeResult.h",
+      "bytes": 752,
+      "sha256": "7b5bece89579ad7b15cd7adb00d0f6a1922a635816c6ab2221425d5392316d33",
+      "git_blob_sha1": "9163df102bb1cba994a5b898210ef1f9ffec7bb4",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QREncoder.cpp",
+      "bytes": 18620,
+      "sha256": "ece90117675bdbe62f4a442dab87be1a6563223f34cf6d0e7f3852512403ab64",
+      "git_blob_sha1": "bcf14855fdcaf712b338e95e8a4570004fd6d05d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QREncoder.h",
+      "bytes": 450,
+      "sha256": "a580b5bcc9bf885874b2e1014cbb82a1c5880f6f7d02309032fc11596303895e",
+      "git_blob_sha1": "26352e54c3f7fc9e758275272e6bd74980707c4b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRErrorCorrectionLevel.cpp",
+      "bytes": 1550,
+      "sha256": "4b41ba643e3b341f020273242d57946c3138a54c5a7f18f84905dde9f264d207",
+      "git_blob_sha1": "0c66b2263c138cb739456ca9bb988f7120b04553",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRErrorCorrectionLevel.h",
+      "bytes": 829,
+      "sha256": "d843ba99a5a442c481d2a068557aac55762a04d0e4165efba892e9fd0a4a6589",
+      "git_blob_sha1": "d87da0978af56a42a0a681d79374ada2f2bee392",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRFormatInformation.cpp",
+      "bytes": 6692,
+      "sha256": "bf800a22d3abb88319ecb1492f6136b6b045667e6b05be8d6556b6b3a393fc82",
+      "git_blob_sha1": "9eec6b81de7028e0a1c3b4660eb3212b4b1e9f09",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRFormatInformation.h",
+      "bytes": 1799,
+      "sha256": "1927fdeb5b4c66ea01d4a6c774b9455185819a371c6558232bdd7be3b8112e1d",
+      "git_blob_sha1": "c73d75663abe719cd8cab94725caa391ecf6702b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRMaskUtil.cpp",
+      "bytes": 4920,
+      "sha256": "8b1f89587bcaa51fa19d7add025b4b0550e3d26cca9771cb3d7a407d4a34a439",
+      "git_blob_sha1": "53c9b3ac5894b020c65df42815f11ddee91b00ee",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRMaskUtil.h",
+      "bytes": 279,
+      "sha256": "ddd83871e1e7cf0f63182f38aff86a7ac8e05c91c7d61660b6de9da016b22f0b",
+      "git_blob_sha1": "440247bb53acc5a55f9913f60d5c7b97a00e9bfb",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRMatrixUtil.cpp",
+      "bytes": 11033,
+      "sha256": "29d326438144d87de8921c1d281c60e8f7c99784ddda79515fdb28f9b5f2d1f4",
+      "git_blob_sha1": "4767eebc239289cd46777e19ad23478dea0d0576",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRMatrixUtil.h",
+      "bytes": 452,
+      "sha256": "2db7f4c19e56d1baab72ee716a5356d7b1ab559a8a75726fb6ef66213f221c94",
+      "git_blob_sha1": "11f922865fded67ac89cc688c6ea41f8aba8f020",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRReader.cpp",
+      "bytes": 4196,
+      "sha256": "05ff0ac2fee54dc78e346e0c332475e290c85a10b1ca79d4b332d6974bda5af6",
+      "git_blob_sha1": "6a4410efb03dbae7351578484c3131588200845b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRReader.h",
+      "bytes": 414,
+      "sha256": "abb95ec0f60a94dfde904b017a1455c22d2f4c1802052b2beb2670f6c32c4fa1",
+      "git_blob_sha1": "6c85d882b9cfd704d7eb14fa586ca182a758f974",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRVersion.cpp",
+      "bytes": 17356,
+      "sha256": "45f6cd2263dd4d3de0884e122cc1f4d209e96166e6c1cd9284eda0646b2f4525",
+      "git_blob_sha1": "75d89a3bad1bf4c25ddfef63c444907c76bd70a8",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRVersion.h",
+      "bytes": 4009,
+      "sha256": "db72389749ddfb43caa089595831e19718d61c12990e0399e76dcb1a17fb83ae",
+      "git_blob_sha1": "f2229465c8be714973b4b0709ee6f2485259594b",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRWriter.cpp",
+      "bytes": 1191,
+      "sha256": "750f4191ef3720822538d3c5bc407789d945722e1637eae288e59867fcdf1ffc",
+      "git_blob_sha1": "5caed6eed44ff3e60731e5f23cc7b7d4fd09cf15",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/src/qrcode/QRWriter.h",
+      "bytes": 1262,
+      "sha256": "ecc745c26449e490bbb13d22e02f1a89baf5724feb8b61f149d23b5113146a6f",
+      "git_blob_sha1": "2f1759a949f536691fab8f1eed49f081d921bb27",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/core/zxing.pc.in",
+      "bytes": 221,
+      "sha256": "5c4a181a61a92928f3819317398bcb665988dfcfb233b316490403fceee813c5",
+      "git_blob_sha1": "3c77dfc2481a8219b33b6a0896ea3bd6de578dab",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/vendor/zxing-cpp/zxing.cmake",
+      "bytes": 2238,
+      "sha256": "67dbf0161156ec975d12c30a643d8a180fe1eb2241ae13f273ef63e222e324fd",
+      "git_blob_sha1": "2e9a4f53fe4491fb6c309e4f1187cb9a3328ea87",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/voicelimits.h",
+      "bytes": 2674,
+      "sha256": "24cbb117c86ce44b24db0d8d4fd31964dfb46b960672c11dc40b8445a5bbf238",
+      "git_blob_sha1": "429258a1a401502f31bedb8efde7225bdc1ec37d",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/wallet.cpp",
+      "bytes": 9955,
+      "sha256": "63150541565c1ef9acda29008e0ea9558bd9d13ecec3bd4ea200af13e6a902d9",
+      "git_blob_sha1": "a31023ad4c5c4bf19e0cd6bab75a3b10a9edd38f",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/wallet.h",
+      "bytes": 2161,
+      "sha256": "e89e0eb49ea6440ce74e0f996de869fd65b5db038f97fbc99b0312fa6c47759a",
+      "git_blob_sha1": "c89ae44672c0ed1c9185150f6299a98e9bbf2aac",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/walletads.cpp",
+      "bytes": 7617,
+      "sha256": "3bb74dd43afc4e2849101436bb77810352ded843449ee0b7f8038bed303f0719",
+      "git_blob_sha1": "90ea44b403a3bf1a1c428953c71d52eeb31988c0",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/walletads.h",
+      "bytes": 1962,
+      "sha256": "2dc614b0cb1a742c4eb01ac30da10c1e706aab828992fc495923bbd2532f62c8",
+      "git_blob_sha1": "611c1de1c7465d26c7df7000e2b2b088eafb5a20",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/walletbooks.cpp",
+      "bytes": 12741,
+      "sha256": "eb4c13f9a08ffdbbbf6578872b24445f7e6838ae7a569645286af816a2cd779f",
+      "git_blob_sha1": "92c42dc67b2acc0779d9830433702554448c180d",
+      "mode": "100644",
+      "existing_main_blob": false
+    },
+    {
+      "path": "wallet/android/walletbooks.h",
+      "bytes": 1571,
+      "sha256": "feff976f9beeb84ce84704b77ac3b6fd437cd16fc238b216024f2fc35c125974",
+      "git_blob_sha1": "0b351fb2d909e4e1ef78b534b6d28b30070e7677",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/walletcontacts.cpp",
+      "bytes": 6926,
+      "sha256": "bc8d9b2f670288fb6069ba396907c5d32791fe2af97e415fe017ca7f2ca30c52",
+      "git_blob_sha1": "f54c608f4d7ce112e181e33da79e1f42e27bb9fe",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/walletrelease.h",
+      "bytes": 1778,
+      "sha256": "07d0656da3a3d287a0439b986ea35fdcd1f44de58239e6d77af4817261420984",
+      "git_blob_sha1": "f33e395ae0d8a810ce3764a8d63c5964c6d49d67",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/walletupdates.cpp",
+      "bytes": 7782,
+      "sha256": "4ba3386bf0e8dc0cea77c3c495c19410f4cc86dfa9449ceadddfa62f60629766",
+      "git_blob_sha1": "6818db163a27ea3480df06d047b70e0f6389f61a",
+      "mode": "100644",
+      "existing_main_blob": true
+    },
+    {
+      "path": "wallet/android/walletupdates.h",
+      "bytes": 1559,
+      "sha256": "9903e534d7bdf95b4bef46d4de95fba9a86dec54186696bf57e1eb01698633f2",
+      "git_blob_sha1": "b7c982cc5b6557f26a64e7b6fdb8c83f11a79499",
+      "mode": "100644",
+      "existing_main_blob": true
+    }
+  ]
+}

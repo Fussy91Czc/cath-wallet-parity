@@ -1,0 +1,39 @@
+{
+  "schema": "cath-wallet-source-validation-v1",
+  "date": "2026-12-09",
+  "source_version": "1.0.33",
+  "complete_gui_target_built": true,
+  "compiler": "GCC 14.2.0",
+  "cmake": "3.31.6",
+  "ninja": "1.12.1",
+  "qt": "6.8.2",
+  "openssl": "3.5.7",
+  "source_files_compared_between_android_and_linux": 615,
+  "android_linux_source_identical": true,
+  "production_profile": {
+    "CATH_LINUX_LEGACY": false,
+    "CATH_WALLET_PQ_MAINNET_CANDIDATE": true,
+    "CATH_WALLET_PQ_MAINNET_RELEASE": true,
+    "CATH_PQ_RELEASE_HEIGHT": 4657,
+    "CATH_EXPERIMENTAL_CHAIN_SNAPSHOT": false
+  },
+  "suites": {
+    "pq-migration-journal": "passed",
+    "pq-migration-scan": "passed",
+    "pq-profile-policy": "passed",
+    "pq-profile-signatures": "passed",
+    "wallet-release-channels": "passed",
+    "public_migration_mock_qt": "passed",
+    "public_migration_existing_journal": "passed"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 90.7,
+  "user_network_namespace": true,
+  "gui_application_executed": false,
+  "native_rpc_executed": false,
+  "real_wallet_accessed": false,
+  "deterministic_published_binary_reproduction_proven": false,
+  "debian13_security_verdict_changed": false,
+  "production_modified": false,
+  "github_modified": false
+}

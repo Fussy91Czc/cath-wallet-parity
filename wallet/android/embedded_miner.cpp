@@ -443,26 +443,37 @@ private:
     {
         quint64 seen=0,nonce=0;
         cath_classic::Work work;
+        const bool sha = algorithm == cath_classic::Algorithm::Sha256d;
+        cath_classic::Sha256dWork shaWork;
         while (!stopWorkers.load()) {
             const auto current=generation.load();
             if (current!=seen) {
                 QMutexLocker lock(&jobMutex);
                 work=job.valid?job.classic:cath_classic::Work{};
                 seen=current; nonce=quint32(index);
+                if (sha && !shaWork.prepare(work.header)) work = {};
             }
             if (work.header.isEmpty() || nonce>UINT32_MAX) {
                 std::this_thread::sleep_for(std::chrono::milliseconds(30));continue;
             }
             const auto started=std::chrono::steady_clock::now();
-            const int batch=algorithm==cath_classic::Algorithm::Sha256d ? 256 : 2;
+            const int batch = sha ? 256 : 2;
             unsigned char proof[32];
+            quint64 completed = 0;
             for (int k=0;k<batch && nonce<=UINT32_MAX && !stopWorkers.load() && generation.load()==seen;++k,nonce+=threadCount) {
-                qToLittleEndian(quint32(nonce),work.header.data()+76);
-                if (!cath_classic::hash(algorithm,work.header,proof)) {
-                    QMetaObject::invokeMethod(q,[this]{if(!stopping.load()){stop(); emit q->safetyStopped(QStringLiteral("Nedostatek paměti pro těžbu."));}},Qt::QueuedConnection);
+                if (!sha) qToLittleEndian(quint32(nonce),work.header.data()+76);
+                if (!(sha ? shaWork.hash(quint32(nonce), proof) : cath_classic::hash(algorithm,work.header,proof))) {
+                    hashes.fetch_add(completed, std::memory_order_relaxed);
+                    QMetaObject::invokeMethod(q,[this,sha]{
+                        if (stopping.load()) return;
+                        stop();
+                        emit q->safetyStopped(sha
+                            ? QStringLiteral("Výpočet SHA-256d selhal.")
+                            : QStringLiteral("Výpočet Scrypt selhal (příčina není ověřena)."));
+                    },Qt::QueuedConnection);
                     return;
                 }
-                ++hashes;
+                ++completed;
                 if (cath_classic::meetsTarget(proof,work.target) && queuedClassic.load()<64) {
                     ++queuedClassic;
                     const QString submitNonce=QStringLiteral("%1").arg(nonce,8,16,QChar('0'));
@@ -475,6 +486,8 @@ private:
                     },Qt::QueuedConnection);
                 }
             }
+            // Avoid contention on the global counter for each fast SHA hash.
+            hashes.fetch_add(completed, std::memory_order_relaxed);
             const int duty=effectiveDuty.load();
             if (duty<100) {
                 auto duration=(std::chrono::steady_clock::now()-started)*(100-duty)/duty;
@@ -578,9 +591,13 @@ private:
         if (!mobile || stopping.load()) return;
         const auto device = mobile_rx::readDeviceState();
         emit q->deviceStateChanged(device.thermal);
-        if (device.thermal >= 3 || mobile_rx::pressure(device)) {
-            const QString reason = mobile_rx::reasonText(device.thermal >= 3
-                ? mobile_rx::Reason::Thermal : mobile_rx::Reason::LowMemory);
+        const bool rx = !classic();
+        if (device.thermal >= 3 || (rx ? mobile_rx::pressure(device) : mobile_rx::classicPressure(device))) {
+            const auto code = device.thermal >= 3 ? mobile_rx::Reason::Thermal
+                : rx && !device.valid() ? mobile_rx::Reason::MemoryUnavailable
+                : rx && !device.lowMemory && device.available >= device.threshold
+                    ? mobile_rx::Reason::InsufficientMemory : mobile_rx::Reason::LowMemory;
+            const QString reason = mobile_rx::reasonText(code);
             stop();
             emit q->safetyStopped(reason);
             return;

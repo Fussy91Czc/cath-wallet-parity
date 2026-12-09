@@ -1,5 +1,96 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
 <TS version="2.1" language="de" sourcelanguage="cs">
+    <context>
+        <name>LocalExplorer</name>
+        <message>
+            <source>Nenalezen běžící ověřený místní uzel.</source>
+            <translation>Kein verifizierter lokaler Knoten läuft.</translation>
+        </message>
+        <message>
+            <source>Neplatný formát hledání.</source>
+            <translation>Ungültiges Suchformat.</translation>
+        </message>
+        <message>
+            <source>Zadej nezápornou výšku bloku.</source>
+            <translation>Gib eine nicht negative Blockhöhe ein.</translation>
+        </message>
+        <message>
+            <source>Zadej hash o 64 šestnáctkových znacích.</source>
+            <translation>Gib einen Hash mit 64 Hexadezimalzeichen ein.</translation>
+        </message>
+        <message>
+            <source>Místní uzel neodpověděl nebo odpověď překročila bezpečný limit.</source>
+            <translation>Der lokale Knoten antwortete nicht oder die Antwort überschritt die sichere Größe.</translation>
+        </message>
+        <message>
+            <source>Místní uzel záznam nenašel nebo ho nemohl ověřit.</source>
+            <translation>Der lokale Knoten konnte den Eintrag nicht finden oder prüfen.</translation>
+        </message>
+    </context>
+    <context>
+        <name>LocalExplorerPage</name>
+        <message>
+            <source>Zavřít lokální explorer</source>
+            <translation>Lokalen Explorer schließen</translation>
+        </message>
+        <message>
+            <source>Lokální blockchain explorer</source>
+            <translation>Lokaler Blockchain-Explorer</translation>
+        </message>
+        <message>
+            <source>Hledá pouze ve vlastním uzlu v tomto zařízení. Nepoužívá web ani vzdálené uzly.</source>
+            <translation>Sucht nur in deinem Knoten auf diesem Gerät. Web und entfernte Knoten werden nicht verwendet.</translation>
+        </message>
+        <message>
+            <source>Výsledky jsou jen z dosud stažených bloků a nemusí být aktuální.</source>
+            <translation>Ergebnisse stammen nur aus geladenen Blöcken und können veraltet sein.</translation>
+        </message>
+        <message>
+            <source>Nejdřív spusť vlastní CATH uzel a počkej na ověření sítě.</source>
+            <translation>Starte deinen CATH-Knoten und warte auf die Netzwerkprüfung.</translation>
+        </message>
+        <message>
+            <source>Poslední místní blok</source>
+            <translation>Letzter lokaler Block</translation>
+        </message>
+        <message>
+            <source>Výška bloku</source>
+            <translation>Blockhöhe</translation>
+        </message>
+        <message>
+            <source>Hash bloku</source>
+            <translation>Block-Hash</translation>
+        </message>
+        <message>
+            <source>ID transakce</source>
+            <translation>Transaktions-ID</translation>
+        </message>
+        <message>
+            <source>Najít v místním uzlu</source>
+            <translation>Im lokalen Knoten suchen</translation>
+        </message>
+        <message>
+            <source>Hledám v místním uzlu…</source>
+            <translation>Suche im lokalen Knoten …</translation>
+        </message>
+        <message>
+            <source>Blok %1 · transakcí: %2</source>
+            <translation>Block %1 · Transaktionen: %2</translation>
+        </message>
+        <message>
+            <source>Mimo hlavní větev</source>
+            <translation>Nicht in der Hauptkette</translation>
+        </message>
+        <message>
+            <source>Čeká v místním mempoolu</source>
+            <translation>Wartet im lokalen Mempool</translation>
+        </message>
+        <message>
+            <source>Potvrzeno v bloku %1</source>
+            <translation>Bestätigt in Block %1</translation>
+        </message>
+    </context>
     <context>
         <name>AdsPage</name>
         <message>
@@ -477,6 +568,14 @@
         <message>
             <source>Vlastní uzel je vypnutý. Automatické spuštění uzlu je vypnuté.</source>
             <translation>Dein eigener Knoten ist ausgeschaltet. Der automatische Knotenstart ist deaktiviert.</translation>
+        </message>
+        <message>
+            <source>Vestavěný uzel neprošel kontrolou integrity.</source>
+            <translation>Der integrierte Knoten hat die Integritätsprüfung nicht bestanden.</translation>
+        </message>
+        <message>
+            <source>Ověřuji vestavěný CATH uzel…</source>
+            <translation>Der integrierte CATH-Knoten wird überprüft…</translation>
         </message>
     </context>
     <context>
@@ -1222,6 +1321,42 @@ des Apostels</translation>
     </context>
     <context>
         <name>NativePage</name>
+        <message>
+            <source>Součet zatím nezobrazujeme. Tato verze neumí použít oba zůstatky na jednu platbu. Rozdělení samo o sobě nevyžaduje obnovu ani další migraci.</source>
+            <translation>Ein Gesamtguthaben wird noch nicht angezeigt. Diese Version kann beide Guthaben nicht für eine Zahlung nutzen. Die Aufteilung allein erfordert weder eine Wiederherstellung noch eine erneute Migration.</translation>
+        </message>
+        <message>
+            <source>Zůstatky peněženky</source>
+            <translation>Wallet-Guthaben</translation>
+        </message>
+        <message>
+            <source>Běžný zůstatek · %1 CATH</source>
+            <translation>Standardguthaben · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Běžný zůstatek · ověřuje se</source>
+            <translation>Standardguthaben · wird geprüft</translation>
+        </message>
+        <message>
+            <source>K odeslání z běžného zůstatku · %1 CATH</source>
+            <translation>Vom Standardguthaben sendbar · %1 CATH</translation>
+        </message>
+        <message>
+            <source>K odeslání z běžného zůstatku · neověřeno</source>
+            <translation>Vom Standardguthaben sendbar · nicht verifiziert</translation>
+        </message>
+        <message>
+            <source>Postkvantové prostředky · %1 CATH ověřeno</source>
+            <translation>Post-Quanten-Guthaben · %1 CATH verifiziert</translation>
+        </message>
+        <message>
+            <source>Postkvantové prostředky · zatím neověřeno (neznamená nulu)</source>
+            <translation>Post-Quanten-Guthaben · noch nicht verifiziert (bedeutet nicht null)</translation>
+        </message>
+        <message>
+            <source>Běžná příjmová adresa CATH (dosavadní ochrana). Tuto adresu můžeš dát plátci nebo zadat mineru pro výplatu z poolu.</source>
+            <translation>Herkömmliche CATH-Empfangsadresse (bisheriger Schutz). Für Zahlungen oder Pool-Auszahlungen verwendbar.</translation>
+        </message>
         <message>
             <source>Zpět k Oltáři</source>
             <translation>Zurück zum Altar</translation>
@@ -2040,6 +2175,10 @@ Netzwerkgebühr · %3 CATH</translation>
     <context>
         <name>NativeWallet</name>
         <message>
+            <source>Nejprve dokonči postkvantovou stakingovou transakci.</source>
+            <translation>Schließe zuerst die Postquanten-Staking-Transaktion ab.</translation>
+        </message>
+        <message>
             <source>Oltář potřebuje hlavní příjmovou adresu CATH.</source>
             <translation>Der Altar benötigt eine CATH-Hauptadresse.</translation>
         </message>
@@ -2751,6 +2890,22 @@ Netzwerkgebühr · %3 CATH</translation>
             <translation>Eigenen Knoten mit der Wallet starten</translation>
         </message>
         <message>
+            <source>Udržovat synchronizaci CATH na pozadí</source>
+            <translation>CATH-Synchronisierung im Hintergrund aktiv halten</translation>
+        </message>
+        <message>
+            <source>Android službu nepovolil nebo ji ukončil. Až je aplikace otevřená, vypni a znovu zapni synchronizaci na pozadí.</source>
+            <translation>Android hat den Dienst nicht zugelassen oder beendet. Schalte die Hintergrundsynchronisierung bei geöffneter Wallet aus und wieder ein.</translation>
+        </message>
+        <message>
+            <source>Synchronizace na pozadí běží. V oznámení ji lze zastavit.</source>
+            <translation>Die Hintergrundsynchronisierung läuft. Du kannst sie über die Benachrichtigung anhalten.</translation>
+        </message>
+        <message>
+            <source>Po zapnutí může otevřená peněženka nebo vlastní uzel dál sledovat nové bloky, i když se obrazovka peněženky zamkne. Android může běh omezit.</source>
+            <translation>Damit kann eine geöffnete Wallet oder ein eigener Knoten auch bei gesperrtem Wallet-Bildschirm nach neuen Blöcken suchen. Android kann die Hintergrundaktivität begrenzen.</translation>
+        </message>
+        <message>
             <source>Spouštět peněženku se systémem</source>
             <translation>Wallet bei Anmeldung starten</translation>
         </message>
@@ -2801,6 +2956,14 @@ Netzwerkgebühr · %3 CATH</translation>
         <message>
             <source>QR kód adresy</source>
             <translation>QR-Code der Adresse</translation>
+        </message>
+        <message>
+            <source>ARM64 uzel je součástí tohoto APK. Před spuštěním se ověřuje jeho kontrolní součet a identita sítě. Aktualizuje se společně s aplikací.</source>
+            <translation>Der ARM64-Knoten ist Bestandteil dieser APK. Vor dem Start werden seine Prüfsumme und Netzwerkidentität geprüft. Er wird zusammen mit der App aktualisiert.</translation>
+        </message>
+        <message>
+            <source>Ověřit a spustit vestavěný uzel</source>
+            <translation>Integrierten Knoten überprüfen und starten</translation>
         </message>
     </context>
     <context>
@@ -3389,6 +3552,14 @@ Netzwerkgebühr · %3 CATH</translation>
     <context>
         <name>PostQuantumProtection</name>
         <message>
+            <source>Hlavní síť zatím nemá aktivovanou postkvantovou ochranu. Ověřená záloha připraví klíč, ale sama mince nechrání.</source>
+            <translation>Der Postquanten-Schutz ist im Mainnet noch nicht aktiv. Eine verifizierte Sicherung bereitet den Schlüssel vor, schützt aber die Coins noch nicht.</translation>
+        </message>
+        <message>
+            <source>Veřejná migrace vyžaduje ověření aktivace vlastním uzlem, ověřenou zálohu a tvůj výslovný souhlas. Soukromá varianta se tím neaktivuje.</source>
+            <translation>Die öffentliche Migration erfordert die Aktivierungsprüfung durch den eigenen Knoten, eine verifizierte Sicherung und Ihre ausdrückliche Zustimmung. Die private Variante wird dadurch nicht aktiviert.</translation>
+        </message>
+        <message>
             <source>Připravit nebo ověřit zálohu</source>
             <translation>Sicherung einrichten oder prüfen</translation>
         </message>
@@ -3420,11 +3591,25 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Zavřít</source>
             <translation>Schließen</translation>
         </message>
-            <message><source>Znovu ověřit existující zálohu</source><translation>Bestehende Sicherung erneut überprüfen</translation></message>
-        <message><source>Dokončit ověření uložené zálohy</source><translation>Überprüfung der gespeicherten Sicherung abschließen</translation></message>
-</context>
+        <message>
+            <source>Znovu ověřit existující zálohu</source>
+            <translation>Bestehende Sicherung erneut überprüfen</translation>
+        </message>
+        <message>
+            <source>Dokončit ověření uložené zálohy</source>
+            <translation>Überprüfung der gespeicherten Sicherung abschließen</translation>
+        </message>
+    </context>
     <context>
         <name>SettingsPage</name>
+        <message>
+            <source>Dokonči zálohu nové peněženky. Nevytvářej další klíč, pokud už je záloha uložená.</source>
+            <translation>Sicherung der neuen Wallet abschließen. Keinen weiteren Schlüssel erzeugen, wenn die Sicherung bereits gespeichert wurde.</translation>
+        </message>
+        <message>
+            <source>Zabezpečit</source>
+            <translation>Schützen</translation>
+        </message>
         <message>
             <source>Postkvantová ochrana</source>
             <translation>Post-Quanten-Schutz</translation>
@@ -4070,6 +4255,50 @@ Netzwerkgebühr · %3 CATH</translation>
     <context>
         <name>PostQuantumSetup</name>
         <message>
+            <source>Nová peněženka: připravujeme nezávislý postkvantový klíč. Dokonči jeho zálohu. Soukromé PQ převody zatím nejsou aktivní a samotná záloha nechrání běžné příchozí mince.</source>
+            <translation>Neue Wallet: unabhängigen Postquanten-Schlüssel vorbereiten und sichern. Private PQ-Überweisungen sind noch nicht aktiv; eine Sicherung allein schützt keine herkömmlichen eingehenden Coins.</translation>
+        </message>
+        <message>
+            <source>Soubor je vybraný. Vlož původní dlouhý PQ kód (78 znaků), nikoli heslo nebo 25 slov.</source>
+            <translation>Datei ausgewählt. Ursprünglichen langen PQ-Code (78 Zeichen) eingeben, nicht Passwort oder 25 Wörter.</translation>
+        </message>
+        <message>
+            <source>Nejprve vyber původní soubor .cathpq.</source>
+            <translation>Zuerst die ursprüngliche .cathpq-Datei auswählen.</translation>
+        </message>
+        <message>
+            <source>Vložit obnovovací kód</source>
+            <translation>Wiederherstellungscode einfügen</translation>
+        </message>
+        <message>
+            <source>Formát kódu je v pořádku. Ještě ověř soubor a klíč.</source>
+            <translation>Codeformat gültig. Jetzt Datei und Schlüssel prüfen.</translation>
+        </message>
+        <message>
+            <source>Kód je neúplný nebo chybný. Vlož celý původní PQ kód.</source>
+            <translation>Unvollständiger oder ungültiger Code. Vollständigen ursprünglichen PQ-Code einfügen.</translation>
+        </message>
+        <message>
+            <source>Android nebo úložiště soubor neumožnilo přečíst. Vyber stejný soubor znovu.</source>
+            <translation>Android oder Speicher erlaubte das Lesen nicht. Dieselbe Datei erneut auswählen.</translation>
+        </message>
+        <message>
+            <source>Soubor nemá správný formát CATH PQ zálohy.</source>
+            <translation>Die Datei hat kein gültiges CATH-PQ-Sicherungsformat.</translation>
+        </message>
+        <message>
+            <source>Tento soubor patří jinému PQ klíči. Použij původní zálohu této peněženky.</source>
+            <translation>Diese Datei gehört zu einem anderen PQ-Schlüssel. Ursprüngliche Sicherung dieser Wallet verwenden.</translation>
+        </message>
+        <message>
+            <source>Soubor a kód netvoří platnou dvojici nebo je záloha poškozena.</source>
+            <translation>Datei und Code passen nicht zusammen oder die Sicherung ist beschädigt.</translation>
+        </message>
+        <message>
+            <source>Pokračovat k ochraně mincí</source>
+            <translation>Weiter zum Schutz der Coins</translation>
+        </message>
+        <message>
             <source>Uložit novou šifrovanou zálohu</source>
             <translation>Neue verschlüsselte Sicherung speichern</translation>
         </message>
@@ -4161,9 +4390,15 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Zavřít</source>
             <translation>Schließen</translation>
         </message>
-            <message><source>Uložený stav zálohy nelze bezpečně načíst. Nevytvářej nový klíč.</source><translation>Der gespeicherte Sicherungsstatus kann nicht sicher gelesen werden. Erstelle keinen neuen Schlüssel.</translation></message>
-        <message><source>Soubor je uložený, ale místní stav se nepodařilo zapsat. Nezakládej další klíč; ověř právě uloženou zálohu.</source><translation>Die Datei wurde gespeichert, aber der lokale Status konnte nicht gespeichert werden. Erstelle keinen weiteren Schlüssel; überprüfe die gerade gespeicherte Sicherung.</translation></message>
-</context>
+        <message>
+            <source>Uložený stav zálohy nelze bezpečně načíst. Nevytvářej nový klíč.</source>
+            <translation>Der gespeicherte Sicherungsstatus kann nicht sicher gelesen werden. Erstelle keinen neuen Schlüssel.</translation>
+        </message>
+        <message>
+            <source>Soubor je uložený, ale místní stav se nepodařilo zapsat. Nezakládej další klíč; ověř právě uloženou zálohu.</source>
+            <translation>Die Datei wurde gespeichert, aber der lokale Status konnte nicht gespeichert werden. Erstelle keinen weiteren Schlüssel; überprüfe die gerade gespeicherte Sicherung.</translation>
+        </message>
+    </context>
     <context>
         <name>PostQuantumVisibility</name>
         <message>
@@ -4204,14 +4439,607 @@ Netzwerkgebühr · %3 CATH</translation>
         </message>
     </context>
     <context>
+        <name>PostQuantumMigration</name>
+        <message>
+            <source>Žádné dostupné původní mince k migraci. Příchozí a uzamčené mince musí nejprve dozrát.</source>
+            <translation>Keine verfügbaren ursprünglichen Coins zur Migration. Eingehende oder gesperrte Coins müssen zuerst reifen.</translation>
+        </message>
+        <message>
+            <source>Odemkni peněženku.</source>
+            <translation>Wallet entsperren.</translation>
+        </message>
+        <message>
+            <source>Toto vydání nepodporuje aktivní PQ pravidla.</source>
+            <translation>Diese Version unterstützt keine aktiven PQ-Regeln.</translation>
+        </message>
+        <message>
+            <source>Stav zálohy nelze bezpečně načíst. Nevytvářej nový klíč.</source>
+            <translation>Der Sicherungsstatus kann nicht sicher gelesen werden. Keinen neuen Schlüssel erstellen.</translation>
+        </message>
+        <message>
+            <source>Nejprve ověř svůj stávající záložní soubor a obnovovací kód.</source>
+            <translation>Zuerst vorhandene Sicherungsdatei und Wiederherstellungscode prüfen.</translation>
+        </message>
+        <message>
+            <source>Pro migraci zvol výše veřejnou částku. Soukromá varianta zatím není podporována.</source>
+            <translation>Für die Migration oben öffentliche Beträge wählen. Die private Variante wird noch nicht unterstützt.</translation>
+        </message>
+        <message>
+            <source>Záloha je ověřena. Spusť a synchronizuj vlastní uzel CATH 1.2.0.</source>
+            <translation>Sicherung geprüft. Eigenen CATH-1.2.0-Knoten starten und synchronisieren.</translation>
+        </message>
+        <message>
+            <source>Čekám na dokončení synchronizace peněženky.</source>
+            <translation>Warte auf Abschluss der Wallet-Synchronisierung.</translation>
+        </message>
+        <message>
+            <source>Ověř existující zálohu jednou v této otevřené peněžence. Nový klíč není potřeba.</source>
+            <translation>Vorhandene Sicherung einmal in dieser geöffneten Wallet prüfen. Kein neuer Schlüssel erforderlich.</translation>
+        </message>
+        <message>
+            <source>Nejprve dokonči nebo zruš rozpracovanou platbu.</source>
+            <translation>Zuerst die laufende Zahlung abschließen oder abbrechen.</translation>
+        </message>
+        <message>
+            <source>Peněženka právě pracuje. Dokončí probíhající operaci.</source>
+            <translation>Die Wallet führt den laufenden Vorgang aus.</translation>
+        </message>
+        <message>
+            <source>Připraveno k převodu pod PQ ochranu.</source>
+            <translation>Bereit zur Migration in den PQ-Schutz.</translation>
+        </message>
+        <message>
+            <source>Ověřit existující zálohu</source>
+            <translation>Vorhandene Sicherung prüfen</translation>
+        </message>
+        <message>
+            <source>Bloky: %1 / %2</source>
+            <translation>Blöcke: %1 / %2</translation>
+        </message>
+        <message>
+            <source>Spustit vlastní uzel a synchronizovat</source>
+            <translation>Eigenen Knoten starten und synchronisieren</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat vlastní uzel</source>
+            <translation>Eigenen Knoten prüfen</translation>
+        </message>
+        <message>
+            <source>Použít dostupný zůstatek</source>
+            <translation>Verfügbares Guthaben verwenden</translation>
+        </message>
+        <message>
+            <source>Veřejná PQ migrace v této verzi není aktivována. Mince zůstávají pod dosavadní ochranou.</source>
+            <translation>Die öffentliche PQ-Migration ist in dieser Version nicht aktiviert. Die Coins bleiben unter ihrem bisherigen Schutz.</translation>
+        </message>
+        <message>
+            <source>Původní peněženka nepotvrdila podepsaný rozpočet. Odesílání je pozastavené.</source>
+            <translation>Die ursprüngliche Wallet konnte das signierte Budget nicht bestätigen. Übermittlungen sind pausiert.</translation>
+        </message>
+        <message>
+            <source>Pokračovat v dříve schváleném rozpočtu</source>
+            <translation>Mit dem zuvor freigegebenen Budget fortfahren</translation>
+        </message>
+        <message>
+            <source>Změna soukromí pozastavila další odesílání.</source>
+            <translation>Deine geänderte Datenschutzeinstellung hat weitere Übermittlungen pausiert.</translation>
+        </message>
+        <message>
+            <source>Zkušební migrace CATH</source>
+            <translation>CATH-Migration im Testnetz</translation>
+        </message>
+        <message>
+            <source>Na soukromé síti se zveřejní částka každého převodu. Zadej horní mez zdrojových prostředků a součet všech poplatků. Po schválení může peněženka převádět další dostupné výstupy do vyčerpání obou mezí i po restartu.</source>
+            <translation>In diesem privaten Netz wird jeder Überweisungsbetrag veröffentlicht. Lege eine Obergrenze für die Summe der Eingänge und eine für alle Gebühren fest. Nach der Freigabe kann die Wallet weitere verfügbare Ausgänge innerhalb beider Grenzen migrieren, auch nach einem Neustart.</translation>
+        </message>
+        <message>
+            <source>Dostupné pod dosavadní ochranou: %1 CATH</source>
+            <translation>Unter dem bisherigen Schutz verfügbar: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Zjistit postkvantový zůstatek</source>
+            <translation>Postquanten-Guthaben prüfen</translation>
+        </message>
+        <message>
+            <source>Postkvantové výstupy: %1 CATH celkem, %2 CATH dostupných.</source>
+            <translation>Postquanten-Ausgänge: %1 CATH insgesamt, %2 CATH verfügbar.</translation>
+        </message>
+        <message>
+            <source>S dosavadní volbou se žádný veřejný převod neodešle.</source>
+            <translation>Deine aktuelle Auswahl verhindert öffentliche Überweisungen.</translation>
+        </message>
+        <message>
+            <source>Nejprve v této relaci znovu ověř záložní soubor a obnovovací kód.</source>
+            <translation>Überprüfe in dieser Sitzung zunächst die Sicherungsdatei und den Wiederherstellungscode erneut.</translation>
+        </message>
+        <message>
+            <source>Nejvyšší součet vstupů v CATH</source>
+            <translation>Höchstsumme der Eingänge in CATH</translation>
+        </message>
+        <message>
+            <source>Nejvyšší součet poplatků v CATH</source>
+            <translation>Höchstsumme der Gebühren in CATH</translation>
+        </message>
+        <message>
+            <source>Připravit skutečný převod bez odeslání</source>
+            <translation>Signierte Überweisung vorbereiten, ohne sie zu senden</translation>
+        </message>
+        <message>
+            <source>První dávka: zveřejněná částka %1 CATH, poplatek %2 CATH, vstupy %3 CATH a vratka %4 CATH. Celkový strop vstupů %5 CATH a všech poplatků %6 CATH.</source>
+            <translation>Erster Teilbetrag: %1 CATH werden öffentlich, bei %2 CATH Gebühr, %3 CATH an Eingängen und %4 CATH Wechselgeld. Obergrenze aller Eingänge: %5 CATH. Obergrenze aller Gebühren: %6 CATH.</translation>
+        </message>
+        <message>
+            <source>Cílový klíč %1 · ID transakce %2</source>
+            <translation>Zielschlüssel %1 · Transaktions-ID %2</translation>
+        </message>
+        <message>
+            <source>Schválit rozpočet a zveřejnění částek</source>
+            <translation>Budget und öffentliche Beträge freigeben</translation>
+        </message>
+        <message>
+            <source>Zrušit bez odeslání</source>
+            <translation>Ohne Senden abbrechen</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat potvrzení</source>
+            <translation>Bestätigung prüfen</translation>
+        </message>
+        <message>
+            <source>Ukončit další odesílání</source>
+            <translation>Weitere Übermittlungen beenden</translation>
+        </message>
+        <message>
+            <source>Potvrzené migrované prostředky: %1 CATH.</source>
+            <translation>Bestätigte migrierte Mittel: %1 CATH.</translation>
+        </message>
+        <message>
+            <source>Vlastní uzel nepotvrdil aktivaci správné sítě.</source>
+            <translation>Dein Knoten hat die Aktivierung im erwarteten Netz nicht bestätigt.</translation>
+        </message>
+        <message>
+            <source>Zkontroluj obě částky. Strop vstupů musí být vyšší než strop poplatků.</source>
+            <translation>Prüfe beide Beträge. Die Obergrenze der Eingänge muss höher sein als die Gebührenobergrenze.</translation>
+        </message>
+        <message>
+            <source>Nativní peněženka nepotvrdila obsah podepsané transakce.</source>
+            <translation>Die native Wallet konnte den Inhalt der signierten Transaktion nicht prüfen.</translation>
+        </message>
+        <message>
+            <source>Peněženka nemůže bezpečně přečíst nebo uložit schválení.</source>
+            <translation>Die Wallet konnte die Freigabe nicht sicher lesen oder speichern.</translation>
+        </message>
+        <message>
+            <source>Kontroluji peněženku, uzel a transakci…</source>
+            <translation>Wallet, Knoten und Transaktion werden geprüft…</translation>
+        </message>
+        <message>
+            <source>Transakce čeká na potvrzení v bloku.</source>
+            <translation>Die Transaktion wartet auf die Bestätigung in einem Block.</translation>
+        </message>
+        <message>
+            <source>Schválená transakce je uložena pro bezpečné pokračování.</source>
+            <translation>Die freigegebene Transaktion ist zur sicheren Fortsetzung gespeichert.</translation>
+        </message>
+        <message>
+            <source>Stav nelze potvrdit. Peněženka jej znovu ověří před dalším odesláním.</source>
+            <translation>Der aktuelle Status konnte nicht bestätigt werden. Vor einer weiteren Übermittlung prüft ihn die Wallet erneut.</translation>
+        </message>
+        <message>
+            <source>Další odesílání bylo ukončeno. Již přijatou transakci síť stále může potvrdit.</source>
+            <translation>Weitere Übermittlungen wurden beendet. Eine bereits übermittelte Transaktion kann das Netz noch bestätigen.</translation>
+        </message>
+        <message>
+            <source>Čekám na synchronizaci nebo způsobilý výstup ve schváleném rozpočtu. Nevyzvednutý vklad ani původní genesis výstup tento převod nezahrnuje.</source>
+            <translation>Warten auf die Synchronisierung oder einen geeigneten Ausgang innerhalb des freigegebenen Budgets. Eine noch nicht eingelöste Stake-Einlage oder der ursprüngliche Genesis-Ausgang erfordert einen gesonderten Schritt.</translation>
+        </message>
+        <message>
+            <source>V rámci schváleného rozpočtu už další dávka neproběhne.</source>
+            <translation>Das freigegebene Budget reicht für keinen weiteren Teilbetrag.</translation>
+        </message>
+        <message>
+            <source>Kontroluji potvrzené postkvantové výstupy na vlastním uzlu…</source>
+            <translation>Bestätigte Postquanten-Ausgänge werden auf deinem Knoten geprüft…</translation>
+        </message>
+        <message>
+            <source>Postkvantová migrace CATH</source>
+            <translation>CATH-Postquantenmigration</translation>
+        </message>
+        <message>
+            <source>Navržená aktivace veřejné varianty: blok %1. Dokud vlastní uzel nepotvrdí tento plán, peněženka žádný převod neodešle. Soukromá varianta se tím neaktivuje.</source>
+            <translation>Vorgeschlagene Aktivierung der öffentlichen Variante: Block %1. Bis der eigene Knoten diesen Plan bestätigt, sendet die Wallet keine Transaktion. Die private Variante wird dadurch nicht aktiviert.</translation>
+        </message>
+        <message>
+            <source>Při veřejné migraci se částky zapisují do blockchainu. Zadej strop vstupů a poplatků. Po výslovném schválení lze v těchto mezích pokračovat i po restartu.</source>
+            <translation>Bei der öffentlichen Migration werden Beträge in die Blockchain geschrieben. Lege Eingangs- und Gebührengrenzen fest. Nach ausdrücklicher Freigabe kann die Migration innerhalb dieser Grenzen nach einem Neustart fortgesetzt werden.</translation>
+        </message>
+        <message>
+            <source>Částka této migrace bude veřejně viditelná v blockchainu. Každá jednotlivá dávka vyžaduje nové schválení. Kontrola potvrzení nikdy nic neodesílá.</source>
+            <translation>Der Betrag dieser Migration wird in der Blockchain öffentlich sichtbar. Jede einzelne Übertragung muss erneut bestätigt werden. Die Statusprüfung sendet nichts.</translation>
+        </message>
+        <message>
+            <source>Použít dostupný zůstatek jako strop vstupů</source>
+            <translation>Verfügbares Guthaben als Eingabelimit verwenden</translation>
+        </message>
+        <message>
+            <source>Rozumím, že odeslaná částka této dávky bude veřejná.</source>
+            <translation>Mir ist bewusst, dass der Betrag dieser Übertragung öffentlich wird.</translation>
+        </message>
+        <message>
+            <source>Připravit jednu dávku bez odeslání</source>
+            <translation>Eine Übertragung vorbereiten, ohne sie zu senden</translation>
+        </message>
+        <message>
+            <source>Tato dávka: zveřejněná částka %1 CATH, poplatek %2 CATH, vstupy %3 CATH a vratka %4 CATH. Zadané stropy vstupů a poplatků: %5 a %6 CATH.</source>
+            <translation>Diese Übertragung: öffentlicher Betrag %1 CATH, Gebühr %2 CATH, Eingaben %3 CATH und Wechselgeld %4 CATH. Die eingegebenen Limits für Eingaben und Gebühren betragen %5 und %6 CATH.</translation>
+        </message>
+        <message>
+            <source>Schválit a odeslat jen tuto dávku</source>
+            <translation>Nur diese Übertragung bestätigen und senden</translation>
+        </message>
+        <message>
+            <source>Poslední uložené ID transakce: %1</source>
+            <translation>Zuletzt gespeicherte Transaktions-ID: %1</translation>
+        </message>
+        <message>
+            <source>Odesílání bylo ihned zablokováno, ale trvalé zastavení se nepodařilo uložit. Zkus zastavení znovu.</source>
+            <translation>Der Versand wurde sofort blockiert, aber der dauerhafte Stopp konnte nicht gespeichert werden. Versuche es erneut.</translation>
+        </message>
+        <message>
+            <source>Strop vstupů musí být vyšší než strop poplatků. Zkontroluj také zbývající schválený rozpočet.</source>
+            <translation>Das Eingabelimit muss über dem Gebührenlimit liegen. Prüfe auch das verbleibende genehmigte Budget.</translation>
+        </message>
+        <message>
+            <source>Schválená dávka je uložená. Po restartu se nebude automaticky odesílat.</source>
+            <translation>Die bestätigte Übertragung wurde gespeichert. Sie wird nach einem Neustart nicht automatisch gesendet.</translation>
+        </message>
+        <message>
+            <source>Stav nelze potvrdit. Kontrola nic neodesílá.</source>
+            <translation>Der Status konnte nicht bestätigt werden. Die Prüfung sendet nichts.</translation>
+        </message>
+        <message>
+            <source>Dosavadní transakci uzel nevidí. Peněženka ji znovu neodeslala.</source>
+            <translation>Der Knoten konnte die vorige Transaktion nicht finden. Die Wallet hat sie nicht erneut gesendet.</translation>
+        </message>
+        <message>
+            <source>Dosavadní dávky jsou potvrzené. Další dávku musíš schválit samostatně.</source>
+            <translation>Die bisherigen Übertragungen sind bestätigt. Bestätige die nächste Übertragung separat.</translation>
+        </message>
+        <message>
+            <source>Čekám na synchronizaci nebo způsobilý výstup. Žádné automatické odesílání neproběhne.</source>
+            <translation>Warte auf die Synchronisierung oder einen geeigneten Output. Es wird nichts automatisch gesendet.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PostQuantumPayment</name>
+        <message>
+            <source>Veřejná postkvantová adresa CATH. Příchozí částky jsou veřejné. Soukromá PQ adresa ještě není podporována.</source>
+            <translation>Öffentliche Postquanten-Adresse CATH. Eingehende Beträge sind öffentlich. Private PQ-Adressen werden noch nicht unterstützt.</translation>
+        </message>
+        <message>
+            <source>Postkvantové platby v této verzi ještě nejsou aktivovány.</source>
+            <translation>Postquanten-Zahlungen sind in dieser Version noch nicht aktiviert.</translation>
+        </message>
+        <message>
+            <source>Zadaný poplatek je pod odhadem uzlu (%1 CATH). Uprav poplatek a znovu zkontroluj platbu.</source>
+            <translation>Die eingegebene Gebühr liegt unter der Schätzung des Knotens (%1 CATH). Passe die Gebühr an und prüfe die Zahlung erneut.</translation>
+        </message>
+        <message>
+            <source>Vyber ověřenou postkvantovou zálohu</source>
+            <translation>Verifizierte Postquanten-Sicherung auswählen</translation>
+        </message>
+        <message>
+            <source>Postkvantová záloha CATH (*.cathpq)</source>
+            <translation>CATH-Postquanten-Sicherung (*.cathpq)</translation>
+        </message>
+        <message>
+            <source>Skrýt postkvantovou platbu</source>
+            <translation>Postquanten-Zahlung ausblenden</translation>
+        </message>
+        <message>
+            <source>Odeslat z postkvantových výstupů</source>
+            <translation>Aus Postquanten-Ausgängen senden</translation>
+        </message>
+        <message>
+            <source>Postkvantová přijímací adresa této peněženky pro soukromou síť LAB3</source>
+            <translation>Postquanten-Empfangsadresse dieser Wallet für das private LAB3-Netz</translation>
+        </message>
+        <message>
+            <source>Kopírovat postkvantovou adresu</source>
+            <translation>Postquanten-Adresse kopieren</translation>
+        </message>
+        <message>
+            <source>Příjemce, částka, poplatek a vratka původnímu klíči budou v síti LAB3 veřejné. Platba použije jeden potvrzený a zralý postkvantový výstup.</source>
+            <translation>Empfänger, Betrag, Gebühr und Wechselgeld an den ursprünglichen Schlüssel sind auf LAB3 öffentlich. Die Zahlung verwendet einen bestätigten, ausgabefähigen Postquanten-Ausgang.</translation>
+        </message>
+        <message>
+            <source>Pro platbu odemkni peněženku, v Nastavení výslovně povol veřejnou částku a připoj vlastní uzel správné sítě.</source>
+            <translation>Entsperre die Wallet, erlaube in den Einstellungen ausdrücklich öffentliche Beträge und verbinde deinen eigenen Knoten im richtigen Netz.</translation>
+        </message>
+        <message>
+            <source>Postkvantová adresa příjemce LAB3</source>
+            <translation>LAB3-Postquanten-Adresse des Empfängers</translation>
+        </message>
+        <message>
+            <source>Částka pro příjemce v CATH</source>
+            <translation>Empfängerbetrag in CATH</translation>
+        </message>
+        <message>
+            <source>Poplatek této platby v CATH</source>
+            <translation>Gebühr dieser Zahlung in CATH</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat postkvantovou platbu</source>
+            <translation>Postquanten-Zahlung prüfen</translation>
+        </message>
+        <message>
+            <source>Příjemce %1 obdrží %2 CATH. Poplatek činí %3 CATH a původnímu klíči se vrátí %4 CATH. Vstup %5 má hodnotu %6 CATH.</source>
+            <translation>Empfänger %1 erhält %2 CATH. Die Gebühr beträgt %3 CATH und %4 CATH gehen als Wechselgeld an den ursprünglichen Schlüssel. Eingang %5 hat einen Wert von %6 CATH.</translation>
+        </message>
+        <message>
+            <source>Vybrat zálohu k podpisu</source>
+            <translation>Sicherung zum Signieren auswählen</translation>
+        </message>
+        <message>
+            <source>Obnovovací kód zálohy</source>
+            <translation>Wiederherstellungscode der Sicherung</translation>
+        </message>
+        <message>
+            <source>Podepsat a odeslat zobrazenou veřejnou platbu</source>
+            <translation>Angezeigte öffentliche Zahlung signieren und senden</translation>
+        </message>
+        <message>
+            <source>Zrušit tuto platbu</source>
+            <translation>Diese Zahlung abbrechen</translation>
+        </message>
+        <message>
+            <source>Ověřit stav uložené platby a při absenci ji znovu odeslat</source>
+            <translation>Gespeicherte Zahlung prüfen und bei Fehlen erneut senden</translation>
+        </message>
+        <message>
+            <source>ID postkvantové platby: %1</source>
+            <translation>ID der Postquanten-Zahlung: %1</translation>
+        </message>
+        <message>
+            <source>Kontroluji výstup a potvrzený stav vlastního uzlu…</source>
+            <translation>Ausgang und bestätigte Kette auf deinem Knoten werden geprüft…</translation>
+        </message>
+        <message>
+            <source>Zkontroluj adresu příjemce, částku a poplatek.</source>
+            <translation>Prüfe Empfängeradresse, Betrag und Gebühr.</translation>
+        </message>
+        <message>
+            <source>Žádný zralý výstup nyní nepokryje částku, poplatek i kladnou vratku.</source>
+            <translation>Kein ausgabefähiger Ausgang deckt derzeit Betrag, Gebühr und positives Wechselgeld.</translation>
+        </message>
+        <message>
+            <source>Uzel zatím nepotvrdil aktivaci postkvantových plateb s vratkou.</source>
+            <translation>Der Knoten hat die Aktivierung von Postquanten-Zahlungen mit Wechselgeld nicht bestätigt.</translation>
+        </message>
+        <message>
+            <source>Soubor a kód nepotvrdily vlastnictví vybraného výstupu.</source>
+            <translation>Datei und Code konnten den Besitz des ausgewählten Ausgangs nicht belegen.</translation>
+        </message>
+        <message>
+            <source>Uloženou platbu nelze bezpečně ověřit nebo zapsat.</source>
+            <translation>Die gespeicherte Zahlung konnte nicht sicher überprüft oder geschrieben werden.</translation>
+        </message>
+        <message>
+            <source>Vybraný výstup už není k dispozici v ověřené historii.</source>
+            <translation>Der ausgewählte Ausgang ist in der überprüften Historie nicht mehr verfügbar.</translation>
+        </message>
+        <message>
+            <source>Výsledek se nepodařilo ověřit. Zkontroluj stav stejné uložené platby.</source>
+            <translation>Das Ergebnis konnte nicht überprüft werden. Prüfe den Status derselben gespeicherten Zahlung.</translation>
+        </message>
+        <message>
+            <source>Podepsaná platba je bezpečně uložená.</source>
+            <translation>Die signierte Zahlung wurde sicher gespeichert.</translation>
+        </message>
+        <message>
+            <source>Odeslaná platba čeká na potvrzení.</source>
+            <translation>Die übermittelte Zahlung wartet auf Bestätigung.</translation>
+        </message>
+        <message>
+            <source>Uzel potvrdil platbu a její vratku.</source>
+            <translation>Der Knoten hat die Zahlung und ihr Wechselgeld bestätigt.</translation>
+        </message>
+        <message>
+            <source>Připravená postkvantová adresa CATH. Před platbou ověř, že síť již podporuje tento formát.</source>
+            <translation>Vorbereitete CATH-Postquantenadresse. Prüfe vor einer Zahlung, ob das Netzwerk dieses Format unterstützt.</translation>
+        </message>
+        <message>
+            <source>Příjemce, částka, poplatek i vratka jsou veřejné. Platba využije jeden potvrzený postkvantový výstup a vyžaduje aktivní vlastní uzel.</source>
+            <translation>Empfänger, Betrag, Gebühr und Wechselgeld sind öffentlich. Die Zahlung nutzt einen bestätigten Postquanten-Ausgang und benötigt einen aktiven eigenen Knoten.</translation>
+        </message>
+        <message>
+            <source>Postkvantová adresa příjemce CATH</source>
+            <translation>CATH-Postquantenadresse des Empfängers</translation>
+        </message>
+    </context>
+    <context>
+        <name>PostQuantumStake</name>
+        <message>
+            <source>Vyber ověřenou postkvantovou zálohu</source>
+            <translation>Wähle die überprüfte postquanten-sichere Sicherung</translation>
+        </message>
+        <message>
+            <source>Postkvantová záloha CATH (*.cathpq)</source>
+            <translation>Postquanten-sichere CATH-Sicherung (*.cathpq)</translation>
+        </message>
+        <message>
+            <source>Postkvantový staking · pouze izolovaný LAB3 test</source>
+            <translation>Postquanten-Staking · nur isolierter LAB3-Test</translation>
+        </message>
+        <message>
+            <source>Ochrana existujícího vkladu zachová jistinu, odměnu i dobu uzamčení. Je dobrovolná, používá samostatný postkvantový výstup na poplatek a zveřejní vazbu na vklad a částky.</source>
+            <translation>Der Schutz eines bestehenden Stakes erhält Kapital, zugesagte Vergütung und Sperrfrist. Er ist freiwillig, verwendet einen separaten Postquanten-Ausgang für die Gebühr und veröffentlicht die Verknüpfung zum Stake sowie die Beträge.</translation>
+        </message>
+        <message>
+            <source>Odemkni peněženku, ověř postkvantovou zálohu a výslovně povol veřejné částky v Nastavení.</source>
+            <translation>Entsperre die Wallet, überprüfe die Postquanten-Sicherung und erlaube in den Einstellungen ausdrücklich öffentliche Beträge.</translation>
+        </message>
+        <message>
+            <source>Poplatek v CATH</source>
+            <translation>Gebühr in CATH</translation>
+        </message>
+        <message>
+            <source>Zkontrolovat ochranu nebo PQ výběr · %1 CATH</source>
+            <translation>Schutz oder PQ-Auszahlung prüfen · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Vklad %1 CATH, slíbená odměna %2 CATH, konec sjednané doby %3 UTC. Poplatek %4 CATH.</source>
+            <translation>Stake %1 CATH, zugesagte Vergütung %2 CATH, vereinbartes Laufzeitende %3 UTC. Gebühr %4 CATH.</translation>
+        </message>
+        <message>
+            <source>Zabezpečit vlastnictví vkladu bez jeho výběru. Z odděleného výstupu %1 CATH zůstane po poplatku %2 CATH na tvém PQ klíči.</source>
+            <translation>Schütze das Eigentum am Stake ohne Auszahlung. Vom separaten Ausgang mit %1 CATH verbleiben nach der Gebühr %2 CATH unter deinem PQ-Schlüssel.</translation>
+        </message>
+        <message>
+            <source>Vybrat jistinu i celou odměnu přímo na vlastní PQ výstup %1 CATH.</source>
+            <translation>Kapital und gesamte Vergütung direkt auf den eigenen PQ-Ausgang mit %1 CATH auszahlen.</translation>
+        </message>
+        <message>
+            <source>Předčasný výběr: celá sjednaná odměna propadne. Na vlastní PQ výstup obdržíš pouze %1 CATH po odečtení poplatku.</source>
+            <translation>Vorzeitige Auszahlung: Die gesamte zugesagte Vergütung entfällt. Dein eigener PQ-Ausgang erhält nach der Gebühr nur %1 CATH.</translation>
+        </message>
+        <message>
+            <source>Původní vklad: %1
+Vlastník PQ: %2</source>
+            <translation>Ursprünglicher Stake: %1
+PQ-Eigentümer: %2</translation>
+        </message>
+        <message>
+            <source>Vybrat zálohu k podpisu</source>
+            <translation>Sicherung zum Signieren auswählen</translation>
+        </message>
+        <message>
+            <source>Obnovovací kód zálohy</source>
+            <translation>Wiederherstellungscode der Sicherung</translation>
+        </message>
+        <message>
+            <source>Zabezpečit vklad a odeslat změnu oprávnění</source>
+            <translation>Stake schützen und Eigentumsänderung senden</translation>
+        </message>
+        <message>
+            <source>Potvrdit postkvantový výběr</source>
+            <translation>Postquanten-Auszahlung bestätigen</translation>
+        </message>
+        <message>
+            <source>Potvrdit předčasný výběr bez odměny</source>
+            <translation>Vorzeitige Auszahlung ohne Vergütung bestätigen</translation>
+        </message>
+        <message>
+            <source>Zrušit</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Ověřit uloženou transakci a při absenci ji znovu odeslat</source>
+            <translation>Gespeicherte Transaktion prüfen und bei Abwesenheit erneut senden</translation>
+        </message>
+        <message>
+            <source>ID transakce: %1</source>
+            <translation>Transaktions-ID: %1</translation>
+        </message>
+        <message>
+            <source>Ověřuji stav vkladu, výstupy a poplatek…</source>
+            <translation>Stake, Ausgänge und Gebühr werden überprüft…</translation>
+        </message>
+        <message>
+            <source>Ochrana stakingu není na tomto testovacím řetězci aktivní.</source>
+            <translation>Der Staking-Schutz ist auf dieser Testkette nicht aktiv.</translation>
+        </message>
+        <message>
+            <source>Tento vklad nepatří vybranému vlastníkovi nebo záloze.</source>
+            <translation>Dieser Stake gehört nicht zum ausgewählten Eigentümer oder zur Sicherung.</translation>
+        </message>
+        <message>
+            <source>Vklad již byl vybrán.</source>
+            <translation>Der Stake wurde bereits ausgezahlt.</translation>
+        </message>
+        <message>
+            <source>Chybí samostatný zralý PQ výstup na poplatek nebo poplatek převyšuje výběr.</source>
+            <translation>Es fehlt ein separater reifer PQ-Ausgang für die Gebühr, oder die Gebühr übersteigt die Auszahlung.</translation>
+        </message>
+        <message>
+            <source>Minimální poplatek podle uzlu: %1 CATH.</source>
+            <translation>Mindestgebühr laut Knoten: %1 CATH.</translation>
+        </message>
+        <message>
+            <source>Záloha a kód nepotvrdily postkvantového vlastníka.</source>
+            <translation>Sicherung und Code konnten den Postquanten-Eigentümer nicht bestätigen.</translation>
+        </message>
+        <message>
+            <source>Nativní peněženka nepotvrdila přesně schválenou změnu oprávnění.</source>
+            <translation>Die native Wallet hat die exakt genehmigte Eigentumsänderung nicht bestätigt.</translation>
+        </message>
+        <message>
+            <source>Uloženou transakci nelze bezpečně načíst nebo zapsat.</source>
+            <translation>Die gespeicherte Transaktion kann nicht sicher gelesen oder geschrieben werden.</translation>
+        </message>
+        <message>
+            <source>Stav vkladu, výstupu nebo řetězce se změnil. Nic nového nebylo automaticky podepsáno.</source>
+            <translation>Der Zustand des Stakes, Ausgangs oder der Kette hat sich geändert. Es wurde keine neue Transaktion automatisch signiert.</translation>
+        </message>
+        <message>
+            <source>Zkontroluj vklad, poplatek a podmínky výběru.</source>
+            <translation>Überprüfe Stake, Gebühr und Auszahlungsbedingungen.</translation>
+        </message>
+        <message>
+            <source>Podepsané bajty jsou bezpečně uloženy.</source>
+            <translation>Die signierten Bytes sind sicher gespeichert.</translation>
+        </message>
+        <message>
+            <source>Transakce čeká na potvrzení.</source>
+            <translation>Die Transaktion wartet auf Bestätigung.</translation>
+        </message>
+        <message>
+            <source>Změna oprávnění byla potvrzena. Jistina i sjednaná odměna zůstaly ve vkladu.</source>
+            <translation>Die Eigentumsänderung ist bestätigt. Kapital und zugesagte Vergütung bleiben im Stake.</translation>
+        </message>
+        <message>
+            <source>Postkvantový výběr byl potvrzen.</source>
+            <translation>Die Postquanten-Auszahlung ist bestätigt.</translation>
+        </message>
+        <message>
+            <source>Výsledek nelze ověřit. Zkontroluj vlastní uzel a stejnou uloženou transakci.</source>
+            <translation>Das Ergebnis kann nicht überprüft werden. Prüfe deinen eigenen Knoten und dieselbe gespeicherte Transaktion.</translation>
+        </message>
+        <message><source>Postkvantová ochrana stakingu</source><translation>Postquanten-Schutz für Staking</translation></message>
+        <message><source>Ochrana stakingu zatím není aktivní na této síti.</source><translation>Der Staking-Schutz ist in diesem Netzwerk noch nicht aktiv.</translation></message>
+    </context>
+    <context>
         <name>PostQuantumBadge</name>
-        <message><source>PQ prostředky potvrzeny</source><translation>PQ-Mittel bestätigt</translation></message>
-        <message><source>Postkvantová ochrana neaktivní nebo neověřená</source><translation>Postquanten-Schutz inaktiv oder nicht überprüft</translation></message>
-        <message><source>Vlastním uzlem ověřeno: %1 CATH v PQ výstupech. Nejde o potvrzení ochrany celého zůstatku.</source><translation>Vom eigenen Knoten bestätigt: %1 CATH in PQ-Ausgängen. Dies bestätigt nicht den Schutz des gesamten Guthabens.</translation></message>
-        <message><source>Barevný štít se objeví až po ověření potvrzených prostředků na postkvantovém klíči.</source><translation>Das farbige Schild erscheint erst nach der Überprüfung bestätigter Mittel auf dem Postquanten-Schlüssel.</translation></message>
-            <message><source>Záloha ověřena</source><translation>Sicherung überprüft</translation></message>
-        <message><source>Záloha uložena · čeká na ověření</source><translation>Sicherung gespeichert · Überprüfung ausstehend</translation></message>
-        <message><source>Stav zálohy nelze ověřit</source><translation>Sicherungsstatus kann nicht überprüft werden</translation></message>
-        <message><source>Záloha zatím neověřena</source><translation>Sicherung noch nicht überprüft</translation></message>
-</context>
+        <message>
+            <source>PQ prostředky potvrzeny</source>
+            <translation>PQ-Mittel bestätigt</translation>
+        </message>
+        <message>
+            <source>Postkvantová ochrana neaktivní nebo neověřená</source>
+            <translation>Postquanten-Schutz inaktiv oder nicht überprüft</translation>
+        </message>
+        <message>
+            <source>Vlastním uzlem ověřeno: %1 CATH v PQ výstupech. Nejde o potvrzení ochrany celého zůstatku.</source>
+            <translation>Vom eigenen Knoten bestätigt: %1 CATH in PQ-Ausgängen. Dies bestätigt nicht den Schutz des gesamten Guthabens.</translation>
+        </message>
+        <message>
+            <source>Barevný štít se objeví až po ověření potvrzených prostředků na postkvantovém klíči.</source>
+            <translation>Das farbige Schild erscheint erst nach der Überprüfung bestätigter Mittel auf dem Postquanten-Schlüssel.</translation>
+        </message>
+        <message>
+            <source>Záloha ověřena</source>
+            <translation>Sicherung überprüft</translation>
+        </message>
+        <message>
+            <source>Záloha uložena · čeká na ověření</source>
+            <translation>Sicherung gespeichert · Überprüfung ausstehend</translation>
+        </message>
+        <message>
+            <source>Stav zálohy nelze ověřit</source>
+            <translation>Sicherungsstatus kann nicht überprüft werden</translation>
+        </message>
+        <message>
+            <source>Záloha zatím neověřena</source>
+            <translation>Sicherung noch nicht überprüft</translation>
+        </message>
+    </context>
 </TS>

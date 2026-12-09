@@ -50,28 +50,62 @@ ApplicationWindow {
     PostQuantumProtection {
         id: protection
         parent: Overlay.overlay
-        eligible: window.bookOpened && nativeWallet.open && !mobile.locked
+        eligible: window.bookOpened && nativeWallet.open && !mobile.locked && !pqSetup.newWalletPending
         reminderEnabled: preferences.showProtectionReminder
         setupAvailable: pqSetup.available
         setupUnlocked: pqSetup.unlocked
         backupState: pqSetup.backupState
+        publicScheduleAvailable: pqMigration !== null && pqMigration.view.activationHeight > 0
         onSetupRequested: { protection.close(); setupWizard.open() }
         onDismissReminder: preferences.showProtectionReminder = false
     }
-    PostQuantumSetup { id: setupWizard; parent: Overlay.overlay; controller: pqSetup }
+    function continueProtection() {
+        turnTo(7)
+        if (pqMigration !== null && pqMigration.view.activationHeight > 0 &&
+                cathNodeHost.supported && !cathNodeHost.running && !cathNodeHost.busy)
+            cathNodeHost.installAndStart()
+    }
+    function requestProtection() {
+        if (!pqSetup.available || !pqSetup.unlocked) {
+            protection.openFromSettings()
+        } else if (!pqSetup.verifiedThisSession) {
+            setupWizard.open()
+        } else {
+            continueProtection()
+        }
+    }
+    PostQuantumSetup {
+        id: setupWizard; parent: Overlay.overlay; controller: pqSetup
+        onContinueProtection: window.continueProtection()
+    }
+    Connections {
+        target: pqSetup
+        function onNewWalletOnboarding(prepareKey) {
+            const address = nativeWallet.address
+            Qt.callLater(function() {
+                if (!pqSetup.available || !pqSetup.unlocked || !pqSetup.newWalletPending ||
+                        address !== nativeWallet.address || setupWizard.visible) return
+                protection.close()
+                if (prepareKey) setupWizard.openForNewWallet()
+                else setupWizard.open()
+            })
+        }
+    }
 
     Popup {
         id: privacy
         parent: Overlay.overlay
         anchors.centerIn: parent
         width: parent ? parent.width : 320; height: parent ? parent.height : 600
-        visible: mobile.locked; modal: true; focus: true; closePolicy: Popup.NoAutoClose
+        visible: mobile.locked || mobile.screenRedacted
+        modal: true; focus: true; closePolicy: Popup.NoAutoClose
         z: 10000
         background: Rectangle { color: "#fff8e9" }
         ColumnLayout {
             anchors.centerIn: parent; width: Math.min(330,parent.width-28)
+            visible: mobile.locked && !mobile.screenRedacted
             Text { text: qsTr("Peněženka je zamčená"); font.bold: true }
-            BookButton { Layout.fillWidth: true; text: qsTr("Odemknout biometrií"); onClicked: mobile.unlock() }
+            BookButton { Layout.fillWidth: true; visible: mobile.enrolled; text: qsTr("Odemknout biometrií"); onClicked: mobile.unlock() }
             BookField { id: resumePass; Layout.fillWidth: true; echoMode: TextInput.Password; inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText; placeholderText: qsTr("Heslo peněženky") }
             BookButton { Layout.fillWidth: true; text: qsTr("Odemknout heslem"); onClicked: { mobile.passwordUnlock(resumePass.text); resumePass.clear() } }
             Text { Layout.fillWidth: true; text: mobile.status; wrapMode: Text.Wrap }
@@ -552,7 +586,7 @@ ApplicationWindow {
         SettingsPage {
             onAdsRequested: window.turnTo(11)
             onNodeRequested: window.turnTo(12)
-            onProtectionRequested: protection.openFromSettings()
+            onProtectionRequested: window.requestProtection()
         }
     }
     Component { id: nodeChapter; NodePage {} }

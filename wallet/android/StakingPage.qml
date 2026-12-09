@@ -8,7 +8,8 @@ ColumnLayout {
     readonly property real blocksLeft: nativeWallet.networkBlocks < 1 ? -1
         : Math.max(0, nativeWallet.stakingHeight - (nativeWallet.networkBlocks - 1))
     readonly property bool atTip: blocksLeft === 0 && nativeWallet.scannedBlocks >= nativeWallet.networkBlocks
-    readonly property bool canPrepare: nativeWallet.stakingReady && atTip && !nativeWallet.busy && !nativeWallet.review.id
+    readonly property bool canPrepare: nativeWallet.stakingReady && atTip && !nativeWallet.busy && !nativeWallet.review.id &&
+        (pqStake === null || (!pqStake.view.busy && !pqStake.view.pending && !pqStake.view.reviewing))
 
     component Note: Text {
         Layout.fillWidth: true
@@ -34,6 +35,7 @@ ColumnLayout {
         }
     }
     BookButton {
+        objectName: "stakingLoad"
         Layout.fillWidth: true
         text: qsTr("Načíst moje vklady")
         enabled: staking.atTip && !nativeWallet.busy
@@ -86,6 +88,12 @@ ColumnLayout {
                 }
             }
         }
+    }
+    Loader {
+        Layout.fillWidth: true
+        active: pqStake !== null
+        visible: active && nativeWallet.open && !staking.hasStakingReview
+        sourceComponent: Component { PostQuantumStake { controller: pqStake } }
     }
     ColumnLayout {
         Layout.fillWidth: true

@@ -17,8 +17,11 @@ private slots:
         NativeWallet wallet(oldRoot);
         WalletBooks books(oldRoot,wallet);
         auto address=[&wallet]{return wallet.property("address").toString();};
+        QSignalSpy newKeys(&wallet,&NativeWallet::newWalletCreated);
         wallet.access(pass);
         QTRY_VERIFY_WITH_TIMEOUT(wallet.isOpen() && !wallet.busy(),100000);
+        QCOMPARE(newKeys.size(),1);
+        QCOMPARE(newKeys.at(0).at(0).toString(),address());
         const QString original=address();
         books.add("random","incorrect",{},{});QVERIFY(!books.busy());QCOMPARE(address(),original);
         books.add("random",pass,{},{});
@@ -26,6 +29,8 @@ private slots:
         QVERIFY2(books.entries().size()==2,qPrintable(books.status()));
         QTRY_VERIFY_WITH_TIMEOUT(wallet.isOpen() && !wallet.busy(),90000);
         const QString generated=address();QVERIFY(generated!=original);
+        QCOMPARE(newKeys.size(),2);
+        QCOMPARE(newKeys.at(1).at(0).toString(),generated);
         wallet.reveal(pass);QTRY_VERIFY_WITH_TIMEOUT(!wallet.words().isEmpty(),12000);
         const QString seed=wallet.words();QVERIFY(seed.split(' ').size()==25);wallet.hideWords();
         QTRY_VERIFY_WITH_TIMEOUT(!wallet.busy(),90000);
@@ -36,6 +41,8 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(!books.busy(),100000);QVERIFY2(books.entries().size()==3,qPrintable(books.status()));
         QTRY_VERIFY_WITH_TIMEOUT(wallet.isOpen() && !wallet.busy(),90000);
         const QString personalAddress=address();QVERIFY(personalAddress!=generated && personalAddress!=original);
+        QCOMPARE(newKeys.size(),3);
+        QCOMPARE(newKeys.at(2).at(0).toString(),personalAddress);
         wallet.revealPersonal(pass);QTRY_VERIFY_WITH_TIMEOUT(!wallet.words().isEmpty(),12000);
         QVERIFY(wallet.words()==personal);wallet.hideWords();
         QFile archive(file.toLocalFile());QVERIFY(archive.open(QIODevice::ReadOnly));const auto bytes=archive.readAll();archive.close();
@@ -48,6 +55,7 @@ private slots:
         QCOMPARE(books.activeId(),QStringLiteral("original"));
         QVERIFY(!wallet.isOpen());wallet.access(pass);
         QTRY_VERIFY_WITH_TIMEOUT(wallet.isOpen() && !wallet.busy(),90000);QCOMPARE(address(),original);
+        QCOMPARE(newKeys.size(),3); // ordinary re-open did not create an identity
         wallet.lock();
         {
             NativeWallet restarted(oldRoot);WalletBooks saved(oldRoot,restarted);
@@ -56,6 +64,7 @@ private slots:
             QCOMPARE(restarted.property("address").toString(),personalAddress);
         }
         NativeWallet other(cleanRoot);WalletBooks imported(cleanRoot,other);
+        QSignalSpy importedKeys(&other,&NativeWallet::newWalletCreated);
         imported.add("backup",newPass,personal+"oops",file);
         QTRY_VERIFY_WITH_TIMEOUT(!imported.busy(),90000);
         QVERIFY(!other.exists() && !other.isOpen() && imported.entries().isEmpty());
@@ -72,6 +81,8 @@ private slots:
         QCOMPARE(imported.entries().size(),2);
         QTRY_VERIFY_WITH_TIMEOUT(other.isOpen() && !other.busy(),90000);
         QCOMPARE(other.property("address").toString(),generated);
+        QCOMPARE(importedKeys.size(),0); // encrypted-file and mnemonic restores are not new
+
         qInfo("Verified random generation, native recovery, protected backup with arbitrary Unicode words, bad credentials, selection and cold restart.");
     }
 };

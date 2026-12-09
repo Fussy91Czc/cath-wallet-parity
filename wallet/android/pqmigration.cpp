@@ -1,0 +1,471 @@
+#include "pqmigration.h"
+#include "nativewallet.h"
+#include "pqsetup.h"
+#include "preferences.h"
+#include "cathnetwork.h"
+#include "pqpolicy.h"
+#include "pqmigrationscan.h"
+#include "vendor/amount_format.h"
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QCryptographicHash>
+#include <QRegularExpression>
+#include <limits>
+
+namespace j = cath_pq_journal;
+namespace {
+const QString genesis = QString::fromLatin1(cath_mainnet::genesis);
+constexpr quint64 scale = 100000000;
+bool hex(const QString &value, qsizetype n)
+{
+    if (value.size() != n || n == 0) return false;
+    return std::all_of(value.cbegin(),value.cend(),[](QChar c) {
+        return (c >= u'0' && c <= u'9') || (c >= u'a' && c <= u'f');
+    });
+}
+bool atoms(const QJsonValue &v, quint64 &result)
+{
+    const auto s = v.toString();
+    bool ok = false;
+    result = s.toULongLong(&ok);
+    return ok && QString::number(result) == s;
+}
+std::optional<quint64> coins(const QString &text)
+{
+    static const QRegularExpression format(QStringLiteral("^(0|[1-9][0-9]{0,11})(?:[.,]([0-9]{1,8}))?$"));
+    bool valid=false;
+    const auto canonical=LkctAmount::normalizeInput(text,&valid);
+    if(!valid)return {};
+    const auto m=format.match(canonical);
+    if (!m.hasMatch()) return {};
+    const auto ip=m.captured(1).toULongLong(), fp=m.captured(2).leftJustified(8,u'0').toULongLong();
+    if (ip > (std::numeric_limits<quint64>::max()-fp)/scale) return {};
+    return ip*scale+fp;
+}
+QString printAmount(quint64 a)
+{
+    return QString::number(a/scale)+u'.'+QString::number(a%scale).rightJustified(8,u'0');
+}
+bool goodNode(const QJsonObject &data)
+{
+    return !data.isEmpty() && data.value("status").toString()=="OK" && !data.value("untrusted").toBool();
+}
+bool same(const j::SignedTx &a,const j::SignedTx &b)
+{
+    return a.txid==b.txid && a.principal==b.principal && a.fee==b.fee && a.source==b.source && a.change==b.change;
+}
+}
+
+PqMigration::PqMigration(NativeWallet &w,PqSetup &s,Preferences &p) : wallet(w),setup(s),preferences(p)
+{
+    for (auto signal : {&NativeWallet::changed, &NativeWallet::syncChanged})
+        connect(&wallet,signal,this,&PqMigration::syncSession);
+    connect(&setup,&PqSetup::changed,this,&PqMigration::syncSession);
+    connect(&preferences,&Preferences::amountVisibilityChanged,this,&PqMigration::syncSession);
+    connect(&wallet.bridge,&NodeBridge::routeChanged,this,&PqMigration::syncSession);
+    timer.setInterval(15000);
+    connect(&timer,&QTimer::timeout,this,[this]{if (hasApproval && !busy && !offer) refreshStatus();});
+    timer.start();
+    syncSession();
+}
+void PqMigration::syncSession()
+{
+    const auto a=setup.unlocked() && wallet.isOpen() ? wallet.m_address : QString();
+    const auto o=a.isEmpty()?QString():setup.owner();
+    const auto v=a.isEmpty()?QString():preferences.readAmountVisibility(a);
+    const auto e=wallet.bridge.verifiedLocalEndpoint().toString();
+    const bool verified=setup.hasCurrentProof();
+    const bool changedIdentity=address!=a || owner!=o || endpoint!=e;
+    if (!changedIdentity && visibility==v && verified==currentFresh) { emit changed();return; }
+    // Revoking a public preference pauses this consent on disk before it can be used again.
+    if (!changedIdentity && visibility=="public" && v!="public" && hasApproval && !stopped) {
+        const auto pausedResult=journal().pause();
+        if(pausedResult!=j::Result::Ok && pausedResult!=j::Result::Stopped) {
+            ++serial;busy=false;offer.reset();visibility=v;setState("journal");return;
+        }
+    }
+    ++serial; busy=false; statusOnly=false; previousConfirmed=false; offer.reset();
+    if (changedIdentity) { checkedBlocks.clear();pinnedTip.clear();chainTotal.clear();chainAvailable.clear();scanTip.clear();confirmedProgress.clear();lastTxid.clear(); }
+    address=a;owner=o;visibility=v;endpoint=e;currentFresh=verified;
+    Snapshot disk;
+    const auto result=(a.isEmpty() || o.isEmpty()) ? j::Result::Empty : journal().read(disk);
+    hasApproval=result==j::Result::Ok;
+    stopped=stopFailed || (hasApproval && disk.control==j::Control::Stopped);
+    paused=hasApproval && disk.control==j::Control::Paused;
+    if (result!=j::Result::Ok && result!=j::Result::Empty) { setState("journal"); return; }
+    if (hasApproval) lastTxid=disk.entries.last().tx.txid;
+    setState(eligible()?(hasApproval?(stopped?"stopped":paused?"paused":"waiting"):"ready"):"blocked");
+    if (hasApproval && canReadStatus()) QTimer::singleShot(0,this,&PqMigration::refreshStatus);
+}
+bool PqMigration::eligible() const
+{
+    return cath_mainnet::pq_migration_height>0 && cath_mainnet::pq_change_height>0 &&
+           !address.isEmpty() && hex(owner,64) && visibility=="public" && !endpoint.isEmpty() &&
+           setup.unlocked() && wallet.isOpen() && wallet.m_address==address &&
+           wallet.bridge.verifiedLocalEndpoint().toString()==endpoint &&
+           preferences.readAmountVisibility(address)=="public" && setup.owner()==owner;
+}
+bool PqMigration::canReadStatus() const
+{
+    return !address.isEmpty() && hex(owner,64) && !endpoint.isEmpty() &&
+           setup.unlocked() && wallet.isOpen() && wallet.m_address==address && setup.owner()==owner &&
+           wallet.bridge.verifiedLocalEndpoint().toString()==endpoint;
+}
+QString PqMigration::readiness() const
+{
+    if (!setup.unlocked() || !wallet.isOpen()) return "locked";
+    if (cath_mainnet::pq_migration_height==0 || cath_mainnet::pq_change_height==0) return "inactive";
+    if (setup.backupState()==PqSetup::StorageError) return "backup_error";
+    if (setup.backupState()!=PqSetup::Confirmed || !hex(owner,64)) return "backup";
+    if (visibility!="public") return "visibility";
+    if (endpoint.isEmpty() || wallet.bridge.verifiedLocalEndpoint().toString()!=endpoint) return "node";
+    if (!wallet.syncReady()) return "sync";
+    if (!currentFresh) return "verify";
+    if (!wallet.pending.isEmpty() || wallet.pqStakeExclusive()) return "other_payment";
+    if (wallet.busy() || busy) return "busy";
+    if (!hasApproval && !offer) {
+        const auto available=coins(wallet.m_unlocked);
+        if (!available || !*available) return "no_funds";
+    }
+    return "";
+}
+bool PqMigration::fresh(quint64 id) const { return id==serial && (statusOnly ? canReadStatus() : eligible()); }
+j::Journal PqMigration::journal() const {return j::Journal(wallet.dir.absolutePath(),{address,genesis,owner});}
+void PqMigration::setState(QString value)
+{
+    if(!busy && statusOnly){++serial;statusOnly=false;}
+    state=std::move(value);emit changed();
+}
+QVariantMap PqMigration::view() const
+{
+    QVariantMap v{{"networkLab",cath_mainnet::pq_lab},{"activationHeight",qint64(cath_mainnet::pq_change_height)},{"state",state},{"publicChoice",visibility=="public"},{"owner",owner},{"busy",busy},
+        {"eligible",eligible()},{"canReadStatus",canReadStatus()},{"hasDraft",offer.has_value()},{"checkingStatus",statusOnly},{"lastTxid",lastTxid},{"stopFailed",stopFailed},{"verifiedNow",currentFresh},
+        {"readiness",readiness()},{"canPreview",readiness().isEmpty() && !stopped && !paused && !offer && (!hasApproval || previousConfirmed)},
+        {"canApprove",readiness().isEmpty() && !stopped && !paused && offer.has_value()},{"approved",hasApproval},{"stopped",stopped},{"paused",paused},
+        {"legacy",setup.unlocked() && wallet.syncReady()?wallet.m_unlocked:QString()},
+        {"pqTotal",chainTotal},{"pqAvailable",chainAvailable},{"scanTip",scanTip},{"completed",confirmedProgress},
+        {"maxSource",printAmount(budget.maxSource)},{"maxFee",printAmount(budget.maxFee)}};
+    if (offer) { v.insert("principal",printAmount(offer->principal));v.insert("fee",printAmount(offer->fee));
+        v.insert("source",printAmount(offer->source));v.insert("change",printAmount(offer->change));v.insert("txid",offer->txid); }
+    return v;
+}
+void PqMigration::localNode(quint64 id,const QString &route,QJsonObject body,Answer next)
+{
+    if (!fresh(id)) return;
+    if (statusOnly) {
+        const auto method=body.value("method").toString();
+        if(route!="get_transactions" && !(route=="json_rpc" &&
+           (method=="get_cath_pq_policy" || method=="get_block_header_by_height" ||
+            method=="get_last_block_header" || method=="get_block"))) {
+            busy=false;setState("unavailable");return;
+        }
+    }
+    wallet.bridge.pqLocalPost(route,body,[this,id,next=std::move(next)](QJsonObject r) {
+        if (fresh(id)) next(std::move(r));
+    });
+}
+void PqMigration::nodeRpc(quint64 id,const QString &method,QJsonObject params,Answer next)
+{
+    localNode(id,"json_rpc",{{"jsonrpc","2.0"},{"id","pq"},{"method",method},{"params",params}},
+        [next=std::move(next)](QJsonObject d){next(d.contains("error")?QJsonObject{}:d.value("result").toObject());});
+}
+void PqMigration::walletRpc(quint64 id,const QString &method,QJsonObject params,Answer next)
+{
+    if (!fresh(id) || statusOnly) return;
+    wallet.call(method,params,[this,id,next](QJsonObject o){if(fresh(id))next(std::move(o));},
+                [this,id,next]{if(fresh(id))next({});});
+}
+QString PqMigration::consentMessage(const Budget &approved,const QString &firstId) const
+{
+    // Newlines cannot occur in a native address, lowercase hash, or canonical decimal field.
+    // Any change of network, scope, recipient, disclosure, limit, or first signed transaction
+    // requires a distinct approval from the holder of the source wallet.
+    return QStringList{QString::fromLatin1(cath_mainnet::pq_consent_domain), genesis, address, owner, "public", "account=0",
+        QString::number(approved.maxSource), QString::number(approved.maxFee), firstId}.join(u'\n');
+}
+namespace {
+QString consentKey(const QString &message)
+{
+    const auto digest=QCryptographicHash::hash(message.toUtf8(),QCryptographicHash::Sha256).toHex();
+    return QStringLiteral("cath/pq/sweep-consent/v1/")+QString::fromLatin1(digest);
+}
+}
+void PqMigration::checkConsent(quint64 id,const QString &message,const QString &signature,std::function<void()> next)
+{
+    if(signature.size()<10 || signature.size()>256) {busy=false;setState("consent");return;}
+    walletRpc(id,"verify",{{"data",message},{"address",address},{"signature",signature}},
+        [this,next=std::move(next)](QJsonObject r) {
+            if(!r.value("good").toBool() || r.value("version").toInteger()!=2 || r.value("signature_type").toString()!="spend") {
+                busy=false;setState("consent");return;
+            }
+            next();
+        });
+}
+void PqMigration::registerConsent(quint64 id,const Budget &approved,const QString &firstId,std::function<void()> next)
+{
+    const auto message=consentMessage(approved,firstId);
+    walletRpc(id,"sign",{{"data",message},{"signature_type","spend"}},
+        [this,id,message,next=std::move(next)](QJsonObject signedMessage) {
+            const auto sig=signedMessage.value("signature").toString();
+            checkConsent(id,message,sig,[this,id,message,sig,next]{
+                // set_attribute and store return an empty *successful* result, so their
+                // failure callbacks must stay distinct from a successful empty object.
+                const auto failed=[this,id]{if(fresh(id)){busy=false;setState("consent");}};
+                wallet.call("set_attribute",{{"key",consentKey(message)},{"value",sig}},
+                    [this,id,failed,next](QJsonObject){
+                        if(!fresh(id))return;
+                        wallet.call("store",{},[this,id,next](QJsonObject){if(fresh(id))next();},failed);
+                    },failed);
+            });
+        });
+}
+void PqMigration::checkPolicy(quint64 id,std::function<void()> next)
+{
+    nodeRpc(id,"get_cath_pq_policy",{},[this,id,next=std::move(next)](QJsonObject policy){
+        if (!cath_pq_policy::active(policy)) {busy=false;offer.reset();setState("inactive");return;}
+        nodeRpc(id,"get_block_header_by_height",{{"height",0}},[this,next](QJsonObject b) {
+            const auto header=b.value("block_header").toObject();
+            if(!goodNode(b)||header.value("height").toInteger(-1)!=0||header.value("hash").toString()!=genesis||
+               !header.value("orphan_status").isBool()||header.value("orphan_status").toBool()) {
+                busy=false;offer.reset();setState("inactive");return;
+            }
+            next();
+        });
+    });
+}
+bool PqMigration::canonicalTx(const QJsonObject &r,Signed &tx,bool needBlob) const
+{
+    if (r.value("genesis").toString()!=genesis || r.value("owner").toString()!=owner ||
+        !hex(r.value("tx_hash").toString(),64) || !atoms(r.value("principal_atoms"),tx.principal) ||
+        !atoms(r.value("source_atoms"),tx.source) || !atoms(r.value("change_atoms"),tx.change) ||
+        !atoms(r.value("fee_atoms"),tx.fee) || !tx.principal || !tx.fee || tx.principal>tx.source ||
+        tx.fee>tx.source-tx.principal || tx.change!=tx.source-tx.principal-tx.fee) return false;
+    tx.txid=r.value("tx_hash").toString();
+    if (needBlob) {
+        const auto blob=r.value("tx_blob").toString();
+        if (blob.size()<16 || blob.size()>2*1024*1024 || blob.size()%2 || !hex(blob,blob.size()))return false;
+        tx.blob=QByteArray::fromHex(blob.toLatin1());
+        if (tx.blob.at(0)!=5)return false;
+    }
+    return true;
+}
+void PqMigration::inspect(quint64 id,const Signed &tx,std::function<void()> next)
+{
+    walletRpc(id,"cath_inspect_pq_migration",{{"tx_blob",QString::fromLatin1(tx.blob.toHex())}},
+        [this,tx,next](QJsonObject result){
+            Signed decoded;
+            if (!canonicalTx(result,decoded,false) || !same(tx,decoded)) {
+                busy=false;offer.reset();setState("inspect");return;
+            }
+            next();
+        });
+}
+void PqMigration::preview(const QString &sourceLimit,const QString &feeLimit, bool acknowledged)
+{
+    if (busy || stopped || paused || offer || !acknowledged || (hasApproval && !previousConfirmed)) return;
+    if (!readiness().isEmpty() || !eligible()) {emit changed();return;}
+    const auto a=coins(sourceLimit), f=coins(feeLimit);
+    if(!a || !f || *a<=*f || *f==0) {setState("limits");return;}
+    Snapshot disk;
+    const auto result=journal().read(disk);
+    if ((!hasApproval && result!=j::Result::Empty) ||
+        (hasApproval && (result!=j::Result::Ok || disk.control!=j::Control::Active))) {
+        setState("journal");return;
+    }
+    budget={*a,*f};statusOnly=false;busy=true;const auto id=++serial;setState("preparing");
+    checkPolicy(id,[this,id,disk]{
+        if(hasApproval)beginObservation(id,disk,Intent::Preview);
+        else prepare(id,budget);
+    });
+}
+void PqMigration::prepare(quint64 id,Budget requested)
+{
+    if(!fresh(id) || !busy || statusOnly || stopped || paused || !currentFresh) return;
+    if(!wallet.syncReady() || wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()) {
+        busy=false;setState("waiting");return;
+    }
+    walletRpc(id,"cath_prepare_pq_sweep",{{"genesis",genesis},{"owner",owner},{"account_index",0},
+        {"max_source_atoms",QString::number(requested.maxSource)},{"max_fee_atoms",QString::number(requested.maxFee)}},
+        [this,id,requested](QJsonObject r){
+            if(r.isEmpty()){busy=false;setState("waiting");return;}
+            Signed tx;
+            if(!canonicalTx(r,tx,true)||tx.source>requested.maxSource||tx.fee>requested.maxFee) {
+                busy=false;setState("inspect");return;
+            }
+            inspect(id,tx,[this,tx]{offer=tx;busy=false;setState("review");});
+        });
+}
+void PqMigration::discardPreview()
+{
+    if(!offer)return;
+    ++serial;offer.reset();statusOnly=false;busy=false;setState(hasApproval?"confirmed":eligible()?"ready":"blocked");
+}
+void PqMigration::approve()
+{
+    if(busy||stopped||paused||!offer||!currentFresh)return;
+    if(!readiness().isEmpty()||!eligible()){emit changed();return;}
+    Snapshot disk;
+    const auto result=journal().read(disk);
+    if ((!hasApproval && result!=j::Result::Empty) ||
+        (hasApproval && (result!=j::Result::Ok || disk.control!=j::Control::Active))) {
+        setState("journal");return;
+    }
+    statusOnly=false;busy=true;
+    const auto id=++serial;const auto tx=*offer;
+    setState("checking");
+    checkPolicy(id,[this,id,disk,tx]{
+        if(hasApproval)beginObservation(id,disk,Intent::Approve);
+        else finishApproved(id,tx);
+    });
+}
+void PqMigration::finishApproved(quint64 id,const Signed &tx)
+{
+    if(!fresh(id) || !busy || statusOnly || stopped || paused || !currentFresh ||
+       !offer || !same(*offer,tx) || offer->blob!=tx.blob) return;
+    if(!wallet.syncReady() || wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()){
+        busy=false;setState("waiting");return;
+    }
+    inspect(id,tx,[this,id,tx]{registerConsent(id,budget,tx.txid,[this,id,tx]{
+        const auto commit=[this,id,tx]{
+            if(!fresh(id)||stopped||paused||statusOnly)return;
+            const auto code=hasApproval?journal().append(tx,checkedBlocks):journal().approve(budget,tx);
+            if(code!=j::Result::Ok){busy=false;offer.reset();setState("journal");return;}
+            previousConfirmed=false;
+            hasApproval=true;lastTxid=tx.txid;offer.reset();setState("saved");
+            relay(id,tx);
+        };
+        if(!hasApproval){commit();return;}
+        nodeRpc(id,"get_last_block_header",{},[this,commit](QJsonObject h){
+            if(!goodNode(h)||h.value("block_header").toObject().value("hash").toString()!=pinnedTip){
+                busy=false;offer.reset();setState("waiting");return;
+            }
+            commit();
+        });
+    });});
+}
+void PqMigration::refreshStatus()
+{
+    if(busy||offer||!canReadStatus()||!hasApproval)return;
+    Snapshot disk;
+    if(journal().read(disk)!=j::Result::Ok||disk.entries.isEmpty()){setState("journal");return;}
+    lastTxid=disk.entries.last().tx.txid;
+    paused=disk.control==j::Control::Paused;stopped=stopFailed || disk.control==j::Control::Stopped;
+    statusOnly=true;busy=true;const auto id=++serial;setState("checking");
+    checkPolicy(id,[this,id,disk]{beginObservation(id,disk,Intent::Status);});
+}
+void PqMigration::beginObservation(quint64 id,const Snapshot &disk,Intent intent)
+{
+    nodeRpc(id,"get_last_block_header",{},[this,id,disk,intent](QJsonObject head){
+        pinnedTip=head.value("block_header").toObject().value("hash").toString();checkedBlocks.clear();
+        confirmedProgress.clear();previousConfirmed=false;
+        if(!goodNode(head)||!hex(pinnedTip,64)){busy=false;setState("unavailable");return;}
+        observe(id,disk,0,intent);
+    });
+}
+void PqMigration::observe(quint64 id,const Snapshot &snap,qsizetype index,Intent intent)
+{
+    if(index==snap.entries.size()) {
+        nodeRpc(id,"get_last_block_header",{},[this,id,snap,intent](QJsonObject head){
+            if(!goodNode(head)||head.value("block_header").toObject().value("hash").toString()!=pinnedTip){
+                busy=false;setState("waiting");return;
+            }
+            quint64 used=0,fees=0,principal=0;
+            for(const auto &e:snap.entries) {used+=e.tx.source;fees+=e.tx.fee;principal+=e.tx.principal;}
+            confirmedProgress=printAmount(principal);previousConfirmed=true;
+            const auto availableSource=snap.budget.maxSource-used,availableFee=snap.budget.maxFee-fees;
+            if(intent==Intent::Status) {
+                busy=false;setState(availableSource<2||!availableFee?"done":"confirmed");return;
+            }
+            if(availableSource<2||!availableFee||budget.maxSource>availableSource||budget.maxFee>availableFee) {
+                busy=false;offer.reset();setState("limits");return;
+            }
+            if(intent==Intent::Preview)prepare(id,budget);
+            else if(offer)finishApproved(id,*offer);
+        });
+        return;
+    }
+    const auto tx=snap.entries.at(index).tx;
+    localNode(id,"get_transactions",{{"txs_hashes",QJsonArray{tx.txid}},{"decode_as_json",false},{"prune",false}},
+        [this,id,snap,index,intent,tx](QJsonObject r){
+            if(!goodNode(r)){busy=false;setState("unavailable");return;}
+            const auto rows=r.value("txs").toArray();
+            if(rows.isEmpty() && r.value("missed_tx").toArray()==QJsonArray{tx.txid}) {
+                busy=false;setState("missing");return;
+            }
+            const auto row=rows.size()==1?rows.first().toObject():QJsonObject{};
+            auto wire=row.value("as_hex").toString();
+            if(wire.isEmpty())wire=row.value("pruned_as_hex").toString()+row.value("prunable_as_hex").toString();
+            if(row.value("tx_hash").toString()!=tx.txid || !row.value("in_pool").isBool() ||
+               wire!=QString::fromLatin1(tx.blob.toHex())) {busy=false;setState("unavailable");return;}
+            if(row.value("in_pool").toBool()) {busy=false;setState("pool");return;}
+            const auto h=row.value("block_height").toInteger(-1);
+            if(h<1){busy=false;setState("unavailable");return;}
+            nodeRpc(id,"get_block",{{"height",h}},[this,id,snap,index,intent,tx,h](QJsonObject b){
+                auto header=b.value("block_header").toObject();auto hash=header.value("hash").toString();
+                if(!goodNode(b)||header.value("height").toInteger(-1)!=h||!hex(hash,64)||
+                   !header.value("orphan_status").isBool()||header.value("orphan_status").toBool()||
+                   !b.value("tx_hashes").toArray().contains(tx.txid)){busy=false;setState("unavailable");return;}
+                // Status refresh never touches the journal or invokes the wallet RPC.
+                if(intent==Intent::Approve && journal().observe(tx.txid,j::Observation::Confirmed,hash)!=j::Result::Ok){
+                    busy=false;setState("journal");return;
+                }
+                checkedBlocks.push_back(hash);observe(id,snap,index+1,intent);
+            });
+        });
+}
+void PqMigration::relay(quint64 id,const Signed &tx)
+{
+    if(!fresh(id)||statusOnly||stopped||paused||!busy)return;
+    checkPolicy(id,[this,id,tx]{inspect(id,tx,[this,id,tx]{
+        Snapshot disk;
+        if(journal().read(disk)!=j::Result::Ok || disk.control!=j::Control::Active || !eligible() || !wallet.syncReady() ||
+           wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()) {busy=false;setState("waiting");return;}
+        localNode(id,"get_transactions",{{"txs_hashes",QJsonArray{tx.txid}},{"prune",false}},
+            [this,id,tx](QJsonObject current) {
+                if(!goodNode(current)||!current.value("txs").toArray().isEmpty()||
+                   current.value("missed_tx").toArray()!=QJsonArray{tx.txid}){
+                    busy=false;setState("waiting");return;
+                }
+                const auto dispatch=[this,id,tx] {
+                    const auto queued=journal().dispatchIfMissing(tx.txid,j::Observation::Missing,checkedBlocks,
+                        [this,id,&tx](const Signed &saved) {
+                            if(saved.blob!=tx.blob || !same(saved,tx) || !fresh(id) || statusOnly || stopped || paused) return false;
+                            localNode(id,"send_raw_transaction",{{"tx_as_hex",QString::fromLatin1(saved.blob.toHex())},{"do_not_relay",false}},
+                                [this](QJsonObject r){busy=false;setState(goodNode(r)?"submitted":"uncertain");});
+                            return true;
+                        });
+                    if(queued!=j::Result::Ok){busy=false;setState("waiting");}
+                };
+                if(checkedBlocks.isEmpty()){dispatch();return;}
+                nodeRpc(id,"get_last_block_header",{},[this,dispatch](QJsonObject h){
+                    if(!goodNode(h)||h.value("block_header").toObject().value("hash").toString()!=pinnedTip){
+                        busy=false;setState("waiting");return;
+                    }
+                    dispatch();
+                });
+            });
+
+    });});
+}
+void PqMigration::stop()
+{
+    if (address.isEmpty() || owner.isEmpty()) return;
+    // Invalidate queued continuations before disk I/O, even if a stop write fails.
+    ++serial;stopped=true;statusOnly=false;busy=false;offer.reset();
+    stopFailed=hasApproval && journal().stop()!=j::Result::Ok;
+    setState(stopFailed?"stop_error":"stopped");
+}
+void PqMigration::scan()
+{
+    if(busy||address.isEmpty()||owner.isEmpty()||endpoint.isEmpty())return;
+    const auto id=++serial;statusOnly=false;busy=true;chainTotal.clear();chainAvailable.clear();scanTip.clear();setState("scanning");
+    auto post=[this,id](const QString &route,const QJsonObject &data,Answer next) {
+        if(id!=serial)return;
+        wallet.bridge.pqLocalPost(route,data,[this,id,next](QJsonObject r){if(id==serial)next(std::move(r));});
+    };
+    cath_pq_scan::run(owner,genesis,post,[this,id](bool ok,quint64 total,quint64 available,QString tip) {
+        if(id!=serial)return;
+        busy=false;if(ok){chainTotal=printAmount(total);chainAvailable=printAmount(available);scanTip=tip;}
+        setState(ok?"scanned":"unavailable");
+    },cath_mainnet::pq_lab?0:cath_mainnet::pq_migration_height);
+}
