@@ -1,0 +1,128 @@
+Start testing: Dec 09 17:47 CET
+----------------------------------------------------------
+3/36 Testing: pq-recovery-file-selection-and-privacy-lock
+3/36 Test: pq-recovery-file-selection-and-privacy-lock
+Command: "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests/test-pq-recovery-ui"
+Directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests
+"pq-recovery-file-selection-and-privacy-lock" start time: Dec 09 17:47 CET
+Output:
+----------------------------------------------------------
+********* Start testing of RecoveryUiTest *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : RecoveryUiTest::initTestCase()
+PASS   : RecoveryUiTest::newWalletOnboarding()
+PASS   : RecoveryUiTest::fileSelectionAcrossPrivacyLock()
+PASS   : RecoveryUiTest::cleanupTestCase()
+Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 561ms
+********* Finished testing of RecoveryUiTest *********
+<end of output>
+Test time =   0.59 sec
+----------------------------------------------------------
+Test Passed.
+"pq-recovery-file-selection-and-privacy-lock" end time: Dec 09 17:47 CET
+"pq-recovery-file-selection-and-privacy-lock" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/36 Testing: pq-migration-journal
+4/36 Test: pq-migration-journal
+Command: "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests/test-pq-migration-journal"
+Directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests
+"pq-migration-journal" start time: Dec 09 17:47 CET
+Output:
+----------------------------------------------------------
+********* Start testing of JournalTest *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : JournalTest::initTestCase()
+PASS   : JournalTest::budgetAndApproval()
+PASS   : JournalTest::isolatedAndAtomic()
+PASS   : JournalTest::canonicalProgressAndStop()
+PASS   : JournalTest::processDeathBeforeAndDuringQueue()
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(active-exhausted)
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(paused)
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(stopped)
+PASS   : JournalTest::newConsentRejectsStopRaceAndInvalidLimits()
+PASS   : JournalTest::newConsentRejectsAggregateOverflow()
+PASS   : JournalTest::replacementConsentNeverRevivesHistoricalWireOrUnusedAllowance()
+PASS   : JournalTest::malformedV2ConsentFailsClosed()
+SKIP   : JournalTest::fullFilesystemKeepsOriginal() Supply an isolated small test filesystem for the ENOSPC regression
+   Loc: [/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/source/wallet/android/tests/test_pqjournal.cpp(374)]
+PASS   : JournalTest::cleanupTestCase()
+Totals: 13 passed, 0 failed, 1 skipped, 0 blacklisted, 463ms
+********* Finished testing of JournalTest *********
+<end of output>
+Test time =   0.47 sec
+----------------------------------------------------------
+Test Passed.
+"pq-migration-journal" end time: Dec 09 17:47 CET
+"pq-migration-journal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/36 Testing: pq-migration-scan
+5/36 Test: pq-migration-scan
+Command: "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests/test-pq-migration-scan"
+Directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests
+"pq-migration-scan" start time: Dec 09 17:47 CET
+Output:
+----------------------------------------------------------
+********* Start testing of ScanTest *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : ScanTest::initTestCase()
+PASS   : ScanTest::suffix(ok)
+PASS   : ScanTest::suffix(not-active)
+PASS   : ScanTest::suffix(foreign-genesis)
+PASS   : ScanTest::suffix(orphan-anchor)
+PASS   : ScanTest::suffix(broken-anchor)
+PASS   : ScanTest::suffix(changed-tip)
+PASS   : ScanTest::scan(ok)
+PASS   : ScanTest::scan(changed-tip)
+PASS   : ScanTest::scan(orphan)
+PASS   : ScanTest::scan(missing-tx)
+PASS   : ScanTest::scan(foreign-genesis)
+PASS   : ScanTest::scan(broken-link)
+PASS   : ScanTest::scan(unsupported)
+PASS   : ScanTest::scan(truncated-lock)
+PASS   : ScanTest::cleanupTestCase()
+Totals: 16 passed, 0 failed, 0 skipped, 0 blacklisted, 2ms
+********* Finished testing of ScanTest *********
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"pq-migration-scan" end time: Dec 09 17:47 CET
+"pq-migration-scan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/36 Testing: pq-dormant-ui-three-languages
+21/36 Test: pq-dormant-ui-three-languages
+Command: "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests/test-pq-dormant-ui"
+Directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests
+"pq-dormant-ui-three-languages" start time: Dec 09 17:47 CET
+Output:
+----------------------------------------------------------
+Checking PQ migration UI "cs" 360
+Captured production QML with synthetic model "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-captures/pq-migration-cs-entry-360.png" QSize(360, 900)
+Captured production QML with synthetic model "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-captures/pq-migration-cs-review-360.png" QSize(360, 900)
+Dormant/review, amount/fee labels, wrapped disclosure and fresh new-batch consent passed "cs" 360
+Checking PQ migration UI "cs" 390
+Dormant/review, amount/fee labels, wrapped disclosure and fresh new-batch consent passed "cs" 390
+Checking PQ migration UI "en" 360
+Captured production QML with synthetic model "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-captures/pq-migration-en-entry-360.png" QSize(360, 900)
+Captured production QML with synthetic model "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-captures/pq-migration-en-review-360.png" QSize(360, 900)
+Dormant/review, amount/fee labels, wrapped disclosure and fresh new-batch consent passed "en" 360
+Checking PQ migration UI "en" 390
+Dormant/review, amount/fee labels, wrapped disclosure and fresh new-batch consent passed "en" 390
+Checking PQ migration UI "de" 360
+Captured production QML with synthetic model "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-captures/pq-migration-de-entry-360.png" QSize(360, 900)
+Captured production QML with synthetic model "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-captures/pq-migration-de-review-360.png" QSize(360, 900)
+Dormant/review, amount/fee labels, wrapped disclosure and fresh new-batch consent passed "de" 360
+Checking PQ migration UI "de" 390
+Dormant/review, amount/fee labels, wrapped disclosure and fresh new-batch consent passed "de" 390
+<end of output>
+Test time =   0.98 sec
+----------------------------------------------------------
+Test Passed.
+"pq-dormant-ui-three-languages" end time: Dec 09 17:47 CET
+"pq-dormant-ui-three-languages" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 09 17:47 CET

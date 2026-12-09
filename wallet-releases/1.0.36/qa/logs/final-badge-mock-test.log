@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/badge-mock
+Test project /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/badge-mock
+    Start 1: pq_status_badge_snapshot_qt
+1/1 Test #1: pq_status_badge_snapshot_qt ......   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec

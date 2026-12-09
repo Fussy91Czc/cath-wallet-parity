@@ -1,0 +1,129 @@
+{
+  "schema": "cath-android-regression-v1",
+  "source_commit": "bee9767d92de2df158c12d977dbb4236f9182b4a",
+  "source_fingerprint": "a1d5cd99815eb8bbb45e8a20f1b1b93b8051f714884a61c1a1cd4f71b457b118",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "public_migration_mock_qt",
+      "exit_code": 0,
+      "log_file": "final-migration-mock-test.log",
+      "log_sha256": "edae45688af56e4138b42b34c81cb52b07145770b45c046488d6da37f49efb75"
+    },
+    {
+      "name": "public_migration_existing_journal",
+      "exit_code": 0,
+      "log_file": "final-migration-mock-test.log",
+      "log_sha256": "edae45688af56e4138b42b34c81cb52b07145770b45c046488d6da37f49efb75"
+    },
+    {
+      "name": "pq_status_badge_snapshot_qt",
+      "exit_code": 0,
+      "log_file": "final-badge-mock-test.log",
+      "log_sha256": "2b7d402b73985c5444e8319e2293b643ecef84329a805cce334cfbc124907281"
+    },
+    {
+      "name": "pq-dormant-ui-three-languages",
+      "exit_code": 0,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "18403a0fdfc5b651e8d2c6f5e8b739b164c5bf6b1d554d17ba20827ee266197c"
+    },
+    {
+      "name": "pq-migration-journal",
+      "exit_code": 0,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "18403a0fdfc5b651e8d2c6f5e8b739b164c5bf6b1d554d17ba20827ee266197c"
+    },
+    {
+      "name": "pq-migration-scan",
+      "exit_code": 0,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "18403a0fdfc5b651e8d2c6f5e8b739b164c5bf6b1d554d17ba20827ee266197c"
+    },
+    {
+      "name": "pq-recovery-file-selection-and-privacy-lock",
+      "exit_code": 0,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "18403a0fdfc5b651e8d2c6f5e8b739b164c5bf6b1d554d17ba20827ee266197c"
+    }
+  ],
+  "test_environment": "Qt6.8.2 Linux offscreen, production controllers with synthetic RPC/scanner and realjournal; productionQML component fixtures CS/EN/DE at360/390px",
+  "real_wallet_access": false,
+  "real_transaction_signing_or_relay": false,
+  "limitations": [
+    "Unchanged journal ENOSPC case skipped because no dedicated small filesystem supplied.",
+    "Initial test assertion required multiple checkboxlines evenwhen390pxfitsone; changed toactualnoclipmeasurements and rerunalltests. Originaliteration retained underiterations/initial-ui-geometry."
+  ],
+  "raw_execution": {
+    "schema": "cath-android-focused-test-execution-v1",
+    "source_commit": null,
+    "status": "passed",
+    "steps": [
+      {
+        "name": "badge-mock-configure",
+        "exit_code": 0,
+        "seconds": 0.115,
+        "log_file": "final-badge-mock-configure.log",
+        "log_sha256": "785bcbf33c77a7a4ffc41dfe05c779a1da1eab7cda1b19330bf416518be4b86d"
+      },
+      {
+        "name": "badge-mock-build",
+        "exit_code": 0,
+        "seconds": 0.032,
+        "log_file": "final-badge-mock-build.log",
+        "log_sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+      },
+      {
+        "name": "badge-mock-test",
+        "exit_code": 0,
+        "seconds": 0.032,
+        "log_file": "final-badge-mock-test.log",
+        "log_sha256": "2b7d402b73985c5444e8319e2293b643ecef84329a805cce334cfbc124907281"
+      },
+      {
+        "name": "migration-mock-configure",
+        "exit_code": 0,
+        "seconds": 0.114,
+        "log_file": "final-migration-mock-configure.log",
+        "log_sha256": "4fddd5b16971e61a7a13f94f09c0a992829148d442704bdb38f3f0e4f626aca5"
+      },
+      {
+        "name": "migration-mock-build",
+        "exit_code": 0,
+        "seconds": 0.032,
+        "log_file": "final-migration-mock-build.log",
+        "log_sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+      },
+      {
+        "name": "migration-mock-test",
+        "exit_code": 0,
+        "seconds": 1.217,
+        "log_file": "final-migration-mock-test.log",
+        "log_sha256": "edae45688af56e4138b42b34c81cb52b07145770b45c046488d6da37f49efb75"
+      },
+      {
+        "name": "ui-configure",
+        "exit_code": 0,
+        "seconds": 1.017,
+        "log_file": "final-ui-configure.log",
+        "log_sha256": "1e1c65944346f67f332f4d43af14e41cc84a3665dad70935905de0ee0a905dcc"
+      },
+      {
+        "name": "ui-build",
+        "exit_code": 0,
+        "seconds": 6.279,
+        "log_file": "final-ui-build.log",
+        "log_sha256": "caf54ba46849c34ac7f7ceeeebe61b953cabf0172e3bda3f8371c02d3591bc27"
+      },
+      {
+        "name": "ui-test",
+        "exit_code": 0,
+        "seconds": 2.069,
+        "log_file": "final-ui-test.log",
+        "log_sha256": "18403a0fdfc5b651e8d2c6f5e8b739b164c5bf6b1d554d17ba20827ee266197c"
+      }
+    ],
+    "source_fingerprint": "bf976b20c69482b7ffa2f8d69afd154bcee801cd0717943112e38515814af9e7",
+    "source_unchanged_during_tests": true
+  }
+}

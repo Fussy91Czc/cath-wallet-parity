@@ -1,0 +1,9 @@
+{
+  "all_paths_modes_git_blobs_bytes_sha256_equal": true,
+  "checked_at_utc": "2026-12-09T16:52:03.809717+00:00",
+  "files": 621,
+  "source_commit": "bee9767d92de2df158c12d977dbb4236f9182b4a",
+  "source_fingerprint": "a1d5cd99815eb8bbb45e8a20f1b1b93b8051f714884a61c1a1cd4f71b457b118",
+  "source_manifest_sha256": "da49bbe1d99825e46d9ba5620220fc1acd253d2040d8b8a8e06fe2698dfcfc30",
+  "source_tree": "f4c44c1d48cd91ac812cb8db9058a89cca162de4"
+}

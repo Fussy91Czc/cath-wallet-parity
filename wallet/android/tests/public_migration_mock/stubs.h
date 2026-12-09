@@ -36,6 +36,7 @@ class NativeWallet:public QObject {
 public:
     QDir dir;
     QString m_address="fixture-address", m_unlocked="3";
+    qint64 m_networkBlocks=20001;
     QStringList pending;
     NodeBridge bridge;
     bool ready=true,working=false,staking=false;

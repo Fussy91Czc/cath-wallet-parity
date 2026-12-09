@@ -1,0 +1,56 @@
+{
+  "schema": "cath-android-136-migration-ui-visual-v1",
+  "source_commit": "bee9767d92de2df158c12d977dbb4236f9182b4a",
+  "kind": "production QML component fixture with synthetic wallet model",
+  "qt": "6.8.2 Linux offscreen software",
+  "viewport_width": 360,
+  "languages": [
+    "cs",
+    "en",
+    "de"
+  ],
+  "images": {
+    "pq-migration-de-entry-360.png": {
+      "bytes": 64118,
+      "sha256": "900a140fb33b361af9d91c54510af875e6731ba8a1ca7e5d09d6a471db24e59c"
+    },
+    "pq-migration-en-review-360.png": {
+      "bytes": 49696,
+      "sha256": "80154e2ca651b98bcb51116eeb9099e5bf1f040f3b5a3bccb0429b47fb2d1974"
+    },
+    "pq-migration-cs-entry-360.png": {
+      "bytes": 57646,
+      "sha256": "6daca7693f598f519ff598883740b17cafe21d058b2acdf321dc38e0dd191db7"
+    },
+    "pq-migration-de-review-360.png": {
+      "bytes": 57853,
+      "sha256": "a473299c8aa65044a08dc53ff3ac31337af75eed1728e76067356ae97a548c98"
+    },
+    "pq-migration-cs-review-360.png": {
+      "bytes": 53370,
+      "sha256": "303c23edcbde11f4eb77ca8ca78d89292d560adfd9d2feb1813133b51cc88b71"
+    },
+    "pq-migration-en-entry-360.png": {
+      "bytes": 51586,
+      "sha256": "073ed0ee9b03bc66de04a9b580b0a5f5af7045bbd37b9dd25d40af12872a4e63"
+    }
+  },
+  "review": {
+    "status": "passed",
+    "reviewers": [
+      "/root",
+      "/root/build_release_136"
+    ],
+    "observed": [
+      "persistent distinct amount and fee labels after values entered",
+      "separate actual protected principal, actual fee, total debit and remaining amount",
+      "wrapped full consent text and German buttons without clipping",
+      "explicit synthetic-wallet QA banner"
+    ]
+  },
+  "scope": {
+    "funded_wallet": false,
+    "physical_phone": false,
+    "signed_android_apk_capture": false
+  }
+}

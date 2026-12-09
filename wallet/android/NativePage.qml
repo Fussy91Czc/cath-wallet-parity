@@ -369,6 +369,11 @@ ColumnLayout {
         readonly property bool pqVerified: nativeWallet.open && nativeWallet.syncReady && pq !== null
             && pq.balanceVerified && typeof pq.amount === "string" && pq.amount.length > 0
         readonly property string combined: pq !== null && typeof pq.combinedAmount === "string" ? pq.combinedAmount : ""
+        readonly property string confirmedNative: pq !== null && typeof pq.confirmedNativeAmount === "string" ? pq.confirmedNativeAmount : ""
+        readonly property var migration: typeof pqMigration === "undefined" || pqMigration === null ? null : pqMigration.view
+        readonly property bool migrationPending: migration !== null && migration.canReadStatus === true
+            && typeof migration.lastTxid === "string" && migration.lastTxid.length > 0
+            && (migration.state === "submitted" || migration.state === "pool")
         Paragraph { text: qsTr("Zůstatky peněženky"); font.bold: true }
         Paragraph {
             objectName: "combinedBalanceLine"
@@ -381,9 +386,11 @@ ColumnLayout {
         }
         Paragraph {
             objectName: "classicBalanceLine"
-            text: nativeWallet.syncReady && nativeWallet.balance
-                ? qsTr("Běžný zůstatek · %1 CATH").arg(nativeWallet.balance)
-                : qsTr("Běžný zůstatek · ověřuje se")
+            text: balanceOverview.confirmedNative.length > 0
+                ? qsTr("Potvrzený běžný zůstatek · %1 CATH").arg(balanceOverview.confirmedNative)
+                : nativeWallet.syncReady && nativeWallet.balance
+                    ? qsTr("Běžný zůstatek · %1 CATH").arg(nativeWallet.balance)
+                    : qsTr("Běžný zůstatek · ověřuje se")
             color: "#68291f"
         }
         Paragraph {
@@ -403,6 +410,11 @@ ColumnLayout {
         Paragraph {
             objectName: "combinedBalanceHint"
             text: qsTr("Součet tvoří potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při odesílání se oba druhy prostředků používají samostatně.")
+        }
+        Paragraph {
+            objectName: "pendingMigrationBalanceHint"
+            visible: balanceOverview.migrationPending
+            text: qsTr("Převod pod PQ ochranu čeká na potvrzení v bloku. Do té doby zůstává v potvrzeném běžném zůstatku, ale není dostupný k dalšímu odeslání. Po potvrzení se částka přesune do PQ prostředků a odečte se skutečný poplatek.")
         }
         PostQuantumBadge { visible: sheet.page === 0 }
         Paragraph {

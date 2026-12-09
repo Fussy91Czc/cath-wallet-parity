@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests
+Test project /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/ui-tests
+    Start  3: pq-recovery-file-selection-and-privacy-lock
+1/4 Test  #3: pq-recovery-file-selection-and-privacy-lock ...   Passed    0.59 sec
+    Start  4: pq-migration-journal
+2/4 Test  #4: pq-migration-journal ..........................   Passed    0.47 sec
+    Start  5: pq-migration-scan
+3/4 Test  #5: pq-migration-scan .............................   Passed    0.01 sec
+    Start 21: pq-dormant-ui-three-languages
+4/4 Test #21: pq-dormant-ui-three-languages .................   Passed    0.98 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   2.05 sec

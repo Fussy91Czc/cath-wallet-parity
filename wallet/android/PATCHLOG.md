@@ -1,3 +1,10 @@
+## 1.0.36 · Srozumitelná částka PQ převodu
+
+- Formulář odděluje částku určenou k zabezpečení od rozšířeného nastavení maximálního poplatku. Trvalé popisky a vysvětlení zůstávají viditelné i po vyplnění polí.
+- Náhled samostatně ukazuje skutečnou částku pod PQ ochranu, síťový poplatek a celkový úbytek běžných prostředků. Vysvětluje, že převod může proběhnout po menších dávkách.
+- Přehled páruje součet potvrzených prostředků s potvrzeným běžným zůstatkem a vysvětluje převod čekající na potvrzení.
+- Každá dávka nadále vyžaduje kontrolu a samostatné schválení; nativní transakční jádro a původní klíče se nemění.
+
 ## 1.0.22 · Postkvantová záloha a viditelnost částek
 
 - V Nastavení lze vytvořit nezávislý postkvantový klíč, uložit jeho šifrovanou zálohu a ověřit obnovení pomocí kódu uloženého zvlášť. Dosavadní mince zůstávají na svých výstupech.

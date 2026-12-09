@@ -63,10 +63,15 @@ QString PqStatusBadge::combinedAmount()const{
     // no hash in get_height, so a fresh native scan is bracketed by tip reads.
     return balanceVerified()&&paired&&!awaitingNative&&nativeAmount==wallet.m_balance?combined:QString();
 }
+QString PqStatusBadge::confirmedNativeAmount()const{
+    // Expose the native component of this exact confirmed pair, never the
+    // ordinary display balance that already deducts pending spends.
+    return combinedAmount().isEmpty()?QString():confirmedNative;
+}
 void PqStatusBadge::invalidate(bool clearHistory){
     verified=false;atoms=0;tip.clear();checkedAt=0;
     paired=awaitingNative=nativeRefreshStarted=pairChecking=false;
-    nativeAmount.clear();combined.clear();
+    nativeAmount.clear();confirmedNative.clear();combined.clear();
     if(clearHistory){remembered=false;lastAtoms=0;}
     emit changed();
 }
@@ -96,7 +101,7 @@ void PqStatusBadge::finish(quint64 id,bool good,QString verifiedTip,quint64 tota
     verified=true;tip=std::move(verifiedTip);atoms=lastAtoms=total;remembered=true;
     checkedAt=QDateTime::currentMSecsSinceEpoch();
     if(!samePair){
-        paired=false;combined.clear();nativeAmount.clear();
+        paired=false;combined.clear();nativeAmount.clear();confirmedNative.clear();
         awaitingNative=true;nativeRefreshStarted=pairChecking=false;
     }
     emit changed();
@@ -140,6 +145,7 @@ void PqStatusBadge::confirmPair(){
                     finish(id,false);return;
                 }
                 nativeAmount=wallet.m_balance;
+                confirmedNative=LkctAmount::formatCanonical(display(quint64(nativeAtoms)),true);
                 combined=checkedTotal(quint64(nativeAtoms),atoms);
                 paired=true;awaitingNative=nativeRefreshStarted=pairChecking=false;
                 checkedAt=QDateTime::currentMSecsSinceEpoch();

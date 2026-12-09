@@ -30,6 +30,7 @@ private:
     using Budget = cath_pq_journal::Budget;
     using Snapshot = cath_pq_journal::Snapshot;
     void syncSession();
+    void clearScan();
     bool eligible() const;
     bool canReadStatus() const;
     enum class Intent { Status, NewBatch, Preview, Approve };
@@ -59,6 +60,7 @@ private:
     quint64 serial = 0;
     QString address, owner, visibility, endpoint, state, chainTotal, chainAvailable, scanTip;
     QString confirmedProgress, pinnedTip, lastTxid;
+    qint64 scanCount = -1;
     QStringList checkedBlocks;
     bool busy = false, hasApproval = false, stopped = false, paused = false, currentFresh = false;
     bool statusOnly = false, previousConfirmed = false, stopFailed = false;

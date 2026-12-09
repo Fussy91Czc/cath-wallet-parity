@@ -1,0 +1,46 @@
+Start testing: Dec 09 17:47 CET
+----------------------------------------------------------
+1/1 Testing: pq_status_badge_snapshot_qt
+1/1 Test: pq_status_badge_snapshot_qt
+Command: "/home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/badge-mock/cath_pq_status_badge_mock"
+Directory: /home/sentinelx/lajkto-engine/cath-android-136-vsqn9exa/badge-mock
+"pq_status_badge_snapshot_qt" start time: Dec 09 17:47 CET
+Output:
+----------------------------------------------------------
+********* Start testing of PqStatusProof *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : PqStatusProof::initTestCase()
+PASS   : PqStatusProof::totalWaitsForFreshNativeScanAndTipRecheck()
+PASS   : PqStatusProof::zeroIsVerifiedAndDifferentFromUnknown()
+PASS   : PqStatusProof::atomicUnitArithmeticBeyondJavascriptIntegerRange()
+PASS   : PqStatusProof::integerOverflowHidesTotal()
+PASS   : PqStatusProof::invalidNativeRpcAmountCannotBeCertified()
+PASS   : PqStatusProof::unconfirmedNativeReceiptCannotDoubleCountProtectedInput()
+PASS   : PqStatusProof::pendingMigrationKeepsVisibleComponentsConsistentUntilConfirmation()
+PASS   : PqStatusProof::sameHeightReorganizationDuringNativeScanCannotCreateTotal()
+PASS   : PqStatusProof::changedPolicyAfterNativeScanInvalidatesPair()
+PASS   : PqStatusProof::heightUpdateKeepsOnlyLabelledPreviousPqAmount()
+PASS   : PqStatusProof::identityChangesClearPreviousAmountAndLateReplies(wallet)
+PASS   : PqStatusProof::identityChangesClearPreviousAmountAndLateReplies(owner)
+PASS   : PqStatusProof::identityChangesClearPreviousAmountAndLateReplies(node)
+PASS   : PqStatusProof::identityChangesClearPreviousAmountAndLateReplies(privacy-lock)
+PASS   : PqStatusProof::expiredProofRetainsOnlyHistoricalDisplay()
+PASS   : PqStatusProof::nativeBalanceChangeInvalidatesTotalImmediately()
+PASS   : PqStatusProof::busyNativeWalletDefersSingleRefreshWithoutLoop()
+PASS   : PqStatusProof::paymentReviewOrSigningDefersNativeRefresh(migration-or-pq-payment)
+PASS   : PqStatusProof::paymentReviewOrSigningDefersNativeRefresh(native-payment-review)
+PASS   : PqStatusProof::paymentReviewOrSigningDefersNativeRefresh(pq-staking)
+PASS   : PqStatusProof::operationStartingDuringNativeRefreshDefersStrictBalanceRead()
+PASS   : PqStatusProof::operationStartingDuringStrictReadDiscardsThatRead()
+PASS   : PqStatusProof::cleanupTestCase()
+Totals: 24 passed, 0 failed, 0 skipped, 0 blacklisted, 6ms
+********* Finished testing of PqStatusProof *********
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"pq_status_badge_snapshot_qt" end time: Dec 09 17:47 CET
+"pq_status_badge_snapshot_qt" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 09 17:47 CET
