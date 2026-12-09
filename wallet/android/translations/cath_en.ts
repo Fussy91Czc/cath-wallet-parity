@@ -1223,6 +1223,38 @@ Book</translation>
     <context>
         <name>NativePage</name>
         <message>
+            <source>Součet zatím nezobrazujeme. Tato verze neumí použít oba zůstatky na jednu platbu. Rozdělení samo o sobě nevyžaduje obnovu ani další migraci.</source>
+            <translation>A combined balance is not shown yet. This version cannot use both balances for one payment. The split alone does not require restoring or migrating again.</translation>
+        </message>
+        <message>
+            <source>Zůstatky peněženky</source>
+            <translation>Wallet balances</translation>
+        </message>
+        <message>
+            <source>Běžný zůstatek · %1 CATH</source>
+            <translation>Standard balance · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Běžný zůstatek · ověřuje se</source>
+            <translation>Standard balance · checking</translation>
+        </message>
+        <message>
+            <source>K odeslání z běžného zůstatku · %1 CATH</source>
+            <translation>Available to send from standard balance · %1 CATH</translation>
+        </message>
+        <message>
+            <source>K odeslání z běžného zůstatku · neověřeno</source>
+            <translation>Available to send from standard balance · unverified</translation>
+        </message>
+        <message>
+            <source>Postkvantové prostředky · %1 CATH ověřeno</source>
+            <translation>Post-quantum funds · %1 CATH verified</translation>
+        </message>
+        <message>
+            <source>Postkvantové prostředky · zatím neověřeno (neznamená nulu)</source>
+            <translation>Post-quantum funds · not yet verified (does not mean zero)</translation>
+        </message>
+        <message>
             <source>Zpět k Oltáři</source>
             <translation>Back to the Altar</translation>
         </message>

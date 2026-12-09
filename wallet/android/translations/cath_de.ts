@@ -1223,6 +1223,38 @@ des Apostels</translation>
     <context>
         <name>NativePage</name>
         <message>
+            <source>Součet zatím nezobrazujeme. Tato verze neumí použít oba zůstatky na jednu platbu. Rozdělení samo o sobě nevyžaduje obnovu ani další migraci.</source>
+            <translation>Ein Gesamtguthaben wird noch nicht angezeigt. Diese Version kann beide Guthaben nicht für eine Zahlung nutzen. Die Aufteilung allein erfordert weder eine Wiederherstellung noch eine erneute Migration.</translation>
+        </message>
+        <message>
+            <source>Zůstatky peněženky</source>
+            <translation>Wallet-Guthaben</translation>
+        </message>
+        <message>
+            <source>Běžný zůstatek · %1 CATH</source>
+            <translation>Standardguthaben · %1 CATH</translation>
+        </message>
+        <message>
+            <source>Běžný zůstatek · ověřuje se</source>
+            <translation>Standardguthaben · wird geprüft</translation>
+        </message>
+        <message>
+            <source>K odeslání z běžného zůstatku · %1 CATH</source>
+            <translation>Vom Standardguthaben sendbar · %1 CATH</translation>
+        </message>
+        <message>
+            <source>K odeslání z běžného zůstatku · neověřeno</source>
+            <translation>Vom Standardguthaben sendbar · nicht verifiziert</translation>
+        </message>
+        <message>
+            <source>Postkvantové prostředky · %1 CATH ověřeno</source>
+            <translation>Post-Quanten-Guthaben · %1 CATH verifiziert</translation>
+        </message>
+        <message>
+            <source>Postkvantové prostředky · zatím neověřeno (neznamená nulu)</source>
+            <translation>Post-Quanten-Guthaben · noch nicht verifiziert (bedeutet nicht null)</translation>
+        </message>
+        <message>
             <source>Zpět k Oltáři</source>
             <translation>Zurück zum Altar</translation>
         </message>

@@ -355,13 +355,39 @@ ColumnLayout {
         visible: (sheet.showBooks && sheet.showBookActions && nativeWallet.open) || sheet.page === 4 && nativeWallet.open || (!nativeWallet.exists && !nativeWallet.open && (sheet.page === 0 || sheet.page === 4))
         onFinished: { sheet.validation = ""; sheet.showBookActions = false }
     }
-    PostQuantumBadge { visible: sheet.page === 0 }
     ColumnLayout {
+        id: balanceOverview
+        objectName: "balanceOverview"
         visible: sheet.page === 0 && nativeWallet.open
         Layout.fillWidth: true
-        Paragraph { text: nativeWallet.syncReady ? qsTr("Zůstatek") : qsTr("Neověřený zůstatek"); font.bold: true }
-        Paragraph { text: (nativeWallet.balance || "—") + " CATH"; color: "#68291f"; font.pixelSize: 28 }
-        Paragraph { text: qsTr("K odeslání · %1 CATH").arg(nativeWallet.syncReady ? (nativeWallet.unlocked || "—") : "—") }
+        readonly property var pq: typeof pqStatusBadge === "undefined" ? null : pqStatusBadge
+        readonly property bool pqVerified: nativeWallet.open && nativeWallet.syncReady && pq !== null
+            && pq.confirmed && typeof pq.amount === "string" && pq.amount.length > 0
+        Paragraph { text: qsTr("Zůstatky peněženky"); font.bold: true }
+        Paragraph {
+            objectName: "classicBalanceLine"
+            text: nativeWallet.syncReady && nativeWallet.balance
+                ? qsTr("Běžný zůstatek · %1 CATH").arg(nativeWallet.balance)
+                : qsTr("Běžný zůstatek · ověřuje se")
+            color: "#68291f"
+        }
+        Paragraph {
+            objectName: "classicSendableLine"
+            text: nativeWallet.syncReady && nativeWallet.unlocked
+                ? qsTr("K odeslání z běžného zůstatku · %1 CATH").arg(nativeWallet.unlocked)
+                : qsTr("K odeslání z běžného zůstatku · neověřeno")
+        }
+        Paragraph {
+            objectName: "protectedBalanceLine"
+            text: balanceOverview.pqVerified
+                ? qsTr("Postkvantové prostředky · %1 CATH ověřeno").arg(balanceOverview.pq.amount)
+                : qsTr("Postkvantové prostředky · zatím neověřeno (neznamená nulu)")
+        }
+        Paragraph {
+            objectName: "combinedBalanceLine"
+            text: qsTr("Součet zatím nezobrazujeme. Tato verze neumí použít oba zůstatky na jednu platbu. Rozdělení samo o sobě nevyžaduje obnovu ani další migraci.")
+        }
+        PostQuantumBadge { visible: sheet.page === 0 }
         Paragraph {
             objectName: "syncProgress"
             text: {
