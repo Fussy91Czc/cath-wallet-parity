@@ -52,9 +52,16 @@ def sha(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
+def windows_powershell_environment():
+    # pwsh -> Python otherwise passes PS7's module path into Windows PowerShell.
+    # Let that child rebuild its own default path; do not change the parent env.
+    return {k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}
+
+
 def ps(code, label="Windows preflight command", timeout=30):
     try:
-        process = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", code], capture_output=True, timeout=timeout)
+        process = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", "$ErrorActionPreference='Stop'; " + code],
+                                 env=windows_powershell_environment(), capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         raise QAError(label + " timed out") from None
     require(process.returncode == 0, label + " failed")
@@ -62,15 +69,22 @@ def ps(code, label="Windows preflight command", timeout=30):
 
 
 def trust_ps(code, phase, evidence):
-    # Only public certificate thumbprints may be returned on success. On error,
+    # Only public certificate thumbprints or presence booleans are returned. On error,
     # emit this fixed metadata allowlist, never stderr/message/target/command text.
-    script = ("$ErrorActionPreference='Stop'; try { $qaValue = & { " + code + " }; "
-              + "[ordered]@{ok=$true; value=$qaValue} | ConvertTo-Json -Compress -Depth 3; exit 0 "
+    script = ("$ErrorActionPreference='Stop'; $qaProviderReady=$false; $qaFileDriveReady=$null; $qaFileExists=$null; try { "
+              + "Import-Module Microsoft.PowerShell.Security -ErrorAction Stop; "
+              + "$qaCertDrive=Get-PSDrive -Name Cert -ErrorAction Stop; "
+              + "if ($qaCertDrive.Provider.Name -ne 'Certificate') { throw 'Unexpected certificate provider' }; "
+              + "$qaProviderReady=$true; $qaValue = . { " + code + " }; "
+              + "[ordered]@{ok=$true; value=$qaValue; certificate_provider_ready=$qaProviderReady; "
+              + "filesystem_drive_ready=$qaFileDriveReady; public_certificate_file_exists=$qaFileExists} | ConvertTo-Json -Compress -Depth 3; exit 0 "
               + "} catch { [ordered]@{ok=$false; exception_type=$_.Exception.GetType().FullName; "
               + "hresult=$_.Exception.HResult; category=[string]$_.CategoryInfo.Category; "
-              + "fully_qualified_error_id=[string]$_.FullyQualifiedErrorId} | ConvertTo-Json -Compress -Depth 3; exit 1 }")
+              + "fully_qualified_error_id=[string]$_.FullyQualifiedErrorId; certificate_provider_ready=$qaProviderReady; "
+              + "filesystem_drive_ready=$qaFileDriveReady; public_certificate_file_exists=$qaFileExists} | ConvertTo-Json -Compress -Depth 3; exit 1 }")
     try:
-        process = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script], capture_output=True, timeout=20)
+        process = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+                                 env=windows_powershell_environment(), capture_output=True, timeout=20)
     except subprocess.TimeoutExpired:
         evidence.setdefault("command_results", []).append({"phase": phase, "failure_type": "TimeoutExpired"})
         raise QAError("QA trust " + phase + " timed out") from None
@@ -81,6 +95,9 @@ def trust_ps(code, phase, evidence):
         entry["failure_type"] = "InvalidSanitizedPowerShellResult"
         evidence.setdefault("command_results", []).append(entry)
         raise QAError("QA trust " + phase + " returned no sanitized result") from None
+    for field in ("certificate_provider_ready", "filesystem_drive_ready", "public_certificate_file_exists"):
+        if isinstance(value.get(field), bool):
+            entry[field] = value[field]
     if value.get("ok") is not True or process.returncode != 0:
         for field in ("exception_type", "hresult", "category", "fully_qualified_error_id"):
             item = value.get(field)
@@ -383,12 +400,17 @@ class LocalUpdateFeed:
         keypath = self.root / "qa-server-key.pem"; keypath.write_bytes(serverkey.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
         self.evidence["step"] = "ca-absence-check"
         store_path = "Cert:\\LocalMachine\\Root\\" + self.thumbprint
-        require(ps("Test-Path -Path '" + store_path + "'", "QA CA absence check") == "False", "Exact QA CA already exists; refusing to alter it")
+        present = trust_ps("Test-Path -Path '" + store_path + "' -ErrorAction Stop", "ca-absence-check", self.evidence)
+        require(present is False, "Exact QA CA already exists; refusing to alter it")
         self.evidence["step"] = "ca-import"
         # Set before the import so cleanup also covers a partial import/timeout.
         self.trust_attempted = True
         certificate_path = str(ca_path).replace("'", "''")
-        imported = trust_ps("Import-Certificate -FilePath '" + certificate_path
+        imported = trust_ps("$qaCertificateFile='" + certificate_path + "'; "
+                            + "$qaFileDriveReady=$false; $qaInputDrive=[IO.Path]::GetPathRoot($qaCertificateFile).TrimEnd('\\').TrimEnd(':'); "
+                            + "Get-PSDrive -Name $qaInputDrive -PSProvider FileSystem -ErrorAction Stop | Out-Null; $qaFileDriveReady=$true; "
+                            + "$qaFileExists=[IO.File]::Exists($qaCertificateFile); if (-not $qaFileExists) { throw 'QA public certificate file is absent' }; "
+                            + "Import-Certificate -FilePath '" + certificate_path
                             + "' -CertStoreLocation 'Cert:\\LocalMachine\\Root' -Confirm:$false -ErrorAction Stop "
                             + "| ForEach-Object { $_.Thumbprint }", "ca-import", self.evidence)
         require(isinstance(imported, str) and imported.lower() == self.thumbprint, "Imported QA CA identity mismatch")
@@ -475,13 +497,16 @@ class LocalUpdateFeed:
         def remove_trust():
             if self.trust_attempted:
                 store_path = "Cert:\\LocalMachine\\Root\\" + self.thumbprint
-                removed = ps("$ErrorActionPreference='Stop'; if (Test-Path -Path '" + store_path
+                removed = trust_ps("if (Test-Path -Path '" + store_path
                              + "') { Remove-Item -Path '" + store_path + "' -Confirm:$false -ErrorAction Stop }; "
-                             + "Test-Path -Path '" + store_path + "'", "QA LocalMachine CA removal", timeout=20)
-                require(removed == "False", "QA CA remains in the trust store")
+                             + "Test-Path -Path '" + store_path + "' -ErrorAction Stop", "ca-removal-and-absence-check", self.evidence)
+                require(removed is False, "QA CA remains in the trust store")
         cleanup("loopback-listener-close", stop_server)
         cleanup("original-hosts-restore", restore_hosts)
-        cleanup("exact-ca-remove-and-verify-absent", remove_trust)
+        if self.trust_attempted:
+            cleanup("exact-ca-remove-and-verify-absent", remove_trust)
+        else:
+            self.evidence.setdefault("cleanup_skipped", []).append("ca-removal-no-import-attempted")
         for name in ("qa-root.cer", "qa-server.pem", "qa-server-key.pem"):
             cleanup("delete-" + name, lambda name=name: (self.root / name).unlink(missing_ok=True))
         if failures:
