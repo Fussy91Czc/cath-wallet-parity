@@ -175,7 +175,7 @@ def shell_child(executable, receipt_file):
     """The filtered helper invokes the normal shell security/startup path."""
     result = {"status": "launcher-starting", "phase": "api-setup", "shell_call_returned": False,
               "child_pid_returned": False}
-    info = None; kernel = None
+    info = None; kernel = None; ole = None; com_initialized = False
     try:
         write_launch_receipt(receipt_file, result)
         require(sys.platform == "win32", "Native Windows shell is required")
@@ -195,6 +195,18 @@ def shell_child(executable, receipt_file):
         info = ExecuteInfo(); info.cbSize = ctypes.sizeof(info)
         info.fMask = 0x00000040 | 0x00000100  # NOCLOSEPROCESS | NOASYNC; no zone/security bypass flags.
         info.lpVerb = "open"; info.lpFile = str(executable); info.lpDirectory = str(executable.parent); info.nShow = 1
+        # Shell extensions may require STA. This fresh child follows Microsoft's
+        # documented ShellExecuteEx initialization; it changes no security flags.
+        ole = ctypes.WinDLL("ole32")
+        ole.CoInitializeEx.argtypes = [ctypes.c_void_p, wintypes.DWORD]
+        ole.CoInitializeEx.restype = wintypes.LONG
+        ole.CoUninitialize.argtypes = []; ole.CoUninitialize.restype = None
+        result["phase"] = "com-initialization"
+        write_launch_receipt(receipt_file, result)
+        hresult = int(ole.CoInitializeEx(None, 0x2 | 0x4))  # APARTMENTTHREADED | DISABLE_OLE1DDE.
+        com_initialized = hresult in (0, 1)  # S_OK and S_FALSE both require CoUninitialize.
+        result.update(com_init_hresult=hresult, com_initialized=com_initialized)
+        require(com_initialized, "Normal shell COM initialization failed")
         result.update(status="shell-execute-pending", phase="shell-execute")
         write_launch_receipt(receipt_file, result)
         ctypes.set_last_error(0)
@@ -224,6 +236,10 @@ def shell_child(executable, receipt_file):
     finally:
         if info is not None and info.hProcess and kernel is not None:
             kernel.CloseHandle(info.hProcess)
+        if com_initialized:
+            ole.CoUninitialize()
+            result["com_uninitialized"] = True
+            write_launch_receipt(receipt_file, result)
 
 
 def launch_window_indicators(launcher_pid):
@@ -631,15 +647,16 @@ class WalletGui:
             # fixed metadata allowlist is copied into the public QA result.
             allowed_states = {"launcher-starting", "shell-execute-pending", "shell-execute-failed",
                               "shell-returned-no-process", "process-id-unavailable", "child-pid-returned", "launcher-exception"}
-            allowed_phases = {"api-setup", "shell-execute", "process-id", "complete"}
+            allowed_phases = {"api-setup", "com-initialization", "shell-execute", "process-id", "complete"}
             if receipt.get("status") in allowed_states:
                 evidence["status"] = receipt["status"]
             if receipt.get("phase") in allowed_phases:
                 evidence["phase"] = receipt["phase"]
-            for name in ("shell_call_returned", "child_pid_returned", "shell_result", "process_handle_returned"):
+            for name in ("shell_call_returned", "child_pid_returned", "shell_result", "process_handle_returned",
+                         "com_initialized", "com_uninitialized"):
                 if isinstance(receipt.get(name), bool):
                     evidence[name] = receipt[name]
-            for name in ("win32_error", "hinst_app", "process_id_win32_error", "exception_win32_error"):
+            for name in ("win32_error", "hinst_app", "process_id_win32_error", "exception_win32_error", "com_init_hresult"):
                 if type(receipt.get(name)) is int:
                     evidence[name] = receipt[name]
             exception_type = receipt.get("exception_type")
@@ -658,6 +675,9 @@ class WalletGui:
                 raise QAError("Normal shell startup did not return a child PID; inspect sanitized launcher receipt")
             self.process = NativeChild(int(receipt["pid"]))
             require(launcher.wait(timeout=5) == 0, "Normal shell helper failed")
+            final_receipt = json.loads(receipt_file.read_text(encoding="ascii"))
+            require(final_receipt.get("com_uninitialized") is True, "Normal shell COM cleanup did not complete")
+            evidence["com_uninitialized"] = True
             evidence["launcher_exit_code"] = 0
             evidence["launcher_still_running"] = False
             verify_child_environment(self.process.pid)
