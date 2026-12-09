@@ -1,0 +1,326 @@
+{
+  "schema": "cath-linux-134-live-shipping-parser-v1",
+  "status": "passed",
+  "checked_at_utc": "2026-12-09T13:16:54.099880+00:00",
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "shipping_header_sha256": "07d0656da3a3d287a0439b986ea35fdcd1f44de58239e6d77af4817261420984",
+  "checker_source_sha256": "d08dffdf7d521db132e3411a929e88f9491167c819b4b6d5243439fad3220602",
+  "checker_sha256": "bef4b7dd0455d4e237272dc98bcddf8d7a5478145bee634b248fb5f48a733710",
+  "checker_rebuilt": true,
+  "qt_version": "6.8.2",
+  "prepare_receipt_sha256": "1dcd61ae53cd78f7c3ffacf918434255e56a490584e93a9ba328374d80039a6c",
+  "source_identity_sha256": "0c089c64972a6465f1d300335ff808dd3b051924955b0c28c653a52c28c4857e",
+  "script_sha256": "4dbbd420b0e4664cbd8541ccd8c55590a1faa8f811daf54ace030f72188b2a4b",
+  "expected_channels": {
+    "Android": {
+      "version": "1.0.34",
+      "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk"
+    },
+    "Windows": {
+      "version": "1.0.31",
+      "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip"
+    },
+    "Ubuntu22": {
+      "version": "1.0.34",
+      "path": "/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb"
+    },
+    "Debian11": {
+      "version": "1.0.34",
+      "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz"
+    },
+    "AppImage": {
+      "version": "1.0.34",
+      "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage"
+    },
+    "Debian13": {
+      "version": null,
+      "path": ""
+    },
+    "Unsupported": {
+      "version": null,
+      "path": ""
+    }
+  },
+  "languages": [
+    {
+      "language": "cs",
+      "url": "https://lajkto.eu/cath/mainnet/?lang=cs",
+      "requested_at_utc": "2026-12-09T13:16:53.798596+00:00",
+      "http_status": 200,
+      "response_url": "https://lajkto.eu/cath/mainnet/?lang=cs",
+      "headers": [
+        [
+          "Cache-Control",
+          "no-cache, max-age=16416000"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Date",
+          "Wed, 09 Dec 2026 13:16:55 GMT"
+        ],
+        [
+          "Expires",
+          "Thu, 17 Jun 2027 13:16:55 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.58 (Ubuntu)"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Via",
+          "1.1 Caddy"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ]
+      ],
+      "bytes": 29938,
+      "sha256": "a201c0109e108b792f1bb744350a55fc15c42b95bd6ae96c69c9fab981752943",
+      "body_saved": true,
+      "body_capture_complete": true,
+      "parser": {
+        "exit_code": 0,
+        "selected": {
+          "Android": {
+            "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk",
+            "version": "1.0.34"
+          },
+          "AppImage": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+            "version": "1.0.34"
+          },
+          "Debian11": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+            "version": "1.0.34"
+          },
+          "Debian13": {
+            "path": "",
+            "version": null
+          },
+          "Ubuntu22": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+            "version": "1.0.34"
+          },
+          "Unsupported": {
+            "path": "",
+            "version": null
+          },
+          "Windows": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+            "version": "1.0.31"
+          }
+        },
+        "exact_versions_and_paths": true,
+        "stdout_sha256": "f1813e44f5e6c07f5ac2515e059d23f4fdf6cf65e4b3691e5baf5087559b7901",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": "passed",
+      "finished_at_utc": "2026-12-09T13:16:53.922264+00:00"
+    },
+    {
+      "language": "en",
+      "url": "https://lajkto.eu/cath/mainnet/?lang=en",
+      "requested_at_utc": "2026-12-09T13:16:53.922392+00:00",
+      "http_status": 200,
+      "response_url": "https://lajkto.eu/cath/mainnet/?lang=en",
+      "headers": [
+        [
+          "Cache-Control",
+          "no-cache, max-age=16416000"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Date",
+          "Wed, 09 Dec 2026 13:16:55 GMT"
+        ],
+        [
+          "Expires",
+          "Thu, 17 Jun 2027 13:16:55 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.58 (Ubuntu)"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Via",
+          "1.1 Caddy"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ]
+      ],
+      "bytes": 28842,
+      "sha256": "961d842cd6808c6f2b749cc3f36b07b100756b930090848366468c03eae03ce5",
+      "body_saved": true,
+      "body_capture_complete": true,
+      "parser": {
+        "exit_code": 0,
+        "selected": {
+          "Android": {
+            "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk",
+            "version": "1.0.34"
+          },
+          "AppImage": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+            "version": "1.0.34"
+          },
+          "Debian11": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+            "version": "1.0.34"
+          },
+          "Debian13": {
+            "path": "",
+            "version": null
+          },
+          "Ubuntu22": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+            "version": "1.0.34"
+          },
+          "Unsupported": {
+            "path": "",
+            "version": null
+          },
+          "Windows": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+            "version": "1.0.31"
+          }
+        },
+        "exact_versions_and_paths": true,
+        "stdout_sha256": "f1813e44f5e6c07f5ac2515e059d23f4fdf6cf65e4b3691e5baf5087559b7901",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": "passed",
+      "finished_at_utc": "2026-12-09T13:16:54.012837+00:00"
+    },
+    {
+      "language": "de",
+      "url": "https://lajkto.eu/cath/mainnet/?lang=de",
+      "requested_at_utc": "2026-12-09T13:16:54.012976+00:00",
+      "http_status": 200,
+      "response_url": "https://lajkto.eu/cath/mainnet/?lang=de",
+      "headers": [
+        [
+          "Cache-Control",
+          "no-cache, max-age=16416000"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Date",
+          "Wed, 09 Dec 2026 13:16:55 GMT"
+        ],
+        [
+          "Expires",
+          "Thu, 17 Jun 2027 13:16:55 GMT"
+        ],
+        [
+          "Server",
+          "Apache/2.4.58 (Ubuntu)"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Via",
+          "1.1 Caddy"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ]
+      ],
+      "bytes": 30750,
+      "sha256": "ae274fde1db983710240bf6a0d9db27e1e82591c44d602664b767ae56add3479",
+      "body_saved": true,
+      "body_capture_complete": true,
+      "parser": {
+        "exit_code": 0,
+        "selected": {
+          "Android": {
+            "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk",
+            "version": "1.0.34"
+          },
+          "AppImage": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+            "version": "1.0.34"
+          },
+          "Debian11": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+            "version": "1.0.34"
+          },
+          "Debian13": {
+            "path": "",
+            "version": null
+          },
+          "Ubuntu22": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+            "version": "1.0.34"
+          },
+          "Unsupported": {
+            "path": "",
+            "version": null
+          },
+          "Windows": {
+            "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+            "version": "1.0.31"
+          }
+        },
+        "exact_versions_and_paths": true,
+        "stdout_sha256": "f1813e44f5e6c07f5ac2515e059d23f4fdf6cf65e4b3691e5baf5087559b7901",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": "passed",
+      "finished_at_utc": "2026-12-09T13:16:54.099607+00:00"
+    }
+  ],
+  "https_get_attempts": 3,
+  "authentication_sent": false,
+  "redirects_allowed": false,
+  "response_limit_bytes": 262144,
+  "original_html_saved": true,
+  "wallet_or_rpc_execution": false,
+  "production_mutations": false
+}

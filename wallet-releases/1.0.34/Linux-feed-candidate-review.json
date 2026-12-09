@@ -1,0 +1,23 @@
+{
+  "schema": "cath-linux-134-feed-candidate-review-v1",
+  "reviewer": "root",
+  "qualified_commit": "7a4c9f7b2775a7f95b0c570c4ab6b12ffdf1cd33",
+  "candidate_sha256": "3081379a33cff3b622e62ba03349fc506082739bb71f6be0a803a0cb7048ddd2",
+  "candidate_bytes": 53065,
+  "base_sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+  "base_bytes": 48759,
+  "only_new_linux_section_added": true,
+  "original_content_otherwise_identical": true,
+  "php_lint": {
+    "candidate_sha256": "3081379a33cff3b622e62ba03349fc506082739bb71f6be0a803a0cb7048ddd2",
+    "php_lint_exit": 0,
+    "php_lint_stdout": "No syntax errors detected in /var/lib/sentinelx/uploads/cath-linux-134-stage/mainnet-candidate.php\n",
+    "page_sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+    "page_xattrs": [],
+    "component_symlinks": [],
+    "current_uid": 999,
+    "current_gid": 986
+  },
+  "status": "passed",
+  "feed_changed_by_this_review": false
+}

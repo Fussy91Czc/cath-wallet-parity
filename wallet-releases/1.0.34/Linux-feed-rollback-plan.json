@@ -1,0 +1,24 @@
+{
+  "schema": "cath-linux-134-vps-rollback-plan-v1",
+  "prepared_at_utc": "2026-12-09T13:16:03.543734+00:00",
+  "feed": "/www/cath/mainnet/index.php",
+  "root_review_sha256": "da5049a1a728bf7c28dc014223f9962b244754649f6662f1ec1c082dde49faaa",
+  "manifest_sha256": "3bf57cf7fe9f3d37a6df02a4b6cd45dbae46070dff44be625fac62ace4b028e8",
+  "candidate_sha256": "3081379a33cff3b622e62ba03349fc506082739bb71f6be0a803a0cb7048ddd2",
+  "candidate_bytes": 53065,
+  "base_sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+  "base_bytes": 48759,
+  "backup": {
+    "path": "/var/lib/sentinelx/uploads/cath-linux-134-stage/deployment-20261209T131601Z-dffbd891175b/index-before.php",
+    "sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+    "bytes": 48759,
+    "device": 64769,
+    "inode": 10752734,
+    "uid": 999,
+    "gid": 986,
+    "mode": 420,
+    "mtime_ns": 1796822163524487344,
+    "ctime_ns": 1796822163524487344,
+    "xattrs": {}
+  }
+}

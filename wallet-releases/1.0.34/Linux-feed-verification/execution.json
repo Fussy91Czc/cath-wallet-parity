@@ -1,0 +1,24 @@
+{
+  "id": "job_9aaa0c21264a",
+  "type": "job_result",
+  "source": "exec@host_787ffe59f06146d8",
+  "severity": "info",
+  "tool": "exec",
+  "host": "host_787ffe59f06146d8",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796822214.9430797,
+  "started_at": "2026-12-09T13:16:53.720988+00:00",
+  "finished_at": "2026-12-09T13:16:54.115362+00:00",
+  "duration_s": 0.39,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 180,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"evidence_directory\": \"/home/sentinelx/lajkto-engine/cath-linux-134-live-feed-pr7nda_7\"}\n{\"status\": \"passed\", \"evidence_directory\": \"/home/sentinelx/lajkto-engine/cath-linux-134-live-feed-pr7nda_7\"}"
+}

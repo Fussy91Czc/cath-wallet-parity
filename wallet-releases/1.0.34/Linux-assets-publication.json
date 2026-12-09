@@ -1,0 +1,156 @@
+{
+  "schema": "cath-linux-134-vps-deployment-v1",
+  "mode": "assets",
+  "status": "passed",
+  "started_at_utc": "2026-12-09T13:11:42.374742+00:00",
+  "run_directory": "/var/lib/sentinelx/uploads/cath-linux-134-stage/deployment-20261209T131142Z-2252111dd5b4",
+  "qualified_commit": "7a4c9f7b2775a7f95b0c570c4ab6b12ffdf1cd33",
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "source_tree": "c9659352cb61de7afa35e0ee51c6b4cd139de0ba",
+  "manifest_sha256": "3bf57cf7fe9f3d37a6df02a4b6cd45dbae46070dff44be625fac62ace4b028e8",
+  "transfers_sha256": "15b63525a38d61bd3ae10a4d09ab502ca3a7dfb527a05b505c34f3db99bd9787",
+  "root_review_sha256": "9af41e5fd06ba024ad5d78f5ae0755cd3269b573c99b2e0a2ca35e92418612d2",
+  "script_sha256": "ffc6e3208be07b2c1441e456fe4f0b0be2b02a10e4354e3f67dbc6df63876e12",
+  "candidate_sha256": "3081379a33cff3b622e62ba03349fc506082739bb71f6be0a803a0cb7048ddd2",
+  "feed": "/www/cath/mainnet/index.php",
+  "feed_changed": false,
+  "package_payloads_executed": false,
+  "wallet_data_accessed": false,
+  "python_syntax": "passed",
+  "shipping_parser_check": "pending separate exact-client verification",
+  "apache_error_log_check": "not performed",
+  "protected_before": {
+    "/www/fussai/studio.php": "2a293cf577be05c878ab30258f26d63aaed24d3c3250fa36397e1ce9f58bb939",
+    "/www/fussai/assets/studio.js": "ce31a11269c10da9146714353fef78255c85fe379ad9e76bc6cf8d45e03ac4d5",
+    "/www/fussai/api/v1.php": "fc4e8a43cf7bf13c2b7e1398a80903f6e71d02cd2ef203479207204eaad8e83e",
+    "/www/fussai/api/lib.php": "599ee8bb10c6ebde34dc4eb268d2a1d0eef7454df56e451a1f86acef60446cfa"
+  },
+  "feed_before": {
+    "sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+    "bytes": 48759,
+    "device": 64769,
+    "inode": 10370827,
+    "uid": 999,
+    "gid": 986,
+    "mode": 420,
+    "mtime_ns": 1796818732032856773,
+    "ctime_ns": 1796818732033856788,
+    "xattrs": {}
+  },
+  "php_lint": {
+    "exit_code": 0,
+    "stdout_sha256": "ba19858a4102aa55eb83043d88fbc30e30d31a5a60accbfe72efe492d7611e8a",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "assets": [
+    {
+      "name": "CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "bytes": 59840464,
+      "sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a",
+      "existing_identical_asset_reused": false,
+      "metadata": {
+        "uid": 999,
+        "gid": 986,
+        "mode": 420,
+        "xattrs": {}
+      }
+    },
+    {
+      "name": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88222071,
+      "sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040",
+      "existing_identical_asset_reused": false,
+      "metadata": {
+        "uid": 999,
+        "gid": 986,
+        "mode": 420,
+        "xattrs": {}
+      }
+    },
+    {
+      "name": "CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "bytes": 87955960,
+      "sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa",
+      "existing_identical_asset_reused": false,
+      "metadata": {
+        "uid": 999,
+        "gid": 986,
+        "mode": 420,
+        "xattrs": {}
+      }
+    },
+    {
+      "name": "CATH-Wallet-1.0.34-Linux-SHA256SUMS.txt",
+      "bytes": 335,
+      "sha256": "11b51ebce5e3139095ecfb6c797bc135b1b60ce7adb8ae69b597f3e6e463c3eb",
+      "existing_identical_asset_reused": false,
+      "metadata": {
+        "uid": 999,
+        "gid": 986,
+        "mode": 420,
+        "xattrs": {}
+      }
+    }
+  ],
+  "public_assets": [
+    {
+      "name": "CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "bytes": 59840464,
+      "sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a",
+      "http_status": 200
+    },
+    {
+      "name": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88222071,
+      "sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040",
+      "http_status": 200
+    },
+    {
+      "name": "CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "bytes": 87955960,
+      "sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa",
+      "http_status": 200
+    },
+    {
+      "name": "CATH-Wallet-1.0.34-Linux-SHA256SUMS.txt",
+      "url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.34-Linux-SHA256SUMS.txt",
+      "bytes": 335,
+      "sha256": "11b51ebce5e3139095ecfb6c797bc135b1b60ce7adb8ae69b597f3e6e463c3eb",
+      "http_status": 200
+    }
+  ],
+  "feed_after": {
+    "sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+    "bytes": 48759,
+    "device": 64769,
+    "inode": 10370827,
+    "uid": 999,
+    "gid": 986,
+    "mode": 420,
+    "mtime_ns": 1796818732032856773,
+    "ctime_ns": 1796818732033856788,
+    "xattrs": {}
+  },
+  "protected_after": {
+    "/www/fussai/studio.php": "2a293cf577be05c878ab30258f26d63aaed24d3c3250fa36397e1ce9f58bb939",
+    "/www/fussai/assets/studio.js": "ce31a11269c10da9146714353fef78255c85fe379ad9e76bc6cf8d45e03ac4d5",
+    "/www/fussai/api/v1.php": "fc4e8a43cf7bf13c2b7e1398a80903f6e71d02cd2ef203479207204eaad8e83e",
+    "/www/fussai/api/lib.php": "599ee8bb10c6ebde34dc4eb268d2a1d0eef7454df56e451a1f86acef60446cfa"
+  },
+  "feed_observed_at_finish": {
+    "sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+    "bytes": 48759,
+    "device": 64769,
+    "inode": 10370827,
+    "uid": 999,
+    "gid": 986,
+    "mode": 420,
+    "mtime_ns": 1796818732032856773,
+    "ctime_ns": 1796818732033856788,
+    "xattrs": {}
+  },
+  "finished_at_utc": "2026-12-09T13:11:48.279026+00:00"
+}

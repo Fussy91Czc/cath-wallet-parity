@@ -1,0 +1,153 @@
+{
+  "schema": "cath-linux-134-feed-checker-preparation-v1",
+  "status": "passed",
+  "prepared_at_utc": "2026-12-09T13:02:31.173961+00:00",
+  "header_sha256": "07d0656da3a3d287a0439b986ea35fdcd1f44de58239e6d77af4817261420984",
+  "checker_source_sha256": "d08dffdf7d521db132e3411a929e88f9491167c819b4b6d5243439fad3220602",
+  "source_identity_sha256": "0c089c64972a6465f1d300335ff808dd3b051924955b0c28c653a52c28c4857e",
+  "script_sha256": "4dbbd420b0e4664cbd8541ccd8c55590a1faa8f811daf54ace030f72188b2a4b",
+  "checker_sha256": "bef4b7dd0455d4e237272dc98bcddf8d7a5478145bee634b248fb5f48a733710",
+  "checker_rebuilt": true,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "qt_version": "6.8.2",
+  "compile_command": [
+    "g++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-I",
+    "/home/sentinelx/lajkto-engine/cath-linux-134-feed-checker-dbfsmor2",
+    "/home/sentinelx/lajkto-engine/cath-linux-134-feed-checker-dbfsmor2/cath-check-release-channels.cpp",
+    "-I/usr/include/x86_64-linux-gnu/qt6/QtCore",
+    "-I/usr/include/x86_64-linux-gnu/qt6",
+    "-DQT_CORE_LIB",
+    "-I/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
+    "-lQt6Core",
+    "-o",
+    "/home/sentinelx/lajkto-engine/cath-linux-134-feed-checker-dbfsmor2/check-release-channels"
+  ],
+  "build_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "build_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "retained_parser_receipt_sha256": "1176da99e5418e3177f3dd285bca101212897f44d6b1fdf3f7013c612460bfc9",
+  "offline_checks": [
+    {
+      "language": "cs",
+      "html_sha256": "95ba7600ca0d90f5d79db15eea451901df1e0d8b4f40ee1031225aa66d1fb69b",
+      "exit_code": 0,
+      "selected": {
+        "Android": {
+          "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk",
+          "version": "1.0.34"
+        },
+        "AppImage": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+          "version": "1.0.33"
+        },
+        "Debian11": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "version": "1.0.33"
+        },
+        "Debian13": {
+          "path": "",
+          "version": null
+        },
+        "Ubuntu22": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb",
+          "version": "1.0.33"
+        },
+        "Unsupported": {
+          "path": "",
+          "version": null
+        },
+        "Windows": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+          "version": "1.0.31"
+        }
+      },
+      "exact_versions_and_paths": true,
+      "stdout_sha256": "111cba35a3345d0f6c62c0f8909dd4fedafb744cb1f2bf61639ff38efc3e3314",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "language": "en",
+      "html_sha256": "2036ac373278dd2796bd29a0284877870009d3ebba24f56a3bf100313f717a87",
+      "exit_code": 0,
+      "selected": {
+        "Android": {
+          "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk",
+          "version": "1.0.34"
+        },
+        "AppImage": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+          "version": "1.0.33"
+        },
+        "Debian11": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "version": "1.0.33"
+        },
+        "Debian13": {
+          "path": "",
+          "version": null
+        },
+        "Ubuntu22": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb",
+          "version": "1.0.33"
+        },
+        "Unsupported": {
+          "path": "",
+          "version": null
+        },
+        "Windows": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+          "version": "1.0.31"
+        }
+      },
+      "exact_versions_and_paths": true,
+      "stdout_sha256": "111cba35a3345d0f6c62c0f8909dd4fedafb744cb1f2bf61639ff38efc3e3314",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "language": "de",
+      "html_sha256": "ed1cdaa0cd7c0c3e916f84ae2957185aa19766c22dee954490594bdfc5eaecbf",
+      "exit_code": 0,
+      "selected": {
+        "Android": {
+          "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk",
+          "version": "1.0.34"
+        },
+        "AppImage": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+          "version": "1.0.33"
+        },
+        "Debian11": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "version": "1.0.33"
+        },
+        "Debian13": {
+          "path": "",
+          "version": null
+        },
+        "Ubuntu22": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb",
+          "version": "1.0.33"
+        },
+        "Unsupported": {
+          "path": "",
+          "version": null
+        },
+        "Windows": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+          "version": "1.0.31"
+        }
+      },
+      "exact_versions_and_paths": true,
+      "stdout_sha256": "111cba35a3345d0f6c62c0f8909dd4fedafb744cb1f2bf61639ff38efc3e3314",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "network_requests": 0,
+  "wallet_or_rpc_execution": false,
+  "production_mutations": false
+}
