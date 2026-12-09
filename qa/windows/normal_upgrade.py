@@ -61,6 +61,39 @@ def ps(code, label="Windows preflight command", timeout=30):
     return process.stdout.decode("utf-8-sig", errors="replace").strip()
 
 
+def trust_ps(code, phase, evidence):
+    # Only public certificate thumbprints may be returned on success. On error,
+    # emit this fixed metadata allowlist, never stderr/message/target/command text.
+    script = ("$ErrorActionPreference='Stop'; try { $qaValue = & { " + code + " }; "
+              + "[ordered]@{ok=$true; value=$qaValue} | ConvertTo-Json -Compress -Depth 3; exit 0 "
+              + "} catch { [ordered]@{ok=$false; exception_type=$_.Exception.GetType().FullName; "
+              + "hresult=$_.Exception.HResult; category=[string]$_.CategoryInfo.Category; "
+              + "fully_qualified_error_id=[string]$_.FullyQualifiedErrorId} | ConvertTo-Json -Compress -Depth 3; exit 1 }")
+    try:
+        process = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script], capture_output=True, timeout=20)
+    except subprocess.TimeoutExpired:
+        evidence.setdefault("command_results", []).append({"phase": phase, "failure_type": "TimeoutExpired"})
+        raise QAError("QA trust " + phase + " timed out") from None
+    entry = {"phase": phase, "exit_code": process.returncode}
+    try:
+        value = json.loads(process.stdout.decode("utf-8-sig"))
+    except Exception:
+        entry["failure_type"] = "InvalidSanitizedPowerShellResult"
+        evidence.setdefault("command_results", []).append(entry)
+        raise QAError("QA trust " + phase + " returned no sanitized result") from None
+    if value.get("ok") is not True or process.returncode != 0:
+        for field in ("exception_type", "hresult", "category", "fully_qualified_error_id"):
+            item = value.get(field)
+            if isinstance(item, int):
+                entry[field] = item
+            elif isinstance(item, str):
+                entry[field] = "".join(c for c in item if c.isprintable())[:512]
+        evidence.setdefault("command_results", []).append(entry)
+        raise QAError("QA trust " + phase + " failed")
+    evidence.setdefault("command_results", []).append(entry)
+    return value.get("value")
+
+
 def defender_state():
     return json.loads(ps("Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AMServiceEnabled | ConvertTo-Json -Compress"))
 
@@ -351,16 +384,17 @@ class LocalUpdateFeed:
         self.evidence["step"] = "ca-absence-check"
         store_path = "Cert:\\LocalMachine\\Root\\" + self.thumbprint
         require(ps("Test-Path -Path '" + store_path + "'", "QA CA absence check") == "False", "Exact QA CA already exists; refusing to alter it")
-        self.evidence["step"] = "ca-import-and-thumbprint-verification"
+        self.evidence["step"] = "ca-import"
         # Set before the import so cleanup also covers a partial import/timeout.
         self.trust_attempted = True
         certificate_path = str(ca_path).replace("'", "''")
-        imported = ps("$ErrorActionPreference='Stop'; $c=@(Import-Certificate -FilePath '" + certificate_path
-                      + "' -CertStoreLocation 'Cert:\\LocalMachine\\Root' -Confirm:$false -ErrorAction Stop); "
-                      + "if ($c.Count -ne 1 -or $c[0].Thumbprint -ne '" + self.thumbprint + "') { throw 'QA thumbprint mismatch' }; "
-                      + "(Get-Item -Path '" + store_path + "' -ErrorAction Stop).Thumbprint",
-                      "QA LocalMachine CA import", timeout=20)
-        require(imported.lower() == self.thumbprint, "Imported QA CA identity mismatch")
+        imported = trust_ps("Import-Certificate -FilePath '" + certificate_path
+                            + "' -CertStoreLocation 'Cert:\\LocalMachine\\Root' -Confirm:$false -ErrorAction Stop "
+                            + "| ForEach-Object { $_.Thumbprint }", "ca-import", self.evidence)
+        require(isinstance(imported, str) and imported.lower() == self.thumbprint, "Imported QA CA identity mismatch")
+        self.evidence["step"] = "ca-thumbprint-verification"
+        observed = trust_ps("(Get-Item -Path '" + store_path + "' -ErrorAction Stop).Thumbprint", "ca-thumbprint-verification", self.evidence)
+        require(isinstance(observed, str) and observed.lower() == self.thumbprint, "Stored QA CA identity mismatch")
         self.evidence["passed"].append("ca-import-and-thumbprint-verification")
         self.evidence["step"] = "temporary-hosts-entry"
         self.hosts_before = self.hosts.read_bytes()

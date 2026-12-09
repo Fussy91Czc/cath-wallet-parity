@@ -4,9 +4,9 @@
 
 The new unpublished Windows .33 ZIP was built from the published immutable GUI source and the exact public Windows .31 runtime. An earlier private candidate is not the tested artifact of this build or the subsequent runner test. The complete package identity and sanitized build receipt are in `PUBLIC-BUILD.json`.
 
-Configuration and compilation passed, five selected policy/release/journal suites passed, and the packaged GUI's `--version` check passed. Every original package entry was compared: only `CATH-Wallet/cath-wallet.exe` changed. These checks do not establish normal GUI unlock or an old-wallet updater flow. No encrypted handoff or normal GUI runner test has been completed for this new candidate yet.
+Configuration and compilation passed, five selected policy/release/journal suites passed, and the packaged GUI's `--version` check passed. Every original package entry was compared: only `CATH-Wallet/cath-wallet.exe` changed. These checks do not establish normal GUI unlock or an old-wallet updater flow. The first encrypted delivery succeeded in run `48274235005`, attempt `1`; exact AES-GCM authentication and ZIP size/SHA verification passed. That run stopped with `TimeoutExpired` while setting up the disposable HTTPS fixture, before either normal GUI was launched. Its unchanged receipts and precise evidence boundary are retained in `results/48274235005-1/README.md`. Normal GUI unlock and updater qualification remain open.
 
-Before generating a receiving run, complete the final pin/provenance consistency review. The workflow performs a read-only real-desktop/Defender preflight before requesting encrypted bytes; that preflight is not a GUI-upgrade PASS.
+Before generating a receiving run, complete the final pin/provenance consistency review. Before generating a receiving key, the workflow checks the real desktop and Defender baseline, then completes a small disposable HTTPS setup, a request with default trust and hostname verification, and teardown. This preflight has its own sanitized artifact and is not a GUI-upgrade PASS.
 
 The final set contains one Windows x64 hosted job with **`contents: read` only**. It generates an ephemeral recipient, receives the encrypted exact candidate ZIP, and runs the normal GUI upgrade in the same disposable VM. There is no release creation/upload, explicit GitHub API token, publishing switch, or GUI job with write permission. The plaintext candidate stays on its authorized build host and in the disposable QA VM.
 
@@ -68,7 +68,7 @@ It creates an empty synthetic wallet with the exact public .31 RPC, keeps its pa
 
 The test opens Settings and asks the actual old updater to find .33. A higher wrong-platform version tests platform selection. It clicks the real download control and requires the actual default browser to complete the exact ZIP download. After cleanly closing .31 it replaces portable program files at the same path and unlocks the same wallet in normal .33 GUI, checking the same visible address, contact through that GUI's RPC, zero balance, key digest and file identity, and installed version.
 
-The private release uses a **TLS fixture inside this disposable VM**: temporary current-user QA CA, loopback HTTPS, and a scoped hosts entry for `lajkto.eu`, all cleaned afterwards. This validates the updater and browser path before publication; it does not claim that the production feed or public production certificate already offers .33. No real wallet data, payments, joins or chat are sent. The portable program-file replacement is performed by the QA operator helper after the browser download; the app's updater currently opens a download rather than installing files itself.
+The private release uses a **TLS fixture inside this disposable VM**: temporary QA CA in the disposable machine's `LocalMachine/Root` store, loopback HTTPS, and a scoped hosts entry for `lajkto.eu`, all cleaned afterwards. The existing runner token must already have administrator rights; the helper does not request elevation. It imports the public DER certificate with `Import-Certificate`, verifies its exact thumbprint, and removes only that newly added certificate. This validates the updater and browser path before publication; it does not claim that the production feed or public production certificate already offers .33. No real wallet data, payments, joins or chat are sent. The portable program-file replacement is performed by the QA operator helper after the browser download; the app's updater currently opens a download rather than installing files itself.
 
 The browser ZIP must retain its Windows Internet-origin `Zone.Identifier` stream. The helper propagates and verifies that marker on every extracted file and starts both wallet versions with the normal `ShellExecuteExW` open verb, without security/zone bypass flags. The older public ZIP is explicitly marked Internet-origin after its authenticated HTTPS/hash download as well. A small launcher receives a filtered environment, and the actual wallet PID's environment names are checked again without logging any values. The test stops if a normal shell launch or browser security check blocks completion; it does not click security override controls.
 
@@ -78,11 +78,11 @@ Three window-only PNGs are recorded after successful actual UI assertions: old r
 
 ## Results and cleanup
 
-Result artifact:
+Main result artifact:
 
 `cath-windows-133-normal-results-<run_id>-<attempt>`
 
-It contains only sanitized JSON receipts and the three explicitly named synthetic-window PNGs. A PASS requires all normal GUI stages; a blocked environment or partial run remains blocked/failed. Check the receipts and visually inspect the PNGs independently before declaring the Windows gate satisfied. This is functional upgrade QA, not security clearance or publication authorization.
+On success it contains exactly `private-delivery.json`, `normal-gui-upgrade.json`, `01-old-receive.png`, `02-old-update-offer.png` and `03-new-receive.png`; a failed run may contain only the completed subset. The separate `cath-windows-133-preflight-<run_id>-<attempt>` artifact contains one sanitized preflight JSON and is uploaded even when setup fails before encrypted delivery. A PASS requires all normal GUI stages; a blocked environment or partial run remains blocked/failed. Check the receipts and visually inspect the PNGs independently before declaring the Windows gate satisfied. This is functional upgrade QA, not security clearance or publication authorization.
 
 After success, failure, cancellation or timeout, remove only this run's public VPS ciphertext and its staging/output ciphertext with the normal permitted cleanup operation. Preserve their digest and receipts. The workflow's `always()` cleanup deletes its exact temporary QA directory, including decrypted ZIP and keys; GitHub then decommissions the VM. The helper also restores its own hosts change, removes its QA CA and synthetic profile/settings, and stops only owned processes. Public recipient artifacts expire after one day; sanitized results after seven days.
 
@@ -91,3 +91,6 @@ After success, failure, cancellation or timeout, remove only this run's public V
 - [pyca AESGCM authenticated encryption](https://cryptography.io/en/stable/hazmat/primitives/aead/)
 - [pyca RSA OAEP encryption](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/rsa/)
 - [GitHub artifact action](https://github.com/actions/upload-artifact)
+- [Microsoft Import-Certificate](https://learn.microsoft.com/en-us/powershell/module/pki/import-certificate)
+- [Microsoft certificate-store scope and permissions](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/inspect-certificates-manage-certificate-stores)
+- [Microsoft documents the CurrentUser Root warning](https://learn.microsoft.com/en-us/troubleshoot/developer/visualstudio/installation/warnings-untrusted-certificate)

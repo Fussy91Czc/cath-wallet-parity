@@ -7,6 +7,8 @@ on:
       - qa/cath-windows-normal-133
     paths:
       - .github/workflows/cath-windows-normal-133.yml
+      - qa/windows/normal_upgrade.py
+      - qa/windows/private_candidate.py
 
 permissions:
   contents: read
