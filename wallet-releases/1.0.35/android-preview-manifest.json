@@ -67,5 +67,9 @@
   "release_notes": {
     "path": "Android-1.0.35-Release-Notes.md",
     "status": "ready"
+  },
+  "public_asset_verification": {
+    "path": "wallet-releases/1.0.35/web-assets-verification.json",
+    "sha256": "39b544b51f38a65e01dec0b9cc8051648890e20bcdc5ec6b5c5b2b4707bca927"
   }
 }

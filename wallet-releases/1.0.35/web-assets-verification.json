@@ -1,0 +1,27 @@
+{
+  "checked_date": "2026-12-09",
+  "reviewer": "ChatGPT /root/review_migration",
+  "page_promoted": false,
+  "assets": [
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.35.apk",
+      "http_status": 200,
+      "bytes": 47059121,
+      "sha256": "0ab0b45e18bf3f1f00691d79b20c745f6589e0a0cc192c64522337836cf96d07"
+    },
+    {
+      "name": "CATH-Wallet-Android-arm64-1.0.35-SHA256SUMS.txt",
+      "http_status": 200,
+      "bytes": 103,
+      "sha256": "a96d3e1ed492821a9de62002eb067a81ffa7d3f40ea1bfdb4e1a506c8fa7df8c"
+    },
+    {
+      "name": "Android-1.0.35-Release-Notes.md",
+      "http_status": 200,
+      "bytes": 3330,
+      "sha256": "a69099d85a0d5bd76c1d9697b6c1fe9bc60fcf48e0f198ec3b1ace12ddeef5ce"
+    }
+  ],
+  "full_http_bodies_hashed": true,
+  "existing_assets_overwritten": false
+}
