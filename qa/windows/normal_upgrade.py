@@ -171,6 +171,56 @@ def write_launch_receipt(path, result):
     temporary.replace(path)
 
 
+def shell_desktop_indicators():
+    """Read only this child's session/desktop; export no arbitrary object names."""
+    result = {}
+    try:
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.GetCurrentProcessId.restype = wintypes.DWORD
+        kernel.GetCurrentThreadId.restype = wintypes.DWORD
+        kernel.ProcessIdToSessionId.argtypes = [wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
+        kernel.ProcessIdToSessionId.restype = wintypes.BOOL
+        session = wintypes.DWORD()
+        result["session_query_ok"] = bool(kernel.ProcessIdToSessionId(kernel.GetCurrentProcessId(), ctypes.byref(session)))
+        if result["session_query_ok"]:
+            result["process_session_id"] = int(session.value)
+        user = ctypes.WinDLL("user32", use_last_error=True)
+        user.GetProcessWindowStation.restype = wintypes.HANDLE
+        user.GetThreadDesktop.argtypes = [wintypes.DWORD]; user.GetThreadDesktop.restype = wintypes.HANDLE
+        user.OpenInputDesktop.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        user.OpenInputDesktop.restype = wintypes.HANDLE
+        user.CloseDesktop.argtypes = [wintypes.HANDLE]
+        user.GetUserObjectInformationW.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p,
+                                                  wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
+        user.GetUserObjectInformationW.restype = wintypes.BOOL
+        user.GetShellWindow.restype = wintypes.HWND
+        def object_name(handle):
+            if not handle:
+                return None
+            name = ctypes.create_unicode_buffer(256); length = wintypes.DWORD()
+            if user.GetUserObjectInformationW(handle, 2, name, ctypes.sizeof(name), ctypes.byref(length)):
+                return name.value
+            return None
+        def label(name):
+            return {"default": "Default", "winlogon": "Winlogon"}.get((name or "").casefold(), "other")
+        station = object_name(user.GetProcessWindowStation())
+        thread = object_name(user.GetThreadDesktop(kernel.GetCurrentThreadId()))
+        input_handle = user.OpenInputDesktop(0, False, 0x0001)
+        try:
+            input_name = object_name(input_handle)
+        finally:
+            if input_handle:
+                user.CloseDesktop(input_handle)
+        result.update(window_station_winsta0=(station or "").casefold() == "winsta0",
+                      thread_desktop_query_ok=thread is not None, input_desktop_query_ok=input_name is not None,
+                      thread_desktop=label(thread), input_desktop=label(input_name),
+                      thread_is_input_desktop=thread is not None and thread == input_name,
+                      shell_window_available=bool(user.GetShellWindow()))
+    except Exception as error:
+        result["desktop_probe_failure_type"] = type(error).__name__
+    return result
+
+
 def shell_child(executable, receipt_file):
     """The filtered helper invokes the normal shell security/startup path."""
     result = {"status": "launcher-starting", "phase": "api-setup", "shell_call_returned": False,
@@ -180,6 +230,7 @@ def shell_child(executable, receipt_file):
         write_launch_receipt(receipt_file, result)
         require(sys.platform == "win32", "Native Windows shell is required")
         require(not any(prohibited_environment_name(k) for k in os.environ), "Shell helper inherited credential environment")
+        result.update(shell_desktop_indicators())
         class ExecuteInfo(ctypes.Structure):
             _fields_ = [("cbSize", wintypes.DWORD), ("fMask", wintypes.ULONG), ("hwnd", wintypes.HWND),
                         ("lpVerb", wintypes.LPCWSTR), ("lpFile", wintypes.LPCWSTR), ("lpParameters", wintypes.LPCWSTR),
@@ -242,17 +293,29 @@ def shell_child(executable, receipt_file):
             write_launch_receipt(receipt_file, result)
 
 
-def launch_window_indicators(launcher_pid):
+def launch_window_indicators(launcher_pid, executable):
     """Observe fixed security-UI indicators without input, titles or screenshots."""
     import psutil
     result = {"completed": False, "owned_dialog_visible": False,
-              "open_file_security_warning_visible": False, "smartscreen_window_visible": False}
+              "open_file_security_warning_visible": False, "smartscreen_window_visible": False,
+              "target_process_count": 0, "target_visible_window_count": 0, "target_process_query_partial": False}
     try:
         owned = {launcher_pid}
         try:
             owned.update(p.pid for p in psutil.Process(launcher_pid).children(recursive=True))
         except psutil.NoSuchProcess:
             pass
+        target = os.path.normcase(str(executable.resolve()))
+        target_pids = set()
+        for process in psutil.process_iter():
+            try:
+                candidate = process.exe()
+                if candidate and os.path.normcase(str(Path(candidate).resolve())) == target:
+                    target_pids.add(process.pid)
+            except psutil.Error:
+                result["target_process_query_partial"] = True
+        result["target_process_count"] = len(target_pids)
+        result["target_process_present"] = bool(target_pids)
         user = ctypes.WinDLL("user32", use_last_error=True)
         callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
         user.EnumWindows.argtypes = [callback_type, wintypes.LPARAM]; user.EnumWindows.restype = wintypes.BOOL
@@ -264,22 +327,27 @@ def launch_window_indicators(launcher_pid):
             try:
                 if not user.IsWindowVisible(hwnd):
                     return True
+                title = ctypes.create_unicode_buffer(512)
+                user.GetWindowTextW(hwnd, title, len(title))
+                if title.value in {"Open File - Security Warning", "Otevření souboru – upozornění zabezpečení", "Otevření souboru - upozornění zabezpečení"}:
+                    result["open_file_security_warning_visible"] = True
                 pid = wintypes.DWORD(); user.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+                if pid.value in target_pids:
+                    result["target_visible_window_count"] += 1
                 name = psutil.Process(pid.value).name().lower()
                 if name == "smartscreen.exe":
                     result["smartscreen_window_visible"] = True
                 if pid.value not in owned and name not in {"smartscreen.exe", "explorer.exe"}:
                     return True
-                title = ctypes.create_unicode_buffer(512); window_class = ctypes.create_unicode_buffer(256)
-                user.GetWindowTextW(hwnd, title, len(title)); user.GetClassNameW(hwnd, window_class, len(window_class))
+                window_class = ctypes.create_unicode_buffer(256)
+                user.GetClassNameW(hwnd, window_class, len(window_class))
                 if pid.value in owned and window_class.value == "#32770":
                     result["owned_dialog_visible"] = True
-                if title.value in {"Open File - Security Warning", "Otevření souboru – upozornění zabezpečení", "Otevření souboru - upozornění zabezpečení"}:
-                    result["open_file_security_warning_visible"] = True
             except Exception:
                 result["some_windows_unavailable"] = True
             return True
         result["completed"] = bool(user.EnumWindows(callback_type(inspect), 0))
+        result["target_window_visible"] = result["target_visible_window_count"] > 0
     except Exception as error:
         result["failure_type"] = type(error).__name__
     return result
@@ -623,17 +691,19 @@ def https_fixture_preflight(root, report):
 
 
 class WalletGui:
-    def __init__(self, executable, env, evidence):
+    def __init__(self, executable, env, evidence, *, title_re=".*CATH Wallet.*", startup_timeout=40, receipt_directory=None):
         from pywinauto import Desktop
         self.process = None
         self.rpc_processes = {}
-        receipt_file = executable.parent.parent / "shell-wallet-receipt.json"
+        receipt_file = (receipt_directory or executable.parent.parent) / "shell-wallet-receipt.json"
         require(not receipt_file.exists(), "Shell launch receipt already exists")
         started = time.monotonic()
         launcher = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--shell-child", str(executable), "--pid-file", str(receipt_file)],
                                     cwd=executable.parent, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
-            deadline = time.monotonic() + 40
+            require(startup_timeout in (40, 120), "Unexpected normal shell timeout")
+            evidence["startup_timeout_seconds"] = startup_timeout
+            deadline = time.monotonic() + startup_timeout
             receipt = {}
             while time.monotonic() < deadline:
                 if receipt_file.exists():
@@ -653,19 +723,24 @@ class WalletGui:
             if receipt.get("phase") in allowed_phases:
                 evidence["phase"] = receipt["phase"]
             for name in ("shell_call_returned", "child_pid_returned", "shell_result", "process_handle_returned",
-                         "com_initialized", "com_uninitialized"):
+                         "com_initialized", "com_uninitialized", "session_query_ok", "window_station_winsta0",
+                         "thread_desktop_query_ok", "input_desktop_query_ok", "thread_is_input_desktop", "shell_window_available"):
                 if isinstance(receipt.get(name), bool):
                     evidence[name] = receipt[name]
-            for name in ("win32_error", "hinst_app", "process_id_win32_error", "exception_win32_error", "com_init_hresult"):
+            for name in ("win32_error", "hinst_app", "process_id_win32_error", "exception_win32_error", "com_init_hresult", "process_session_id"):
                 if type(receipt.get(name)) is int:
                     evidence[name] = receipt[name]
-            exception_type = receipt.get("exception_type")
-            if isinstance(exception_type, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,79}", exception_type):
-                evidence["exception_type"] = exception_type
+            for name in ("thread_desktop", "input_desktop"):
+                if receipt.get(name) in {"Default", "Winlogon", "other"}:
+                    evidence[name] = receipt[name]
+            for name in ("exception_type", "desktop_probe_failure_type"):
+                exception_type = receipt.get(name)
+                if isinstance(exception_type, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,79}", exception_type):
+                    evidence[name] = exception_type
             evidence.update(elapsed_ms=round((time.monotonic() - started) * 1000),
                             launcher_exit_code=launcher.poll(), launcher_still_running=launcher.poll() is None)
             if receipt.get("status") != "child-pid-returned":
-                indicators = launch_window_indicators(launcher.pid)
+                indicators = launch_window_indicators(launcher.pid, executable)
                 evidence["window_indicators"] = indicators
                 if launcher.poll() is None and receipt.get("status") == "shell-execute-pending":
                     evidence["outcome"] = ("security-ui-pending" if indicators["open_file_security_warning_visible"]
@@ -681,7 +756,7 @@ class WalletGui:
             evidence["launcher_exit_code"] = 0
             evidence["launcher_still_running"] = False
             verify_child_environment(self.process.pid)
-            self.window = Desktop(backend="uia").window(process=self.process.pid, title_re=".*CATH Wallet.*")
+            self.window = Desktop(backend="uia").window(process=self.process.pid, title_re=title_re)
             self.window.wait("visible enabled ready", timeout=40)
             self.window = self.window.wrapper_object()
             self.window.set_focus()
@@ -793,12 +868,36 @@ class WalletGui:
             time.sleep(.2)
 
 
+def system_startup_preflight(root, report):
+    """Check the same shell API using the installed OS Notepad without edits."""
+    evidence = {"status": "pending", "system_program": "notepad.exe", "internet_zone_modified": False, "launcher": {}}
+    report["system_shell_baseline"] = evidence
+    executable = folder(0x24) / "System32" / "notepad.exe"  # CSIDL_WINDOWS; no PATH lookup or copied executable.
+    require(executable.is_file(), "Installed OS Notepad is unavailable")
+    evidence["system_executable_sha256"] = sha(executable)
+    # Keep the launch receipt in an owned temporary location, never System32.
+    with tempfile.TemporaryDirectory(prefix=root.name + "-system-startup-", dir=root.parent) as directory:
+        gui = None
+        try:
+            gui = WalletGui(executable, clean_environment(), evidence["launcher"], title_re=".*Notepad.*",
+                            receipt_directory=Path(directory))
+            gui.close(); gui = None
+            evidence.update(status="pass", actual_window_visible=True, normal_window_closed=True)
+        except Exception:
+            evidence["status"] = "failed"
+            raise
+        finally:
+            if gui:
+                stop_owned(gui.process)
+
+
 def public_startup_preflight(root, report):
     """Probe the exact public .31 shell path before requesting private bytes."""
     import winreg
     evidence = {"status": "pending", "public_package_sha256": OLD_SHA, "normal_mode": True,
                 "password_entered": False, "screenshots_taken": False, "launcher": {}}
     report["public_baseline_startup"] = evidence
+    require(report.get("system_shell_baseline", {}).get("status") == "pass", "System shell baseline has not passed")
     with tempfile.TemporaryDirectory(prefix=root.name + "-public-startup-", dir=root.parent) as directory:
         temporary = Path(directory)
         package = download_old(temporary)
@@ -824,7 +923,10 @@ def public_startup_preflight(root, report):
                                               ("node", "runAtWalletStartup", 0, winreg.REG_DWORD)]:
                 with winreg.CreateKey(winreg.HKEY_CURRENT_USER, regpath + "\\CATH Wallet\\" + section) as key:
                     winreg.SetValueEx(key, name, 0, typ, value)
-            gui = WalletGui(temporary / "installed-old/CATH-Wallet/cath-wallet.exe", clean_environment(), evidence["launcher"])
+            # One bounded extension after the installed OS control succeeded;
+            # the full old/new wallet upgrade still uses its existing timeout.
+            gui = WalletGui(temporary / "installed-old/CATH-Wallet/cath-wallet.exe", clean_environment(), evidence["launcher"],
+                            startup_timeout=120)
             require(not list(dataroot.rglob("*.keys")), "Public startup probe unexpectedly created wallet keys")
             evidence["native_wallet_keys_created"] = False
             gui.close(); gui = None
@@ -1050,6 +1152,8 @@ def main():
             result["defender_before"] = state
             result["phase"] = "https-fixture-setup-and-teardown"
             https_fixture_preflight(root, result)
+            result["phase"] = "installed-os-shell-startup"
+            system_startup_preflight(root, result)
             result["phase"] = "public-baseline-normal-startup"
             public_startup_preflight(root, result)
             result["defender_after"] = defender_state()
