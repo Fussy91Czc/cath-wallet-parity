@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-09",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "old_version": "1.0.31",
+  "new_version": "1.0.33",
+  "old_zip_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+  "new_zip_sha256": "9d275eeec1a980d0c876152a2e355d3652e92be574b2360be9d70957bb52e6bb",
+  "public_baseline_checksum_verified": true,
+  "baseline_checksum_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.31-Desktop-SHA256SUMS.txt",
+  "changed_payloads": ["CATH-Wallet/cath-wallet.exe"],
+  "rpc_sha256": "aff701de6878c6197d124e51abb7bba518f0df778242ef77f5516165a5fd1321",
+  "rpc_upgrade": {
+    "status": "pass",
+    "job_id": "job_ebe930899814",
+    "exit_code": 0,
+    "offline": true,
+    "authenticated_loopback": true,
+    "same_key_file_sha256": true,
+    "same_key_file_identity": true,
+    "same_address": true,
+    "same_contact": true,
+    "zero_balance_before_after": true,
+    "transactions_signed_or_sent": false
+  },
+  "gui_layout_smoke": {
+    "status": "pass",
+    "job_id": "job_c3f86cd3c8a4",
+    "old_exit_code": 0,
+    "new_exit_code": 0,
+    "qt_version": "6.11.2",
+    "qpa_platform": "offscreen",
+    "quick_backend": "software",
+    "width": 1100,
+    "separate_qa_data_and_settings": true,
+    "qa_registry_unchanged": true,
+    "qa_wallet_data_created": false,
+    "mining_or_node_auto_started": false,
+    "network_isolated": false,
+    "allowed_network_scope": "Read-only public confessional room catalogue request from built-in navigation",
+    "screenshots_visually_reviewed": false,
+    "screenshot_review_blocker": "Media connector source path outside configured read roots",
+    "new_screenshot_sha256": {
+      "closed": "8ea029932a9fab898c0e4fde3d59092f8585d537a14fbf820639a73d76df9f04",
+      "open": "33d5d1cb55c3af6a74cf638bbd23f8932c86fd566636ff8da03493d0e7c7d426",
+      "node": "2aeafb4e2764ea4ba1db5f565a6f7ae243588d8d7dac02d537355640330189e2"
+    }
+  },
+  "normal_gui_upgrade_unlock_tested": false,
+  "old_gui_update_download_install_tested": false,
+  "public_release": false,
+  "release_gate": "Normal-mode GUI upgrade and updater download/install still require an isolated Windows environment"
+}

@@ -1,0 +1,15 @@
+Product: CATH Wallet, Debian 13 amd64.
+Detection: Trojan:Linux/CoinMiner.MK!MTB, ThreatID 2147983715.
+Definition version: 1.465.8.0.
+Detection UTC: 2026-12-09T05:59:17.827Z.
+
+Microsoft Defender quarantined cath-wallet-rpc in a private QA extraction of a Debian 13 wallet package. ActionSuccess=true, IsActive=false and DidThreatExecute=false. We have not restored, allowlisted or executed the quarantined file. Its exact bytes are unavailable for independent hashing.
+
+Static archive inspection found byte-identical cath-wallet-rpc payloads in the public 1.0.31 package and private 1.0.33 candidate: 18,606,728 bytes, SHA-256 aefc744cd0074da9520dcf3fbb09bac5d97eb66b9c921d2a4240b17c28d48476. This is the archived payload identity, not a verified hash of the missing quarantined copy.
+
+Public 1.0.31 package: https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.31-Debian13-amd64.deb
+Package SHA-256: d1101ff63e52013a235faa6134f7f30bbd8aedf4e1fbc487aba29cd47796d91b.
+
+The 1.0.33 candidate changes only the GUI payload, reusing this RPC. We are withholding the candidate and request an analysis of the identified public archive/payload and the detection. We are not asserting that the alert is a false positive; please provide the verdict and any corrective guidance tied to the exact analyzed hash.
+
+Public evidence: https://github.com/Fussy91Czc/cath-wallet-parity/pull/10

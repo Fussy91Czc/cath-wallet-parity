@@ -1,0 +1,39 @@
+{
+  "schema": "cath-payment-routing-qa-result-v1",
+  "qa_only": true,
+  "production_feature_enabled": false,
+  "native_parser_recompiled": true,
+  "private_network_namespace": true,
+  "signer_or_wallet_rpc_started": false,
+  "transactions_submitted": 0,
+  "core_checks_passed": 56,
+  "qt_quick_cases_passed_including_init_cleanup": 12,
+  "qt_version": "6.8.2",
+  "input_digests": {
+    "wallet/pqpayment.cpp": "03fd7f5a853eaab6e008e08f29614bbe8e5dde704242e201079e2b8f13d23cc9",
+    "wallet/nativewallet.cpp": "2b36f003d6b2e970a05ee8279011409cf97124886b8934b2ff464f1017932336",
+    "wallet/cathnetwork.h": "08adb8c7f708d6c023249fac452021ac239a9df5a27117e6905d310b61a9a836",
+    "native/src/cryptonote_basic/cryptonote_basic_impl.cpp": "45b853c10f5e64367140552eba2ee0933328c83a9bffc8c3ec9ec62050dbea16",
+    "native/src/common/base58.cpp": "12fe8932c7b919276ef34f44e48af3b82d2ac1f5f7f986cc2aa03f0412789c80",
+    "native/src/cryptonote_config.h": "bf3b2cf545e33be15ad20fbbf8c1299fd9fd608472ba5e4bef7da8f8fd75d223",
+    "native-build/src/crypto/libcncrypto.a": "f4b028c6f8f3fb95d805d851db6b85918e4d871e20d03636390c9a83ce98ac6e",
+    "native-build/src/common/libcommon.a": "6e7ee8d3b483c67f77f0e9f38c092dab5268a448f217b533a931a429bfb699d4",
+    "native-build/contrib/epee/src/libepee.a": "8f5794f85babf45838f3101c0770ecec74ccbf185ebf3525c2f2a9dd0d2dd35e",
+    "native-build/external/easylogging++/libeasylogging.a": "8a51904a508b716d5acf57d468d06c2af8fe08e0479b44461aec81e5459d79a7",
+    "wallet/cath_pq_schedule.h": "b01ca02a331030bba0a83861ae6516f4813e511a40c0eac51275b75b9141e514"
+  },
+  "qa_source_digests": {
+    "glue.cpp": "1ffee457a47fa8006ce3e177a48d97e8e3843a98406e1a46a3633b160af32654",
+    "native-fixture.cpp": "6654da13112fa6d73f415b7cb9ca4ef5a97110ddb8d5fdbc1f4caf9ea82d1466",
+    "reproduce.py": "f5ffa144c5941ef99cd9ec9e41873441d2a5c22d0bf1ee78fb073bf330f04bd9",
+    "review_session.h": "e843421b4bb6df1005fe821b085e29a453053557d22b25306fe1c47fe1acffa0",
+    "router.h": "b5a4ae38e72975e39991f717c437b1f32e400283e0f8bcc75d184f2527788389",
+    "source-provenance.json": "fd8b4978c82965ffc2165743296574ca7d09afb330f85a0929c52c9f27d6a59e",
+    "test_router.cpp": "ba5296d77964e2467c47ee7a74a0b1e373bf909307105530fda3d65608d0fd65",
+    "tests/UnifiedSendQA.qml": "42201e98f08e95d15a59b0e7722969825daecad658b9e808e8787239376d0bad",
+    "tests/tst_unified_native.qml": "7886f18ac019b8a4ed6a8f5e2a387acf029915e94c1cf7f8d22846c11c730f0b"
+  },
+  "native_library_rebuild_claim": false,
+  "observed_date_utc": "2026-12-09",
+  "finished_utc": "2026-12-09T08:11:29.133286+00:00"
+}

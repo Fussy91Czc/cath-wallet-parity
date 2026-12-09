@@ -1,0 +1,17 @@
+{
+  "schema": "cath-payment-routing-qa-sources-v1",
+  "scope": "Pinned retained source excerpts and already-built supporting libraries, not a reproducible attestation of any released wallet binary",
+  "hashes": {
+    "wallet/pqpayment.cpp": "03fd7f5a853eaab6e008e08f29614bbe8e5dde704242e201079e2b8f13d23cc9",
+    "wallet/nativewallet.cpp": "2b36f003d6b2e970a05ee8279011409cf97124886b8934b2ff464f1017932336",
+    "wallet/cathnetwork.h": "08adb8c7f708d6c023249fac452021ac239a9df5a27117e6905d310b61a9a836",
+    "native/src/cryptonote_basic/cryptonote_basic_impl.cpp": "45b853c10f5e64367140552eba2ee0933328c83a9bffc8c3ec9ec62050dbea16",
+    "native/src/common/base58.cpp": "12fe8932c7b919276ef34f44e48af3b82d2ac1f5f7f986cc2aa03f0412789c80",
+    "native/src/cryptonote_config.h": "bf3b2cf545e33be15ad20fbbf8c1299fd9fd608472ba5e4bef7da8f8fd75d223",
+    "native-build/src/crypto/libcncrypto.a": "f4b028c6f8f3fb95d805d851db6b85918e4d871e20d03636390c9a83ce98ac6e",
+    "native-build/src/common/libcommon.a": "6e7ee8d3b483c67f77f0e9f38c092dab5268a448f217b533a931a429bfb699d4",
+    "native-build/contrib/epee/src/libepee.a": "8f5794f85babf45838f3101c0770ecec74ccbf185ebf3525c2f2a9dd0d2dd35e",
+    "native-build/external/easylogging++/libeasylogging.a": "8a51904a508b716d5acf57d468d06c2af8fe08e0479b44461aec81e5459d79a7",
+    "wallet/cath_pq_schedule.h": "b01ca02a331030bba0a83861ae6516f4813e511a40c0eac51275b75b9141e514"
+  }
+}
