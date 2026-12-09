@@ -4708,6 +4708,26 @@ Network fee · %3 CATH</translation>
             <source>Čekám na synchronizaci nebo způsobilý výstup. Žádné automatické odesílání neproběhne.</source>
             <translation>Waiting for synchronization or an eligible output. Nothing will be sent automatically.</translation>
         </message>
+        <message>
+            <source>Pokračovat další dávkou</source>
+            <translation>Continue with another batch</translation>
+        </message>
+        <message>
+            <source>Nová dávka má vlastní stropy vstupů a poplatků. Odeslání potvrdíš až po kontrole připravené transakce.</source>
+            <translation>The new batch has its own input and fee limits. You will approve sending only after reviewing the prepared transaction.</translation>
+        </message>
+        <message>
+            <source>Pokračování nejprve zkontroluje předchozí převody a otevře přípravu nové dávky. Nic neodešle.</source>
+            <translation>Continuing first checks the previous transfers and opens preparation of a new batch. It does not send anything.</translation>
+        </message>
+        <message>
+            <source>Předchozí převody jsou potvrzené. Zadej nové stropy a připrav jednu dávku bez odeslání.</source>
+            <translation>The previous transfers are confirmed. Enter new limits and prepare one batch without sending.</translation>
+        </message>
+        <message>
+            <source>Strop vstupů musí být vyšší než strop poplatků. Zkontroluj oba stropy pro tuto dávku.</source>
+            <translation>The input limit must exceed the fee limit. Check both limits for this batch.</translation>
+        </message>
     </context>
     <context>
         <name>PostQuantumPayment</name>

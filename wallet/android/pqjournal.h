@@ -42,10 +42,18 @@ struct Entry {
     QString lastConfirmedBlock;
 };
 
+struct NewConsent {
+    qsizetype firstEntry = 0;
+    Budget budget;
+};
+
 struct Snapshot {
     Budget budget;
     Control control = Control::Active;
     QList<Entry> entries;
+    // V1 has no additional consents. V2 preserves the original budget and records
+    // each explicit replacement budget from its first newly approved transaction.
+    QList<NewConsent> consents;
 };
 
 // The directory must be the existing private data directory of the unlocked wallet.
@@ -60,6 +68,11 @@ public:
     // In order, supply the currently verified canonical blocks of ALL earlier transactions.
     // Only the exact originally recorded wire for a given txid can ever be returned to relay.
     Result append(const SignedTx &next, const QStringList &confirmedBlocks) const;
+    // A new explicit consent replaces the unused allowance of a previous plan.
+    // All historical entries and budgets remain intact. The expected control and
+    // freshly verified complete prefix prevent reviving an obsolete approval.
+    Result approveNextBatch(const Budget &budget, const SignedTx &next,
+                            const QStringList &confirmedBlocks, Control expectedControl) const;
     Result pause() const;
     Result resume() const;
     Result stop() const;

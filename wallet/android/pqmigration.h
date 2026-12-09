@@ -15,6 +15,7 @@ class PqMigration final : public QObject {
 public:
     PqMigration(NativeWallet &wallet, PqSetup &setup, Preferences &preferences);
     QVariantMap view() const;
+    Q_INVOKABLE void startNewBatch();
     Q_INVOKABLE void preview(const QString &sourceLimit, const QString &feeLimit, bool acknowledged = false);
     Q_INVOKABLE void approve();
     Q_INVOKABLE void discardPreview();
@@ -31,7 +32,7 @@ private:
     void syncSession();
     bool eligible() const;
     bool canReadStatus() const;
-    enum class Intent { Status, Preview, Approve };
+    enum class Intent { Status, NewBatch, Preview, Approve };
     QString readiness() const;
     bool fresh(quint64 id) const;
     void setState(QString value);
@@ -60,6 +61,8 @@ private:
     QStringList checkedBlocks;
     bool busy = false, hasApproval = false, stopped = false, paused = false, currentFresh = false;
     bool statusOnly = false, previousConfirmed = false, stopFailed = false;
+    bool newBatch = false;
+    cath_pq_journal::Control newBatchControl = cath_pq_journal::Control::Active;
     Budget budget{};
     std::optional<Signed> offer;
 };

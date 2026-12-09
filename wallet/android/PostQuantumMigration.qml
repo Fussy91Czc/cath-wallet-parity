@@ -58,7 +58,27 @@ ColumnLayout {
         text:qsTr("Zkontrolovat vlastní uzel")
         onClicked:panel.nodeRequested()
     }
-    readonly property bool preparingNew: !info.stopped && !info.paused && !info.hasDraft && (!info.approved || info.canPreview)
+    Action {
+        objectName: "pqMigrationStartNewBatch"
+        visible: info.approved && info.newBatch !== true && !info.hasDraft
+        enabled: info.activationHeight > 0 && !info.busy && info.canStartNewBatch === true
+        text: qsTr("Pokračovat další dávkou")
+        onClicked: {
+            disclosure.checked = false
+            source.text = ""
+            fee.text = ""
+            controller.startNewBatch()
+        }
+    }
+    Body {
+        objectName: "pqMigrationContinuationInfo"
+        visible: info.approved && !info.hasDraft
+        text: info.newBatch === true
+            ? qsTr("Nová dávka má vlastní stropy vstupů a poplatků. Odeslání potvrdíš až po kontrole připravené transakce.")
+            : qsTr("Pokračování nejprve zkontroluje předchozí převody a otevře přípravu nové dávky. Nic neodešle.")
+    }
+    readonly property bool preparingNew: !info.hasDraft &&
+        ((!info.approved && !info.stopped && !info.paused) || info.newBatch === true)
     Action {
         objectName:"pqMigrationUseBalance"
         visible:panel.preparingNew && info.legacy.length>0 && info.eligible
@@ -79,13 +99,13 @@ ColumnLayout {
     Action {objectName:"pqMigrationCancel";visible:info.hasDraft;text:qsTr("Zrušit bez odeslání");onClicked:controller.discardPreview()}
     Body {objectName:"pqMigrationLastTxid";visible:info.lastTxid.length>0;wrapMode:Text.WrapAnywhere;text:visible?qsTr("Poslední uložené ID transakce: %1").arg(info.lastTxid):""}
     Action {objectName:"pqMigrationRefresh";visible:info.approved;enabled:!info.busy && !info.hasDraft && info.canReadStatus;text:qsTr("Zkontrolovat potvrzení");onClicked:controller.refreshStatus()}
-    Action {objectName:"pqMigrationStop";visible:info.approved && (!info.stopped || info.stopFailed);text:qsTr("Ukončit další odesílání");onClicked:controller.stop()}
-    Body {visible:info.stopped;text:info.stopFailed ? qsTr("Odesílání bylo ihned zablokováno, ale trvalé zastavení se nepodařilo uložit. Zkus zastavení znovu.") : qsTr("Další odesílání bylo ukončeno. Již přijatou transakci síť stále může potvrdit.")}
+    Action {objectName:"pqMigrationStop";visible:info.approved && (!info.stopped || info.stopFailed || info.newBatch === true);text:qsTr("Ukončit další odesílání");onClicked:controller.stop()}
+    Body {visible:info.stopped && info.newBatch !== true;text:info.stopFailed ? qsTr("Odesílání bylo ihned zablokováno, ale trvalé zastavení se nepodařilo uložit. Zkus zastavení znovu.") : qsTr("Další odesílání bylo ukončeno. Již přijatou transakci síť stále může potvrdit.")}
     Body {visible:info.completed.length>0;text:qsTr("Potvrzené migrované prostředky: %1 CATH.").arg(info.completed)}
     Body {objectName:"pqMigrationStatus";text:{
         switch(info.state){
         case "inactive":return qsTr("Vlastní uzel nepotvrdil aktivaci správné sítě.")
-        case "limits":return qsTr("Strop vstupů musí být vyšší než strop poplatků. Zkontroluj také zbývající schválený rozpočet.")
+        case "limits":return qsTr("Strop vstupů musí být vyšší než strop poplatků. Zkontroluj oba stropy pro tuto dávku.")
         case "consent":return qsTr("Původní peněženka nepotvrdila podepsaný rozpočet. Odesílání je pozastavené.")
         case "inspect":return qsTr("Nativní peněženka nepotvrdila obsah podepsané transakce.")
         case "journal":return qsTr("Peněženka nemůže bezpečně přečíst nebo uložit schválení.")
@@ -94,6 +114,7 @@ ColumnLayout {
         case "saved":return qsTr("Schválená dávka je uložená. Po restartu se nebude automaticky odesílat.")
         case "uncertain":case "unavailable":return qsTr("Stav nelze potvrdit. Kontrola nic neodesílá.")
         case "missing":return qsTr("Dosavadní transakci uzel nevidí. Peněženka ji znovu neodeslala.");
+        case "new_batch":return qsTr("Předchozí převody jsou potvrzené. Zadej nové stropy a připrav jednu dávku bez odeslání.");
         case "confirmed":return qsTr("Dosavadní dávky jsou potvrzené. Další dávku musíš schválit samostatně.");
         case "paused":return qsTr("Změna soukromí pozastavila další odesílání.")
         case "stopped":return qsTr("Další odesílání bylo ukončeno. Již přijatou transakci síť stále může potvrdit.")

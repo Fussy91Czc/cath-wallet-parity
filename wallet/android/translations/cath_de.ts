@@ -4708,6 +4708,26 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Čekám na synchronizaci nebo způsobilý výstup. Žádné automatické odesílání neproběhne.</source>
             <translation>Warte auf die Synchronisierung oder einen geeigneten Output. Es wird nichts automatisch gesendet.</translation>
         </message>
+        <message>
+            <source>Pokračovat další dávkou</source>
+            <translation>Mit einer weiteren Übertragung fortfahren</translation>
+        </message>
+        <message>
+            <source>Nová dávka má vlastní stropy vstupů a poplatků. Odeslání potvrdíš až po kontrole připravené transakce.</source>
+            <translation>Die neue Übertragung hat eigene Limits für Eingaben und Gebühren. Du bestätigst das Senden erst nach der Prüfung der vorbereiteten Transaktion.</translation>
+        </message>
+        <message>
+            <source>Pokračování nejprve zkontroluje předchozí převody a otevře přípravu nové dávky. Nic neodešle.</source>
+            <translation>Beim Fortfahren werden zuerst die bisherigen Übertragungen geprüft und die Vorbereitung einer neuen Übertragung geöffnet. Dabei wird nichts gesendet.</translation>
+        </message>
+        <message>
+            <source>Předchozí převody jsou potvrzené. Zadej nové stropy a připrav jednu dávku bez odeslání.</source>
+            <translation>Die bisherigen Übertragungen sind bestätigt. Gib neue Limits ein und bereite eine Übertragung vor, ohne sie zu senden.</translation>
+        </message>
+        <message>
+            <source>Strop vstupů musí být vyšší než strop poplatků. Zkontroluj oba stropy pro tuto dávku.</source>
+            <translation>Das Eingabelimit muss über dem Gebührenlimit liegen. Prüfe beide Limits für diese Übertragung.</translation>
+        </message>
     </context>
     <context>
         <name>PostQuantumPayment</name>

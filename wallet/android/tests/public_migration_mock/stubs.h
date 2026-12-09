@@ -50,8 +50,9 @@ class PqSetup:public QObject {
     Q_OBJECT
 public:
     enum {Confirmed,StorageError};
+    bool proof=true;
     bool unlocked()const{return true;}
-    bool hasCurrentProof()const{return true;}
+    bool hasCurrentProof()const{return proof;}
     QString owner()const{return QString(64,'b');}
     int backupState()const{return Confirmed;}
 signals:

@@ -84,7 +84,7 @@ void PqMigration::syncSession()
             ++serial;busy=false;offer.reset();visibility=v;setState("journal");return;
         }
     }
-    ++serial; busy=false; statusOnly=false; previousConfirmed=false; offer.reset();
+    ++serial; busy=false; statusOnly=false; previousConfirmed=false; newBatch=false; offer.reset();
     if (changedIdentity) { checkedBlocks.clear();pinnedTip.clear();chainTotal.clear();chainAvailable.clear();scanTip.clear();confirmedProgress.clear();lastTxid.clear(); }
     address=a;owner=o;visibility=v;endpoint=e;currentFresh=verified;
     Snapshot disk;
@@ -123,7 +123,7 @@ QString PqMigration::readiness() const
     if (!currentFresh) return "verify";
     if (!wallet.pending.isEmpty() || wallet.pqStakeExclusive()) return "other_payment";
     if (wallet.busy() || busy) return "busy";
-    if (!hasApproval && !offer) {
+    if ((!hasApproval || previousConfirmed || newBatch) && !offer) {
         const auto available=coins(wallet.m_unlocked);
         if (!available || !*available) return "no_funds";
     }
@@ -140,8 +140,11 @@ QVariantMap PqMigration::view() const
 {
     QVariantMap v{{"networkLab",cath_mainnet::pq_lab},{"activationHeight",qint64(cath_mainnet::pq_change_height)},{"state",state},{"publicChoice",visibility=="public"},{"owner",owner},{"busy",busy},
         {"eligible",eligible()},{"canReadStatus",canReadStatus()},{"hasDraft",offer.has_value()},{"checkingStatus",statusOnly},{"lastTxid",lastTxid},{"stopFailed",stopFailed},{"verifiedNow",currentFresh},
-        {"readiness",readiness()},{"canPreview",readiness().isEmpty() && !stopped && !paused && !offer && (!hasApproval || previousConfirmed)},
-        {"canApprove",readiness().isEmpty() && !stopped && !paused && offer.has_value()},{"approved",hasApproval},{"stopped",stopped},{"paused",paused},
+        {"newBatch",newBatch},{"canStartNewBatch",readiness().isEmpty() && hasApproval && previousConfirmed && !offer && !newBatch && !stopFailed},
+        {"readiness",readiness()},{"canPreview",readiness().isEmpty() && !stopFailed && !offer &&
+            ((!hasApproval && !stopped && !paused) || (hasApproval && newBatch && previousConfirmed))},
+        {"canApprove",readiness().isEmpty() && !stopFailed && (!hasApproval || newBatch) &&
+            ((!stopped && !paused) || newBatch) && offer.has_value()},{"approved",hasApproval},{"stopped",stopped},{"paused",paused},
         {"legacy",setup.unlocked() && wallet.syncReady()?wallet.m_unlocked:QString()},
         {"pqTotal",chainTotal},{"pqAvailable",chainAvailable},{"scanTip",scanTip},{"completed",confirmedProgress},
         {"maxSource",printAmount(budget.maxSource)},{"maxFee",printAmount(budget.maxFee)}};
@@ -260,16 +263,29 @@ void PqMigration::inspect(quint64 id,const Signed &tx,std::function<void()> next
             next();
         });
 }
+void PqMigration::startNewBatch()
+{
+    if (busy || offer || !hasApproval || !previousConfirmed || newBatch || stopFailed) return;
+    if (!readiness().isEmpty() || !eligible()) {emit changed();return;}
+    Snapshot disk;
+    if (journal().read(disk)!=j::Result::Ok || disk.entries.isEmpty()) {setState("journal");return;}
+    // This action grants no spend authority and writes no journal. The historical
+    // stop/pause remains durable until a separate reviewed transaction is approved.
+    newBatchControl=disk.control;
+    statusOnly=true;busy=true;const auto id=++serial;setState("checking");
+    checkPolicy(id,[this,id,disk]{beginObservation(id,disk,Intent::NewBatch);});
+}
 void PqMigration::preview(const QString &sourceLimit,const QString &feeLimit, bool acknowledged)
 {
-    if (busy || stopped || paused || offer || !acknowledged || (hasApproval && !previousConfirmed)) return;
+    if (busy || stopFailed || offer || !acknowledged ||
+        (hasApproval ? (!newBatch || !previousConfirmed) : (stopped || paused))) return;
     if (!readiness().isEmpty() || !eligible()) {emit changed();return;}
     const auto a=coins(sourceLimit), f=coins(feeLimit);
     if(!a || !f || *a<=*f || *f==0) {setState("limits");return;}
     Snapshot disk;
     const auto result=journal().read(disk);
     if ((!hasApproval && result!=j::Result::Empty) ||
-        (hasApproval && (result!=j::Result::Ok || disk.control!=j::Control::Active))) {
+        (hasApproval && (result!=j::Result::Ok || disk.control!=newBatchControl))) {
         setState("journal");return;
     }
     budget={*a,*f};statusOnly=false;busy=true;const auto id=++serial;setState("preparing");
@@ -280,7 +296,7 @@ void PqMigration::preview(const QString &sourceLimit,const QString &feeLimit, bo
 }
 void PqMigration::prepare(quint64 id,Budget requested)
 {
-    if(!fresh(id) || !busy || statusOnly || stopped || paused || !currentFresh) return;
+    if(!fresh(id) || !busy || statusOnly || ((!newBatch) && (stopped || paused)) || stopFailed || !currentFresh) return;
     if(!wallet.syncReady() || wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()) {
         busy=false;setState("waiting");return;
     }
@@ -297,17 +313,18 @@ void PqMigration::prepare(quint64 id,Budget requested)
 }
 void PqMigration::discardPreview()
 {
-    if(!offer)return;
-    ++serial;offer.reset();statusOnly=false;busy=false;setState(hasApproval?"confirmed":eligible()?"ready":"blocked");
+    if(!offer && !newBatch)return;
+    ++serial;offer.reset();newBatch=false;statusOnly=false;busy=false;
+    setState(hasApproval?(stopped?"stopped":paused?"paused":previousConfirmed?"confirmed":"waiting"):eligible()?"ready":"blocked");
 }
 void PqMigration::approve()
 {
-    if(busy||stopped||paused||!offer||!currentFresh)return;
+    if(busy||stopFailed||(!newBatch&&(stopped||paused))||(hasApproval&&!newBatch)||!offer||!currentFresh)return;
     if(!readiness().isEmpty()||!eligible()){emit changed();return;}
     Snapshot disk;
     const auto result=journal().read(disk);
     if ((!hasApproval && result!=j::Result::Empty) ||
-        (hasApproval && (result!=j::Result::Ok || disk.control!=j::Control::Active))) {
+        (hasApproval && (result!=j::Result::Ok || disk.control!=newBatchControl))) {
         setState("journal");return;
     }
     statusOnly=false;busy=true;
@@ -320,18 +337,18 @@ void PqMigration::approve()
 }
 void PqMigration::finishApproved(quint64 id,const Signed &tx)
 {
-    if(!fresh(id) || !busy || statusOnly || stopped || paused || !currentFresh ||
+    if(!fresh(id) || !busy || statusOnly || (!newBatch&&(stopped||paused)) || stopFailed || !currentFresh ||
        !offer || !same(*offer,tx) || offer->blob!=tx.blob) return;
     if(!wallet.syncReady() || wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()){
         busy=false;setState("waiting");return;
     }
     inspect(id,tx,[this,id,tx]{registerConsent(id,budget,tx.txid,[this,id,tx]{
         const auto commit=[this,id,tx]{
-            if(!fresh(id)||stopped||paused||statusOnly)return;
-            const auto code=hasApproval?journal().append(tx,checkedBlocks):journal().approve(budget,tx);
+            if(!fresh(id)||(!newBatch&&(stopped||paused))||stopFailed||statusOnly)return;
+            const auto code=hasApproval?journal().approveNextBatch(budget,tx,checkedBlocks,newBatchControl):journal().approve(budget,tx);
             if(code!=j::Result::Ok){busy=false;offer.reset();setState("journal");return;}
             previousConfirmed=false;
-            hasApproval=true;lastTxid=tx.txid;offer.reset();setState("saved");
+            hasApproval=true;newBatch=false;stopped=false;paused=false;lastTxid=tx.txid;offer.reset();setState("saved");
             relay(id,tx);
         };
         if(!hasApproval){commit();return;}
@@ -370,13 +387,21 @@ void PqMigration::observe(quint64 id,const Snapshot &snap,qsizetype index,Intent
                 busy=false;setState("waiting");return;
             }
             quint64 used=0,fees=0,principal=0;
-            for(const auto &e:snap.entries) {used+=e.tx.source;fees+=e.tx.fee;principal+=e.tx.principal;}
-            confirmedProgress=printAmount(principal);previousConfirmed=true;
-            const auto availableSource=snap.budget.maxSource-used,availableFee=snap.budget.maxFee-fees;
-            if(intent==Intent::Status) {
-                busy=false;setState(availableSource<2||!availableFee?"done":"confirmed");return;
+            const auto planStart=snap.consents.isEmpty()?0:snap.consents.last().firstEntry;
+            const auto plan=snap.consents.isEmpty()?snap.budget:snap.consents.last().budget;
+            for(qsizetype i=0;i<snap.entries.size();++i) {
+                const auto &e=snap.entries[i];principal+=e.tx.principal;
+                if(i>=planStart){used+=e.tx.source;fees+=e.tx.fee;}
             }
-            if(availableSource<2||!availableFee||budget.maxSource>availableSource||budget.maxFee>availableFee) {
+            confirmedProgress=printAmount(principal);previousConfirmed=true;
+            const auto availableSource=plan.maxSource-used,availableFee=plan.maxFee-fees;
+            if(intent==Intent::Status || intent==Intent::NewBatch) {
+                if(intent==Intent::NewBatch){newBatch=true;budget={};}
+                busy=false;setState(newBatch?"new_batch":availableSource<2||!availableFee?"done":"confirmed");return;
+            }
+            // Each subsequent transaction has its own new explicit budget; the
+            // unused allowance of a stopped/exhausted historical plan is not reused.
+            if(!newBatch) {
                 busy=false;offer.reset();setState("limits");return;
             }
             if(intent==Intent::Preview)prepare(id,budget);
@@ -451,7 +476,7 @@ void PqMigration::stop()
 {
     if (address.isEmpty() || owner.isEmpty()) return;
     // Invalidate queued continuations before disk I/O, even if a stop write fails.
-    ++serial;stopped=true;statusOnly=false;busy=false;offer.reset();
+    ++serial;stopped=true;newBatch=false;statusOnly=false;busy=false;offer.reset();
     stopFailed=hasApproval && journal().stop()!=j::Result::Ok;
     setState(stopFailed?"stop_error":"stopped");
 }

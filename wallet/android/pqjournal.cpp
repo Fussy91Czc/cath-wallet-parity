@@ -29,7 +29,8 @@ namespace {
 constexpr auto maxSize = cath_split::journalLimit;
 constexpr qsizetype digestSize = 32;
 constexpr auto journalName = "pq-migration-v1.journal";
-const QByteArray magic("CATH-PQ-MIGRATION-JOURNAL\x01");
+const QByteArray magicV1("CATH-PQ-MIGRATION-JOURNAL\x01");
+const QByteArray magicV2("CATH-PQ-MIGRATION-JOURNAL\x02");
 const QByteArray zeroHash(digestSize, '\0');
 
 QByteArray hash(const QByteArray &input)
@@ -57,19 +58,39 @@ QByteArray scopeBytes(const Scope &scope)
            QByteArray::fromHex(scope.owner.toLatin1());
 }
 
-bool validBudget(const Budget &budget, const QList<Entry> &entries)
+bool validSnapshot(const Snapshot &state)
 {
-    if (!budget.maxSource || entries.isEmpty() || entries.size() > 1024) return false;
-    quint64 remainingSource = budget.maxSource, remainingFee = budget.maxFee;
+    const auto &entries = state.entries;
+    if (!state.budget.maxSource || entries.isEmpty() || entries.size() > 1024 ||
+        state.consents.size() >= entries.size()) return false;
+    qsizetype previousStart = 0;
+    for (const auto &consent : state.consents) {
+        if (consent.firstEntry <= previousStart || consent.firstEntry >= entries.size() ||
+            !consent.budget.maxFee || consent.budget.maxSource <= consent.budget.maxFee) return false;
+        if (previousStart && consent.firstEntry != previousStart + 1) return false;
+        previousStart = consent.firstEntry;
+    }
+    if (!state.consents.isEmpty() && previousStart != entries.size() - 1) return false;
+    quint64 remainingSource = state.budget.maxSource, remainingFee = state.budget.maxFee;
+    quint64 totalSource = 0;
     qsizetype bytesRemaining = maxSize;
+    qsizetype consentIndex = 0;
     QSet<QString> ids;
-    for (const auto &entry : entries) {
+    for (qsizetype i = 0; i < entries.size(); ++i) {
+        if (consentIndex < state.consents.size() && state.consents[consentIndex].firstEntry == i) {
+            const auto &budget = state.consents[consentIndex++].budget;
+            remainingSource = budget.maxSource;
+            remainingFee = budget.maxFee;
+        }
+        const auto &entry = entries[i];
         const auto &tx = entry.tx;
         if (!validId(tx.txid) || ids.contains(tx.txid) || tx.blob.isEmpty() ||
             tx.blob.size() > bytesRemaining || !tx.principal ||
+            tx.source > std::numeric_limits<quint64>::max() - totalSource ||
             tx.source > remainingSource || tx.fee > remainingFee || tx.fee > tx.source ||
             tx.change > tx.source - tx.fee || tx.principal != tx.source - tx.fee - tx.change) return false;
         ids.insert(tx.txid);
+        totalSource += tx.source;
         bytesRemaining -= tx.blob.size();
         remainingSource -= tx.source;
         remainingFee -= tx.fee;
@@ -121,7 +142,7 @@ QByteArray encode(const Scope &identity, const Snapshot &state)
     QByteArray bytes;
     QDataStream out(&bytes, QIODevice::WriteOnly);
     out.setByteOrder(QDataStream::BigEndian);
-    put(out, magic);
+    put(out, state.consents.isEmpty() ? magicV1 : magicV2);
     put(out, scopeBytes(identity));
     out << state.budget.maxSource << state.budget.maxFee << quint8(state.control) << quint32(state.entries.size());
     for (const auto &entry : state.entries) {
@@ -133,20 +154,26 @@ QByteArray encode(const Scope &identity, const Snapshot &state)
         put(out, tx.blob);
         if (bytes.size() > maxSize - digestSize) return {};
     }
-    if (out.status() != QDataStream::Ok) return {};
+    if (!state.consents.isEmpty()) {
+        out << quint32(state.consents.size());
+        for (const auto &consent : state.consents)
+            out << quint32(consent.firstEntry) << consent.budget.maxSource << consent.budget.maxFee;
+    }
+    if (out.status() != QDataStream::Ok || bytes.size() > maxSize - digestSize) return {};
     bytes.append(hash(bytes));
     return bytes;
 }
 
 Result decode(const QByteArray &bytes, const Scope &scope, Snapshot &out)
 {
-    if (bytes.size() > maxSize || bytes.size() <= magic.size() + 4 * digestSize ||
-        !bytes.startsWith(magic)) return Result::Corrupt;
+    const bool version2 = bytes.startsWith(magicV2);
+    if (bytes.size() > maxSize || bytes.size() <= magicV1.size() + 4 * digestSize ||
+        (!version2 && !bytes.startsWith(magicV1))) return Result::Corrupt;
     auto payload = bytes.first(bytes.size() - digestSize);
     if (hash(payload) != QByteArrayView(bytes).last(digestSize)) return Result::Corrupt;
     QBuffer buffer(&payload);
     buffer.open(QIODevice::ReadOnly);
-    buffer.seek(magic.size());
+    buffer.seek(magicV1.size());
     QDataStream in(&buffer);
     in.setByteOrder(QDataStream::BigEndian);
     if (readBytes(in, 3 * digestSize) != scopeBytes(scope)) return Result::Mismatch;
@@ -178,7 +205,20 @@ Result decode(const QByteArray &bytes, const Scope &scope, Snapshot &out)
         if (in.status() != QDataStream::Ok) return Result::Corrupt;
         parsed.entries.append(std::move(entry));
     }
-    if (!buffer.atEnd() || !validBudget(parsed.budget, parsed.entries)) return Result::Corrupt;
+    if (version2) {
+        quint32 consentCount = 0;
+        in >> consentCount;
+        if (!consentCount || consentCount >= count ||
+            consentCount > buffer.bytesAvailable() / (sizeof(quint32) + 2 * sizeof(quint64))) return Result::Corrupt;
+        for (quint32 i = 0; i < consentCount; ++i) {
+            NewConsent consent;
+            quint32 first = 0;
+            in >> first >> consent.budget.maxSource >> consent.budget.maxFee;
+            consent.firstEntry = first;
+            parsed.consents.append(consent);
+        }
+    }
+    if (in.status() != QDataStream::Ok || !buffer.atEnd() || !validSnapshot(parsed)) return Result::Corrupt;
     out = std::move(parsed);
     return Result::Ok;
 }
@@ -283,7 +323,7 @@ Result Journal::approve(const Budget &budget, const SignedTx &first) const
     Snapshot proposed;
     proposed.budget = budget;
     proposed.entries.append(Entry{first, Status::Prepared, {}});
-    if (!validBudget(budget, proposed.entries)) return Result::Invalid;
+    if (!validSnapshot(proposed)) return Result::Invalid;
     return withLock(directory, identity, [&] {
         Snapshot existing;
         const Result status = readJournal(directory, identity, existing);
@@ -308,9 +348,31 @@ Result Journal::append(const SignedTx &next, const QStringList &confirmedBlocks)
                 return sameTx(state.entries[i].tx, next) && canonicalPrefix(state.entries, i, confirmedBlocks)
                     ? Result::Ok : Result::Conflict;
         }
+        // A v2 consent authorizes one specific newly reviewed transaction only.
+        if (!state.consents.isEmpty()) return Result::Conflict;
         if (!canonicalPrefix(state.entries, state.entries.size(), confirmedBlocks)) return Result::Conflict;
         state.entries.append(Entry{next, Status::Prepared, {}});
-        if (!validBudget(state.budget, state.entries)) return Result::Invalid;
+        if (!validSnapshot(state)) return Result::Invalid;
+        return writeJournal(directory, identity, state);
+    });
+}
+
+Result Journal::approveNextBatch(const Budget &budget, const SignedTx &next,
+                                const QStringList &confirmedBlocks, Control expectedControl) const
+{
+    if (!budget.maxFee || budget.maxSource <= budget.maxFee) return Result::Invalid;
+    return withLock(directory, identity, [&] {
+        Snapshot state;
+        const auto result = readJournal(directory, identity, state);
+        if (result != Result::Ok) return result;
+        if (state.control != expectedControl ||
+            !canonicalPrefix(state.entries, state.entries.size(), confirmedBlocks)) return Result::Conflict;
+        for (const auto &entry : state.entries)
+            if (entry.tx.txid == next.txid) return Result::Conflict;
+        state.consents.append(NewConsent{state.entries.size(), budget});
+        state.entries.append(Entry{next, Status::Prepared, {}});
+        state.control = Control::Active;
+        if (!validSnapshot(state)) return Result::Invalid;
         return writeJournal(directory, identity, state);
     });
 }
@@ -349,6 +411,9 @@ Result Journal::dispatchIfMissing(const QString &txid, Observation current, cons
         for (qsizetype i = 0; i < state.entries.size(); ++i) {
             const auto &entry = state.entries[i];
             if (entry.tx.txid != txid) continue;
+            // A replacement consent never revives older signed wire, even if an
+            // old confirmation later detaches from the canonical chain.
+            if (!state.consents.isEmpty() && i < state.consents.last().firstEntry) return Result::Stopped;
             if (!canonicalPrefix(state.entries, i, confirmedBlocks) ||
                 entry.status == Status::Confirmed || entry.status == Status::InPool) return Result::Conflict;
             return queue(entry.tx) ? Result::Ok : Result::Unknown;
