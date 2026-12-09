@@ -1,0 +1,691 @@
+"""Exact Windows .31 -> .33 normal-GUI upgrade on a disposable hosted runner.
+
+No layout-test/offscreen flags, binary patches, process injection, AV changes,
+real profiles, transactions or mocked browser handler. An unavailable GUI,
+blocked browser download or security warning is a failure, never a PASS.
+"""
+from __future__ import annotations
+
+import argparse
+import ctypes
+from ctypes import wintypes
+import datetime
+import hashlib
+import http.server
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import secrets
+import shutil
+import socket
+import ssl
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+import zipfile
+
+REPO = "Fussy91Czc/cath-wallet-parity"
+NEW_NAME = "CATH-Wallet-1.0.33-Windows-x64.zip"
+NEW_SIZE = 119607585
+NEW_SHA = "89bdcdcf3007f2abe8e25f21eec205c4d274429f6e5834ebf02c114f7739be40"
+OLD_NAME = "CATH-Wallet-1.0.31-Windows-x64.zip"
+OLD_SHA = "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c"
+RPC_SHA = "aff701de6878c6197d124e51abb7bba518f0df778242ef77f5516165a5fd1321"
+
+
+class QAError(Exception):
+    """Only fixed, reviewed QA messages may enter the public receipt."""
+
+
+def require(value, message):
+    if not value:
+        raise QAError(message)
+
+
+def sha(path):
+    with Path(path).open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def ps(code):
+    process = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", code], capture_output=True, timeout=30)
+    require(process.returncode == 0, "Windows preflight command failed")
+    return process.stdout.decode("utf-8-sig", errors="replace").strip()
+
+
+def defender_state():
+    return json.loads(ps("Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AMServiceEnabled | ConvertTo-Json -Compress"))
+
+
+def folder(csidl):
+    buffer = ctypes.create_unicode_buffer(32768)
+    require(ctypes.windll.shell32.SHGetFolderPathW(None, csidl, None, 0, buffer) == 0, "Known-folder lookup failed")
+    return Path(buffer.value)
+
+
+def prohibited_environment_name(name):
+    dropped_prefixes = ("GITHUB", "GH_", "ACTIONS_", "ACTIONS_RUNTIME", "AWS_", "AZURE_")
+    dropped_names = {"SSH_AUTH_SOCK", "SSH_AGENT_PID", "GIT_ASKPASS", "MSI_ENDPOINT", "MSI_SECRET", "IDENTITY_ENDPOINT", "IDENTITY_HEADER"}
+    return name.upper().startswith(dropped_prefixes) or name.upper() in dropped_names or any(part in name.upper() for part in ("TOKEN", "SECRET", "CREDENTIAL"))
+
+
+def clean_environment():
+    # Neither the source environment nor the filtered values are logged.
+    env = {k: v for k, v in os.environ.items() if not prohibited_environment_name(k)}
+    env.update(QT_QPA_PLATFORM="windows", QT_QUICK_BACKEND="software", QML_DISABLE_DISK_CACHE="1")
+    return env
+
+
+def verify_child_environment(pid):
+    import psutil
+    environment = psutil.Process(pid).environ()
+    require(not any(prohibited_environment_name(k) for k in environment), "Wallet inherited a prohibited credential environment variable")
+    require(environment.get("QT_QPA_PLATFORM") == "windows", "Wallet inherited an unexpected GUI platform")
+
+
+class NativeChild:
+    """Owned ShellExecute target, with the Popen interface used by cleanup."""
+    def __init__(self, pid):
+        import psutil
+        self.native = psutil.Process(pid)
+        self.pid = pid
+
+    def poll(self):
+        return None if self.native.is_running() else 0
+
+    def terminate(self):
+        self.native.terminate()
+
+    def kill(self):
+        self.native.kill()
+
+    def wait(self, timeout=None):
+        import psutil
+        try:
+            return self.native.wait(timeout)
+        except psutil.TimeoutExpired:
+            raise subprocess.TimeoutExpired("owned wallet", timeout) from None
+
+
+def shell_child(executable, pid_file):
+    """The filtered helper invokes the normal shell security/startup path."""
+    require(sys.platform == "win32", "Native Windows shell is required")
+    require(not any(prohibited_environment_name(k) for k in os.environ), "Shell helper inherited credential environment")
+    class ExecuteInfo(ctypes.Structure):
+        _fields_ = [("cbSize", wintypes.DWORD), ("fMask", wintypes.ULONG), ("hwnd", wintypes.HWND),
+                    ("lpVerb", wintypes.LPCWSTR), ("lpFile", wintypes.LPCWSTR), ("lpParameters", wintypes.LPCWSTR),
+                    ("lpDirectory", wintypes.LPCWSTR), ("nShow", ctypes.c_int), ("hInstApp", wintypes.HINSTANCE),
+                    ("lpIDList", ctypes.c_void_p), ("lpClass", wintypes.LPCWSTR), ("hkeyClass", wintypes.HKEY),
+                    ("dwHotKey", wintypes.DWORD), ("hIcon", wintypes.HANDLE), ("hProcess", wintypes.HANDLE)]
+    shell = ctypes.WinDLL("shell32", use_last_error=True)
+    shell.ShellExecuteExW.argtypes = [ctypes.POINTER(ExecuteInfo)]
+    shell.ShellExecuteExW.restype = wintypes.BOOL
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetProcessId.argtypes = [wintypes.HANDLE]; kernel.GetProcessId.restype = wintypes.DWORD
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    info = ExecuteInfo(); info.cbSize = ctypes.sizeof(info)
+    info.fMask = 0x00000040 | 0x00000100  # NOCLOSEPROCESS | NOASYNC; no zone/security bypass flags.
+    info.lpVerb = "open"; info.lpFile = str(executable); info.lpDirectory = str(executable.parent); info.nShow = 1
+    require(shell.ShellExecuteExW(ctypes.byref(info)) and info.hProcess, "Normal Windows shell did not launch the wallet")
+    try:
+        pid = kernel.GetProcessId(info.hProcess)
+        require(bool(pid), "Normal shell returned no wallet PID")
+        pid_file.write_text(json.dumps({"pid": pid}), encoding="ascii")
+    finally:
+        kernel.CloseHandle(info.hProcess)
+
+
+def stop_owned(process):
+    if process and process.poll() is None:
+        import psutil
+        try:
+            children = psutil.Process(process.pid).children(recursive=True)
+        except psutil.Error:
+            children = []
+        process.terminate()
+        try:
+            process.wait(timeout=8)
+        except subprocess.TimeoutExpired:
+            process.kill(); process.wait(timeout=5)
+        for child in children:
+            try:
+                child.terminate()
+            except psutil.NoSuchProcess:
+                pass
+        _, survivors = psutil.wait_procs(children, timeout=5)
+        for child in survivors:
+            try:
+                child.kill()
+            except psutil.NoSuchProcess:
+                pass
+
+
+def preflight(root):
+    require(sys.platform == "win32", "Native Windows is required")
+    require(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted", "Refusing any non-hosted or real-user machine")
+    require(os.environ.get("GITHUB_REPOSITORY") == REPO, "Unexpected repository")
+    require(not os.environ.get("GH_TOKEN") and not os.environ.get("GITHUB_TOKEN"), "Upload/download token leaked into GUI step")
+    temporary = Path(os.environ["RUNNER_TEMP"]).resolve()
+    expected_name = "cath-windows-133-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+    require(root.resolve().is_relative_to(temporary) and root.name == expected_name, "Unexpected private QA directory")
+    require(ps("[Environment]::UserInteractive") == "True", "Runner session is not interactive")
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    user32.GetProcessWindowStation.restype = wintypes.HANDLE
+    user32.GetUserObjectInformationW.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
+    name = ctypes.create_unicode_buffer(256); length = wintypes.DWORD()
+    require(user32.GetUserObjectInformationW(user32.GetProcessWindowStation(), 2, name, ctypes.sizeof(name), ctypes.byref(length)), "Window-station query failed")
+    require(name.value.casefold() == "winsta0", "Runner lacks the interactive window station")
+    user32.OpenInputDesktop.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    user32.OpenInputDesktop.restype = wintypes.HANDLE
+    user32.CloseDesktop.argtypes = [wintypes.HANDLE]
+    desktop = user32.OpenInputDesktop(0, False, 0x0001)
+    require(bool(desktop), "No accessible input desktop")
+    user32.CloseDesktop(desktop)
+    av = defender_state()
+    # Functional GUI QA retains the hosted image's existing AV baseline exactly.
+    # This is not an antivirus-clearance test and never changes protections/exclusions.
+    import psutil
+    for process in psutil.process_iter(["name"]):
+        require((process.info.get("name") or "").lower() not in {"cath-wallet.exe", "cath-wallet-rpc.exe", "cathd.exe"}, "Pre-existing CATH process on runner")
+    return av
+
+
+def internet_zone(path, required=False):
+    stream = Path(str(path) + ":Zone.Identifier")
+    if not stream.exists():
+        require(not required, "Browser download lacks its Windows Internet-origin marker")
+        return None
+    marker = stream.read_bytes()
+    require(len(marker) <= 8192 and re.search(rb"(?im)^ZoneId\s*=\s*[34]\s*$", marker), "Download has an unexpected Windows security zone")
+    return marker
+
+
+def extract(package, destination):
+    destination.mkdir()
+    with zipfile.ZipFile(package) as archive:
+        entries = archive.infolist()
+        require(len(entries) < 20000, "Archive contains too many entries")
+        seen = set()
+        for item in entries:
+            name = PurePosixPath(item.filename)
+            require(not name.is_absolute() and ".." not in name.parts and "\\" not in item.filename and ":" not in item.filename, "Unsafe archive path")
+            require(item.filename.casefold() not in seen and (item.external_attr >> 16) & 0o170000 != 0o120000, "Duplicate or symlink archive entry")
+            seen.add(item.filename.casefold())
+        require(archive.testzip() is None, "ZIP integrity failure")
+        archive.extractall(destination)
+    marker = internet_zone(package)
+    if marker is not None:
+        for path in destination.rglob("*"):
+            if path.is_file():
+                Path(str(path) + ":Zone.Identifier").write_bytes(marker)
+                require(internet_zone(path, required=True) == marker, "Extracted file lost its Windows Internet-origin marker")
+    return {p.relative_to(destination).as_posix(): sha(p) for p in destination.rglob("*") if p.is_file()}
+
+
+def download_old(root):
+    target = root / OLD_NAME
+    url = "https://lajkto.eu/cath/downloads/" + OLD_NAME
+    with urllib.request.urlopen(url, timeout=45) as response, target.open("xb") as output:
+        require(response.status == 200 and response.geturl() == url, "Unexpected baseline download response")
+        count = 0
+        while chunk := response.read(1024 * 1024):
+            count += len(chunk); require(count < 200 * 1024 * 1024, "Baseline archive exceeds bound")
+            output.write(chunk)
+    require(sha(target) == OLD_SHA, "Public old package digest mismatch")
+    # urllib does not add Attachment Manager metadata. Explicitly retain this
+    # public HTTPS download's Internet origin before normal shell startup.
+    Path(str(target) + ":Zone.Identifier").write_text("[ZoneTransfer]\nZoneId=3\nHostUrl=" + url + "\n", encoding="utf-8")
+    return target
+
+
+def native_login(path):
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    kernel.CreateFileW.restype = wintypes.HANDLE
+    kernel.ReadFile.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD), ctypes.c_void_p]
+    kernel.ReadFile.restype = wintypes.BOOL
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    handle = kernel.CreateFileW(str(path), 0x80000000, 7, None, 3, 0x80, None)
+    require(handle != ctypes.c_void_p(-1).value, "Native login file unavailable")
+    try:
+        buffer = ctypes.create_string_buffer(512); count = wintypes.DWORD()
+        require(kernel.ReadFile(handle, buffer, 512, ctypes.byref(count), None) and count.value < 512, "Native login read failed")
+        pair = buffer.raw[:count.value].decode().strip().split(":", 1)
+        require(len(pair) == 2 and len(pair[1]) >= 12, "Native login incomplete")
+        return pair
+    finally:
+        kernel.CloseHandle(handle)
+
+
+def rpc_client(port, pair):
+    import requests
+    from requests.auth import HTTPDigestAuth
+    session = requests.Session(); session.trust_env = False; session.auth = HTTPDigestAuth(*pair)
+    allowed = {"get_version", "create_wallet", "open_wallet", "get_address", "get_balance", "add_address_book", "get_address_book", "store", "close_wallet"}
+    def call(method, params=None):
+        require(method in allowed, "Forbidden QA RPC method")
+        response = session.post(f"http://127.0.0.1:{port}/json_rpc", json={"jsonrpc": "2.0", "id": "qa", "method": method, "params": params or {}}, timeout=8)
+        require(response.status_code == 200, "Authenticated RPC failed")
+        value = response.json(); require("error" not in value and "result" in value, "RPC operation failed")
+        return value["result"]
+    return call
+
+
+def create_fixture(root, bundle, walletdir, password, env):
+    listener = socket.socket(); listener.bind(("127.0.0.1", 0)); port = listener.getsockname()[1]; listener.close()
+    daemon = socket.socket(); daemon.bind(("127.0.0.1", 0)); daemonport = daemon.getsockname()[1]
+    working = root / "fixture-session"; working.mkdir()
+    executable = bundle / "cath-wallet-rpc.exe"
+    require(sha(executable) == RPC_SHA, "Baseline native RPC changed")
+    process = subprocess.Popen([str(executable), "--offline", "--non-interactive", "--wallet-dir", str(walletdir),
+        "--rpc-bind-ip", "127.0.0.1", "--rpc-bind-port", str(port), "--daemon-address", f"127.0.0.1:{daemonport}",
+        "--rpc-ssl", "disabled", "--daemon-ssl", "disabled", "--log-file", "NUL", "--log-level", "0"], cwd=working, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        login = working / f"monero-wallet-rpc.{port}.login"
+        call = None
+        for _ in range(100):
+            require(process.poll() is None, "Fixture RPC exited")
+            if login.exists():
+                try:
+                    call = rpc_client(port, native_login(login)); call("get_version"); break
+                except Exception:
+                    call = None
+            time.sleep(.2)
+        require(call is not None, "Fixture RPC did not become ready")
+        call("create_wallet", {"filename": "cath", "password": password, "language": "English"})
+        address = call("get_address", {"account_index": 0})["address"]
+        require(len(address) > 90 and call("get_balance", {"account_index": 0})["balance"] == 0, "Fixture is not an empty wallet")
+        call("add_address_book", {"address": address, "description": "synthetic-windows-133-upgrade"})
+        call("store"); call("close_wallet")
+        return address
+    finally:
+        stop_owned(process); daemon.close()
+
+
+class LocalUpdateFeed:
+    def __init__(self, root, package):
+        self.root, self.package = root, package
+        self.requests = []; self.thumbprint = None; self.server = None; self.hosts_before = None; self.hosts_after = None
+        self.server_started = False
+        self.hosts = Path(os.environ["SystemRoot"]) / "System32/drivers/etc/hosts"
+
+    def start(self):
+        from cryptography import x509
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import rsa
+        from cryptography.x509.oid import NameOID, ExtendedKeyUsageOID
+        now = datetime.datetime.now(datetime.timezone.utc)
+        key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
+        subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "CATH disposable Windows QA CA")])
+        cert = (x509.CertificateBuilder().subject_name(subject).issuer_name(subject).public_key(key.public_key())
+                .serial_number(x509.random_serial_number()).not_valid_before(now-datetime.timedelta(minutes=5)).not_valid_after(now+datetime.timedelta(hours=3))
+                .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True).sign(key, hashes.SHA256()))
+        serverkey = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        servercert = (x509.CertificateBuilder().subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "lajkto.eu")]))
+                      .issuer_name(subject).public_key(serverkey.public_key()).serial_number(x509.random_serial_number())
+                      .not_valid_before(now-datetime.timedelta(minutes=5)).not_valid_after(now+datetime.timedelta(hours=3))
+                      .add_extension(x509.SubjectAlternativeName([x509.DNSName("lajkto.eu")]), critical=False)
+                      .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]), critical=False).sign(key, hashes.SHA256()))
+        self.thumbprint = cert.fingerprint(hashes.SHA1()).hex()
+        ca_path = self.root / "qa-root.pem"; ca_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+        certpath = self.root / "qa-server.pem"; certpath.write_bytes(servercert.public_bytes(serialization.Encoding.PEM))
+        keypath = self.root / "qa-server-key.pem"; keypath.write_bytes(serverkey.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+        run = subprocess.run(["certutil.exe", "-user", "-addstore", "Root", str(ca_path)], capture_output=True, timeout=20)
+        require(run.returncode == 0, "Disposable QA trust installation failed")
+        self.hosts_before = self.hosts.read_bytes()
+        require(not re.search(rb"(?im)^\s*[^#\r\n]+\blajkto\.eu\b", self.hosts_before), "Runner already has a lajkto host override")
+        self.hosts_after = self.hosts_before + b"\r\n127.0.0.1 lajkto.eu # CATH disposable runner QA\r\n"
+        self.hosts.write_bytes(self.hosts_after)
+        owner = self
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.send_error(503)
+            def do_GET(self):
+                if self.path == "/cath/mainnet/":
+                    body = ('<html><a href="/cath/downloads/' + NEW_NAME + '">Windows 1.0.33</a><a href="/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage">Different platform</a></html>').encode()
+                    owner.requests.append({"route": "update-feed", "browser": False})
+                    self.send_response(200); self.send_header("Content-Type", "text/html"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+                elif self.path == "/cath/downloads/" + NEW_NAME:
+                    browser = "Mozilla/" in self.headers.get("User-Agent", "")
+                    entry = {"route": "candidate-download", "browser": browser, "bytes_served": 0}; owner.requests.append(entry)
+                    self.send_response(200); self.send_header("Content-Type", "application/zip")
+                    self.send_header("Content-Disposition", 'attachment; filename="' + NEW_NAME + '"'); self.send_header("Content-Length", str(NEW_SIZE)); self.end_headers()
+                    try:
+                        with owner.package.open("rb") as handle:
+                            while chunk := handle.read(1024*1024):
+                                self.wfile.write(chunk); entry["bytes_served"] += len(chunk)
+                    except (BrokenPipeError, ConnectionResetError):
+                        pass
+                else:
+                    self.send_error(404)
+            def log_message(self, *_):
+                pass
+        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 443), Handler)
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); context.load_cert_chain(certpath, keypath)
+        self.server.socket = context.wrap_socket(self.server.socket, server_side=True)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.server_started = True
+        require(socket.gethostbyname("lajkto.eu") == "127.0.0.1", "Disposable hostname override not effective")
+
+    def close(self):
+        if self.server:
+            if self.server_started:
+                self.server.shutdown()
+            self.server.server_close()
+        if self.hosts_after is not None:
+            require(self.hosts.read_bytes() == self.hosts_after, "Hosts changed concurrently; refusing blind restore")
+            self.hosts.write_bytes(self.hosts_before)
+        if self.thumbprint:
+            result = subprocess.run(["certutil.exe", "-user", "-delstore", "Root", self.thumbprint], capture_output=True, timeout=20)
+            require(result.returncode == 0, "Disposable CA removal failed")
+        for name in ("qa-root.pem", "qa-server.pem", "qa-server-key.pem"):
+            (self.root / name).unlink(missing_ok=True)
+
+
+class WalletGui:
+    def __init__(self, executable, env):
+        from pywinauto import Desktop
+        self.process = None
+        self.rpc_processes = {}
+        pid_file = executable.parent.parent / "shell-wallet-pid.json"
+        require(not pid_file.exists(), "Shell launch receipt already exists")
+        launcher = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--shell-child", str(executable), "--pid-file", str(pid_file)],
+                                    cwd=executable.parent, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            deadline = time.monotonic() + 40
+            while time.monotonic() < deadline and not pid_file.exists() and launcher.poll() is None:
+                time.sleep(.2)
+            require(pid_file.exists(), "Normal shell startup blocked or failed; no security warning bypass")
+            self.process = NativeChild(int(json.loads(pid_file.read_text())["pid"]))
+            require(launcher.wait(timeout=5) == 0, "Normal shell helper failed")
+            verify_child_environment(self.process.pid)
+            self.window = Desktop(backend="uia").window(process=self.process.pid, title_re=".*CATH Wallet.*")
+            self.window.wait("visible enabled ready", timeout=40)
+            self.window = self.window.wrapper_object()
+            self.window.set_focus()
+            foreground = ctypes.windll.user32.GetForegroundWindow
+            foreground.restype = wintypes.HWND
+            require(foreground() == self.window.handle, "Actual wallet window cannot receive foreground input")
+        except Exception:
+            stop_owned(self.process)
+            raise
+        finally:
+            stop_owned(launcher)
+            pid_file.unlink(missing_ok=True)
+
+    def find(self, label, kind=None, scroll=False):
+        for _ in range(14 if scroll else 1):
+            for item in self.window.descendants():
+                if item.element_info.name == label and (not kind or item.element_info.control_type == kind) and item.is_visible() and item.is_enabled():
+                    return item
+            if scroll:
+                from pywinauto import mouse
+                self.window.set_focus(); rect = self.window.rectangle()
+                mouse.scroll(coords=(int(rect.left+rect.width()*.8), int(rect.top+rect.height()*.7)), wheel_dist=6 if _ < 3 else -3)
+                time.sleep(.25)
+        raise QAError("Required actual GUI control is unavailable")
+
+    def click(self, label, scroll=False):
+        control = self.find(label, "Button", scroll)
+        # Standard accessibility action on the actual unmodified application.
+        control.invoke()
+        time.sleep(.35)
+
+    def capture(self, path):
+        # Called only after actual synthetic receive/update page assertions.
+        self.window.set_focus()
+        require(self.window.is_visible(), "Synthetic wallet window is not visible for capture")
+        picture = self.window.capture_as_image()
+        require(picture.width >= 400 and picture.height >= 300, "Synthetic wallet capture is incomplete")
+        picture.save(path, format="PNG")
+        return {"file": path.name, "sha256": sha(path), "width": picture.width, "height": picture.height}
+
+    def unlock(self, password, walletdir, expected_address):
+        from pywinauto import actionlogger
+        actionlogger.disable()
+        self.click("Otevřít peněženku")
+        field = self.find("Heslo peněženky", "Edit")
+        try:
+            field.set_edit_text(password)
+        except Exception:
+            field.set_focus(); field.type_keys(password, with_spaces=True, set_foreground=True)
+        self.click("Odemknout peněženku")
+        call = None
+        for _ in range(120):
+            require(self.process.poll() is None, "Wallet exited during actual GUI unlock")
+            for login in walletdir.glob(".session-*/monero-wallet-rpc.*.login"):
+                match = re.fullmatch(r"monero-wallet-rpc\.([0-9]+)\.login", login.name)
+                if not match:
+                    continue
+                try:
+                    import psutil
+                    port = int(match[1])
+                    children = {p.pid: p for p in psutil.Process(self.process.pid).children(recursive=True)
+                                if p.name().lower() == "cath-wallet-rpc.exe"}
+                    owners = [c.pid for c in psutil.net_connections(kind="tcp")
+                              if c.status == psutil.CONN_LISTEN and c.laddr.port == port
+                              and c.laddr.ip == "127.0.0.1" and c.pid in children]
+                    require(len(owners) == 1, "Wallet RPC listener is not owned by the active GUI")
+                    rpc_pid = owners[0]
+                    verify_child_environment(rpc_pid)
+                    candidate = rpc_client(port, native_login(login))
+                    if candidate("get_address", {"account_index": 0})["address"] == expected_address:
+                        self.rpc_processes[rpc_pid] = children[rpc_pid].create_time()
+                        call = candidate; break
+                except Exception:
+                    pass
+            if call:
+                break
+            time.sleep(.25)
+        require(call is not None, "GUI did not unlock the expected synthetic wallet")
+        entries = call("get_address_book", {"entries": []})["entries"]
+        require(len(entries) == 1 and entries[0]["address"] == expected_address and entries[0]["description"] == "synthetic-windows-133-upgrade", "GUI session lost synthetic contact")
+        require(call("get_balance", {"account_index": 0})["balance"] == 0, "GUI session balance differs from empty fixture")
+        self.click("Přijmout")
+        # RPC identity alone is insufficient: require the actual receive page too.
+        self.find(expected_address)
+        return call
+
+    def close(self):
+        if self.process.poll() is None:
+            self.window.close()
+            self.process.wait(timeout=15)
+        import psutil
+        deadline = time.monotonic() + 10
+        while True:
+            remaining = []
+            for pid, created in self.rpc_processes.items():
+                try:
+                    process = psutil.Process(pid)
+                    if process.is_running() and process.create_time() == created:
+                        remaining.append(pid)
+                except psutil.NoSuchProcess:
+                    pass
+            if not remaining:
+                break
+            require(time.monotonic() < deadline, "Closed GUI left its wallet RPC running")
+            time.sleep(.2)
+
+
+def run(root, report):
+    import winreg
+    report["phase"] = "environment-preflight"
+    av_before = preflight(root)
+    report["defender_before"] = av_before
+    report["antivirus_clearance_claimed"] = False
+    report["passed"].append("hosted-desktop-preflight-and-defender-baseline-recorded")
+    report["phase"] = "package-provenance"
+    newzip = root / NEW_NAME
+    require(newzip.stat().st_size == NEW_SIZE and sha(newzip) == NEW_SHA, "Private candidate digest mismatch")
+    oldzip = download_old(root)
+    oldmanifest = extract(oldzip, root / "installed-old")
+    newmanifest = extract(newzip, root / "verified-new")
+    require(oldmanifest.keys() == newmanifest.keys(), "Package paths changed")
+    require([p for p in oldmanifest if oldmanifest[p] != newmanifest[p]] == ["CATH-Wallet/cath-wallet.exe"], "Unexpected package change")
+    require(newmanifest["CATH-Wallet/cath-wallet-rpc.exe"] == RPC_SHA, "Candidate RPC changed")
+    report["passed"].append("exact-package-provenance")
+    dataroot = folder(0x1C) / "Catholic Coin" / "CATH Wallet"
+    walletdir = dataroot / "native-mainnet"
+    require(not dataroot.exists(), "Runner already contains a normal CATH profile")
+    regpath = r"Software\Catholic Coin"
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, regpath):
+            raise QAError("Runner already contains normal CATH settings")
+    except FileNotFoundError:
+        pass
+    walletdir.mkdir(parents=True)
+    (dataroot / "disposable-qa-owner.txt").write_text(os.environ["GITHUB_RUN_ID"])
+    for section, name, value, typ in [("interface", "language", "cs", winreg.REG_SZ), ("security", "showPostQuantumReminder", 0, winreg.REG_DWORD), ("updates", "automatic", 0, winreg.REG_DWORD)]:
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, regpath + "\\CATH Wallet\\" + section) as key:
+            winreg.SetValueEx(key, name, 0, typ, value)
+    env = clean_environment(); password = secrets.token_hex(24)
+    oldbundle = root / "installed-old/CATH-Wallet"
+    report["phase"] = "synthetic-wallet-creation"
+    address = create_fixture(root, oldbundle, walletdir, password, env)
+    keypath = walletdir / "cath.keys"; key_hash = sha(keypath); file_id = keypath.stat().st_ino
+    report["passed"].append("old-offline-synthetic-wallet-created")
+    feed = LocalUpdateFeed(root, newzip); gui = None; browser = None
+    downloads = folder(0x28) / "Downloads"; downloads.mkdir(exist_ok=True)
+    downloaded = downloads / NEW_NAME
+    require(not downloaded.exists(), "Candidate already exists in browser downloads")
+    try:
+        report["phase"] = "disposable-https-fixture"
+        feed.start()
+        report["phase"] = "old-normal-gui-unlock"
+        gui = WalletGui(oldbundle / "cath-wallet.exe", env)
+        gui.unlock(password, walletdir, address)
+        report.setdefault("screenshots", []).append(gui.capture(root / "results/01-old-receive.png"))
+        report["passed"].append("old-normal-gui-unlock-and-visible-address")
+        report["phase"] = "old-gui-update-check"
+        gui.click("Nastavení")
+        gui.find("Nainstalovaná verze 1.0.31", scroll=True)
+        gui.click("Zkontrolovat aktualizace", scroll=True)
+        for _ in range(60):
+            try:
+                gui.find("Je dostupná verze 1.0.33.", scroll=True); break
+            except QAError:
+                time.sleep(.25)
+        else:
+            raise QAError("Old actual updater did not offer the Windows candidate")
+        require(any(r["route"] == "update-feed" for r in feed.requests), "Updater made no request to fixture feed")
+        report["screenshots"].append(gui.capture(root / "results/02-old-update-offer.png"))
+        # Initialize the runner's existing Edge normally; no replacement protocol handler.
+        edges = [Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"), Path("C:/Program Files/Microsoft/Edge/Application/msedge.exe")]
+        edge = next((p for p in edges if p.is_file()), None)
+        require(edge is not None, "Runner Edge browser unavailable")
+        browser = subprocess.Popen([str(edge), "--no-first-run", "--no-default-browser-check", "about:blank"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        report["phase"] = "actual-browser-download"
+        gui.window.set_focus(); gui.click("Otevřít oficiální stažení", scroll=True)
+        deadline = time.monotonic() + 180
+        while time.monotonic() < deadline:
+            if downloaded.exists() and downloaded.stat().st_size == NEW_SIZE:
+                try:
+                    if sha(downloaded) == NEW_SHA:
+                        break
+                except OSError:
+                    pass
+            time.sleep(.5)
+        else:
+            raise QAError("Actual browser did not complete exact ZIP download; no security warning bypass")
+        require(any(r["route"] == "candidate-download" and r["browser"] and r["bytes_served"] == NEW_SIZE for r in feed.requests), "No complete browser-origin candidate transfer")
+        internet_zone(downloaded, required=True)
+        report["passed"].append("old-gui-updater-opened-browser-and-exact-download")
+        report["phase"] = "portable-package-replacement"
+        gui.close(); gui = None
+        require(sha(keypath) == key_hash and keypath.stat().st_ino == file_id, "Old GUI changed fixture key identity")
+        downloadedmanifest = extract(downloaded, root / "downloaded-update")
+        require(downloadedmanifest == newmanifest, "Browser download extraction differs from exact candidate")
+        replacement = root / "downloaded-update/CATH-Wallet"
+        # Portable Windows update: replace program files after the old app closes.
+        oldbundle.rename(root / "previous-program-files")
+        shutil.move(str(replacement), str(oldbundle))
+        report["phase"] = "new-normal-gui-unlock"
+        gui = WalletGui(oldbundle / "cath-wallet.exe", env)
+        gui.unlock(password, walletdir, address)
+        report["screenshots"].append(gui.capture(root / "results/03-new-receive.png"))
+        gui.click("Nastavení"); gui.find("Nainstalovaná verze 1.0.33", scroll=True)
+        report["passed"].append("new-normal-gui-unlock-same-wallet-contact-and-visible-address")
+        gui.close(); gui = None
+        require(sha(keypath) == key_hash and keypath.stat().st_ino == file_id, "Upgrade changed the key file")
+        av_after = defender_state()
+        report["defender_after"] = av_after
+        require(av_after == av_before, "Defender state changed during test")
+        report.update(status="pass", phase="complete", same_key_sha256=True, same_key_file_identity=True, same_address=True, same_contact=True,
+                      browser_download_sha256=NEW_SHA, native_gui_plugin="windows", normal_mode=True, layout_test_used=False,
+                      source_endpoint="TLS fixture inside disposable VM", public_production_feed_tested=False,
+                      signed_or_relayed_transactions=False, defender_unchanged=True,
+                      internet_origin_marker_preserved=True, normal_shell_startup=True, child_environment_verified=True,
+                      rpc_listener_owned_by_active_gui=True, old_gui_rpc_closed_before_upgrade=True)
+    finally:
+        if gui:
+            stop_owned(gui.process)
+        stop_owned(browser)
+        feed.close()
+        downloaded.unlink(missing_ok=True)
+        require((dataroot / "disposable-qa-owner.txt").read_text() == os.environ["GITHUB_RUN_ID"], "Synthetic-profile ownership marker mismatch")
+        shutil.rmtree(dataroot)
+        def delete_reg(path):
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, path, 0, winreg.KEY_ALL_ACCESS) as key:
+                children = []
+                while True:
+                    try:
+                        children.append(winreg.EnumKey(key, len(children)))
+                    except OSError:
+                        break
+            for name in children:
+                delete_reg(path + "\\" + name)
+            winreg.DeleteKey(winreg.HKEY_CURRENT_USER, path)
+        delete_reg(regpath)
+
+
+def main():
+    if "--shell-child" in sys.argv:
+        parser = argparse.ArgumentParser(); parser.add_argument("--shell-child", type=Path, required=True); parser.add_argument("--pid-file", type=Path, required=True)
+        args = parser.parse_args()
+        try:
+            shell_child(args.shell_child, args.pid_file)
+        except Exception:
+            raise SystemExit(1)
+        return
+    parser = argparse.ArgumentParser(); parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--preflight-only", action="store_true")
+    args = parser.parse_args(); root = args.directory
+    if args.preflight_only:
+        # Intentionally do not create the QA directory: generate owns its
+        # exclusive creation only after the actual desktop has been verified.
+        try:
+            state = preflight(root)
+            print(json.dumps({"preflight": "pass", "defender_baseline": state, "antivirus_clearance_claimed": False}))
+        except Exception as error:
+            result = {"preflight": "blocked", "failure_type": type(error).__name__}
+            if isinstance(error, QAError):
+                result["failure"] = str(error)
+            print(json.dumps(result))
+            raise SystemExit(1)
+        return
+    report = {"scope": "Exact Windows normal-mode GUI upgrade in disposable GitHub runner", "status": "blocked", "passed": [], "public_release": False}
+    try:
+        run(root, report)
+    except Exception as error:
+        report["status"] = "blocked" if report.get("phase") == "environment-preflight" else "failed"
+        report["failure_type"] = type(error).__name__
+        if isinstance(error, QAError):
+            report["failure"] = str(error)
+    finally:
+        if "defender_before" in report and "defender_after" not in report:
+            try:
+                report["defender_after"] = defender_state()
+                report["defender_unchanged"] = report["defender_after"] == report["defender_before"]
+            except Exception:
+                report["defender_after_unavailable"] = True
+        (root / "results").mkdir(exist_ok=True)
+        (root / "results/normal-gui-upgrade.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    raise SystemExit(0 if report["status"] == "pass" else 1)
+
+
+if __name__ == "__main__":
+    main()

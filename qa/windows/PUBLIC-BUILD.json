@@ -1,0 +1,87 @@
+{
+  "source_commit": "73125de579112b732b949075f512d4de8e80f4fe",
+  "status": "built",
+  "lineage": "New candidate built exclusively from immutable public GUI source and public Windows .31 runtime",
+  "source_archive_sha256": "8bd50a99e0951f749c678416cd71955c0d5c752e89c9cc9d044a98a5fba7f64f",
+  "source_manifest_sha256": "1c062b807bc502a95e6828a2625e763399ec376e433c226727616b717ad1fe47",
+  "source_files_verified": 615,
+  "source_bytes_verified": 9364655,
+  "baseline_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+  "baseline_bytes": 123369653,
+  "native_build": {
+    "source_version": "1.0.33",
+    "configure_flags": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_MAKE_PROGRAM=<existing-mingw-prefix>/bin/ninja.exe",
+      "-DCMAKE_C_COMPILER=<existing-mingw-prefix>/bin/gcc.exe",
+      "-DCMAKE_CXX_COMPILER=<existing-mingw-prefix>/bin/g++.exe",
+      "-DCMAKE_RC_COMPILER=<existing-mingw-prefix>/bin/windres.exe",
+      "-DCMAKE_PREFIX_PATH=<existing-mingw-prefix>",
+      "-DOPENSSL_ROOT_DIR=<existing-mingw-prefix>",
+      "-DSODIUM_INCLUDE_DIR=<existing-mingw-prefix>/include",
+      "-DSODIUM_LIBRARY=<existing-mingw-prefix>/lib/libsodium.dll.a",
+      "-DCATH_WALLET_PQ_MAINNET_CANDIDATE=ON",
+      "-DCATH_WALLET_PQ_MAINNET_RELEASE=ON",
+      "-DCATH_PQ_RELEASE_HEIGHT=4657",
+      "-DCATH_WALLET_PQ_MIGRATION_LAB=OFF",
+      "-DCATH_WALLET_PQ_STAKE_LAB=OFF",
+      "-DCATH_WALLET_PQ_BACKUP_LAB=OFF",
+      "-DCATH_EXPERIMENTAL_CHAIN_SNAPSHOT=OFF",
+      "-DBUILD_TESTING=ON"
+    ],
+    "targets": [
+      "cath-wallet",
+      "test-walletrelease",
+      "test-pq-policy",
+      "test-pq-migration-journal",
+      "test-pq-migration-scan",
+      "test-pq-payment-profile"
+    ],
+    "test_filter": "^(wallet-release-channels|pq-profile-policy|pq-migration-journal|pq-migration-scan|pq-profile-signatures)$",
+    "toolchain": {
+      "cmake.exe": {
+        "version": "cmake version 4.4.3",
+        "sha256": "88341b7c3fec0c8c71b1eb67c6859759d1d043ccedcf8a15740ee83840c24dbf"
+      },
+      "ninja.exe": {
+        "version": "1.13.2",
+        "sha256": "51c23d2b9fb6dfffbe36dd22d5b31a78ef8b957943d9380be91da92ad8730fe0"
+      },
+      "g++.exe": {
+        "version": "g++.exe (Rev3, Built by MSYS2 project) 16.2.0",
+        "sha256": "fe03455c28ab0c69f1adb0ccde202124091f01d02b0c0ede8578f606063cc894"
+      },
+      "qmake6.exe": {
+        "version": "6.11.2",
+        "sha256": "a3db9f014d80bc3c24b8d318faf586310364f8d6501ebc4584db6c15d6f5077e"
+      },
+      "openssl.exe": {
+        "version": "OpenSSL 3.6.4 25 Aug 2026 (Library: OpenSSL 3.6.4 25 Aug 2026)",
+        "sha256": "317dc7f3165d5d3d06390d8f54c439bdaa35dc2941720083d7607c5eb1bb9355"
+      }
+    },
+    "gui_sha256": "a2835a3a39dce7b3608e5934807a29b8d99ea3bda13fa1b4d785e00811cf31dd",
+    "public_pq_height": 4657,
+    "staking_height": 10000,
+    "experimental_snapshot": false,
+    "native_rebuilt": false
+  },
+  "package": "CATH-Wallet-1.0.33-Windows-x64.zip",
+  "package_bytes": 119607585,
+  "package_sha256": "89bdcdcf3007f2abe8e25f21eec205c4d274429f6e5834ebf02c114f7739be40",
+  "gui_sha256": "a2835a3a39dce7b3608e5934807a29b8d99ea3bda13fa1b4d785e00811cf31dd",
+  "native_rpc_sha256": "aff701de6878c6197d124e51abb7bba518f0df778242ef77f5516165a5fd1321",
+  "package_changed_paths": [
+    "CATH-Wallet/cath-wallet.exe"
+  ],
+  "runtime_and_licenses_byte_identical": true,
+  "packaged_version_test": "pass",
+  "normal_gui_test": "pending",
+  "publication_performed": false,
+  "prior_candidate_claims_inherited": false,
+  "source_repository": "Fussy91Czc/cath-wallet-parity",
+  "source_archive_url": "https://codeload.github.com/Fussy91Czc/cath-wallet-parity/tar.gz/73125de579112b732b949075f512d4de8e80f4fe",
+  "baseline_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+  "scope": "Build and package checks only; normal GUI, old updater flow and antivirus clearance are not established",
+  "reproducible_binary_claimed": false
+}
