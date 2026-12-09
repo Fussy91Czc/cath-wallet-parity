@@ -64,7 +64,7 @@ PqMigration::PqMigration(NativeWallet &w,PqSetup &s,Preferences &p) : wallet(w),
     connect(&preferences,&Preferences::amountVisibilityChanged,this,&PqMigration::syncSession);
     connect(&wallet.bridge,&NodeBridge::routeChanged,this,&PqMigration::syncSession);
     timer.setInterval(15000);
-    connect(&timer,&QTimer::timeout,this,[this]{if (hasApproval && !busy && !offer) refreshStatus();});
+    connect(&timer,&QTimer::timeout,this,[this]{if (hasApproval && !busy && !offer && !newBatch && state!="owner_proof") refreshStatus();});
     timer.start();
     syncSession();
 }
@@ -120,7 +120,12 @@ QString PqMigration::readiness() const
     if (visibility!="public") return "visibility";
     if (endpoint.isEmpty() || wallet.bridge.verifiedLocalEndpoint().toString()!=endpoint) return "node";
     if (!wallet.syncReady()) return "sync";
-    if (!currentFresh) return "verify";
+    if (!currentFresh) {
+        // A confirmed earlier migration may supply an authenticated owner binding.
+        // The signed original-wallet consent is verified again before preview AND approval.
+        if (state=="owner_proof" || !hasApproval) return "verify";
+        if (!previousConfirmed) return "history";
+    }
     if (!wallet.pending.isEmpty() || wallet.pqStakeExclusive()) return "other_payment";
     if (wallet.busy() || busy) return "busy";
     if ((!hasApproval || previousConfirmed || newBatch) && !offer) {
@@ -202,6 +207,30 @@ void PqMigration::checkConsent(quint64 id,const QString &message,const QString &
                 busy=false;setState("consent");return;
             }
             next();
+        });
+}
+void PqMigration::authenticateContinuation(quint64 id,const Snapshot &snap,std::function<void()> next)
+{
+    if (!fresh(id) || statusOnly || !busy || !newBatch || !previousConfirmed) return;
+    if (currentFresh) {next();return;}
+    // A settings flag alone must never authorize migration. The old first
+    // consent is signed by the native spend key and binds the network, wallet,
+    // PQ owner, public scope, original budget and first confirmed transaction.
+    // It authenticates only the recipient identity, NOT a new spend budget.
+    // No PQ private key operation uses this proof.
+    const auto reject=[this]{busy=false;newBatch=false;offer.reset();setState("owner_proof");};
+    if (setup.backupState()!=PqSetup::Confirmed || snap.entries.isEmpty()) {reject();return;}
+    const auto message=consentMessage(snap.budget,snap.entries.first().tx.txid);
+    walletRpc(id,"get_attribute",{{"key",consentKey(message)}},
+        [this,id,message,next=std::move(next),reject](QJsonObject result){
+            const auto signature=result.value("value").toString();
+            if(signature.size()<10 || signature.size()>256){reject();return;}
+            walletRpc(id,"verify",{{"data",message},{"address",address},{"signature",signature}},
+                [next=std::move(next),reject](QJsonObject verified){
+                    if(!verified.value("good").toBool() || verified.value("version").toInteger()!=2 ||
+                       verified.value("signature_type").toString()!="spend"){reject();return;}
+                    next();
+                });
         });
 }
 void PqMigration::registerConsent(quint64 id,const Budget &approved,const QString &firstId,std::function<void()> next)
@@ -294,9 +323,9 @@ void PqMigration::preview(const QString &sourceLimit,const QString &feeLimit, bo
         else prepare(id,budget);
     });
 }
-void PqMigration::prepare(quint64 id,Budget requested)
+void PqMigration::prepare(quint64 id,Budget requested,bool historicalProof)
 {
-    if(!fresh(id) || !busy || statusOnly || ((!newBatch) && (stopped || paused)) || stopFailed || !currentFresh) return;
+    if(!fresh(id) || !busy || statusOnly || ((!newBatch) && (stopped || paused)) || stopFailed || (!currentFresh && !historicalProof)) return;
     if(!wallet.syncReady() || wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()) {
         busy=false;setState("waiting");return;
     }
@@ -319,7 +348,7 @@ void PqMigration::discardPreview()
 }
 void PqMigration::approve()
 {
-    if(busy||stopFailed||(!newBatch&&(stopped||paused))||(hasApproval&&!newBatch)||!offer||!currentFresh)return;
+    if(busy||stopFailed||(!newBatch&&(stopped||paused))||(hasApproval&&!newBatch)||!offer||(!currentFresh&&!(hasApproval&&previousConfirmed)))return;
     if(!readiness().isEmpty()||!eligible()){emit changed();return;}
     Snapshot disk;
     const auto result=journal().read(disk);
@@ -335,9 +364,9 @@ void PqMigration::approve()
         else finishApproved(id,tx);
     });
 }
-void PqMigration::finishApproved(quint64 id,const Signed &tx)
+void PqMigration::finishApproved(quint64 id,const Signed &tx,bool historicalProof)
 {
-    if(!fresh(id) || !busy || statusOnly || (!newBatch&&(stopped||paused)) || stopFailed || !currentFresh ||
+    if(!fresh(id) || !busy || statusOnly || (!newBatch&&(stopped||paused)) || stopFailed || (!currentFresh && !historicalProof) ||
        !offer || !same(*offer,tx) || offer->blob!=tx.blob) return;
     if(!wallet.syncReady() || wallet.busy() || !wallet.pending.isEmpty() || wallet.pqStakeExclusive()){
         busy=false;setState("waiting");return;
@@ -404,8 +433,10 @@ void PqMigration::observe(quint64 id,const Snapshot &snap,qsizetype index,Intent
             if(!newBatch) {
                 busy=false;offer.reset();setState("limits");return;
             }
-            if(intent==Intent::Preview)prepare(id,budget);
-            else if(offer)finishApproved(id,*offer);
+            authenticateContinuation(id,snap,[this,id,intent]{
+                if(intent==Intent::Preview)prepare(id,budget,true);
+                else if(offer)finishApproved(id,*offer,true);
+            });
         });
         return;
     }

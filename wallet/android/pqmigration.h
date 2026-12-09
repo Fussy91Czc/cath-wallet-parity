@@ -43,8 +43,9 @@ private:
     void localNode(quint64 id, const QString &route, QJsonObject body, Answer next);
     void nodeRpc(quint64 id, const QString &method, QJsonObject params, Answer next);
     void walletRpc(quint64 id, const QString &method,QJsonObject params, Answer next);
-    void prepare(quint64 id, Budget requested);
-    void finishApproved(quint64 id, const Signed &tx);
+    void authenticateContinuation(quint64 id, const Snapshot &state, std::function<void()> next);
+    void prepare(quint64 id, Budget requested, bool historicalProof = false);
+    void finishApproved(quint64 id, const Signed &tx, bool historicalProof = false);
     void inspect(quint64 id, const Signed &tx, std::function<void()> next);
     void observe(quint64 id, const Snapshot &state, qsizetype index, Intent intent);
     void beginObservation(quint64 id, const Snapshot &state, Intent intent);
