@@ -1,0 +1,62 @@
+{
+  "schema": "cath-android-134-feed-deployment-v1",
+  "deployed_at_utc": "2026-12-09T12:18:52.153592+00:00",
+  "qualified_commit": "e42f9a4b0ac4912f2f4fbd251c1a61e08db42934",
+  "release_id": 475138328,
+  "path": "/www/cath/mainnet/index.php",
+  "before_sha256": "0865ea2e6f72c7797c9e461b377e3e78a3a1bc434f70d3c0e10dbbbb2b8e9b80",
+  "after_sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+  "after_bytes": 48759,
+  "backup": "/var/lib/sentinelx/uploads/cath-android-134-release-9sy9yvfr/index-backup-20261209T121852Z.php",
+  "rollback": "/var/lib/sentinelx/uploads/cath-android-134-release-9sy9yvfr/rollback.py",
+  "uid": 999,
+  "gid": 986,
+  "mode": "0o644",
+  "mtime_ns": 1796818732032856773,
+  "fresh_modification_time": true,
+  "php_lint": "passed",
+  "existing_content_and_links_unchanged": true,
+  "protected_files_unchanged": true,
+  "debian13_hold_retained": true,
+  "http_responses": [
+    {
+      "language": "cs",
+      "url": "https://lajkto.eu/cath/mainnet/?lang=cs",
+      "attempts": [
+        {
+          "http_status": 200,
+          "bytes": 28155,
+          "sha256": "95ba7600ca0d90f5d79db15eea451901df1e0d8b4f40ee1031225aa66d1fb69b",
+          "android134_present": true
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "url": "https://lajkto.eu/cath/mainnet/?lang=en",
+      "attempts": [
+        {
+          "http_status": 200,
+          "bytes": 27174,
+          "sha256": "2036ac373278dd2796bd29a0284877870009d3ebba24f56a3bf100313f717a87",
+          "android134_present": true
+        }
+      ]
+    },
+    {
+      "language": "de",
+      "url": "https://lajkto.eu/cath/mainnet/?lang=de",
+      "attempts": [
+        {
+          "http_status": 200,
+          "bytes": 28889,
+          "sha256": "ed1cdaa0cd7c0c3e916f84ae2957185aa19766c22dee954490594bdfc5eaecbf",
+          "android134_present": true
+        }
+      ]
+    }
+  ],
+  "shipping_parser_check": "pending separate exact-client verification",
+  "apache_error_log": "not_readable_by_service_account",
+  "application_error_log": "not_present"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "cath-android-134-publication-v1",
+  "status": "published_preview",
+  "qualified_commit": "e42f9a4b0ac4912f2f4fbd251c1a61e08db42934",
+  "built_source_commit": "4c930d6a35eb34d0a681c42f3db854b29d6d8de3",
+  "release": {
+    "id": 475138328,
+    "url": "https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-android-v1.0.34-preview",
+    "tag": "cath-wallet-android-v1.0.34-preview",
+    "prerelease": true,
+    "draft": false,
+    "created_at": "2026-12-09T12:14:20Z",
+    "published_at": "2026-12-09T12:16:48Z",
+    "assets": [
+      {
+        "id": 855252404,
+        "name": "CATH-Wallet-Android-arm64-1.0.34-SHA256SUMS.txt",
+        "bytes": 103,
+        "digest": "sha256:7a7662463e57481a9918772b16f8aa723357b325fe8a23f677b4aec1923285c6",
+        "state": "uploaded",
+        "url": "https://github.com/Fussy91Czc/cath-wallet-parity/releases/download/cath-wallet-android-v1.0.34-preview/CATH-Wallet-Android-arm64-1.0.34-SHA256SUMS.txt"
+      },
+      {
+        "id": 855252156,
+        "name": "CATH-Wallet-Android-arm64-1.0.34.apk",
+        "bytes": 47046833,
+        "digest": "sha256:699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92",
+        "state": "uploaded",
+        "url": "https://github.com/Fussy91Czc/cath-wallet-parity/releases/download/cath-wallet-android-v1.0.34-preview/CATH-Wallet-Android-arm64-1.0.34.apk"
+      },
+      {
+        "id": 855252490,
+        "name": "CATH-Wallet-LICENSE.txt",
+        "bytes": 1497,
+        "digest": "sha256:b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b",
+        "state": "uploaded",
+        "url": "https://github.com/Fussy91Czc/cath-wallet-parity/releases/download/cath-wallet-android-v1.0.34-preview/CATH-Wallet-LICENSE.txt"
+      }
+    ]
+  },
+  "tag_points_to_qualified_commit": true,
+  "workflow": {
+    "id": 48299830721,
+    "url": "https://github.com/Fussy91Czc/cath-wallet-parity/actions/runs/48299830721",
+    "head_sha": "e42f9a4b0ac4912f2f4fbd251c1a61e08db42934",
+    "status": "completed",
+    "conclusion": "success",
+    "job_id": 148288840206,
+    "job_conclusion": "success",
+    "raw_log": "logs/github-publisher.log",
+    "raw_log_sha256": "a79b91064fe372dea2a4e9bf5155990a774d10973a4a233b6a7489148e4f150e"
+  },
+  "origin_receipt": {
+    "path": "origin-publication.json",
+    "sha256": "bc330f6e4d90573f36b46c9eb70d4b2006bb87b94548ba3ff3b1ad4013ab11ab"
+  },
+  "latest_stable": {
+    "id": 471890516,
+    "tag": "cath-wallet-v1.0.27",
+    "unchanged": true
+  },
+  "exact_three_assets_verified": true,
+  "apk_executed_by_publisher": false,
+  "feed_modified_by_publisher": false,
+  "subsequent_feed_receipt": "Android-feed-promotion.json"
+}

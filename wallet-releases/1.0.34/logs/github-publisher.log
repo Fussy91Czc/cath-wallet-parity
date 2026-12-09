@@ -1,0 +1,149 @@
+﻿2026-12-09T12:16:16.9733020Z Current runner version: '2.338.2'
+2026-12-09T12:16:16.9752732Z ##[group]Runner Image Provisioner
+2026-12-09T12:16:16.9753389Z Hosted Compute Agent
+2026-12-09T12:16:16.9753956Z Version: 20261111.635
+2026-12-09T12:16:16.9754433Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T12:16:16.9754947Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T12:16:16.9755416Z Worker ID: {51ffae37-db1b-4e77-887c-2fb398ea5da8}
+2026-12-09T12:16:16.9755946Z Region: us-west-2
+2026-12-09T12:16:16.9756388Z Cloud: AWS
+2026-12-09T12:16:16.9756814Z ##[endgroup]
+2026-12-09T12:16:16.9757893Z ##[group]Operating System
+2026-12-09T12:16:16.9758305Z Ubuntu
+2026-12-09T12:16:16.9758693Z 24.04.5
+2026-12-09T12:16:16.9759065Z LTS
+2026-12-09T12:16:16.9759420Z ##[endgroup]
+2026-12-09T12:16:16.9759806Z ##[group]Runner Image
+2026-12-09T12:16:16.9760229Z Image: ubuntu-24.04
+2026-12-09T12:16:16.9760885Z Version: 20261129.29.1
+2026-12-09T12:16:16.9761830Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T12:16:16.9762961Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T12:16:16.9763627Z ##[endgroup]
+2026-12-09T12:16:16.9764445Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T12:16:16.9766192Z Contents: write
+2026-12-09T12:16:16.9766878Z Metadata: read
+2026-12-09T12:16:16.9767271Z ##[endgroup]
+2026-12-09T12:16:16.9768884Z Secret source: Actions
+2026-12-09T12:16:16.9769522Z Cache mode: write
+2026-12-09T12:16:16.9770002Z Prepare workflow directory
+2026-12-09T12:16:17.0003339Z Prepare all required actions
+2026-12-09T12:16:17.0040298Z Getting action download info
+2026-12-09T12:16:17.4677597Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T12:16:19.1163953Z Complete job name: publish
+2026-12-09T12:16:19.1809291Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-09T12:16:19.1810147Z with:
+2026-12-09T12:16:19.1810943Z   persist-credentials: false
+2026-12-09T12:16:19.1811477Z   repository: Fussy91Czc/cath-wallet-parity
+2026-12-09T12:16:19.1814790Z   token: ***
+2026-12-09T12:16:19.1815217Z   ssh-strict: true
+2026-12-09T12:16:19.1815664Z   ssh-user: git
+2026-12-09T12:16:19.1816104Z   clean: true
+2026-12-09T12:16:19.1816546Z   sparse-checkout-cone-mode: true
+2026-12-09T12:16:19.1817091Z   fetch-depth: 1
+2026-12-09T12:16:19.1817518Z   fetch-tags: false
+2026-12-09T12:16:19.1817958Z   show-progress: true
+2026-12-09T12:16:19.1818403Z   lfs: false
+2026-12-09T12:16:19.1818832Z   submodules: false
+2026-12-09T12:16:19.1819276Z   set-safe-directory: true
+2026-12-09T12:16:19.1819809Z   allow-unsafe-pr-checkout: false
+2026-12-09T12:16:19.1820622Z ##[endgroup]
+2026-12-09T12:16:22.9053335Z Syncing repository: Fussy91Czc/cath-wallet-parity
+2026-12-09T12:16:22.9054817Z ##[group]Getting Git version info
+2026-12-09T12:16:22.9055264Z Working directory is '/home/runner/work/cath-wallet-parity/cath-wallet-parity'
+2026-12-09T12:16:22.9056062Z [command]/usr/bin/git version
+2026-12-09T12:16:23.2449964Z git version 2.56.1
+2026-12-09T12:16:23.2465145Z ##[endgroup]
+2026-12-09T12:16:23.2478040Z Temporarily overriding HOME='/home/runner/work/_temp/6c386e02-186e-4469-8794-85defca31f47' before making global git config changes
+2026-12-09T12:16:23.2479046Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:16:23.2482609Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cath-wallet-parity/cath-wallet-parity
+2026-12-09T12:16:23.2908669Z Deleting the contents of '/home/runner/work/cath-wallet-parity/cath-wallet-parity'
+2026-12-09T12:16:23.2911864Z ##[group]Initializing the repository
+2026-12-09T12:16:23.2916445Z [command]/usr/bin/git init /home/runner/work/cath-wallet-parity/cath-wallet-parity
+2026-12-09T12:16:23.4007156Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T12:16:23.4008647Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T12:16:23.4009999Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T12:16:23.4010587Z hint: call:
+2026-12-09T12:16:23.4010816Z hint:
+2026-12-09T12:16:23.4011180Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T12:16:23.4011485Z hint:
+2026-12-09T12:16:23.4011778Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T12:16:23.4012203Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T12:16:23.4012534Z hint:
+2026-12-09T12:16:23.4012795Z hint: 	git branch -m <name>
+2026-12-09T12:16:23.4013098Z hint:
+2026-12-09T12:16:23.4013387Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T12:16:23.4013977Z Initialized empty Git repository in /home/runner/work/cath-wallet-parity/cath-wallet-parity/.git/
+2026-12-09T12:16:23.4019076Z [command]/usr/bin/git remote add origin https://github.com/Fussy91Czc/cath-wallet-parity
+2026-12-09T12:16:23.4068091Z ##[endgroup]
+2026-12-09T12:16:23.4068589Z ##[group]Disabling automatic garbage collection
+2026-12-09T12:16:23.4070631Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T12:16:23.4097538Z ##[endgroup]
+2026-12-09T12:16:23.4098124Z ##[group]Setting up auth
+2026-12-09T12:16:23.4103611Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:16:23.4131128Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:16:23.8085042Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:16:23.8113876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:16:23.8273594Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:16:23.8299548Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:16:23.8453375Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T12:16:23.8480816Z ##[endgroup]
+2026-12-09T12:16:23.8481322Z ##[group]Fetching the repository
+2026-12-09T12:16:23.8492224Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e42f9a4b0ac4912f2f4fbd251c1a61e08db42934:refs/remotes/origin/android-1.0.34-release
+2026-12-09T12:16:24.6223180Z From https://github.com/Fussy91Czc/cath-wallet-parity
+2026-12-09T12:16:24.6223838Z  * [new ref]         e42f9a4b0ac4912f2f4fbd251c1a61e08db42934 -> origin/android-1.0.34-release
+2026-12-09T12:16:24.6227130Z ##[endgroup]
+2026-12-09T12:16:24.6227711Z ##[group]Determining the checkout info
+2026-12-09T12:16:24.6229270Z ##[endgroup]
+2026-12-09T12:16:24.6233711Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T12:16:24.6301465Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T12:16:24.6328275Z ##[group]Checking out the ref
+2026-12-09T12:16:24.6332276Z [command]/usr/bin/git checkout --progress --force -B android-1.0.34-release refs/remotes/origin/android-1.0.34-release
+2026-12-09T12:16:24.7010290Z Switched to a new branch 'android-1.0.34-release'
+2026-12-09T12:16:24.7017874Z branch 'android-1.0.34-release' set up to track 'origin/android-1.0.34-release'.
+2026-12-09T12:16:24.7023807Z ##[endgroup]
+2026-12-09T12:16:24.7066078Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T12:16:24.7087782Z e42f9a4b0ac4912f2f4fbd251c1a61e08db42934
+2026-12-09T12:16:24.7094568Z ##[group]Removing auth
+2026-12-09T12:16:24.7097669Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:16:24.7122226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:16:24.7278493Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:16:24.7300950Z http.https://github.com/.extraheader
+2026-12-09T12:16:24.7306410Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T12:16:24.7329836Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:16:24.7481134Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:16:24.7503846Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:16:24.7651419Z ##[endgroup]
+2026-12-09T12:16:24.7808693Z ##[group]Run python3 scripts/cath_android_134_gate.py --repo-root "$GITHUB_WORKSPACE"
+2026-12-09T12:16:24.7809282Z [36;1mpython3 scripts/cath_android_134_gate.py --repo-root "$GITHUB_WORKSPACE"[0m
+2026-12-09T12:16:25.5781877Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:16:25.5782307Z ##[endgroup]
+2026-12-09T12:16:25.6127262Z {"local_evidence_gate": "satisfied", "artifact_sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92", "network_actions": false, "publication_performed": false}
+2026-12-09T12:16:25.6222294Z ##[group]Run python3 scripts/cath-android-134-release.py --repo-root "$GITHUB_WORKSPACE" --staging "$RUNNER_TEMP/cath-android-134-mirror" --publish
+2026-12-09T12:16:25.6223220Z [36;1mpython3 scripts/cath-android-134-release.py --repo-root "$GITHUB_WORKSPACE" --staging "$RUNNER_TEMP/cath-android-134-mirror" --publish[0m
+2026-12-09T12:16:25.6253463Z shell: /usr/bin/bash -e {0}
+2026-12-09T12:16:25.6253790Z env:
+2026-12-09T12:16:25.6255853Z   GH_TOKEN: ***
+2026-12-09T12:16:25.6256120Z ##[endgroup]
+2026-12-09T12:16:50.3673465Z {
+2026-12-09T12:16:50.3674207Z   "published_preview": "cath-wallet-android-v1.0.34-preview",
+2026-12-09T12:16:50.3674558Z   "release_id": 475138328,
+2026-12-09T12:16:50.3674813Z   "prerelease": true,
+2026-12-09T12:16:50.3675113Z   "make_latest": false,
+2026-12-09T12:16:50.3675540Z   "stable_latest_unchanged": "cath-wallet-v1.0.27",
+2026-12-09T12:16:50.3676123Z   "artifact_sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92",
+2026-12-09T12:16:50.3676721Z   "source_feed_modified": false
+2026-12-09T12:16:50.3677049Z }
+2026-12-09T12:16:50.3868936Z Post job cleanup.
+2026-12-09T12:16:50.4549333Z [command]/usr/bin/git version
+2026-12-09T12:16:50.4571608Z git version 2.56.1
+2026-12-09T12:16:50.4597081Z Temporarily overriding HOME='/home/runner/work/_temp/85c0a27b-d376-4316-b462-8d688bb205f2' before making global git config changes
+2026-12-09T12:16:50.4598638Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T12:16:50.4600803Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cath-wallet-parity/cath-wallet-parity
+2026-12-09T12:16:50.4634753Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T12:16:50.4662419Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T12:16:50.4841645Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T12:16:50.4860768Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T12:16:50.5032182Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T12:16:50.5062014Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T12:16:50.5326933Z Cleaning up orphan processes
+2026-12-09T12:16:50.5626625Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

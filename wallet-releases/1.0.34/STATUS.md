@@ -1,6 +1,10 @@
 # Android 1.0.34 — oprava pokračování postkvantové migrace
 
-Podepsané Android ARM64 vydání je kvalifikované sestavením, čtyřmi cílenými regresními sadami a skutečnou aktualizací původní veřejné .33 přes aplikaci a systémový instalátor. Samotné zveřejnění a změna produkčního feedu jsou navazující kroky; jejich doklady se doplní po provedení.
+**Vydáno 9. 12. 2026 a nabídnuto v aktualizátoru starší peněženky.** Podepsané Android ARM64 vydání prošlo sestavením, čtyřmi cílenými regresními sadami a skutečnou aktualizací původní veřejné .33 přes aplikaci a systémový instalátor.
+
+[Stáhnout APK 1.0.34](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk) · [GitHub preview](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-android-v1.0.34-preview) · [Přesné zveřejněné soubory a úspěšný workflow](Android-publication.json) · [Nasazení a kontrola živého feedu](Android-feed-promotion.json).
+
+Nezměněný parser používaný starší peněženkou vybral z veřejné stránky správný Android APK 1.0.34 v CS, EN i DE; všechny tři průchody skončily exit 0. Zůstaly zachované předchozí odkazy, Windows 1.0.31, Linux 1.0.33 a pozastavení Debianu 13.
 
 ## Opravené chování
 
