@@ -116,6 +116,7 @@ public:
     Q_INVOKABLE void copyAddress();
 signals:
     void localTransactionQueued();
+    void newWalletCreated(const QString &address);
     void historyLoaded();
     void contactsChanged();
     void contactSaved();
@@ -126,6 +127,14 @@ signals:
     void closed();
     void voiceReceived(const QByteArray &data, const QString &format);
 private:
+    friend class PqMigration;
+    friend class PqPayment;
+    friend class PqStatusBadge;
+#ifdef CATH_WALLET_PQ_STAKE_SUPPORT
+    friend class PqStake;
+    bool m_pqStakeOperation=false;
+#endif
+    bool pqStakeExclusive() const;
     friend class WalletBooks;
     friend class MobileTools;
     friend class NativeProof;
@@ -138,7 +147,8 @@ private:
     void call(const QString &, const QJsonObject &, Result, OnError onError = {}, RpcError rpcError = {});
     void start(std::function<void()> ready);
     void fail(const QString &text);
-    void identity();
+    void accessInternal(const QString &password,const QString &restoreWords,const QString &newlyCreatedAddress);
+    void identity(bool created=false,const QString &newlyCreatedAddress={});
     void pollSync();
     void syncAtCount(qint64 count);
     void readSyncedHeight();

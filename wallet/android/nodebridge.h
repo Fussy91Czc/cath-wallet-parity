@@ -12,6 +12,10 @@ public:
     bool start();
     void stop();
     void setLocalEndpoint(const QString &endpoint);
+#ifdef CATH_WALLET_PQ_TRANSFER_SUPPORT
+    QUrl verifiedLocalEndpoint() const {return localEndpoint;}
+    void pqLocalPost(const QString &route, const QJsonObject &body, std::function<void(QJsonObject)> result);
+#endif
     bool usingLocalNode() const { return !localEndpoint.isEmpty(); }
     void blockCount(std::function<void(qint64)> received);
     void publicRead(const QString &route, const QJsonObject &body, std::function<void(QJsonObject)> received);

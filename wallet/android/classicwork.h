@@ -6,6 +6,13 @@
 #include <array>
 #include <cmath>
 #include <sodium.h>
+#include <cstring>
+// The Android distribution already carries this libcrypto. Its baseline ARM64
+// build detects the SHA2 instruction set at runtime. Portable builds use sodium.
+#ifdef CATH_CLASSIC_OPENSSL_SHA256
+#define OPENSSL_SUPPRESS_DEPRECATED
+#include <openssl/sha.h>
+#endif
 
 namespace cath_classic {
 
@@ -27,6 +34,48 @@ inline void hash256d(const unsigned char *data, size_t size, unsigned char *resu
     crypto_hash_sha256(first, data, size);
     crypto_hash_sha256(result, first, sizeof first);
 }
+// A classic job has one fixed first 64-byte SHA-256 block. Only the nonce
+// changes, at offset 76. Keep all work on the worker stack; never allocate a cache.
+class Sha256dWork {
+public:
+    bool prepare(const QByteArray &header) {
+        if (header.size() != 80) { ready = false; return false; }
+        const auto *bytes = reinterpret_cast<const unsigned char *>(header.constData());
+        std::memcpy(tail.data(), bytes + 64, tail.size());
+#ifdef CATH_CLASSIC_OPENSSL_SHA256
+        ready = SHA256_Init(&prefix) == 1 && SHA256_Update(&prefix, bytes, 64) == 1;
+#else
+        ready = crypto_hash_sha256_init(&prefix) == 0 &&
+                crypto_hash_sha256_update(&prefix, bytes, 64) == 0;
+#endif
+        return ready;
+    }
+    bool hash(quint32 nonce, unsigned char *result) {
+        if (!ready) return false;
+        qToLittleEndian(nonce, tail.data() + 12);
+        unsigned char first[32];
+        auto state = prefix;
+#ifdef CATH_CLASSIC_OPENSSL_SHA256
+        if (SHA256_Update(&state, tail.data(), tail.size()) != 1 ||
+            SHA256_Final(first, &state) != 1 || SHA256_Init(&state) != 1 ||
+            SHA256_Update(&state, first, sizeof first) != 1 ||
+            SHA256_Final(result, &state) != 1) return false;
+#else
+        if (crypto_hash_sha256_update(&state, tail.data(), tail.size()) != 0 ||
+            crypto_hash_sha256_final(&state, first) != 0 ||
+            crypto_hash_sha256(result, first, sizeof first) != 0) return false;
+#endif
+        return true;
+    }
+private:
+#ifdef CATH_CLASSIC_OPENSSL_SHA256
+    SHA256_CTX prefix{};
+#else
+    crypto_hash_sha256_state prefix{};
+#endif
+    std::array<unsigned char, 16> tail{};
+    bool ready = false;
+};
 inline QByteArray merkleHash(const QByteArray &input) {
     QByteArray out(32, Qt::Uninitialized);
     hash256d(reinterpret_cast<const unsigned char *>(input.constData()), size_t(input.size()),

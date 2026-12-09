@@ -111,6 +111,13 @@ inline Selection select(Profile profile, int threads, int userDuty,
     return out;
 }
 
+// SHA-256d/Scrypt do not allocate a RandomX cache or dataset. Preserve the
+// platform's pressure signal and kill threshold without imposing the RandomX reserve.
+inline bool classicPressure(const DeviceState &state)
+{
+    return state.lowMemory || (state.valid() && state.available <= state.threshold);
+}
+
 // Used while memory is already allocated: do not charge the allocation twice.
 inline bool pressure(const DeviceState &state)
 {

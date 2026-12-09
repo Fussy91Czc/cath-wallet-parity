@@ -16,6 +16,9 @@
 #include <QStandardPaths>
 #include <QSysInfo>
 #include <QTcpServer>
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+#include <QJniObject>
+#endif
 
 namespace {
 const QUrl manifestUrl(QStringLiteral("https://raw.githubusercontent.com/Fussy91Czc/cath-wallet-parity/main/node-updates/cath-node-updates-v1.json"));
@@ -49,6 +52,23 @@ QString fileHash(const QString &path) {
     QFile file(path); QCryptographicHash hash(QCryptographicHash::Sha256);
     return file.open(QIODevice::ReadOnly) && hash.addData(&file) ? QString::fromLatin1(hash.result().toHex()) : QString();
 }
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+QString embeddedDaemon() {
+    const QJniObject context=QNativeInterface::QAndroidApplication::context();
+    if (!context.isValid()) return {};
+    const auto info=context.callObjectMethod("getApplicationInfo","()Landroid/content/pm/ApplicationInfo;");
+    if (!info.isValid()) return {};
+    const auto dir=info.getObjectField("nativeLibraryDir","Ljava/lang/String;").toString();
+    if(dir.isEmpty() || !QDir::isAbsolutePath(dir))return {};
+    return QDir(dir).filePath("libcathd_mainnet.so");
+}
+bool verifiedEmbeddedDaemon(const QString &program) {
+    const QFileInfo info(program);
+    return !program.isEmpty() && info.isFile() && info.isExecutable() && !info.isSymLink() &&
+        info.size()>0 && info.size()<100*1024*1024 &&
+        fileHash(program)==QLatin1String(CATH_ANDROID_EMBEDDED_NODE_SHA256);
+}
+#endif
 QNetworkRequest downloadRequest(const QUrl &url) {
     QNetworkRequest req(url);
     req.setRawHeader("User-Agent", "CATH-Wallet-Node-Installer/1");
@@ -69,7 +89,11 @@ QProcessEnvironment runtimeEnvironment(const QString &bundle) {
     const auto local = QDir::toNativeSeparators(QDir(bundle).filePath("bin"));
     env.insert("PATH", local + ";" + QDir::toNativeSeparators(QCoreApplication::applicationDirPath()) + ";" + env.value("PATH"));
 #else
+#ifdef Q_OS_ANDROID
+    const auto libs = bundle;
+#else
     const auto libs = QDir(bundle).filePath("lib");
+#endif
     env.insert("LD_LIBRARY_PATH", libs + (env.value("LD_LIBRARY_PATH").isEmpty() ? QString() : ":" + env.value("LD_LIBRARY_PATH")));
 #endif
     return env;
@@ -135,6 +159,9 @@ CathNodeHost::~CathNodeHost() {
 }
 
 QString CathNodeHost::platform() {
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+    if (QSysInfo::buildCpuArchitecture()=="arm64") return QStringLiteral("android-arm64");
+#endif
     if (QSysInfo::buildCpuArchitecture() != "x86_64") return {};
 #if defined(Q_OS_WIN)
     return QStringLiteral("windows-x64");
@@ -156,6 +183,18 @@ QString CathNodeHost::rpcEndpoint() const { return QStringLiteral("http://127.0.
 QString CathNodeHost::archivePath() const { return QDir(m_package).filePath(m_manifest.filename); }
 
 bool CathNodeHost::readInstalled() {
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+    const auto program=embeddedDaemon();
+    if(!verifiedEmbeddedDaemon(program))return false;
+    m_package=QFileInfo(program).absolutePath();
+    #ifdef CATH_PQ_MAINNET_RELEASE
+    m_manifest.version=QStringLiteral("1.2.0");
+#else
+    m_manifest.version=QStringLiteral("1.1.0-PQ-schedule-candidate");
+#endif
+    m_manifest.binaryHash=QString::fromLatin1(CATH_ANDROID_EMBEDDED_NODE_SHA256);
+    return true;
+#else
     const auto id = QString::fromLatin1(readFile(QDir(rootDirectory()).filePath("active"), 64));
     static const QRegularExpression hashPattern(QStringLiteral("^[0-9a-f]{64}$"));
     if (!hashPattern.match(id).hasMatch()) return false;
@@ -165,11 +204,16 @@ bool CathNodeHost::readInstalled() {
         || manifest.archiveHash != id) return false;
     m_manifest = manifest; m_package = dir;
     return true;
+#endif
 }
 
 bool CathNodeHost::validateArchive() {
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+    return installed() && verifiedEmbeddedDaemon(embeddedDaemon());
+#else
     const auto file = archivePath();
     return installed() && QFileInfo(file).size() == m_manifest.bytes && fileHash(file) == m_manifest.archiveHash;
+#endif
 }
 
 void CathNodeHost::publishState() {
@@ -228,6 +272,11 @@ bool CathNodeHost::configurePeers(const QString &addresses, int port, bool share
 void CathNodeHost::installAndStart() {
     if (!supported() || busy() || running()) return;
     m_wantRun = true; setAutoStart(true);
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+    // Android permits executing native binaries only from the APK's
+    // extracted, OS-owned nativeLibraryDir. No downloaded executable.
+    start();return;
+#endif
     if (!QDir().mkpath(QDir(rootDirectory()).filePath("packages"))) {
         fail(tr("Adresář pro uzel nelze vytvořit.")); return;
     }
@@ -352,6 +401,24 @@ void CathNodeHost::start() {
     m_wantRun = true;
     if (busy() || running() || m_stopping) return;
     m_restartTimer.stop();
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+    if ((!installed() && !readInstalled()) || !validateArchive()) {
+        m_wantRun=false;fail(tr("Vestavěný uzel neprošel kontrolou integrity."));return;
+    }
+    const auto program=embeddedDaemon(),bundle=QFileInfo(program).absolutePath();
+    ++m_generation;m_preparing=true;m_error.clear();
+    m_status=tr("Ověřuji vestavěný CATH uzel…");publishState();
+    runTool(program,{"--version"},[this,bundle](bool compatible,const QByteArray &v,const QByteArray &){
+        const auto expected = QByteArray("CATH Native ") + m_manifest.version.toUtf8() + " (mainnet)";
+        if(!compatible||v.trimmed()!=expected||
+           !verifiedEmbeddedDaemon(embeddedDaemon())){
+            m_wantRun=false;fail(tr("Vestavěný uzel neprošel kontrolou integrity."));return;
+        }
+        m_preparing=false;
+        if(m_wantRun)launch(bundle);
+    },bundle);
+    return;
+#endif
     if (!installed() && !readInstalled()) { installAndStart(); return; }
     if (!validateArchive()) {
         m_status=tr("Uložený balík uzlu neprošel kontrolou. Stahuji ověřenou náhradu…");
@@ -392,7 +459,7 @@ void CathNodeHost::prepareRuntime() {
 #endif
                 runTool(daemon, {"--version"}, [this, bundle](bool compatible, const QByteArray &version, const QByteArray &detail) {
                     const auto expected = QByteArray("CATH Native ") + m_manifest.version.toUtf8() + " (mainnet)";
-                    if (!compatible || !version.contains(expected)) {
+                    if (!compatible || version.trimmed()!=expected) {
                         QString reason = tr("Stažený uzel tento systém nepodporuje. Peněženka zůstává dostupná.");
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
                         reason += tr(" Aktuální linuxový balík vyžaduje glibc 2.38 a Boost 1.83.");
@@ -427,7 +494,14 @@ void CathNodeHost::launch(const QString &bundle) {
         fail(tr("Volné místní porty uzlu nelze rezervovat.")); return;
     }
     const auto p2pPort = p2p.serverPort(), zmqPort = zmq.serverPort(); m_rpcPort = rpc.serverPort();
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+    if(!verifiedEmbeddedDaemon(embeddedDaemon())) {
+        m_wantRun=false;fail(tr("Vestavěný uzel neprošel kontrolou integrity."));return;
+    }
+    m_process.setProgram(embeddedDaemon());
+#else
     m_process.setProgram(QDir(bundle).filePath("bin/"+daemonName()));
+#endif
     m_process.setArguments({"--offline", "--non-interactive", "--data-dir", data.absolutePath(),
         "--p2p-bind-ip", "127.0.0.1", "--p2p-bind-port", QString::number(p2pPort),
         "--rpc-bind-ip", "127.0.0.1", "--rpc-bind-port", QString::number(m_rpcPort),

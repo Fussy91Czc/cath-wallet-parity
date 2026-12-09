@@ -4,15 +4,23 @@ import QtQuick.Layouts
 import QtQuick.Dialogs
 
 ColumnLayout {
+    id: settingsPage
     signal adsRequested()
     signal nodeRequested()
     signal protectionRequested()
     spacing: 12
     PostQuantumBadge {}
+    Text {
+        Layout.fillWidth: true
+        visible: pqSetup.newWalletPending
+        wrapMode: Text.Wrap
+        color: "#68291f"
+        text: qsTr("Dokonči zálohu nové peněženky. Nevytvářej další klíč, pokud už je záloha uložená.")
+    }
     BookButton {
         objectName: "openPostQuantumProtection"
         Layout.fillWidth: true
-        text: qsTr("Postkvantová ochrana")
+        text: qsTr("Zabezpečit")
         Accessible.name: text
         onClicked: protectionRequested()
     }
@@ -28,6 +36,18 @@ ColumnLayout {
         Layout.fillWidth: true
         walletAddress: nativeWallet.open && !mobile.locked ? nativeWallet.address : ""
         preferenceStore: preferences
+    }
+    Loader {
+        Layout.fillWidth: true
+        active: pqMigration !== null
+        sourceComponent: Component {
+            PostQuantumMigration {
+                controller: pqMigration
+                nodeHost: cathNodeHost
+                onBackupRequested: settingsPage.protectionRequested()
+                onNodeRequested: settingsPage.nodeRequested()
+            }
+        }
     }
     Text {
         text: qsTr("Aktualizace peněženky")
@@ -115,6 +135,85 @@ ColumnLayout {
             : qsTr("Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.")
     }
     MobileSettings { Layout.fillWidth: true }
+    Loader {
+        Layout.fillWidth: true
+        active: mobile.android && chainSnapshot !== null
+        sourceComponent: Component {
+            ColumnLayout {
+                Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                    font.bold: true
+                    color: "#30221b"
+                    text: qsTr("Experimentální: kopie řetězce CATH")
+                }
+                Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                    color: "#564538"
+                    text: qsTr("Pouze ověřená data uzlu, bez klíčů, peněženky a čekajících plateb. Vybraný import se jen ověří a uloží odděleně. Nepřepíše běžící uzel.")
+                }
+                BookButton {
+                    objectName: "exportCathChainSnapshot"
+                    Layout.fillWidth: true
+                    text: qsTr("Exportovat řetězec CATH")
+                    enabled: !chainSnapshot.busy && cathNodeHost.ready
+                    onClicked: saveChain.open()
+                }
+                BookButton {
+                    objectName: "stageCathChainSnapshot"
+                    Layout.fillWidth: true
+                    text: qsTr("Připravit import řetězce")
+                    enabled: !chainSnapshot.busy && !chainSnapshot.staged
+                    onClicked: confirmChainStage.open()
+                }
+                BookButton {
+                    objectName: "discardCathChainSnapshot"
+                    Layout.fillWidth: true
+                    visible: chainSnapshot.staged
+                    text: qsTr("Smazat odloženou kopii")
+                    enabled: !chainSnapshot.busy
+                    onClicked: confirmChainDelete.open()
+                }
+                Text {
+                    Layout.fillWidth: true
+                    visible: chainSnapshot.status.length > 0
+                    wrapMode: Text.Wrap
+                    color: "#564538"
+                    text: chainSnapshot.status
+                }
+                FileDialog {
+                    id: saveChain
+                    title: qsTr("Uložit novou kopii řetězce")
+                    fileMode: FileDialog.SaveFile
+                    nameFilters: [qsTr("CATH snapshot (*.cathchain)")]
+                    defaultSuffix: "cathchain"
+                    onAccepted: chainSnapshot.exportDocument(selectedFile)
+                }
+                FileDialog {
+                    id: openChain
+                    title: qsTr("Vybrat kopii řetězce CATH")
+                    fileMode: FileDialog.OpenFile
+                    nameFilters: [qsTr("CATH snapshot (*.cathchain)"), qsTr("Všechny soubory (*)")]
+                    onAccepted: chainSnapshot.stageDocument(selectedFile)
+                }
+                Dialog {
+                    id: confirmChainStage
+                    title: qsTr("Připravit import řetězce?")
+                    modal: true
+                    standardButtons: Dialog.Ok | Dialog.Cancel
+                    onAccepted: openChain.open()
+                }
+                Dialog {
+                    id: confirmChainDelete
+                    title: qsTr("Smazat jen odloženou kopii?")
+                    modal: true
+                    standardButtons: Dialog.Ok | Dialog.Cancel
+                    onAccepted: chainSnapshot.discardStaged()
+                }
+            }
+        }
+    }
     ColumnLayout {
         Layout.fillWidth: true
         visible: !mobile.android

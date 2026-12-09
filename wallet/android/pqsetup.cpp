@@ -1,4 +1,5 @@
 #include "pqsetup.h"
+#include "pqenvelope.h"
 #include <QCryptographicHash>
 #include <QFile>
 #include <QFileInfo>
@@ -17,59 +18,15 @@
 #endif
 
 namespace {
-const QByteArray magic("CATH-PQB\x01");
-constexpr qsizetype maximum = 17 * 1024;
+using cath_pq_envelope::erase;
+using cath_pq_envelope::formatCode;
+using cath_pq_envelope::magic;
+using cath_pq_envelope::maximum;
+using cath_pq_envelope::pass;
+using cath_pq_envelope::tag;
 bool validOwner(const QString &value) {
     return value.size()==64 && value!=QString(64,u'0') &&
            QByteArray::fromHex(value.toLatin1()).toHex()==value.toLatin1();
-}
-void erase(QByteArray &value) {
-    if (!value.isEmpty()) sodium_memzero(value.data(), value.size());
-    value.clear();
-}
-void erase(QString &value) {
-    if (!value.isEmpty()) sodium_memzero(value.data(), value.size() * sizeof(QChar));
-    value.clear();
-}
-QByteArray mac(QByteArrayView key, QByteArrayView data) {
-    Q_ASSERT(key.size() == crypto_auth_hmacsha256_KEYBYTES);
-    QByteArray out(crypto_auth_hmacsha256_BYTES, Qt::Uninitialized);
-    crypto_auth_hmacsha256(reinterpret_cast<unsigned char *>(out.data()),
-        reinterpret_cast<const unsigned char *>(data.data()), data.size(),
-        reinterpret_cast<const unsigned char *>(key.data()));
-    return out;
-}
-QByteArray pass(QByteArrayView master) { return mac(master, "CATH-PQ-BACKUP/PKCS8-PASSWORD/v1"); }
-QByteArray tag(QByteArrayView master, QByteArrayView record) {
-    auto key = mac(master, "CATH-PQ-BACKUP/RECORD-MAC/v1");
-    auto result = mac(key, record);
-    erase(key);
-    return result;
-}
-QString formatCode(const QByteArray &master) {
-    auto checksum = mac(master, "CATH-PQ-BACKUP/CODE-CHECK/v1").left(3).toHex();
-    auto hex = master.toHex();
-    QString out;
-    for (int i = 0; i < hex.size(); i += 8) {
-        out += QString::fromLatin1(hex.constData()+i, 8);
-        out += '-';
-    }
-    out += QString::fromLatin1(checksum);
-    erase(hex);
-    return out;
-}
-QByteArray decodeCode(const QString &value) {
-    if (value.size() > 150) return {};
-    auto compact = value.trimmed().toLower().toLatin1();
-    compact.replace("-", ""); compact.replace(" ", "");
-    if (compact.size() != 70) { erase(compact); return {}; }
-    auto raw = QByteArray::fromHex(QByteArrayView(compact).first(64).toByteArray());
-    const bool ok = raw.size() == 32 && std::all_of(compact.cbegin(),compact.cend(),[](char c) {
-        return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
-    }) && mac(raw, "CATH-PQ-BACKUP/CODE-CHECK/v1").left(3).toHex() == QByteArrayView(compact).last(6);
-    erase(compact);
-    if (!ok) erase(raw);
-    return raw;
 }
 bool writeEnvelope(const QUrl &url, const QByteArray &data) {
 #if defined(Q_OS_ANDROID) && defined(CATH_WALLET_PQ_SETUP_AVAILABLE)
@@ -114,9 +71,26 @@ void PqSetup::reset() {
 void PqSetup::setSession(const QString &value, bool locked) {
     if (address == value && privacyLocked == locked) return;
     const bool changedWallet = address != value;
+    // The privacy curtain is not a new native-wallet session. No signing
+    // is permitted while locked; preserve the verified public fingerprint
+    // for the same open wallet so an Android activity transition cannot
+    // demand another recovery. Closing/switching still revokes the proof.
+    if (changedWallet) verifiedOwner.clear();
     address = value;
     privacyLocked = locked;
-    if (changedWallet || !pickerPending) { reset(); return; }
+    if (changedWallet) {
+        reset();
+        emit walletSessionChanged();
+        if (newWalletPending() && available()) emit newWalletOnboarding(false);
+        return;
+    }
+    // A user may leave the app to copy the separate recovery code.
+    // Preserve only the nonsecret file-selection/verification stage for
+    // this same open wallet. The QML clears any entered code while locked.
+    if (!pickerPending && currentStage!=VerifyFile && currentStage!=Verified) {
+        reset();
+        return;
+    }
     if (locked) erase(code);
     emit changed();
 }
@@ -136,6 +110,25 @@ QString PqSetup::pendingKey() const {
     // Separate from the verified owner. A successful export is NOT a
     // successful recovery. The marker contains only a public commitment.
     return "security/pqSetupSavedOwner/v1/" + QString::fromLatin1(QCryptographicHash::hash(address.toUtf8(), QCryptographicHash::Sha256).toHex());
+}
+QString PqSetup::onboardingKey() const {
+    return "security/pqNewWalletOnboarding/v1/" + QString::fromLatin1(QCryptographicHash::hash(address.toUtf8(),QCryptographicHash::Sha256).toHex());
+}
+bool PqSetup::newWalletPending() const {
+    return unlocked() && settings.value(onboardingKey()).toBool() && backupState()!=Confirmed;
+}
+void PqSetup::registerNewWallet(const QString &value) {
+    if (!unlocked() || value!=address) return;
+    settings.sync();
+    if (settings.status()!=QSettings::NoError) {fail("persist");return;}
+    // New wallet can only receive the onboarding marker when it has no
+    // pending/confirmed PQ identity. No recovery of existing keys is reset.
+    if (backupState()!=Missing || settings.value(onboardingKey()).toBool()) return;
+    settings.setValue(onboardingKey(),true);
+    settings.sync();
+    if (settings.status()!=QSettings::NoError || !settings.value(onboardingKey()).toBool()) {fail("persist");return;}
+    emit changed();
+    if (available()) emit newWalletOnboarding(true);
 }
 QString PqSetup::pendingOwner() const {
     return unlocked() ? settings.value(pendingKey()).toString() : QString{};
@@ -199,26 +192,33 @@ void PqSetup::beginRestore() {
     if(validOwner(pending))expectedOwner=QByteArray::fromHex(pending.toLatin1());
     currentStage = VerifyFile; issue.clear(); emit changed();
 }
+bool PqSetup::validRecoveryCode(const QString &entry) const {
+    if (!unlocked() || sodium_init()<0) return false;
+    auto decoded=cath_pq_envelope::decodeCode(entry);
+    const bool valid=decoded.size()==32;
+    erase(decoded);
+    return valid;
+}
 bool PqSetup::restore(const QUrl &url, const QString &entry) {
     if (!unlocked() || !available() || currentStage != VerifyFile || backupState()==StorageError) return false;
 #ifdef CATH_WALLET_PQ_SETUP_AVAILABLE
-    auto master = decodeCode(entry);
-    if (master.size() != 32) return fail("restore");
+    if (!validRecoveryCode(entry)) return fail("code-format");
+    QByteArray identity;
     const auto data = readEnvelope(url);
-    const bool shape = data.size() > magic.size()+96 && data.size() <= maximum && data.startsWith(magic);
-    if (!shape || sodium_memcmp(tag(master, QByteArrayView(data).chopped(32)).constData(), data.constEnd()-32, 32) != 0) {
-        erase(master); return fail("restore");
-    }
-    const auto identity = data.mid(magic.size(), 32);
-    const auto hashed = data.mid(magic.size()+32, 32);
-    const auto der = QByteArrayView(data).sliced(magic.size()+64).chopped(32);
-    auto password = pass(master); erase(master);
-    const bool matches = (expectedOwner.isEmpty() || identity == expectedOwner) &&
-                         (owner().isEmpty() || identity.toHex() == owner().toLatin1()) &&
-                         (pendingOwner().isEmpty() || identity.toHex() == pendingOwner().toLatin1());
-    const bool verified = matches && cath_pq_setup::verifyIdentity(der, identity, hashed, password);
-    erase(password);
-    if (!verified) return fail("restore");
+    if (data.isEmpty()) return fail("file-read");
+    if (data.size()<=magic.size()+96 || data.size()>maximum || !data.startsWith(magic))
+        return fail("file-format");
+    const auto registeredOwner = owner().toLatin1();
+    bool mismatch=false;
+    const bool verified = cath_pq_envelope::authenticated(data, entry,
+        [&](QByteArrayView der, QByteArrayView storedOwner, QByteArrayView hashed, QByteArrayView password) {
+            identity = storedOwner.toByteArray();
+            mismatch=(!expectedOwner.isEmpty() && identity!=expectedOwner) ||
+                     (!registeredOwner.isEmpty() && identity.toHex()!=registeredOwner) ||
+                     (!pendingOwner().isEmpty() && identity.toHex()!=pendingOwner().toLatin1());
+            return !mismatch && cath_pq_setup::verifyIdentity(der, storedOwner, hashed, password);
+        });
+    if (!verified) return fail(mismatch ? "identity-mismatch" : "restore");
     const auto root = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     if (root.isEmpty() || !QDir().mkpath(root)) return fail("persist");
     QLockFile lock(QDir(root).filePath("pq-backup-registration.lock"));
@@ -238,11 +238,12 @@ bool PqSetup::restore(const QUrl &url, const QString &entry) {
         if(existingOwner.isEmpty())settings.remove(key);
         return fail("persist");
     }
-    // If a crash leaves both records, matching public commitments are
-    // still interpreted as verified. Never overwrite an existing owner.
+    // Matching pending and confirmed records are safe across crashes.
     settings.remove(pendingKey());
     settings.sync();
     if(backupState()!=Confirmed)return fail("persist");
+    verifiedOwner = restored; // Only a live authenticated recovery can grant signing proof.
+
     clearTransient(); currentStage = Verified; emit changed(); return true;
 #else
     return false;

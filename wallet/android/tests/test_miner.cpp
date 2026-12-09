@@ -1,6 +1,7 @@
 #include "../cathnetwork.h"
 #include "../embedded_miner.h"
 #include "../classicwork.h"
+#include "../randomx_policy.h"
 #include <QJsonArray>
 
 #include <QJsonDocument>
@@ -20,6 +21,41 @@ private slots:
         QCOMPARE(QByteArray(reinterpret_cast<const char*>(out),32).toHex(),QByteArray("852c98044fb00507122ff63bda7b529566348fc204f72b00dff1afd7b40501e4"));
         QVERIFY(cath_classic::hash(cath_classic::Algorithm::Scrypt,header,out));
         QCOMPARE(QByteArray(reinterpret_cast<const char*>(out),32).toHex(),QByteArray("bc540a1a801df96e493005c71e010e2d387607fbf0fec416fd3c2645aa1ba9d2"));
+    }
+    void sha256dMidstate() {
+        cath_classic::Sha256dWork midstate;
+        unsigned char reference[32], optimized[32];
+        QVERIFY(!midstate.hash(0, optimized));
+        QVERIFY(!midstate.prepare(QByteArray(79, '\0')));
+        for (int job=0; job<4; ++job) {
+            QByteArray header(80, Qt::Uninitialized);
+            for (int i=0; i<80; ++i) header[i] = char((i * (11 + job) + job * 7) & 255);
+            QVERIFY(midstate.prepare(header));
+            const quint32 testNonces[] = {0, 1, 0x01000000u, 0x01020304u, 0x80000000u, 0xffffffffu};
+            for (auto nonce : testNonces) {
+                qToLittleEndian(nonce, header.data()+76);
+                QVERIFY(cath_classic::hash(cath_classic::Algorithm::Sha256d,header,reference));
+                QVERIFY(midstate.hash(nonce, optimized));
+                QCOMPARE(QByteArray(reinterpret_cast<char *>(optimized),32),
+                         QByteArray(reinterpret_cast<char *>(reference),32));
+            }
+        }
+        QVERIFY(!midstate.prepare(QByteArray()));
+        QVERIFY(!midstate.hash(0, optimized));
+    }
+    void classicMemoryDoesNotUseRandomXReserve() {
+        using namespace mobile_rx;
+        const DeviceState nearReserve{6144 * MiB, 700 * MiB, 170 * MiB, false, 0};
+        QVERIFY(pressure(nearReserve));
+        QVERIFY(!classicPressure(nearReserve));
+        auto osLow = nearReserve;
+        osLow.lowMemory = true;
+        QVERIFY(classicPressure(osLow));
+        auto atThreshold = nearReserve;
+        atThreshold.available = atThreshold.threshold;
+        QVERIFY(classicPressure(atThreshold));
+        QVERIFY(pressure(DeviceState{}));
+        QVERIFY(!classicPressure(DeviceState{}));
     }
     void classicShare_data(){
         QTest::addColumn<int>("lane");QTest::addColumn<QString>("mode");

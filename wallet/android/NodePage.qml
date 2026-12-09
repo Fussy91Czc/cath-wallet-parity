@@ -6,7 +6,9 @@ ColumnLayout {
     spacing: 12
     Text {
         Layout.fillWidth: true
-        text: qsTr("Peněženka může provozovat vlastní ověřený uzel. Stažení probíhá z GitHubu a před spuštěním se kontroluje podpis vydavatele i obsah balíku.")
+        text: cathNodeHost.bundledNode
+            ? qsTr("ARM64 uzel je součástí tohoto APK. Před spuštěním se ověřuje jeho kontrolní součet a identita sítě. Aktualizuje se společně s aplikací.")
+            : qsTr("Peněženka může provozovat vlastní ověřený uzel. Stažení probíhá z GitHubu a před spuštěním se kontroluje podpis vydavatele i obsah balíku.")
         color: "#564538"; wrapMode: Text.Wrap
     }
     Text {
@@ -35,6 +37,7 @@ ColumnLayout {
             .arg(cathNodeHost.height).arg(cathNodeHost.targetHeight || "…").arg(cathNodeHost.peerCount)
         color: "#30221b"; wrapMode: Text.Wrap
     }
+    LocalExplorerPage { Layout.fillWidth: true }
     ProgressBar {
         Layout.fillWidth: true
         visible: cathNodeHost.busy
@@ -46,7 +49,8 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: cathNodeHost.supported && !cathNodeHost.running
         enabled: !cathNodeHost.busy
-        text: cathNodeHost.installed ? qsTr("Ověřit nové vydání a spustit uzel") : qsTr("Stáhnout a spustit vlastní uzel")
+        text: cathNodeHost.bundledNode ? qsTr("Ověřit a spustit vestavěný uzel")
+            : cathNodeHost.installed ? qsTr("Ověřit nové vydání a spustit uzel") : qsTr("Stáhnout a spustit vlastní uzel")
         onClicked: {
             cathNodeHost.installAndStart()
             if (desktopStartup.supported) desktopStartup.enabled = true
@@ -54,7 +58,7 @@ ColumnLayout {
     }
     BookButton {
         Layout.fillWidth: true
-        visible: cathNodeHost.supported && cathNodeHost.installed && !cathNodeHost.running
+        visible: !cathNodeHost.bundledNode && cathNodeHost.supported && cathNodeHost.installed && !cathNodeHost.running
         enabled: !cathNodeHost.busy
         text: qsTr("Spustit už nainstalovaný uzel")
         onClicked: cathNodeHost.start()
@@ -73,6 +77,25 @@ ColumnLayout {
         text: qsTr("Spouštět vlastní uzel s peněženkou")
         checked: cathNodeHost.autoStart
         onToggled: cathNodeHost.autoStart = checked
+    }
+    Switch {
+        objectName: "keepCathSyncInBackground"
+        Layout.fillWidth: true
+        visible: mobile.android
+        text: qsTr("Udržovat synchronizaci CATH na pozadí")
+        checked: mobile.backgroundSyncEnabled
+        onToggled: mobile.backgroundSyncEnabled = checked
+    }
+    Text {
+        Layout.fillWidth: true
+        visible: mobile.android
+        text: mobile.backgroundSyncUnavailable
+            ? qsTr("Android službu nepovolil nebo ji ukončil. Až je aplikace otevřená, vypni a znovu zapni synchronizaci na pozadí.")
+            : mobile.backgroundSyncRunning
+              ? qsTr("Synchronizace na pozadí běží. V oznámení ji lze zastavit.")
+              : qsTr("Po zapnutí může otevřená peněženka nebo vlastní uzel dál sledovat nové bloky, i když se obrazovka peněženky zamkne. Android může běh omezit.")
+        wrapMode: Text.Wrap
+        color: "#564538"
     }
     Switch {
         Layout.fillWidth: true

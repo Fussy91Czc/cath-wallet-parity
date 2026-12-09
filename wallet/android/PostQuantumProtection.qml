@@ -13,6 +13,7 @@ Popup {
     property bool setupAvailable: false
     property bool setupUnlocked: false
     property int backupState: 0
+    property bool publicScheduleAvailable: false
     signal setupRequested()
 
     function showIfEligible() {
@@ -69,7 +70,8 @@ Popup {
             }
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Postkvantové převody CATH jsou ve vývoji. V této verzi ještě nelze přesunout mince na postkvantovou adresu.")
+                objectName: "pqProtectionNetworkStatus"
+                text: notice.publicScheduleAvailable ? qsTr("Veřejná migrace vyžaduje ověření aktivace vlastním uzlem, ověřenou zálohu a tvůj výslovný souhlas. Soukromá varianta se tím neaktivuje.") : qsTr("Hlavní síť zatím nemá aktivovanou postkvantovou ochranu. Ověřená záloha připraví klíč, ale sama mince nechrání.")
                 color: "#49392f"
                 wrapMode: Text.Wrap
             }

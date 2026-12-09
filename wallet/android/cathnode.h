@@ -17,6 +17,7 @@ class QLockFile;
 class CathNodeHost final : public QObject {
     Q_OBJECT
     Q_PROPERTY(bool supported READ supported CONSTANT)
+    Q_PROPERTY(bool bundledNode READ bundledNode CONSTANT)
     Q_PROPERTY(bool installed READ installed NOTIFY changed)
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     Q_PROPERTY(bool running READ running NOTIFY changed)
@@ -41,6 +42,13 @@ public:
     ~CathNodeHost() override;
     static QString platform();
     bool supported() const { return !platform().isEmpty(); }
+    bool bundledNode() const {
+#if defined(Q_OS_ANDROID) && defined(CATH_ANDROID_EMBEDDED_NODE_SHA256)
+        return true;
+#else
+        return false;
+#endif
+    }
     bool installed() const { return !m_package.isEmpty(); }
     bool busy() const { return m_installing || m_preparing; }
     bool running() const { return m_process.state() != QProcess::NotRunning; }

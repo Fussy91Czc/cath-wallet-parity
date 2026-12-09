@@ -65,6 +65,32 @@ QByteArray identity(const QJsonObject &request, const QString &genesis = QString
 class BridgeProof final : public QObject {
     Q_OBJECT
 private slots:
+#ifdef CATH_WALLET_PQ_MAINNET_CANDIDATE
+    void pqNeverFallsBack() {
+        QTcpServer node,gateway;
+        QVERIFY(node.listen(QHostAddress::LocalHost));QVERIFY(gateway.listen(QHostAddress::LocalHost));
+        int calls=0,gatewayCalls=0;
+        serve(node,[&](QByteArray target,QJsonObject request,QTcpSocket*){
+            if(target=="/json_rpc"&&request["method"].toString()=="get_cath_pq_policy"){
+                ++calls;return response({{"error","unavailable"}},false,503);
+            }
+            if(target=="/json_rpc")return identity(request);
+            ++calls;return response({{"error","unavailable"}},false,503);
+        });
+        serve(gateway,[&](QByteArray,QJsonObject,QTcpSocket*){++gatewayCalls;return response({{"status","OK"}},true);});
+        NodeBridge bridge;bridge.gatewayEndpoint=QUrl(endpoint(gateway)+"/gateway");
+        bridge.setLocalEndpoint(endpoint(node));QTRY_VERIFY(bridge.usingLocalNode());
+        for(const auto route:{"json_rpc","get_transactions","send_raw_transaction"}){
+            bool done=false;QJsonObject result;
+            bridge.pqLocalPost(route,{{"method","get_cath_pq_policy"}},[&](QJsonObject r){result=r;done=true;});
+            QTRY_VERIFY(done);QVERIFY(result.isEmpty());
+        }
+        QCOMPARE(calls,3);QCOMPARE(gatewayCalls,0);
+        bool done=false;
+        bridge.pqLocalPost("json_rpc",{{"method","import_cath_round"}},[&](QJsonObject r){QVERIFY(r.isEmpty());done=true;});
+        QVERIFY(done);QCOMPARE(calls,3);
+    }
+#endif
     void localIdentityAndWalletRoutes()
     {
         QTcpServer node, gateway;

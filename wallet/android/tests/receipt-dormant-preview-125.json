@@ -1,0 +1,15 @@
+{
+  "scope": "dormant QA; not production activation",
+  "native_runtime_source": "031e7c6",
+  "native_test_source": "6113404",
+  "wallet_version": "1.0.25",
+  "tests_passed": 6,
+  "languages": [
+    "cs",
+    "en",
+    "de"
+  ],
+  "gui_sha256": "095f7540030085e634524025230bfc7e5830d2fabe46f663b657d90691f1c96e",
+  "staking_height": 10000,
+  "production_activated": false
+}

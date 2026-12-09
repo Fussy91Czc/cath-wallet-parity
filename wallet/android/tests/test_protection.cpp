@@ -48,7 +48,13 @@ int main(int argc, char **argv)
     if (!window) { qCritical() << component.errors(); return 1; }
     auto *notice = window->findChild<QObject *>("postQuantumProtection");
     auto *close = window->findChild<QObject *>("closeProtection");
-    if (!notice || !close) return 1;
+    auto *networkStatus=notice ? notice->findChild<QObject *>("pqProtectionNetworkStatus") : nullptr;
+    if (!notice || !close || !networkStatus) return 1;
+    if (!networkStatus->property("text").toString().contains(QString::fromUtf8("sama mince nechrání"))) return 1;
+    notice->setProperty("publicScheduleAvailable",true);
+    if(!QTest::qWaitFor([&]{return networkStatus->property("text").toString().contains(QString::fromUtf8("výslovný souhlas"));}))return 1;
+    notice->setProperty("publicScheduleAvailable",false);
+    if(!QTest::qWaitFor([&]{return networkStatus->property("text").toString().contains(QString::fromUtf8("sama mince nechrání"));}))return 1;
     const auto visible = [notice] { return notice->property("visible").toBool(); };
     QCoreApplication::processEvents();
     if (visible()) return 1;

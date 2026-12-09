@@ -40,11 +40,41 @@ MobileTools::MobileTools(NativeWallet &w,WalletBooks &b):wallet(w),books(b) {
     activeTools=this;
     JNINativeMethod methods[]={{const_cast<char*>("event"),const_cast<char*>("(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"),reinterpret_cast<void*>(androidEvent)}};
     QJniEnvironment env;env.registerNativeMethods(extras,methods,1);
-    connect(qGuiApp,&QGuiApplication::applicationStateChanged,this,[this](Qt::ApplicationState state){
-        if (state == Qt::ApplicationActive) emit changed();
+    const auto elapsed = []{
+        return QJniObject::callStaticMethod<jlong>("android/os/SystemClock","elapsedRealtime","()J");
+    };
+    privacyTimer.setSingleShot(true);
+    privacyTimer.setTimerType(Qt::PreciseTimer);
+    connect(&privacyTimer,&QTimer::timeout,this,[this,elapsed]{
+        const auto now=elapsed();
+        if (backgroundPrivacy.expired(now)) {
+            if (wallet.isOpen() && !curtain) { curtain=true; emit changed(); }
+        } else if (const auto remaining=backgroundPrivacy.remaining(now); remaining>0) {
+            privacyTimer.start(remaining);
+        }
+    });
+    connect(qGuiApp,&QGuiApplication::applicationStateChanged,this,[this,elapsed](Qt::ApplicationState state){
+        if (state == Qt::ApplicationActive) {
+            privacyTimer.stop();
+            if (backgroundPrivacy.returnToApp(elapsed()) && wallet.isOpen()) curtain=true;
+            // Publish lock and removal of the temporary privacy screen together.
+            redacted=false;
+            emit changed();
+            return;
+        }
+        // Cover the UI immediately even while the authentication grace period
+        // is active. Neither the cover nor the lock stops node / wallet sync.
+        if (!redacted) { redacted=true; emit changed(); }
         if (state == Qt::ApplicationHidden || state == Qt::ApplicationSuspended) {
             cancelBioSetup();
-            if (wallet.isOpen() && enrolled()) { curtain = true; wallet.hideWords(); emit changed(); }
+            if (wallet.isOpen()) wallet.hideWords();
+            const auto now=elapsed();
+            backgroundPrivacy.leave(now);
+            if (backgroundPrivacy.expired(now)) {
+                if (wallet.isOpen() && !curtain) { curtain=true; emit changed(); }
+            } else {
+                privacyTimer.start(backgroundPrivacy.remaining(now));
+            }
         }
     });
     connect(&books,&WalletBooks::switching,this,[this]{++operation;clearRestore();cancelBioSetup();curtain=false;QJniObject::callStaticMethod<void>(security,"cancel","()V");report({});});
@@ -80,6 +110,15 @@ bool MobileTools::android() const {
 #endif
 }
 #ifdef Q_OS_ANDROID
+namespace { constexpr char syncService[]="eu/lajkto/cathwallet/CathSyncService"; }
+bool MobileTools::backgroundSyncEnabled() const {return option(syncService,"enabled");}
+bool MobileTools::backgroundSyncRunning() const {return option(syncService,"running");}
+bool MobileTools::backgroundSyncUnavailable() const {return option(syncService,"unavailable");}
+void MobileTools::setBackgroundSyncEnabled(bool value) {
+    if (value==backgroundSyncEnabled() && !backgroundSyncUnavailable()) return;
+    QJniObject::callStaticMethod<void>(syncService,"setEnabled","(Z)V",jboolean(value));
+    emit backgroundSyncChanged();
+}
 bool MobileTools::alerts() const{return option(extras,"alerts");}
 bool MobileTools::sound() const{return option(extras,"sound");}
 bool MobileTools::customSound() const{return option(extras,"custom");}
@@ -149,6 +188,10 @@ void MobileTools::readCard(const QString &p,const QString &phrase){
     auto attempt=operation;QTimer::singleShot(95000,this,[this,attempt]{if(operation==attempt)clearRestore();});
 }
 #else
+bool MobileTools::backgroundSyncEnabled() const {return false;}
+bool MobileTools::backgroundSyncRunning() const {return false;}
+bool MobileTools::backgroundSyncUnavailable() const {return false;}
+void MobileTools::setBackgroundSyncEnabled(bool) {}
 bool MobileTools::alerts()const{return store.value("desktop/alerts",true).toBool();}
 bool MobileTools::sound()const{return store.value("desktop/sound",true).toBool();}
 bool MobileTools::customSound()const{return !store.value("desktop/soundFile").toUrl().isEmpty();}
@@ -256,6 +299,8 @@ void MobileTools::passwordUnlock(const QString &p){
 void MobileTools::receive(const QString &kind,const QString &book,QString value){
     if(!book.isEmpty()&&book!=books.activeId()){value.fill(QChar(0));return;}
     if(kind=="settings"){report({});}
+    else if(kind=="backgroundSyncChanged") emit backgroundSyncChanged();
+    else if(kind=="backgroundSyncStopped") { emit backgroundSyncStopped(); emit backgroundSyncChanged(); }
     else if(kind=="bioEnabled")report(tr("Biometrické odemykání je zapnuté."));
     else if(kind=="scan")emit scanned(value);
     else if(kind=="unlock"){

@@ -1,0 +1,13 @@
+{
+  "scope": "isolated Linux production-profile UI and native book regressions; no live funds, no private PQ activation",
+  "version": "1.0.29",
+  "suites_passed": 35,
+  "private_research_commit": "49a144b9791f64defaaf853071670eb2c075a5ee",
+  "native_staking_height": 10000,
+  "native_pq_public_height": 4657,
+  "automatic_new_key_preparation": true,
+  "private_by_default_for_new_wallets": true,
+  "private_pq_receipts_supported": false,
+  "production_release": false,
+  "linux_binary_sha256": "1c535541a9f6945d6a381bf5e17021f4f08443751e14722e4d9ce51ad945fd03"
+}

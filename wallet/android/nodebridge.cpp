@@ -53,7 +53,14 @@ bool allowed(const QByteArray &path, const QByteArray &body)
     static const QSet<QString> methods = {"get_version","get_info","get_block_count","getblockcount","get_last_block_header",
         "get_block_header_by_height","get_block_header_by_hash","get_block_headers_range","get_output_distribution",
         "get_output_histogram","get_fee_estimate","hard_fork_info","get_lkct_stake","get_transaction_pool_backlog","get_block","getblock","get_height"};
-    return methods.contains(QJsonDocument::fromJson(body).object().value("method").toString());
+    const auto method=QJsonDocument::fromJson(body).object().value("method").toString();
+#ifdef CATH_WALLET_PQ_TRANSFER_SUPPORT
+    if (method==QStringLiteral("get_cath_pq_policy")) return true;
+#ifdef CATH_WALLET_PQ_STAKE_SUPPORT
+    if (method==QStringLiteral("get_cath_pq_stake_fee_source")) return true;
+#endif
+#endif
+    return methods.contains(method);
 }
 void respond(QTcpSocket *s, int code, const QByteArray &content = {}, const QByteArray &type = "application/json")
 {
@@ -97,7 +104,11 @@ void NodeBridge::setLocalEndpoint(const QString &endpoint)
     if (requested.isEmpty()) return;
     identityRead(requested, generation, QStringLiteral("get_info"), {}, [this, requested, generation](QJsonObject info) {
         if (info.value("nettype").toString() != QStringLiteral("mainnet") ||
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+            (info.contains("cath_rules_version") && info.value("cath_rules_version").toInteger(-1)!=cath_mainnet::rules_version) ||
+#else
             info.value("cath_rules_version").toInteger(-1) != cath_mainnet::rules_version ||
+#endif
             info.value("cath_staking_activation_height").toInteger(-1) != cath_mainnet::staking_height ||
             info.value("height").toInteger(-1) < 1 || info.value("untrusted").toBool()) return;
         identityRead(requested, generation, QStringLiteral("get_block_header_by_height"), {{"height",0}},
@@ -106,9 +117,24 @@ void NodeBridge::setLocalEndpoint(const QString &endpoint)
                 if (generation != revision || header.value("height").toInteger(-1) != 0 ||
                     header.value("hash").toString() != QLatin1String(cath_mainnet::genesis) ||
                     header.value("orphan_status").toBool()) return;
-                localEndpoint = requested;
-                ++revision; // responses from the previous route cannot refresh wallet state
-                emit routeChanged();
+                auto accept=[this,requested,generation] {
+                    if(generation!=revision)return;
+                    localEndpoint=requested;
+                    ++revision;
+                    emit routeChanged();
+                };
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+                identityRead(requested,generation,QStringLiteral("get_cath_pq_policy"),{},
+                    [accept](QJsonObject policy){
+                        const auto version=policy.value("schema_version").toInteger(-1);
+                        if((version==1 || version==2) &&
+                           policy.value("genesis").toString()==QLatin1String(cath_mainnet::genesis) &&
+                           policy.value("migration_activation_height").toInteger(-1)==205 &&
+                           policy.value("amounts_public").toBool())accept();
+                    });
+#else
+                accept();
+#endif
             });
     });
 }
@@ -137,6 +163,10 @@ void NodeBridge::post(const QString &route, const QByteArray &body, qsizetype li
 {
     const auto generation = revision;
     const bool local = !forceGateway && !localEndpoint.isEmpty();
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+    // The rehearsal wallet never invokes the public wallet gateway.
+    if (!local) { received({});return; }
+#endif
     auto request = peerRequest(local ? localEndpoint : gatewayEndpoint, route, local);
     request.setRawHeader("Content-Type", route.endsWith(QStringLiteral(".bin")) ? "application/octet-stream" : "application/json");
     auto *reply = (local ? localNetwork : network).post(request, body);
@@ -165,13 +195,45 @@ void NodeBridge::post(const QString &route, const QByteArray &body, qsizetype li
             // A read may use the verified public gateway during a local failure.
             // An uncertain broadcast belongs to the wallet's durable relay journal.
             if (local && route != QStringLiteral("sendrawtransaction") && route != QStringLiteral("send_raw_transaction")) {
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+                received({});
+#else
                 post(route, body, limit, std::move(received), true);
+#endif
                 return;
             }
             received({});
         });
 }
 
+#ifdef CATH_WALLET_PQ_TRANSFER_SUPPORT
+void NodeBridge::pqLocalPost(const QString &route,const QJsonObject &body,std::function<void(QJsonObject)> received)
+{
+    const auto data=QJsonDocument(body).toJson(QJsonDocument::Compact);
+    if (localEndpoint.isEmpty() || (route!="get_transactions" && route!="send_raw_transaction" && route!="json_rpc") ||
+        !allowed(route.toLatin1(),data) || data.size()>maximumBody) {
+        received({});return;
+    }
+    const auto generation=revision;
+    const auto endpoint=localEndpoint;
+    auto request=peerRequest(endpoint,route,true);
+    request.setRawHeader("Content-Type","application/json");
+    constexpr qsizetype limit=8*1024*1024;
+    auto *reply=localNetwork.post(request,data);
+    reply->setReadBufferSize(limit+1);
+    connect(reply,&QNetworkReply::readyRead,reply,[reply]{if(reply->bytesAvailable()>limit)reply->abort();});
+    connect(reply,&QNetworkReply::finished,this,[this,reply,generation,endpoint,route,received=std::move(received)]{
+        reply->deleteLater();
+        if(generation!=revision||endpoint!=localEndpoint||reply->error()||
+           reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()!=200||reply->bytesAvailable()>limit){
+            received({});return;
+        }
+        const auto result=QJsonDocument::fromJson(reply->readAll()).object();
+        if(route=="send_raw_transaction"&&result.value("status").toString()=="OK")emit localTransactionQueued();
+        received(result);
+    });
+}
+#endif
 void NodeBridge::blockCount(std::function<void(qint64)> received)
 {
     post(QStringLiteral("get_height"), QByteArrayLiteral("{}"), 4096,

@@ -12,9 +12,19 @@
 #include "mining.h"
 #include "preferences.h"
 #include "pqsetup.h"
+#include "cathnetwork.h"
+#ifdef CATH_WALLET_PQ_TRANSFER_SUPPORT
+#include "pqmigration.h"
+#include "pqpayment.h"
+#include "pqstatusbadge.h"
+#ifdef CATH_WALLET_PQ_STAKE_SUPPORT
+#include "pqstake.h"
+#endif
+#endif
 #include "devwallet.h"
 #include "nativewallet.h"
 #include "cathnode.h"
+#include "localexplorer.h"
 #include "cathpeer.h"
 
 #include <QCommandLineOption>
@@ -26,6 +36,9 @@
 #include <QIcon>
 #endif
 #include <QQmlApplicationEngine>
+#if defined(Q_OS_ANDROID) && defined(CATH_EXPERIMENTAL_CHAIN_SNAPSHOT)
+#include "chainsnapshotandroid.h"
+#endif
 #include <QQmlContext>
 #include <QQuickItem>
 #include <QQuickWindow>
@@ -86,7 +99,7 @@ void checkPages(QQuickWindow *window, int width, const QString &capture)
         ok &= require(window->grabWindow().save(capture + "-open.png"), "open screenshot saved");
     QMetaObject::invokeMethod(window, "turnTo", Q_ARG(QVariant, 8));
     auto *activation = window->findChild<QQuickItem *>("stakingActivation");
-    ok &= require(activation && activation->isVisible() && activation->property("text").toString().contains("10000"),
+    ok &= require(activation && activation->isVisible() && activation->property("text").toString().contains(QString::number(cath_mainnet::staking_height)),
                   "staking activation is visible when locked");
     QMetaObject::invokeMethod(window, "turnTo", Q_ARG(QVariant, 7));
     auto *version = window->findChild<QQuickItem *>("installedWalletVersion");
@@ -180,7 +193,18 @@ int main(int argc, char **argv)
     QCommandLineOption capture("capture", "Output prefix for layout screenshots.", "path");
     args.addOption(layout);
     args.addOption(capture);
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+    QCommandLineOption labNode("lab3-node","Local LAB3 daemon port.","port");
+    args.addOption(labNode);
+#endif
     args.process(app);
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+    bool validLabPort=false;
+    const auto labPort=args.value(labNode).toUInt(&validLabPort);
+    if(!validLabPort || labPort<1 || labPort>65535)return 2;
+    QCoreApplication::setOrganizationName(QStringLiteral("CATH-LAB3"));
+    QCoreApplication::setApplicationName(QStringLiteral("CATH Migration Rehearsal"));
+#endif
 
     if (args.isSet(layout)) {
         QStandardPaths::setTestModeEnabled(true);
@@ -202,13 +226,19 @@ int main(int argc, char **argv)
     });
     QObject::connect(&native, &NativeWallet::closed, &wallet, &Wallet::clearVoice);
     WalletBooks walletBooks(walletHome, native);
+    LocalExplorer localExplorer;
     QQmlApplicationEngine engine;
     Mining mining;
     DesktopStartup desktopStartup;
     CathNodeHost cathNodeHost;
+    QObject::connect(&cathNodeHost, &CathNodeHost::rpcEndpointChanged,
+                     &localExplorer, &LocalExplorer::setVerifiedEndpoint);
+    engine.rootContext()->setContextProperty(QStringLiteral("localExplorer"), &localExplorer);
     CathPeer cathPeer;
+#ifndef CATH_WALLET_PQ_MIGRATION_LAB
     QObject::connect(&cathNodeHost, &CathNodeHost::localEndpointChanged,
                      &native, &NativeWallet::setLocalNodeEndpoint);
+#endif
     QObject::connect(&cathNodeHost, &CathNodeHost::rpcEndpointChanged,
                      &cathPeer, &CathPeer::setLocalEndpoint);
     QObject::connect(&cathPeer, &CathPeer::stateChanged,
@@ -226,6 +256,12 @@ int main(int argc, char **argv)
                      &cathPeer, configurePeer);
     configurePeer(cathNodeHost.peers(), cathNodeHost.listenPort(), cathNodeHost.shareEnabled());
     engine.rootContext()->setContextProperty(QStringLiteral("cathNodeHost"), &cathNodeHost);
+#if defined(Q_OS_ANDROID) && defined(CATH_EXPERIMENTAL_CHAIN_SNAPSHOT)
+    CathChainSnapshotAndroid chainSnapshot(cathNodeHost);
+    engine.rootContext()->setContextProperty(QStringLiteral("chainSnapshot"), &chainSnapshot);
+#else
+    engine.rootContext()->setContextProperty(QStringLiteral("chainSnapshot"), QVariant::fromValue<QObject *>(nullptr));
+#endif
     Confessional confessional;
     engine.rootContext()->setContextProperty(QStringLiteral("confessional"), &confessional);
     QObject::connect(&walletBooks, &WalletBooks::switching, &mining, &Mining::switchWallet);
@@ -244,18 +280,60 @@ int main(int argc, char **argv)
     };
     QObject::connect(&native, &NativeWallet::changed, &pqSetup, updatePqWallet);
     QObject::connect(&mobile, &MobileTools::changed, &pqSetup, updatePqWallet);
+    QObject::connect(&native,&NativeWallet::newWalletCreated,&pqSetup,[&](const QString &address){
+        updatePqWallet();
+        if (pqSetup.unlocked()) {
+            // Privacy-first default only for a genuinely newly generated identity.
+            if (preferences.readAmountVisibility(address).isEmpty())
+                preferences.writeAmountVisibility(address,QStringLiteral("private"));
+            pqSetup.registerNewWallet(address);
+        }
+    });
     engine.rootContext()->setContextProperty(QStringLiteral("pqSetup"), &pqSetup);
+#ifdef CATH_WALLET_PQ_TRANSFER_SUPPORT
+    PqMigration pqMigration(native,pqSetup,preferences);
+    PqPayment pqPayment(native,pqSetup,preferences);
+    PqStatusBadge pqStatusBadge(native,pqSetup);
+    engine.rootContext()->setContextProperty(QStringLiteral("pqStatusBadge"),&pqStatusBadge);
+    engine.rootContext()->setContextProperty(QStringLiteral("pqPayment"), &pqPayment);
+    engine.rootContext()->setContextProperty(QStringLiteral("pqMigration"), &pqMigration);
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+    native.setLocalNodeEndpoint(QStringLiteral("http://127.0.0.1:%1").arg(labPort));
+#endif
+#else
     engine.rootContext()->setContextProperty(QStringLiteral("pqStatusBadge"), QVariant::fromValue<QObject *>(nullptr));
+    engine.rootContext()->setContextProperty(QStringLiteral("pqPayment"), QVariant::fromValue<QObject *>(nullptr));
+    engine.rootContext()->setContextProperty(QStringLiteral("pqMigration"), QVariant::fromValue<QObject *>(nullptr));
+#endif
+#ifdef CATH_WALLET_PQ_STAKE_SUPPORT
+    PqStake pqStake(native,pqSetup,preferences,pqMigration,pqPayment);
+    engine.rootContext()->setContextProperty(QStringLiteral("pqStake"),&pqStake);
+#else
+    engine.rootContext()->setContextProperty(QStringLiteral("pqStake"),QVariant::fromValue<QObject *>(nullptr));
+#endif
     engine.rootContext()->setContextProperty(QStringLiteral("mobile"),&mobile);
 #ifdef Q_OS_ANDROID
     const auto backgroundSync=[&]{
-        const bool wanted=(native.isOpen() && !native.syncReady()) || cathNodeHost.busy() ||
-                    (cathNodeHost.running() && cathNodeHost.targetHeight()>cathNodeHost.height());
-        QJniObject::callStaticMethod<void>("eu/lajkto/cathwallet/CathSyncService","run","(Z)V",jboolean(wanted));
+        // A synchronized wallet or node must stay alive to handle the *next* block.
+        // Biometric UI privacy is deliberately not part of this decision.
+        const bool wanted=mobile.backgroundSyncEnabled() &&
+                (native.isOpen() || cathNodeHost.busy() || cathNodeHost.running());
+        const bool visible=app.applicationState()==Qt::ApplicationActive;
+        QJniObject::callStaticMethod<void>("eu/lajkto/cathwallet/CathSyncService","run","(ZZ)V",
+            jboolean(wanted),jboolean(visible));
     };
     QObject::connect(&native,&NativeWallet::syncChanged,&mobile,backgroundSync);
     QObject::connect(&native,&NativeWallet::changed,&mobile,backgroundSync);
     QObject::connect(&cathNodeHost,&CathNodeHost::changed,&mobile,backgroundSync);
+    QObject::connect(&app,&QGuiApplication::applicationStateChanged,&mobile,backgroundSync);
+    QObject::connect(&mobile,&MobileTools::backgroundSyncChanged,&mobile,backgroundSync);
+    QObject::connect(&mobile,&MobileTools::backgroundSyncStopped,&mobile,[&]{
+        // A notification Stop ends background work and disables local node auto-start.
+        // Do not close an actively used wallet; the Settings switch merely drops the FGS.
+        cathNodeHost.stop();
+        if (native.isOpen() && (mobile.locked() || app.applicationState()!=Qt::ApplicationActive))
+            native.lock();
+    });
     QObject::connect(&mobile,&MobileTools::downloadFinished,&walletUpdates,&WalletUpdates::androidDownloadFinished);
 #endif
     engine.rootContext()->setContextProperty(QStringLiteral("walletUpdates"), &walletUpdates);

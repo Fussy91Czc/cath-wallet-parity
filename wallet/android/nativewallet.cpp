@@ -180,8 +180,16 @@ void NativeWallet::start(std::function<void()> ready) {
     if (!session->isValid()) { session.reset();fail(tr("Soukromou relaci nelze vytvořit."));return; }
     process.setWorkingDirectory(session->path());
     process.setProgram(engine());
+    QString daemonAddress=QStringLiteral("127.0.0.1:%1").arg(bridge.serverPort());
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+    const auto verified=bridge.verifiedLocalEndpoint();
+    if(verified.isEmpty() || verified.host()!=QStringLiteral("127.0.0.1") || verified.port()<1) {
+        session.reset();fail(tr("Místní spojení se nepodařilo otevřít."));return;
+    }
+    daemonAddress=QStringLiteral("127.0.0.1:%1").arg(verified.port());
+#endif
     process.setArguments({"--wallet-dir",dir.absolutePath(),"--rpc-bind-ip","127.0.0.1","--rpc-bind-port",QString::number(rpcPort),
-        "--daemon-address",QStringLiteral("127.0.0.1:%1").arg(bridge.serverPort()),"--rpc-ssl","disabled","--daemon-ssl","disabled",
+        "--daemon-address",daemonAddress,"--rpc-ssl","disabled","--daemon-ssl","disabled",
         "--allow-mismatched-daemon-version","--log-file",QProcess::nullDevice(),"--log-level","0"});
 #ifdef Q_OS_LINUX
     auto env=QProcessEnvironment::systemEnvironment();
@@ -223,11 +231,22 @@ void NativeWallet::call(const QString &method,const QJsonObject &params,Result n
     const QJsonObject message{{"jsonrpc","2.0"},{"id","book"},{"method",method},{"params",params}};
     auto *reply=local.post(req,QJsonDocument(message).toJson(QJsonDocument::Compact));
     const auto generation=epoch;
-    connect(reply,&QNetworkReply::finished,this,[this,reply,generation,next=std::move(next),onError=std::move(onError),rpcError=std::move(rpcError)] {
+    connect(reply,&QNetworkReply::finished,this,[this,reply,generation,method,next=std::move(next),onError=std::move(onError),rpcError=std::move(rpcError)] {
         reply->deleteLater();
         if (generation!=epoch) return;
         const auto response=QJsonDocument::fromJson(reply->readAll()).object();
         if (reply->error() || !response.value("result").isObject() || response.contains("error")) {
+#ifdef CATH_WALLET_PQ_MIGRATION_LAB
+            if(method==QStringLiteral("cath_prepare_pq_sweep")) {
+                const auto errorObject=response.value("error").toObject();
+                const QString why=errorObject.value("message").toString();
+                // Diagnostic categories only. Wallet RPC can include addresses or secrets in arbitrary text.
+                const QStringList categories={"budget","activated","wallet is required","network","daemon","balance","fee","unlocked","mature","decoy","outs to mix","account","eligible","subaddress","proof"};
+                QString category="other";for(const auto &x:categories)if(why.contains(x,Qt::CaseInsensitive)){category=x;break;}
+                qInfo().noquote()<<"CATH LAB3 sweep"<<errorObject.value("code").toInt()<<"category"<<category;
+            }
+#endif
+
             if (rpcError) rpcError(response.value("error").toObject().value("code").toInt());
             else if (onError) onError(); else fail(tr("Jádro CATH požadavek nedokončilo. Zkontroluj spojení a zkus to znovu."));
             return;
@@ -236,28 +255,32 @@ void NativeWallet::call(const QString &method,const QJsonObject &params,Result n
     });
 }
 void NativeWallet::access(const QString &password,const QString &restoreWords) {
+    accessInternal(password,restoreWords,{});
+}
+void NativeWallet::accessInternal(const QString &password,const QString &restoreWords,const QString &newlyCreatedAddress) {
     if (m_busy || isOpen()) return;
     if (password.isEmpty() || (!exists() && password.size()<8)) { fail(tr("Pro novou peněženku zadej heslo alespoň o osmi znacích."));return; }
     if (exists() && !restoreWords.isEmpty()) { fail(tr("V tomto zařízení už je uložená nativní peněženka."));return; }
     m_busy=true;m_status=tr("Otevírám místní peněženku…");emit changed();
-    start([this,password,restoreWords] {
+    start([this,password,restoreWords,newlyCreatedAddress] {
         const bool existed=exists();
         QJsonObject p{{"filename","cath"},{"password",password}};
         QString method;
         if (existed) method="open_wallet";
         else if (restoreWords.trimmed().isEmpty()) { method="create_wallet";p["language"]="English"; }
         else { method="restore_deterministic_wallet";p["seed"]=restoreWords.simplified();p["restore_height"]=0; }
-        call(method,p,[this,password](QJsonObject) {
+        const bool created=method=="create_wallet";
+        call(method,p,[this,password,created,newlyCreatedAddress](QJsonObject) {
             sessionKey.resize(crypto_auth_KEYBYTES);
             randombytes_buf(sessionKey.data(),size_t(sessionKey.size()));
             verifier=passwordTag(password,sessionKey);
-            identity();
+            identity(created,newlyCreatedAddress);
         },[this,existed]{ fail(existed?tr("Peněženku se nepodařilo odemknout. Zkontroluj heslo."):
                                         tr("Peněženku se nepodařilo vytvořit. Při obnově ověř všechna slova i jejich pořadí.")); });
     });
 }
-void NativeWallet::identity() {
-    call("get_address",{{"account_index",0}},[this](QJsonObject r) {
+void NativeWallet::identity(bool created,const QString &newlyCreatedAddress) {
+    call("get_address",{{"account_index",0}},[this,created,newlyCreatedAddress](QJsonObject r) {
         m_address=r.value("address").toString();
         if (m_address.isEmpty()) { lock();fail(tr("Jádro nevrátilo příjmovou adresu."));return; }
         QFile file(dir.filePath("relay.json"));
@@ -271,6 +294,8 @@ void NativeWallet::identity() {
             committed=true;
         }
         finish(tr("Peněženka je odemčená."));
+        if (created || (!newlyCreatedAddress.isEmpty() && newlyCreatedAddress==m_address))
+            emit newWalletCreated(m_address);
         refresh();
     });
 }
@@ -445,8 +470,22 @@ void NativeWallet::prepareStake(const QString &amount, int days)
                               {{"kind", "stake"}, {"amount", amountText(value)}, {"days", days}});
 }
 
+bool NativeWallet::pqStakeExclusive()const
+{
+#ifdef CATH_WALLET_PQ_STAKE_SUPPORT
+    const QFileInfo f(dir.filePath("pq-stake-pending.json"));
+    return m_pqStakeOperation||f.exists()||f.isSymLink();
+#else
+    return false;
+#endif
+}
+
 void NativeWallet::prepareWithdrawal(const QString &deposit, int output)
 {
+    if (pqStakeExclusive()) {
+        fail(tr("Nejprve dokonči postkvantovou stakingovou transakci."));
+        return;
+    }
     if (!isOpen() || busy() || !pending.isEmpty() || !m_stakingReady || !stakingSynchronized()) return;
     const auto position = std::find_if(m_stakes.cbegin(), m_stakes.cend(), [&](const QVariant &entry) {
         const auto row = entry.toMap();

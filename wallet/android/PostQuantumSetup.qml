@@ -10,6 +10,13 @@ Popup {
     property url selectedBackup: ""
     property url pendingSelection: ""
     property bool pickerReturned: false
+    signal continueProtection()
+    property bool autoGenerateNewWallet: false
+    function openForNewWallet() {
+        if (visible || !controller.newWalletPending || !controller.unlocked) return
+        autoGenerateNewWallet = true
+        open()
+    }
 
     function completePicker(stage, destination) {
         if (!controller.waitingForPicker || controller.stage !== stage) return
@@ -38,19 +45,31 @@ Popup {
     height: Math.min(implicitHeight, parent.height - 20)
     padding: 16
     background: Rectangle { color: "#fff8e9"; border.color: "#83694b"; radius: 8 }
-    onOpened: { selectedBackup = ""; recoveryInput.clear(); controller.reset() }
+    onOpened: {
+        selectedBackup = ""; recoveryInput.clear(); controller.reset()
+        if (autoGenerateNewWallet && controller.stage === 0 && controller.backupState === 0)
+            controller.generate()
+        else if (controller.stage === 0 && controller.backupState === 2 && !controller.verifiedThisSession)
+            controller.beginRestore()
+        autoGenerateNewWallet = false
+    }
     onClosed: {
         saver.close(); picker.close()
         pendingSelection = ""; pickerReturned = false; selectedBackup = ""
-        recoveryInput.clear(); recorded.checked = false; controller.reset()
+        autoGenerateNewWallet = false; recoveryInput.clear(); recorded.checked = false; controller.reset()
     }
     Connections {
         target: wizard.controller
+        function onWalletSessionChanged() {
+            if (wizard.visible) wizard.close()
+        }
         function onChanged() {
             if (!wizard.visible) return
             if (!wizard.controller.unlocked) {
                 recoveryInput.clear()
-                if (!wizard.controller.waitingForPicker) wizard.close()
+                if (!wizard.controller.waitingForPicker &&
+                        wizard.controller.stage !== 2 && wizard.controller.stage !== 3)
+                    wizard.close()
             } else if (wizard.controller.stage === 0 && wizard.pickerReturned) {
                 wizard.close()
             } else {
@@ -89,6 +108,15 @@ Popup {
             width: wizard.availableWidth
             spacing: 10
             Body { text: qsTr("Postkvantová záloha"); font.bold: true; font.pixelSize: 20 }
+            Body {
+                visible: wizard.controller.newWalletPending
+                text: qsTr("Nová peněženka: připravujeme nezávislý postkvantový klíč. Dokonči jeho zálohu. Soukromé PQ převody zatím nejsou aktivní a samotná záloha nechrání běžné příchozí mince.")
+            }
+            Action {
+                visible: wizard.controller.stage === 3
+                text: qsTr("Pokračovat k ochraně mincí")
+                onClicked: { wizard.close(); wizard.continueProtection() }
+            }
             Body {
                 visible: wizard.controller.stage === 0
                 text: wizard.controller.backupState === 3 ?
@@ -151,6 +179,13 @@ Popup {
                 text: wizard.selectedBackup.toString().length ? qsTr("Vybrat jiný soubor") : qsTr("Vybrat záložní soubor")
                 onClicked: if (wizard.controller.beginPicker()) picker.open()
             }
+            Body {
+                objectName: "pqSelectedFileStatus"
+                visible: wizard.controller.stage === 2
+                text: wizard.selectedBackup.toString().length ?
+                    qsTr("Soubor je vybraný. Vlož původní dlouhý PQ kód (78 znaků), nikoli heslo nebo 25 slov.") :
+                    qsTr("Nejprve vyber původní soubor .cathpq.")
+            }
             BookField {
                 id: recoveryInput; objectName: "pqVerifyCode"
                 Layout.fillWidth: true
@@ -163,9 +198,24 @@ Popup {
                 onAccepted: if (verify.enabled) verify.clicked()
             }
             Action {
+                objectName: "pqPasteCode"
+                visible: wizard.controller.stage === 2
+                enabled: wizard.controller.unlocked && recoveryInput.canPaste
+                text: qsTr("Vložit obnovovací kód")
+                onClicked: { recoveryInput.forceActiveFocus(); recoveryInput.selectAll(); recoveryInput.paste() }
+            }
+            Body {
+                objectName: "pqCodeStatus"
+                visible: wizard.controller.stage === 2 && recoveryInput.text.length > 0
+                color: wizard.controller.validRecoveryCode(recoveryInput.text) ? "#395c35" : "#812d21"
+                text: wizard.controller.validRecoveryCode(recoveryInput.text) ?
+                    qsTr("Formát kódu je v pořádku. Ještě ověř soubor a klíč.") :
+                    qsTr("Kód je neúplný nebo chybný. Vlož celý původní PQ kód.")
+            }
+            Action {
                 id: verify; objectName: "pqVerify"
                 visible: wizard.controller.stage === 2
-                enabled: recoveryInput.text.length > 0 && wizard.selectedBackup.toString().length > 0
+                enabled: wizard.controller.unlocked && wizard.controller.validRecoveryCode(recoveryInput.text) && wizard.selectedBackup.toString().length > 0
                 text: qsTr("Ověřit obnovení klíče")
                 onClicked: {
                     if (wizard.controller.restore(wizard.selectedBackup, recoveryInput.text)) {
@@ -193,10 +243,20 @@ Popup {
                     case "save": return qsTr("Soubor se nepodařilo bezpečně uložit. Vyber nové prázdné umístění.")
                     case "persist": return qsTr("Ověření se nepodařilo uložit do této peněženky.")
                     case "saved-persist": return qsTr("Soubor je uložený, ale místní stav se nepodařilo zapsat. Nezakládej další klíč; ověř právě uloženou zálohu.")
-                    case "restore": return qsTr("Obnova se nezdařila. Zkontroluj soubor, kód a vybranou peněženku.")
+                    case "file-read": return qsTr("Android nebo úložiště soubor neumožnilo přečíst. Vyber stejný soubor znovu.")
+                    case "file-format": return qsTr("Soubor nemá správný formát CATH PQ zálohy.")
+                    case "code-format": return qsTr("Kód je neúplný nebo chybný. Vlož celý původní PQ kód.")
+                    case "identity-mismatch": return qsTr("Tento soubor patří jinému PQ klíči. Použij původní zálohu této peněženky.")
+                    case "restore": return qsTr("Soubor a kód netvoří platnou dvojici nebo je záloha poškozena.")
                     default: return ""
                     }
                 }
+            }
+            Action {
+                objectName: "pqContinueProtection"
+                visible: wizard.controller.stage === 3
+                text: qsTr("Pokračovat k ochraně mincí")
+                onClicked: { wizard.close(); wizard.continueProtection() }
             }
             Action { objectName: "pqWizardClose"; text: qsTr("Zavřít"); onClicked: wizard.close() }
         }
