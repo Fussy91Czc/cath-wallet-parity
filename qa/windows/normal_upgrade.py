@@ -11,6 +11,7 @@ import ctypes
 from ctypes import wintypes
 import datetime
 import hashlib
+import http.client
 import http.server
 import json
 import os
@@ -22,6 +23,7 @@ import socket
 import ssl
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.request
@@ -50,9 +52,12 @@ def sha(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
-def ps(code):
-    process = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", code], capture_output=True, timeout=30)
-    require(process.returncode == 0, "Windows preflight command failed")
+def ps(code, label="Windows preflight command", timeout=30):
+    try:
+        process = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", code], capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise QAError(label + " timed out") from None
+    require(process.returncode == 0, label + " failed")
     return process.stdout.decode("utf-8-sig", errors="replace").strip()
 
 
@@ -306,13 +311,20 @@ def create_fixture(root, bundle, walletdir, password, env):
 
 
 class LocalUpdateFeed:
-    def __init__(self, root, package):
+    def __init__(self, root, package, report):
         self.root, self.package = root, package
         self.requests = []; self.thumbprint = None; self.server = None; self.hosts_before = None; self.hosts_after = None
         self.server_started = False
+        self.trust_attempted = False
+        self.evidence = {"step": "not-started", "passed": [], "trust_store": "LocalMachine/Root"}
+        report["https_fixture"] = self.evidence
         self.hosts = Path(os.environ["SystemRoot"]) / "System32/drivers/etc/hosts"
 
     def start(self):
+        self.evidence["step"] = "existing-admin-token"
+        require(ps("([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)", "Existing runner administrator-token check") == "True", "Fixture requires the runner's existing administrator token; elevation is not attempted")
+        self.evidence["passed"].append("existing-admin-token")
+        self.evidence["step"] = "certificate-generation"
         from cryptography import x509
         from cryptography.hazmat.primitives import hashes, serialization
         from cryptography.hazmat.primitives.asymmetric import rsa
@@ -322,7 +334,10 @@ class LocalUpdateFeed:
         subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "CATH disposable Windows QA CA")])
         cert = (x509.CertificateBuilder().subject_name(subject).issuer_name(subject).public_key(key.public_key())
                 .serial_number(x509.random_serial_number()).not_valid_before(now-datetime.timedelta(minutes=5)).not_valid_after(now+datetime.timedelta(hours=3))
-                .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True).sign(key, hashes.SHA256()))
+                .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
+                .add_extension(x509.KeyUsage(digital_signature=False, content_commitment=False, key_encipherment=False,
+                                            data_encipherment=False, key_agreement=False, key_cert_sign=True,
+                                            crl_sign=True, encipher_only=False, decipher_only=False), critical=True).sign(key, hashes.SHA256()))
         serverkey = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         servercert = (x509.CertificateBuilder().subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "lajkto.eu")]))
                       .issuer_name(subject).public_key(serverkey.public_key()).serial_number(x509.random_serial_number())
@@ -330,11 +345,24 @@ class LocalUpdateFeed:
                       .add_extension(x509.SubjectAlternativeName([x509.DNSName("lajkto.eu")]), critical=False)
                       .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]), critical=False).sign(key, hashes.SHA256()))
         self.thumbprint = cert.fingerprint(hashes.SHA1()).hex()
-        ca_path = self.root / "qa-root.pem"; ca_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+        ca_path = self.root / "qa-root.cer"; ca_path.write_bytes(cert.public_bytes(serialization.Encoding.DER))
         certpath = self.root / "qa-server.pem"; certpath.write_bytes(servercert.public_bytes(serialization.Encoding.PEM))
         keypath = self.root / "qa-server-key.pem"; keypath.write_bytes(serverkey.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
-        run = subprocess.run(["certutil.exe", "-user", "-addstore", "Root", str(ca_path)], capture_output=True, timeout=20)
-        require(run.returncode == 0, "Disposable QA trust installation failed")
+        self.evidence["step"] = "ca-absence-check"
+        store_path = "Cert:\\LocalMachine\\Root\\" + self.thumbprint
+        require(ps("Test-Path -Path '" + store_path + "'", "QA CA absence check") == "False", "Exact QA CA already exists; refusing to alter it")
+        self.evidence["step"] = "ca-import-and-thumbprint-verification"
+        # Set before the import so cleanup also covers a partial import/timeout.
+        self.trust_attempted = True
+        certificate_path = str(ca_path).replace("'", "''")
+        imported = ps("$ErrorActionPreference='Stop'; $c=@(Import-Certificate -FilePath '" + certificate_path
+                      + "' -CertStoreLocation 'Cert:\\LocalMachine\\Root' -Confirm:$false -ErrorAction Stop); "
+                      + "if ($c.Count -ne 1 -or $c[0].Thumbprint -ne '" + self.thumbprint + "') { throw 'QA thumbprint mismatch' }; "
+                      + "(Get-Item -Path '" + store_path + "' -ErrorAction Stop).Thumbprint",
+                      "QA LocalMachine CA import", timeout=20)
+        require(imported.lower() == self.thumbprint, "Imported QA CA identity mismatch")
+        self.evidence["passed"].append("ca-import-and-thumbprint-verification")
+        self.evidence["step"] = "temporary-hosts-entry"
         self.hosts_before = self.hosts.read_bytes()
         require(not re.search(rb"(?im)^\s*[^#\r\n]+\blajkto\.eu\b", self.hosts_before), "Runner already has a lajkto host override")
         self.hosts_after = self.hosts_before + b"\r\n127.0.0.1 lajkto.eu # CATH disposable runner QA\r\n"
@@ -345,10 +373,10 @@ class LocalUpdateFeed:
                 self.send_error(503)
             def do_GET(self):
                 if self.path == "/cath/mainnet/":
-                    body = ('<html><a href="/cath/downloads/' + NEW_NAME + '">Windows 1.0.33</a><a href="/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage">Different platform</a></html>').encode()
+                    body = ('<html data-cath-disposable-qa="1"><a href="/cath/downloads/' + NEW_NAME + '">Windows 1.0.33</a><a href="/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage">Different platform</a></html>').encode()
                     owner.requests.append({"route": "update-feed", "browser": False})
                     self.send_response(200); self.send_header("Content-Type", "text/html"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
-                elif self.path == "/cath/downloads/" + NEW_NAME:
+                elif self.path == "/cath/downloads/" + NEW_NAME and owner.package is not None:
                     browser = "Mozilla/" in self.headers.get("User-Agent", "")
                     entry = {"route": "candidate-download", "browser": browser, "bytes_served": 0}; owner.requests.append(entry)
                     self.send_response(200); self.send_header("Content-Type", "application/zip")
@@ -363,26 +391,84 @@ class LocalUpdateFeed:
                     self.send_error(404)
             def log_message(self, *_):
                 pass
+        self.evidence["step"] = "loopback-https-listener"
         self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 443), Handler)
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); context.load_cert_chain(certpath, keypath)
         self.server.socket = context.wrap_socket(self.server.socket, server_side=True)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.server_started = True
         require(socket.gethostbyname("lajkto.eu") == "127.0.0.1", "Disposable hostname override not effective")
+        self.evidence["passed"].append("loopback-https-listener")
+        self.evidence["step"] = "ready"
+
+    def verify_https(self):
+        self.evidence["step"] = "verified-https-request"
+        context = ssl.create_default_context()
+        require(context.verify_mode == ssl.CERT_REQUIRED and context.check_hostname, "TLS verification is not enabled")
+        connection = http.client.HTTPSConnection("lajkto.eu", 443, context=context, timeout=10)
+        try:
+            connection.connect()
+            require(connection.sock.getpeername()[0] == "127.0.0.1", "HTTPS preflight connected outside the fixture")
+            connection.request("GET", "/cath/mainnet/")
+            response = connection.getresponse(); body = response.read(16385)
+            require(response.status == 200 and len(body) <= 16384 and b'data-cath-disposable-qa="1"' in body, "Verified HTTPS fixture response mismatch")
+        finally:
+            connection.close()
+        self.evidence["passed"].append("default-trust-and-hostname-verified-https")
+        self.evidence["step"] = "ready"
 
     def close(self):
-        if self.server:
-            if self.server_started:
-                self.server.shutdown()
-            self.server.server_close()
-        if self.hosts_after is not None:
-            require(self.hosts.read_bytes() == self.hosts_after, "Hosts changed concurrently; refusing blind restore")
-            self.hosts.write_bytes(self.hosts_before)
-        if self.thumbprint:
-            result = subprocess.run(["certutil.exe", "-user", "-delstore", "Root", self.thumbprint], capture_output=True, timeout=20)
-            require(result.returncode == 0, "Disposable CA removal failed")
-        for name in ("qa-root.pem", "qa-server.pem", "qa-server-key.pem"):
-            (self.root / name).unlink(missing_ok=True)
+        failures = []
+        def cleanup(label, action):
+            try:
+                action()
+                self.evidence.setdefault("cleanup_passed", []).append(label)
+            except Exception as error:
+                item = {"step": label, "failure_type": type(error).__name__}
+                if isinstance(error, QAError):
+                    item["failure"] = str(error)
+                failures.append(item)
+        def stop_server():
+            if self.server:
+                if self.server_started:
+                    self.server.shutdown()
+                self.server.server_close()
+        def restore_hosts():
+            if self.hosts_after is not None:
+                require(self.hosts.read_bytes() == self.hosts_after, "Hosts changed concurrently; refusing blind restore")
+                self.hosts.write_bytes(self.hosts_before)
+                require(self.hosts.read_bytes() == self.hosts_before, "Hosts restoration verification failed")
+        def remove_trust():
+            if self.trust_attempted:
+                store_path = "Cert:\\LocalMachine\\Root\\" + self.thumbprint
+                removed = ps("$ErrorActionPreference='Stop'; if (Test-Path -Path '" + store_path
+                             + "') { Remove-Item -Path '" + store_path + "' -Confirm:$false -ErrorAction Stop }; "
+                             + "Test-Path -Path '" + store_path + "'", "QA LocalMachine CA removal", timeout=20)
+                require(removed == "False", "QA CA remains in the trust store")
+        cleanup("loopback-listener-close", stop_server)
+        cleanup("original-hosts-restore", restore_hosts)
+        cleanup("exact-ca-remove-and-verify-absent", remove_trust)
+        for name in ("qa-root.cer", "qa-server.pem", "qa-server-key.pem"):
+            cleanup("delete-" + name, lambda name=name: (self.root / name).unlink(missing_ok=True))
+        if failures:
+            self.evidence["cleanup_failures"] = failures
+            raise QAError("Disposable HTTPS fixture cleanup did not complete")
+
+
+def https_fixture_preflight(root, report):
+    # Keep generate's required-new root absent. No wallet/package is needed.
+    with tempfile.TemporaryDirectory(prefix=root.name + "-https-preflight-", dir=root.parent) as directory:
+        fixture = LocalUpdateFeed(Path(directory), None, report)
+        try:
+            fixture.start()
+            fixture.verify_https()
+        finally:
+            primary_error = sys.exc_info()[0] is not None
+            try:
+                fixture.close()
+            except Exception:
+                if not primary_error:
+                    raise
 
 
 class WalletGui:
@@ -547,13 +633,15 @@ def run(root, report):
     address = create_fixture(root, oldbundle, walletdir, password, env)
     keypath = walletdir / "cath.keys"; key_hash = sha(keypath); file_id = keypath.stat().st_ino
     report["passed"].append("old-offline-synthetic-wallet-created")
-    feed = LocalUpdateFeed(root, newzip); gui = None; browser = None
+    feed = LocalUpdateFeed(root, newzip, report); gui = None; browser = None
     downloads = folder(0x28) / "Downloads"; downloads.mkdir(exist_ok=True)
     downloaded = downloads / NEW_NAME
     require(not downloaded.exists(), "Candidate already exists in browser downloads")
     try:
         report["phase"] = "disposable-https-fixture"
         feed.start()
+        feed.verify_https()
+        feed.requests.clear()  # The later update assertion must come from the GUI.
         report["phase"] = "old-normal-gui-unlock"
         gui = WalletGui(oldbundle / "cath-wallet.exe", env)
         gui.unlock(password, walletdir, address)
@@ -620,13 +708,19 @@ def run(root, report):
                       internet_origin_marker_preserved=True, normal_shell_startup=True, child_environment_verified=True,
                       rpc_listener_owned_by_active_gui=True, old_gui_rpc_closed_before_upgrade=True)
     finally:
-        if gui:
-            stop_owned(gui.process)
-        stop_owned(browser)
-        feed.close()
-        downloaded.unlink(missing_ok=True)
-        require((dataroot / "disposable-qa-owner.txt").read_text() == os.environ["GITHUB_RUN_ID"], "Synthetic-profile ownership marker mismatch")
-        shutil.rmtree(dataroot)
+        primary_error = sys.exc_info()[0] is not None
+        cleanup_errors = []
+        def cleanup(label, action):
+            try:
+                action()
+            except Exception as error:
+                item = {"operation": label, "failure_type": type(error).__name__}
+                if isinstance(error, QAError):
+                    item["failure"] = str(error)
+                cleanup_errors.append(item)
+        def remove_profile():
+            require((dataroot / "disposable-qa-owner.txt").read_text() == os.environ["GITHUB_RUN_ID"], "Synthetic-profile ownership marker mismatch")
+            shutil.rmtree(dataroot)
         def delete_reg(path):
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, path, 0, winreg.KEY_ALL_ACCESS) as key:
                 children = []
@@ -638,7 +732,17 @@ def run(root, report):
             for name in children:
                 delete_reg(path + "\\" + name)
             winreg.DeleteKey(winreg.HKEY_CURRENT_USER, path)
-        delete_reg(regpath)
+        if gui:
+            cleanup("stop-owned-gui", lambda: stop_owned(gui.process))
+        cleanup("stop-owned-browser", lambda: stop_owned(browser))
+        cleanup("https-fixture-teardown", feed.close)
+        cleanup("remove-downloaded-candidate", lambda: downloaded.unlink(missing_ok=True))
+        cleanup("remove-owned-synthetic-profile", remove_profile)
+        cleanup("remove-created-settings", lambda: delete_reg(regpath))
+        if cleanup_errors:
+            report["cleanup_failures"] = cleanup_errors
+            if not primary_error:
+                raise QAError("QA cleanup did not complete")
 
 
 def main():
@@ -655,17 +759,31 @@ def main():
     args = parser.parse_args(); root = args.directory
     if args.preflight_only:
         # Intentionally do not create the QA directory: generate owns its
-        # exclusive creation only after the actual desktop has been verified.
+        # exclusive creation after desktop and disposable HTTPS setup are proven.
+        result = {"preflight": "blocked", "phase": "environment-preflight", "antivirus_clearance_claimed": False}
         try:
             state = preflight(root)
-            print(json.dumps({"preflight": "pass", "defender_baseline": state, "antivirus_clearance_claimed": False}))
+            result["defender_before"] = state
+            result["phase"] = "https-fixture-setup-and-teardown"
+            https_fixture_preflight(root, result)
+            result["defender_after"] = defender_state()
+            result["defender_unchanged"] = result["defender_after"] == state
+            require(result["defender_unchanged"], "Defender state changed during preflight")
+            require(not root.exists(), "HTTPS preflight created the future private candidate directory")
+            result.update(preflight="pass", phase="complete")
         except Exception as error:
-            result = {"preflight": "blocked", "failure_type": type(error).__name__}
+            result["failure_type"] = type(error).__name__
             if isinstance(error, QAError):
                 result["failure"] = str(error)
-            print(json.dumps(result))
-            raise SystemExit(1)
-        return
+        finally:
+            if "defender_before" in result and "defender_after" not in result:
+                try:
+                    result["defender_after"] = defender_state()
+                    result["defender_unchanged"] = result["defender_after"] == result["defender_before"]
+                except Exception:
+                    result["defender_after_unavailable"] = True
+        print(json.dumps(result))
+        raise SystemExit(0 if result["preflight"] == "pass" else 1)
     report = {"scope": "Exact Windows normal-mode GUI upgrade in disposable GitHub runner", "status": "blocked", "passed": [], "public_release": False}
     try:
         run(root, report)

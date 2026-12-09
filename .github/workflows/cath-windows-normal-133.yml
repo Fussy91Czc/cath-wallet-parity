@@ -44,11 +44,24 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check cryptography==51.0.1 requests==2.34.2 pywinauto==0.6.9 psutil==7.0.0 pillow==11.3.0
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Check the real hosted desktop before requesting private bytes
+      - name: Check the desktop and complete HTTPS fixture before private bytes
+        timeout-minutes: 3
         shell: pwsh
         run: |
-          python qa/windows/normal_upgrade.py --directory "$env:CATH_QA_DIRECTORY" --preflight-only
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $qaPreflightResult = & python qa/windows/normal_upgrade.py --directory "$env:CATH_QA_DIRECTORY" --preflight-only
+          $qaPreflightExit = $LASTEXITCODE
+          $qaPreflightResult | Set-Content -LiteralPath "${env:CATH_QA_DIRECTORY}-preflight.json" -Encoding utf8
+          $qaPreflightResult | Write-Output
+          if ($qaPreflightExit -ne 0) { exit $qaPreflightExit }
+      - name: Retain the sanitized preflight result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cath-windows-133-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CATH_QA_DIRECTORY }}-preflight.json
+          if-no-files-found: warn
+          retention-days: 7
+          overwrite: false
       - name: Generate the one-run recipient
         shell: pwsh
         run: |
@@ -83,7 +96,8 @@ jobs:
         with:
           name: cath-windows-133-normal-results-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            ${{ env.CATH_QA_DIRECTORY }}/results/*.json
+            ${{ env.CATH_QA_DIRECTORY }}/results/private-delivery.json
+            ${{ env.CATH_QA_DIRECTORY }}/results/normal-gui-upgrade.json
             ${{ env.CATH_QA_DIRECTORY }}/results/01-old-receive.png
             ${{ env.CATH_QA_DIRECTORY }}/results/02-old-update-offer.png
             ${{ env.CATH_QA_DIRECTORY }}/results/03-new-receive.png
@@ -99,3 +113,4 @@ jobs:
           if (-not $qaDirectory.StartsWith($qaTemporaryRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unexpected QA directory' }
           if ((Split-Path $qaDirectory -Leaf) -ne "cath-windows-133-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT") { throw 'Unexpected QA directory name' }
           if (Test-Path -LiteralPath $qaDirectory) { Remove-Item -LiteralPath $qaDirectory -Recurse -Force }
+          if (Test-Path -LiteralPath "${qaDirectory}-preflight.json") { Remove-Item -LiteralPath "${qaDirectory}-preflight.json" -Force }
