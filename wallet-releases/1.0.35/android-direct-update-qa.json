@@ -1,0 +1,893 @@
+{
+  "schema_version": 2,
+  "result": "PASS_OPERATOR_ASSISTED_CONTROLLED_QA",
+  "created_at_utc": "2026-12-09T15:51:03.810310+00:00",
+  "source_commit": "92f862ff266f7f64adf64ef01789e1788aa99c95",
+  "execution": {
+    "controller_exit": 0,
+    "controller_pid": 3116,
+    "controller_started_at_utc": "2026-12-09T15:22:19.109563+00:00",
+    "controller_finished_at_utc": "2026-12-09T15:48:59.079015+00:00",
+    "actual_process_exit_observed": true,
+    "controller_action_failed_count": 1,
+    "required_workflow_action_failed_count": 0,
+    "fully_unattended_run": false,
+    "operator_continuation_after_diagnostic_timeout": true,
+    "non_required_diagnostic_failures": [
+      {
+        "file": "response-016.json",
+        "error": "TimeoutExpired",
+        "message": "Command '['L:\\\\Dev\\\\CATH\\\\Wallet\\\\qa\\\\cath-android-runtime\\\\sdk\\\\platform-tools\\\\adb.exe', '-P', '5135', '-s', 'emulator-5636', 'shell', 'sh', '-c', 'logcat -d -t 800 | grep -E \"ReferenceError|TypeError|qt.qml|QQml|QML\" | tail -60']' timed out after 60 seconds"
+      }
+    ],
+    "execution_method": "Owned detached Windows process; final exit observed from original process handle."
+  },
+  "artifacts": {
+    "old": {
+      "filename": "CATH-Wallet-Android-arm64-1.0.34.apk",
+      "package": "eu.lajkto.cathwallet",
+      "version_name": "1.0.34",
+      "version_code": 134,
+      "bytes": 47046833,
+      "sha256": "699250269893bf25606a45391c4c8bd2c100d323812d2f5bc9b511f3d9cc7f92"
+    },
+    "new": {
+      "filename": "CATH-Wallet-Android-arm64-1.0.35.apk",
+      "package": "eu.lajkto.cathwallet",
+      "version_name": "1.0.35",
+      "version_code": 135,
+      "bytes": 47059121,
+      "sha256": "0ab0b45e18bf3f1f00691d79b20c745f6589e0a0cc192c64522337836cf96d07"
+    },
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb",
+    "same_original_publisher_certificate": true,
+    "downloaded_cached_and_installed_apk_hashes_equal_new_sha256": true
+  },
+  "scope": {
+    "synthetic_zero_funds_wallet_only": true,
+    "apk_modified_or_test_resigned": false,
+    "physical_device_test": false,
+    "production_feed_changed_by_test": false,
+    "actual_mainnet_transaction": false,
+    "funded_pq_migration_exercised": false,
+    "synthetic_v1_journal_across_android_update_exercised": false
+  },
+  "environment": {
+    "android_api": 35,
+    "system_image": "google_apis/x86_64 with ARM64 translation",
+    "resolution": [
+      390,
+      844
+    ],
+    "graphics": "SwiftShader",
+    "dedicated_ports": [
+      5135,
+      5636,
+      5637,
+      8455
+    ],
+    "https_original_hostname": "lajkto.eu",
+    "tls_certificate_and_hostname_verification_enabled": true,
+    "apk_pinned_signer_verification_enabled": true,
+    "temporary_qa_ca": "Guest-only CA and hosts namespace binds; host trust unchanged; guest VM destroyed."
+  },
+  "checks": [
+    {
+      "id": "initial_public_34",
+      "status": "pass",
+      "detail": "Exact official .34 SHA/size installed as baseline; version1.0.34/code134."
+    },
+    {
+      "id": "actual_old_wallet_update_button",
+      "status": "visual_pass",
+      "detail": "Actual old Check for updates tap generated HTTPS GET /cath/mainnet/; old UI offered1.0.35."
+    },
+    {
+      "id": "actual_download_manager",
+      "status": "pass",
+      "detail": "DownloadManager reported SUCCESS; exact signed .35 APK delivered over controlled HTTPS."
+    },
+    {
+      "id": "old_wallet_candidate_verifier",
+      "status": "visual_pass",
+      "detail": "Unmodified .34 displayed verified update ready and Install verified update; cached SHA equals candidate."
+    },
+    {
+      "id": "system_install_source_permission",
+      "status": "visual_pass",
+      "detail": "System identified existing CATH1.0.34; Allow from this source enabled through observed UI."
+    },
+    {
+      "id": "actual_system_installer",
+      "status": "visual_pass",
+      "detail": "System Update confirmation and App installed seen; installer com.google.android.packageinstaller."
+    },
+    {
+      "id": "version_and_install_identity",
+      "status": "pass",
+      "detail": "1.0.35/code135 installed; UID,dataDir,firstInstallTime unchanged."
+    },
+    {
+      "id": "encrypted_wallet_preserved_before_open",
+      "status": "pass",
+      "detail": "Original encryptedkeys SHA,owner,inode,size compared equal before opening new native engine."
+    },
+    {
+      "id": "native_identity_contact_password",
+      "status": "pass",
+      "detail": "Same RAM-only password reopened .35 native wallet; original address,selfcontact and zero balance matched."
+    },
+    {
+      "id": "actual_gui_unlock",
+      "status": "visual_pass",
+      "detail": "Cold .35 GUI; same password in exact named field; Unlock wallet tapped; reminder dismissed with Not now; unlocked overview shown."
+    },
+    {
+      "id": "final_foreground",
+      "status": "pass",
+      "detail": "CathActivity current focus and top resumed activity, processPID6124."
+    },
+    {
+      "id": "guest_isolation_and_cleanup",
+      "status": "pass",
+      "detail": "Own-AVD identity and IPv4/IPv6 egress guards before every action; synthetic app,VM,privateTLSkeys removed; ownedportsclosed."
+    }
+  ],
+  "installation_identity": {
+    "before": {
+      "version": "1.0.34",
+      "code": "134",
+      "firstInstallTime": "2026-12-09 16:23:58",
+      "uid": "10209",
+      "path": "/data/user/0/eu.lajkto.cathwallet"
+    },
+    "after": {
+      "version": "1.0.35",
+      "code": "135",
+      "firstInstallTime": "2026-12-09 16:23:58",
+      "uid": "10209",
+      "path": "/data/user/0/eu.lajkto.cathwallet"
+    },
+    "installer_package": "com.google.android.packageinstaller"
+  },
+  "encrypted_keys_before_first_new_native_open": {
+    "sha256": "b4a61a2ed011f6d10d6e1b2578483829a9e7052c6882ee0ebd439269021ce6ab",
+    "owner_uid": 10209,
+    "inode": 353524,
+    "bytes": 1705,
+    "matches_old_in_memory_checkpoint": true
+  },
+  "native_wallet_checks": {
+    "version": [
+      "1.0.35",
+      135
+    ],
+    "first_install_time_uid_path_preserved": true,
+    "encrypted_key_bytes_inode_preserved_before_open": true,
+    "same_native_address_synthetic_contact_zero_funds": true
+  },
+  "gui_password_entry": {
+    "synthetic_password_entered": true
+  },
+  "final_foreground": {
+    "results": [
+      "mCurrentFocus=Window{9bf92a0 u0 eu.lajkto.cathwallet/eu.lajkto.cathwallet.CathActivity}\n  mFocusedApp=ActivityRecord{59b4828 u0 eu.lajkto.cathwallet/.CathActivity t10}",
+      "topResumedActivity=ActivityRecord{59b4828 u0 eu.lajkto.cathwallet/.CathActivity t10}",
+      "6124"
+    ]
+  },
+  "cleanup": {
+    "checked_at_utc": "2026-12-09T15:49:47Z",
+    "owned_ports_closed": {
+      "5135": true,
+      "5636": true,
+      "5637": true,
+      "8455": true
+    },
+    "owned_vm_deleted": true,
+    "test_app_uninstalled": true,
+    "test_package_absent_after_uninstall": true,
+    "guest_airplane_mode_before_stop": "1",
+    "guest_wifi_before_stop": "disabled",
+    "private_test_server_keys_deleted": true,
+    "host_trust_store_modified": false,
+    "public_sdk_deleted_or_changed": false,
+    "controller_exit": 0,
+    "actual_process_exit_observed": true
+  },
+  "images": {
+    "old34-verified-update-ready.png": {
+      "sha256": "ffbe2064571f20baf2c0ff477f953752b91f83b7c3fe5cd742badd8f40b0da3b",
+      "bytes": 68379,
+      "width": 390,
+      "height": 844,
+      "qa_png_integrity": "pass_all_chunk_crc32"
+    },
+    "system-update-confirmation.png": {
+      "sha256": "e264d69e9e67e39bc94363dc64b6912156f217f73754d64310559e4d7552c3bc",
+      "bytes": 17724,
+      "width": 390,
+      "height": 844,
+      "qa_png_integrity": "pass_all_chunk_crc32"
+    },
+    "system-update-result.png": {
+      "sha256": "c73cbe2729291a24064bf88cb8986f0dc6d6194f8d7c77b6bbf17ac4b1fcb7f8",
+      "bytes": 144790,
+      "width": 390,
+      "height": 844,
+      "qa_png_integrity": "pass_all_chunk_crc32"
+    },
+    "new35-unlocked-overview.png": {
+      "sha256": "6df7882df17d332510ce5fdbb92285ae67f773960e8348b18e167e75ed4d9c5d",
+      "bytes": 71471,
+      "width": 390,
+      "height": 844,
+      "qa_png_integrity": "pass_all_chunk_crc32"
+    }
+  },
+  "visual_review": {
+    "qa_agent_review": "confirmed_functional_states_with_disclosed_rendering_limit",
+    "parent_independent_review": {
+      "status": "confirmed",
+      "reviewer": "ChatGPT /root",
+      "scope": "All four exact PNGs independently viewed and hash-checked. Old .34 verifier ready, Android existing-app Update and App installed, new v1.0.35 unlocked overview with correct offline Total in wallet verifying.",
+      "limitations": [
+        "SwiftShader diagonal artifacts are visible in unchanged .34 baseline and .35; clean physical-device rendering not qualified.",
+        "Offline verifying text does not itself prove a zero balance; zero funds are separately checked via native engine."
+      ]
+    }
+  },
+  "limitations": [
+    "Physical phone and production feed not tested; controlled HTTPS retained original hostname,TLS verification and exact publisher signature.",
+    "SwiftShader diagonal rendering artifacts present in unchanged .34 baseline and .35.",
+    "GUI balances correctly remain verifying under isolated-network guard; native zero balance, identity and contact preserved separately.",
+    "No funded PQ migration, real mainnet transfer or synthetic Android v1 journal replay performed; separate controller/journal/native-consent tests cover those code contracts.",
+    "One optional logcat diagnostic request timed out because an extra shell wrapper caused the bounded read to wait. It occurred before update qualification, is retained as a failed action, and did not affect any required update step."
+  ],
+  "prior_attempts": [
+    {
+      "id": "optional-logcat-inspection",
+      "status": "diagnostic_timeout",
+      "required_workflow_step": false,
+      "response_file": "response-016.json",
+      "detail": "Extra shell wrapper caused diagnostic logcat wait; 60second timeout retained. Same fixture continued with actual required workflow successful."
+    }
+  ],
+  "raw_evidence": {
+    "qa_driver.py": {
+      "file": "qa_driver.py",
+      "sha256": "e4283e50afe12e4003632bb619579fc482cf03d8118382f7ef00ff4436c8fa3c",
+      "bytes": 18969
+    },
+    "config.json": {
+      "file": "config.json",
+      "sha256": "d4675c39cde01bf5f294bcf3360a5a7ea5686b9e9f8290a6d48e09b6c1a39113",
+      "bytes": 750
+    },
+    "candidate.json": {
+      "file": "candidate.json",
+      "sha256": "d1decfe76007549fa9bc2359f5bc7a12b201208f84e48aba4d7b2e96eebaee61",
+      "bytes": 456
+    },
+    "owner.json": {
+      "file": "owner.json",
+      "sha256": "06ebdaf5f4be8a12ab68bdc7843a5dd28c6e200f254a2dc5751b2ffec10da3af",
+      "bytes": 122
+    },
+    "runner.json": {
+      "file": "runner.json",
+      "sha256": "ba57a3bf7caec328cad79b6b59b3cb6accd6cd4e26b219374eeb69a0923ed644",
+      "bytes": 33
+    },
+    "run.log": {
+      "file": "run.log",
+      "sha256": "3e116c4da01b3b13d0b45b9c6e3c2897b643d4a03ee28a3cb225ef44092651d8",
+      "bytes": 64378
+    },
+    "run.exit": {
+      "file": "run.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "bytes": 1
+    },
+    "direct-update-progress.json": {
+      "file": "direct-update-progress.json",
+      "sha256": "3d5cff776dbd62b08ac422084d85be1b501f420cd00e7b5bdf46164195c53f8a",
+      "bytes": 109937
+    },
+    "https-requests.jsonl": {
+      "file": "https-requests.jsonl",
+      "sha256": "ba40fdb8bafc7c6e39f888c57b81ca37eeef568d4dcf141f2050a429ea8389e9",
+      "bytes": 313
+    },
+    "controller-exit.json": {
+      "file": "controller-exit.json",
+      "sha256": "4ee78c7dd3d5e95c93c7f4da270fd38b1cf9edeb08a75bca7a2b18e765fb7e6d",
+      "bytes": 108
+    },
+    "watch-controller-exit.py": {
+      "file": "watch-controller-exit.py",
+      "sha256": "8f63613ec92e5a12c02fc5af6c4a5b2387001a86d2aaa19a6b48f581fbf9ade2",
+      "bytes": 1167
+    },
+    "cleanup.json": {
+      "file": "cleanup.json",
+      "sha256": "497e5883bde3422293e3f20a48b09ceebf9b0380c465fe5dd5c13ac8e7921628",
+      "bytes": 543
+    },
+    "finish-cleanup.py": {
+      "file": "finish-cleanup.py",
+      "sha256": "5e64cb49296cbe385675612a179d7dab37929072e723b8981d9e03d5480dbb30",
+      "bytes": 1702
+    },
+    "request-001.json": {
+      "file": "request-001.json",
+      "sha256": "557cf267f89d0f2ceb5cc980b565ab29ccbd07f2f14dbfa3bb859bb4368e2416",
+      "bytes": 21
+    },
+    "request-002.json": {
+      "file": "request-002.json",
+      "sha256": "81664105e2343660eb85283e77ca39bb77fd6cdbca81354b278118eeed065ae8",
+      "bytes": 25
+    },
+    "request-003.json": {
+      "file": "request-003.json",
+      "sha256": "82f86ae9eed77456526ea52d71bbd8ee18c7e86cd673b387734a3791446bc9ea",
+      "bytes": 2123
+    },
+    "request-004.json": {
+      "file": "request-004.json",
+      "sha256": "3472ac922356f466e564f1e36d7a184304527a1b7be504770114fb5b2cdb32e1",
+      "bytes": 25
+    },
+    "request-005.json": {
+      "file": "request-005.json",
+      "sha256": "99b6ec34b3a47fe821c73721bfaf0cbbae31acb26c7ff6b3c41ddf65f7371797",
+      "bytes": 28
+    },
+    "request-006.json": {
+      "file": "request-006.json",
+      "sha256": "1c915c3ecd084c2f321bf7844bdbc58aee136ccbb1c24f32ec80796191675aaa",
+      "bytes": 46
+    },
+    "request-007.json": {
+      "file": "request-007.json",
+      "sha256": "a072fccdc96e884326bd1c4c9c1f2eec4587f9181bd683332ebd2c5f2a241480",
+      "bytes": 36
+    },
+    "request-008.json": {
+      "file": "request-008.json",
+      "sha256": "cbddafb2132337c87990ec804db6f86f6c98d7c384a3133a2e7b2c4c4b867d3e",
+      "bytes": 55
+    },
+    "request-009.json": {
+      "file": "request-009.json",
+      "sha256": "e6e784134d46cb808d33eb59af9a0bcea02ad3eb1780387e48e12e8873e8653f",
+      "bytes": 62
+    },
+    "request-010.json": {
+      "file": "request-010.json",
+      "sha256": "e6e784134d46cb808d33eb59af9a0bcea02ad3eb1780387e48e12e8873e8653f",
+      "bytes": 62
+    },
+    "request-011.json": {
+      "file": "request-011.json",
+      "sha256": "d3a1908eeb797b3c64eba8ee7c8eafa754939023a278e1964e63c71ba445d66c",
+      "bytes": 56
+    },
+    "request-012.json": {
+      "file": "request-012.json",
+      "sha256": "e6e784134d46cb808d33eb59af9a0bcea02ad3eb1780387e48e12e8873e8653f",
+      "bytes": 62
+    },
+    "request-013.json": {
+      "file": "request-013.json",
+      "sha256": "e6e784134d46cb808d33eb59af9a0bcea02ad3eb1780387e48e12e8873e8653f",
+      "bytes": 62
+    },
+    "request-014.json": {
+      "file": "request-014.json",
+      "sha256": "047dc1ba7985f4f85b194767279b167c0d118093b1b15ddbce08df3bb606abd0",
+      "bytes": 55
+    },
+    "request-015.json": {
+      "file": "request-015.json",
+      "sha256": "29fcebb926c7b541add3e7d2e4b4a4335b6047f0a0c81cb02ee852a75c8048af",
+      "bytes": 37
+    },
+    "request-016.json": {
+      "file": "request-016.json",
+      "sha256": "da12e7a7c9e37fcc3deea9baeac5483768f331aa4b41fcf831c32afd6f137968",
+      "bytes": 142
+    },
+    "request-017.json": {
+      "file": "request-017.json",
+      "sha256": "d82e3aa97d9f582270bba4f930fb7e3825f0ae34a8bc8ad0bb0f77dd4c5c4e2e",
+      "bytes": 57
+    },
+    "request-018.json": {
+      "file": "request-018.json",
+      "sha256": "8752766213aa962d2d2234a5390ebc47e156f69bb906750b833691e1b547cfca",
+      "bytes": 62
+    },
+    "request-019.json": {
+      "file": "request-019.json",
+      "sha256": "0460166b8332fe640898bb09970787ec8644d26e79b366cbeda0cf5dd7ca8639",
+      "bytes": 56
+    },
+    "request-020.json": {
+      "file": "request-020.json",
+      "sha256": "14239fd5e538b6f294b31dc7e4bcfdcc2c2a2377a6249237a638963001ac1685",
+      "bytes": 30
+    },
+    "request-021.json": {
+      "file": "request-021.json",
+      "sha256": "82f3391485ccde89a69a30f61eba0e6d513878f8e1ae9f47865c90664cfde6b4",
+      "bytes": 20
+    },
+    "request-022.json": {
+      "file": "request-022.json",
+      "sha256": "190da86c86a613b3b83f8b34ca08521b39a358654a6918f67ec88507b135b44f",
+      "bytes": 37
+    },
+    "request-023.json": {
+      "file": "request-023.json",
+      "sha256": "67762df82f66c0977f0f636eaa07e4985e7ee47173e23bbed33bde9be030130f",
+      "bytes": 53
+    },
+    "request-024.json": {
+      "file": "request-024.json",
+      "sha256": "2ea2a0a3fbac09d407cb4af43c2e1d3669422de6fc97b6c69ee141e1e3f586d6",
+      "bytes": 37
+    },
+    "request-025.json": {
+      "file": "request-025.json",
+      "sha256": "02ef24331ca70bd0e12da5ca625faaa09efd36edca0a8ab01c25300d6082f224",
+      "bytes": 57
+    },
+    "request-026.json": {
+      "file": "request-026.json",
+      "sha256": "237fb95d48124844c0640490e7dad40e4d25fd973bbc58448d47157c83a6b0dc",
+      "bytes": 170
+    },
+    "request-027.json": {
+      "file": "request-027.json",
+      "sha256": "8e8ed64293d789f963a5efec5f37947f759f85767974e4729866e1854e9875da",
+      "bytes": 62
+    },
+    "request-028.json": {
+      "file": "request-028.json",
+      "sha256": "2ea2a0a3fbac09d407cb4af43c2e1d3669422de6fc97b6c69ee141e1e3f586d6",
+      "bytes": 37
+    },
+    "request-029.json": {
+      "file": "request-029.json",
+      "sha256": "60a4c2a6ac9712831e475229dc98f012f3f8b99c1cc2e575b7d4309cd2cceb64",
+      "bytes": 67
+    },
+    "request-030.json": {
+      "file": "request-030.json",
+      "sha256": "d138e438570106e57867544b15866489453a6c38f3cfc4472f73e26ffe880797",
+      "bytes": 37
+    },
+    "request-031.json": {
+      "file": "request-031.json",
+      "sha256": "c73986383959779fabf281483d8377e326c3a20519bf2360ac7d350ecadb8ee5",
+      "bytes": 64
+    },
+    "request-032.json": {
+      "file": "request-032.json",
+      "sha256": "1cd8b50ba70216747ea64eac70c8de766599da60a79de1e08e8cfee47c9f6058",
+      "bytes": 35
+    },
+    "request-033.json": {
+      "file": "request-033.json",
+      "sha256": "455d2b1c144c20322e6c55782766725228ff33a0b2eaeeedf248e58b8db0571f",
+      "bytes": 59
+    },
+    "request-034.json": {
+      "file": "request-034.json",
+      "sha256": "2ea2a0a3fbac09d407cb4af43c2e1d3669422de6fc97b6c69ee141e1e3f586d6",
+      "bytes": 37
+    },
+    "request-035.json": {
+      "file": "request-035.json",
+      "sha256": "b1761010d1bc5a7db06a204a595c38870b334a52f71a4fd3cfa162e7965b0467",
+      "bytes": 61
+    },
+    "request-036.json": {
+      "file": "request-036.json",
+      "sha256": "5d47dc5f01a8996f629b4e70347306a7792fd4a3a41b8b93f03ee868a2091682",
+      "bytes": 37
+    },
+    "request-037.json": {
+      "file": "request-037.json",
+      "sha256": "a0b2a41478b691e4174c5f158c85b8365a829f70da7a7e484ed674de87770eff",
+      "bytes": 21
+    },
+    "request-038.json": {
+      "file": "request-038.json",
+      "sha256": "a0b2a41478b691e4174c5f158c85b8365a829f70da7a7e484ed674de87770eff",
+      "bytes": 21
+    },
+    "request-039.json": {
+      "file": "request-039.json",
+      "sha256": "95221fe34c4da0c218fdc02dfb4930f6def1826904cfff76b993b96bfbacbe44",
+      "bytes": 57
+    },
+    "request-040.json": {
+      "file": "request-040.json",
+      "sha256": "323c324dee7321def52e188bf913a2b5d1297920c3a197b8ee3a2f548c692510",
+      "bytes": 55
+    },
+    "request-041.json": {
+      "file": "request-041.json",
+      "sha256": "67c4e47a8b7105819ae539e960a83433475160e86e197af5320f1503f80a6812",
+      "bytes": 341
+    },
+    "request-042.json": {
+      "file": "request-042.json",
+      "sha256": "6009911df1ef856539532ebd774d307ca02757b2e820ff1d8b758c1f8c6393c7",
+      "bytes": 32
+    },
+    "request-043.json": {
+      "file": "request-043.json",
+      "sha256": "6342de09fd4ecaab48b708a15fc182b042698166dcffa9a3fd2d4082eeab4def",
+      "bytes": 152
+    },
+    "request-044.json": {
+      "file": "request-044.json",
+      "sha256": "75c677f363b1a2afa3e685ccc1ce5d7f7c1e851f836926b6da8355457453946c",
+      "bytes": 37
+    },
+    "request-045.json": {
+      "file": "request-045.json",
+      "sha256": "3b104450e22c56465a9512585c57244ab65a41d67487dc9ca8055a04c72b4f2a",
+      "bytes": 20
+    },
+    "request-046.json": {
+      "file": "request-046.json",
+      "sha256": "c9d210a9db79f82ecc5c64330e12bfcfb77766982d544992bee7aa931badd15f",
+      "bytes": 51
+    },
+    "request-047.json": {
+      "file": "request-047.json",
+      "sha256": "4acb92efd58ad5afd304b3d050b3608daaf4b392a9e8c7d7aaa3f998a6803cba",
+      "bytes": 37
+    },
+    "request-048.json": {
+      "file": "request-048.json",
+      "sha256": "aa123f8d21411c41ab7f88e920c7370f3919dcc80ec0ab04a047de65ec885776",
+      "bytes": 52
+    },
+    "request-049.json": {
+      "file": "request-049.json",
+      "sha256": "d71d2c050806ba415f64a9f1f0e93fb2f4be0b5d58a539fa04b4c652733a9d32",
+      "bytes": 34
+    },
+    "request-050.json": {
+      "file": "request-050.json",
+      "sha256": "5d1eb1f2f8228520cced1f5ae9e72bd2a099201821d8b1e24340d5cd3722a3fc",
+      "bytes": 37
+    },
+    "request-051.json": {
+      "file": "request-051.json",
+      "sha256": "bf6e6d08fe59c53e82872c7b1989cce42e18ce9b8f49481cec86e3b182179817",
+      "bytes": 53
+    },
+    "request-052.json": {
+      "file": "request-052.json",
+      "sha256": "5aa87d1b740c5e36336eacd42b9302db31ead3547d35911d30467c8eba173c66",
+      "bytes": 37
+    },
+    "request-053.json": {
+      "file": "request-053.json",
+      "sha256": "6205b2bd952029e16a31cfc95ffee6c54a38e6ea9a08dd6ec75bc9a229a4e0a4",
+      "bytes": 36
+    },
+    "request-054.json": {
+      "file": "request-054.json",
+      "sha256": "707f47a9dd22ab4a1f33f96113dee10134625352137886a53410f97648163308",
+      "bytes": 58
+    },
+    "request-055.json": {
+      "file": "request-055.json",
+      "sha256": "4026a8ef8b65991d97f872d84b3c207c6a8ea69cc2657574ed0e0e874d64a8d8",
+      "bytes": 185
+    },
+    "request-056.json": {
+      "file": "request-056.json",
+      "sha256": "0f34533472716958c45bc615b9471d0b500f680df3d41babbd7f24bd528dac5b",
+      "bytes": 357
+    },
+    "request-057.json": {
+      "file": "request-057.json",
+      "sha256": "2bcc337a33841b5a2c00408b09d907a8ee77f6a65fc8dfde007d2d6bccc839dd",
+      "bytes": 18
+    },
+    "response-001.json": {
+      "file": "response-001.json",
+      "sha256": "fa85c5d2b6d22eb6ce4f9770eb8f9fb13217b73af58549e8f7146ff23d0051de",
+      "bytes": 155
+    },
+    "response-002.json": {
+      "file": "response-002.json",
+      "sha256": "e179686b2ddca201f7c124023edfbb9ed90fe576a041a8e99c328c2862c19143",
+      "bytes": 24
+    },
+    "response-003.json": {
+      "file": "response-003.json",
+      "sha256": "b26405673be3ab11cb5c992ba3fac80b4ef1927f77b0528e45e4d526dc92a769",
+      "bytes": 637
+    },
+    "response-004.json": {
+      "file": "response-004.json",
+      "sha256": "77a7478692d41a382cd83b24c04bc497c677db0fa7984123955568c397253d2b",
+      "bytes": 385
+    },
+    "response-005.json": {
+      "file": "response-005.json",
+      "sha256": "5fb9134edc87771642a1524caaab34f6cd24da9777e9062a23345f1f2dfe61d5",
+      "bytes": 80
+    },
+    "response-006.json": {
+      "file": "response-006.json",
+      "sha256": "9aee409bf10257733d409d8eaa181f06489c00585231b02407b38fc2c5e25224",
+      "bytes": 2877
+    },
+    "response-007.json": {
+      "file": "response-007.json",
+      "sha256": "abb96ff99861a54abea61800a5b5c7e0568c666269a8a5cbe97130dca116720a",
+      "bytes": 42
+    },
+    "response-008.json": {
+      "file": "response-008.json",
+      "sha256": "b2c400db09802542ec41b3011f98c15d4a2292f5bb30ec4d711ba59d72f55f15",
+      "bytes": 4739
+    },
+    "response-009.json": {
+      "file": "response-009.json",
+      "sha256": "dc891511adda27180eec73c7f0842d1f5e96e748bff6fe6706f00c3fe2edba50",
+      "bytes": 63
+    },
+    "response-010.json": {
+      "file": "response-010.json",
+      "sha256": "dc891511adda27180eec73c7f0842d1f5e96e748bff6fe6706f00c3fe2edba50",
+      "bytes": 63
+    },
+    "response-011.json": {
+      "file": "response-011.json",
+      "sha256": "38308309daa5d457faae0df20f6ade02de16a182bbc6c35f90b4b0846c14bc82",
+      "bytes": 4720
+    },
+    "response-012.json": {
+      "file": "response-012.json",
+      "sha256": "dc891511adda27180eec73c7f0842d1f5e96e748bff6fe6706f00c3fe2edba50",
+      "bytes": 63
+    },
+    "response-013.json": {
+      "file": "response-013.json",
+      "sha256": "dc891511adda27180eec73c7f0842d1f5e96e748bff6fe6706f00c3fe2edba50",
+      "bytes": 63
+    },
+    "response-014.json": {
+      "file": "response-014.json",
+      "sha256": "8f8319ddca8dd8a8d74905ea25511805748aaf19a5f279955dcc02af9afd87c3",
+      "bytes": 4720
+    },
+    "response-015.json": {
+      "file": "response-015.json",
+      "sha256": "bb453d704ed8207aa6d25fca0106dd74300a7a70b3b73845dcaaa53700fa4069",
+      "bytes": 43
+    },
+    "response-016.json": {
+      "file": "response-016.json",
+      "sha256": "930c6d9306278895044d872c7ab333a5b5520587c9f48689a996b0cc87e4d646",
+      "bytes": 329
+    },
+    "response-017.json": {
+      "file": "response-017.json",
+      "sha256": "8f8319ddca8dd8a8d74905ea25511805748aaf19a5f279955dcc02af9afd87c3",
+      "bytes": 4720
+    },
+    "response-018.json": {
+      "file": "response-018.json",
+      "sha256": "4c3ee0ebbdb4396ce87582a1564fe331cabae2915d53e40655e158af25d65bc5",
+      "bytes": 63
+    },
+    "response-019.json": {
+      "file": "response-019.json",
+      "sha256": "8d2cd2db51b3cfb97a77c6292f299c46e2f3b85a0d7890ca47a0d4ceae244ae0",
+      "bytes": 4704
+    },
+    "response-020.json": {
+      "file": "response-020.json",
+      "sha256": "d5f5a8ce81e8d1cf448beb09ec5018a8adb5d7534280c32738a1b6b4dc507287",
+      "bytes": 191
+    },
+    "response-021.json": {
+      "file": "response-021.json",
+      "sha256": "6ef419e643971615b1d1af302e44512e621d8848b52d9771135bf7a87dc51e35",
+      "bytes": 30
+    },
+    "response-022.json": {
+      "file": "response-022.json",
+      "sha256": "429cda87818056da74d881b6b230798977552e045729c848eb27fdf9788750e0",
+      "bytes": 43
+    },
+    "response-023.json": {
+      "file": "response-023.json",
+      "sha256": "8d2cd2db51b3cfb97a77c6292f299c46e2f3b85a0d7890ca47a0d4ceae244ae0",
+      "bytes": 4704
+    },
+    "response-024.json": {
+      "file": "response-024.json",
+      "sha256": "85228c751c6e7d53261669710b41bcbd8db639e80bd43176026c60612e553338",
+      "bytes": 43
+    },
+    "response-025.json": {
+      "file": "response-025.json",
+      "sha256": "8d2cd2db51b3cfb97a77c6292f299c46e2f3b85a0d7890ca47a0d4ceae244ae0",
+      "bytes": 4704
+    },
+    "response-026.json": {
+      "file": "response-026.json",
+      "sha256": "8be580bcee1b7e36f19edad6574be17190f14e47ad81e0c7cbdc50db573e3d68",
+      "bytes": 647
+    },
+    "response-027.json": {
+      "file": "response-027.json",
+      "sha256": "8d2cd2db51b3cfb97a77c6292f299c46e2f3b85a0d7890ca47a0d4ceae244ae0",
+      "bytes": 4704
+    },
+    "response-028.json": {
+      "file": "response-028.json",
+      "sha256": "85228c751c6e7d53261669710b41bcbd8db639e80bd43176026c60612e553338",
+      "bytes": 43
+    },
+    "response-029.json": {
+      "file": "response-029.json",
+      "sha256": "1e0134fde069dcea4244fdeb73ae9f0b5c39f6f99d3daee4439c6d5c840c43a7",
+      "bytes": 3924
+    },
+    "response-030.json": {
+      "file": "response-030.json",
+      "sha256": "d7558ea5036c18f827d90e746857a37507159316ae9f414af7ab4a17d8aab9f2",
+      "bytes": 43
+    },
+    "response-031.json": {
+      "file": "response-031.json",
+      "sha256": "1e0134fde069dcea4244fdeb73ae9f0b5c39f6f99d3daee4439c6d5c840c43a7",
+      "bytes": 3924
+    },
+    "response-032.json": {
+      "file": "response-032.json",
+      "sha256": "86c3f3c4169bf3aba53ce36dca380a81f3cc3f353c94e2b4a7163bc950c61e3f",
+      "bytes": 41
+    },
+    "response-033.json": {
+      "file": "response-033.json",
+      "sha256": "8d2cd2db51b3cfb97a77c6292f299c46e2f3b85a0d7890ca47a0d4ceae244ae0",
+      "bytes": 4704
+    },
+    "response-034.json": {
+      "file": "response-034.json",
+      "sha256": "85228c751c6e7d53261669710b41bcbd8db639e80bd43176026c60612e553338",
+      "bytes": 43
+    },
+    "response-035.json": {
+      "file": "response-035.json",
+      "sha256": "b184bccf4e5ce0a97b12838bd7d69c3e04cf36ce7f5d64c2d410b2305ef33e9a",
+      "bytes": 3258
+    },
+    "response-036.json": {
+      "file": "response-036.json",
+      "sha256": "514732514beb57d750bd8cbf509324cfb9fce07eb8826a01c49de273a55ab7ae",
+      "bytes": 43
+    },
+    "response-037.json": {
+      "file": "response-037.json",
+      "sha256": "1cb74267a101c01ef4d450fcbcaf2fad76365425c54de997c938cb39508360b2",
+      "bytes": 189
+    },
+    "response-038.json": {
+      "file": "response-038.json",
+      "sha256": "eefba3956d0a7f887b8b42b9b7daf548318fcb1c1f17323e2c21a810b1c0b161",
+      "bytes": 189
+    },
+    "response-039.json": {
+      "file": "response-039.json",
+      "sha256": "62ff4c61cee781d0b01d46d8b95a2c2c341bd5fd29eb426b48057ca52edff65e",
+      "bytes": 3222
+    },
+    "response-040.json": {
+      "file": "response-040.json",
+      "sha256": "62ff4c61cee781d0b01d46d8b95a2c2c341bd5fd29eb426b48057ca52edff65e",
+      "bytes": 3222
+    },
+    "response-041.json": {
+      "file": "response-041.json",
+      "sha256": "8deebc6aa48145715c1919d796a4a25dbaf1298f62bed4ea9275e008d32517b4",
+      "bytes": 381
+    },
+    "response-042.json": {
+      "file": "response-042.json",
+      "sha256": "73a8b1b20f3e13975506d72cd9179acfd6eda34855358efa6d3c99cc0e545bc0",
+      "bytes": 220
+    },
+    "response-043.json": {
+      "file": "response-043.json",
+      "sha256": "30ba3dd8eff0caab7289fecd8f1e41dab5635ce6ebc280369800100406dabc15",
+      "bytes": 190
+    },
+    "response-044.json": {
+      "file": "response-044.json",
+      "sha256": "3403698a87b13a29d1f8a035a30c06ce9fff26c5e2d1654faf20e3bbf1d5b164",
+      "bytes": 43
+    },
+    "response-045.json": {
+      "file": "response-045.json",
+      "sha256": "df01b33be71f5b5f7a1ac9cc0e5b0ec716caf49220ce333b0908e7fa4e67faa4",
+      "bytes": 197
+    },
+    "response-046.json": {
+      "file": "response-046.json",
+      "sha256": "fa51a537dcc33c84233190a6607a06c188c5f52ae5c5f45b73ecc6bd8d7ac35b",
+      "bytes": 2685
+    },
+    "response-047.json": {
+      "file": "response-047.json",
+      "sha256": "66f68fc26a74f513f459696e8338a1efad2c47aaf06238983826e6d3caddc8e9",
+      "bytes": 43
+    },
+    "response-048.json": {
+      "file": "response-048.json",
+      "sha256": "5b07eb576890934b2228fc3531a21ccc05f9d0b5ae2c3a7f01877d9201f4e0b2",
+      "bytes": 2307
+    },
+    "response-049.json": {
+      "file": "response-049.json",
+      "sha256": "9335437b637c47ebda461334a162f99acc1c38c1d3978babcdbb29532c1a36b5",
+      "bytes": 42
+    },
+    "response-050.json": {
+      "file": "response-050.json",
+      "sha256": "2e476f648d130e5beb0bd8c7d8a011aec001df8e246d8bc2d7c92ea510e2108b",
+      "bytes": 43
+    },
+    "response-051.json": {
+      "file": "response-051.json",
+      "sha256": "7a3de5c4a32d807f9e7b39f6c42213ef04b4811a94d363c6510825152f6a3cfa",
+      "bytes": 3195
+    },
+    "response-052.json": {
+      "file": "response-052.json",
+      "sha256": "6cc0437930a9e52194def5f8bead0ba58ebfe7549de4e921ee1224f3f974a6ce",
+      "bytes": 43
+    },
+    "response-053.json": {
+      "file": "response-053.json",
+      "sha256": "947bf2933af96da7878d238f7d5ba3be357b94e36116e03ff7e98da567531349",
+      "bytes": 42
+    },
+    "response-054.json": {
+      "file": "response-054.json",
+      "sha256": "976ff70963ecbf3edeac91e505018afaaa5c22ea53e806fc81630af1e309157b",
+      "bytes": 5472
+    },
+    "response-055.json": {
+      "file": "response-055.json",
+      "sha256": "09126b7cffb651b6fbce4e1f3229519f054017a99eb72e3bfc8d42d01db364f2",
+      "bytes": 139
+    },
+    "response-056.json": {
+      "file": "response-056.json",
+      "sha256": "f295f3327aa37c271eed7c3a2d073e3867af9978acae0ee2188ade8494fde385",
+      "bytes": 333
+    },
+    "response-057.json": {
+      "file": "response-057.json",
+      "sha256": "4f0e678f92251f7ed44a65ee66d7792e847125fbecbf8f4a3317fc4436c5834e",
+      "bytes": 30
+    }
+  }
+}

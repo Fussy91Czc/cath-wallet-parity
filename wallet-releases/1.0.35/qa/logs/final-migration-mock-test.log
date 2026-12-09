@@ -1,0 +1,81 @@
+Internal ctest changing into directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/migration-mock
+UpdateCTestConfiguration  from :/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/migration-mock/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/migration-mock/DartConfiguration.tcl
+Test project /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/migration-mock
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: public_migration_mock_qt
+
+1: Test command: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/migration-mock/cath_public_migration_mock
+1: Working Directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/migration-mock
+1: Test timeout computed to be: 10000000
+1: ********* Start testing of Tests *********
+1: Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+1: PASS   : Tests::initTestCase()
+1: PASS   : Tests::existingStatus(missing)
+1: PASS   : Tests::existingStatus(pool)
+1: PASS   : Tests::existingStatus(confirmed-with-unused-budget)
+1: PASS   : Tests::newBatchRequiresFreshExplicitReview()
+1: PASS   : Tests::firstBatchCancelThenExplicitSendNoRepeat()
+1: PASS   : Tests::statusAfterVisibilityRevocationNeverReactivatesApproval()
+1: PASS   : Tests::stopBetweenReviewAndPendingApproveThenRestart()
+1: PASS   : Tests::stopAfterJournalCommitBeforeRelayCallback()
+1: PASS   : Tests::equalCapsRejectedBeforeWalletTransport()
+1: PASS   : Tests::refusesZeroPrincipalEvenUnderValidCaps()
+1: PASS   : Tests::newConsentAfterExhaustedPlan(active-exhausted)
+1: PASS   : Tests::newConsentAfterExhaustedPlan(stopped-confirmed)
+1: PASS   : Tests::newConsentAfterExhaustedPlan(paused-confirmed)
+1: PASS   : Tests::staleHistoryCannotOpenOrApproveNewConsent()
+1: PASS   : Tests::changedTipAndStopCancelNewPreparation()
+1: PASS   : Tests::reopenedWalletCanContinueWithSignedHistoricalOwner()
+1: PASS   : Tests::missingOrInvalidHistoricalConsentCannotPrepareOrSend()
+1: PASS   : Tests::historicalConsentMustStillVerifyAtApproval()
+1: PASS   : Tests::historicalConsentCannotAuthenticateAlteredOriginalBudget()
+1: PASS   : Tests::tipChangeAfterConsentLeavesHistoricalJournalUntouched()
+1: PASS   : Tests::nativeStateChangeDuringConsentCannotCommitAnUnsentBatch(native-sync)
+1: PASS   : Tests::nativeStateChangeDuringConsentCannotCommitAnUnsentBatch(native-busy)
+1: PASS   : Tests::nativeStateChangeDuringConsentCannotCommitAnUnsentBatch(other-payment)
+1: PASS   : Tests::nativeStateChangeDuringConsentCannotCommitAnUnsentBatch(pq-stake)
+1: PASS   : Tests::replacementBudgetWhileApprovingCannotChangeTheSavedPlan()
+1: PASS   : Tests::lockingDuringHistoricalAuthenticationCancelsPreparation()
+1: PASS   : Tests::firstMigrationStillRequiresLiveBackupProof()
+1: PASS   : Tests::proofRevocationCancelsNewPreparation()
+1: PASS   : Tests::cleanupTestCase()
+1: Totals: 30 passed, 0 failed, 0 skipped, 0 blacklisted, 975ms
+1: ********* Finished testing of Tests *********
+1/2 Test #1: public_migration_mock_qt ............   Passed    0.98 sec
+test 2
+    Start 2: public_migration_existing_journal
+
+2: Test command: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/migration-mock/cath_public_migration_journal
+2: Working Directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/migration-mock
+2: Test timeout computed to be: 10000000
+2: ********* Start testing of JournalTest *********
+2: Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+2: PASS   : JournalTest::initTestCase()
+2: PASS   : JournalTest::budgetAndApproval()
+2: PASS   : JournalTest::isolatedAndAtomic()
+2: PASS   : JournalTest::canonicalProgressAndStop()
+2: PASS   : JournalTest::processDeathBeforeAndDuringQueue()
+2: PASS   : JournalTest::separateConsentPreservesOriginalBudget(active-exhausted)
+2: PASS   : JournalTest::separateConsentPreservesOriginalBudget(paused)
+2: PASS   : JournalTest::separateConsentPreservesOriginalBudget(stopped)
+2: PASS   : JournalTest::newConsentRejectsStopRaceAndInvalidLimits()
+2: PASS   : JournalTest::newConsentRejectsAggregateOverflow()
+2: PASS   : JournalTest::replacementConsentNeverRevivesHistoricalWireOrUnusedAllowance()
+2: PASS   : JournalTest::malformedV2ConsentFailsClosed()
+2: SKIP   : JournalTest::fullFilesystemKeepsOriginal() Supply an isolated small test filesystem for the ENOSPC regression
+2:    Loc: [/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/source/wallet/android/tests/test_pqjournal.cpp(374)]
+2: PASS   : JournalTest::cleanupTestCase()
+2: Totals: 13 passed, 0 failed, 1 skipped, 0 blacklisted, 675ms
+2: ********* Finished testing of JournalTest *********
+2/2 Test #2: public_migration_existing_journal ...   Passed    0.68 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.67 sec

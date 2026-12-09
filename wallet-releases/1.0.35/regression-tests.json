@@ -1,0 +1,126 @@
+{
+  "schema": "cath-android-regression-v1",
+  "source_commit": "92f862ff266f7f64adf64ef01789e1788aa99c95",
+  "source_fingerprint": "995fae2d41a0a594935bb71c0f41838ebdc71278f6c0cf4c979a386c3e03043e",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "public_migration_mock_qt",
+      "exit_code": 0,
+      "log_file": "final-migration-mock-test.log",
+      "log_sha256": "d2192b0aa9196ac22b19127d1196388cfc8657d20afe89e6f064d9d36b366404"
+    },
+    {
+      "name": "public_migration_existing_journal",
+      "exit_code": 0,
+      "log_file": "final-migration-mock-test.log",
+      "log_sha256": "d2192b0aa9196ac22b19127d1196388cfc8657d20afe89e6f064d9d36b366404"
+    },
+    {
+      "name": "pq_status_badge_snapshot_qt",
+      "exit_code": 0,
+      "log_file": "final-badge-mock-test.log",
+      "log_sha256": "dbeed132a545b70e7529586577cdde6040dd1b9700a4e1f322279d492e6941db"
+    },
+    {
+      "name": "pq-dormant-ui-three-languages",
+      "exit_code": 0,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "b4902bc7795f1826b63a1b0c75c700bd9b6cf107ccb744c04f1a42776030b100"
+    },
+    {
+      "name": "pq-migration-journal",
+      "exit_code": 0,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "b4902bc7795f1826b63a1b0c75c700bd9b6cf107ccb744c04f1a42776030b100"
+    },
+    {
+      "name": "pq-migration-scan",
+      "exit_code": 0,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "b4902bc7795f1826b63a1b0c75c700bd9b6cf107ccb744c04f1a42776030b100"
+    },
+    {
+      "name": "pq-recovery-file-selection-and-privacy-lock",
+      "exit_code": 0,
+      "log_file": "final-ui-test.log",
+      "log_sha256": "b4902bc7795f1826b63a1b0c75c700bd9b6cf107ccb744c04f1a42776030b100"
+    }
+  ],
+  "test_environment": "Qt6.8.2 Linux offscreen for component/recovery tests; unchanged production C++ controllers with synthetic RPC/scanner and real journal",
+  "real_wallet_access": false,
+  "real_transaction_signing_or_relay": false,
+  "limitations": [
+    "Unchanged journal ENOSPC case skipped because no dedicated small filesystem supplied; all other controller, journal, scanner, UI and recovery cases passed."
+  ],
+  "raw_execution": {
+    "scope": "final frozen candidate135 concurrency guards, migration, snapshot, UI, recovery, scanner",
+    "steps": [
+      {
+        "name": "badge-mock-configure",
+        "exit_code": 0,
+        "seconds": 0.11,
+        "sha256": "20d8d1e6afbb128449151c3dbe55d640838d308396dba33cae07a1158ab5a7e2",
+        "log_file": "final-badge-mock-configure.log"
+      },
+      {
+        "name": "migration-mock-configure",
+        "exit_code": 0,
+        "seconds": 0.12,
+        "sha256": "3012a860949f3a883ac1cadbae139c91c09aa3501d5814dc1db9fdb0ae491d78",
+        "log_file": "final-migration-mock-configure.log"
+      },
+      {
+        "name": "badge-mock-build",
+        "exit_code": 0,
+        "seconds": 6.73,
+        "sha256": "c3da4e743962a8717e5762c1f6b848fe9ecad25ba0f3246cc55af903e7abab03",
+        "log_file": "final-badge-mock-build.log"
+      },
+      {
+        "name": "badge-mock-test",
+        "exit_code": 0,
+        "seconds": 0.06,
+        "sha256": "dbeed132a545b70e7529586577cdde6040dd1b9700a4e1f322279d492e6941db",
+        "log_file": "final-badge-mock-test.log"
+      },
+      {
+        "name": "migration-mock-build",
+        "exit_code": 0,
+        "seconds": 7.33,
+        "sha256": "09cc9d18749969ce30f16578e3e32bb5871c1b92be6372a03df1d96694ad77b7",
+        "log_file": "final-migration-mock-build.log"
+      },
+      {
+        "name": "ui-configure",
+        "exit_code": 0,
+        "seconds": 1.22,
+        "sha256": "bb9162ee07d63c9eb01a0a9c0fd24d21e723bd8032d6e7a35b8fcbe86043b991",
+        "log_file": "final-ui-configure.log"
+      },
+      {
+        "name": "ui-build",
+        "exit_code": 0,
+        "seconds": 0.11,
+        "sha256": "36bd6bffa7d8374eadd47716519ea64567068d548473cbf41c6fa99d1c7dd5cf",
+        "log_file": "final-ui-build.log"
+      },
+      {
+        "name": "migration-mock-test",
+        "exit_code": 0,
+        "seconds": 1.72,
+        "sha256": "d2192b0aa9196ac22b19127d1196388cfc8657d20afe89e6f064d9d36b366404",
+        "log_file": "final-migration-mock-test.log"
+      },
+      {
+        "name": "ui-test",
+        "exit_code": 0,
+        "seconds": 1.52,
+        "sha256": "b4902bc7795f1826b63a1b0c75c700bd9b6cf107ccb744c04f1a42776030b100",
+        "log_file": "final-ui-test.log"
+      }
+    ],
+    "source_fingerprint": "995fae2d41a0a594935bb71c0f41838ebdc71278f6c0cf4c979a386c3e03043e",
+    "status": "passed"
+  }
+}

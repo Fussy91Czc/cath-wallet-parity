@@ -1,0 +1,48 @@
+Internal ctest changing into directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/badge-mock
+UpdateCTestConfiguration  from :/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/badge-mock/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/badge-mock/DartConfiguration.tcl
+Test project /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/badge-mock
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: pq_status_badge_snapshot_qt
+
+1: Test command: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/badge-mock/cath_pq_status_badge_mock
+1: Working Directory: /home/sentinelx/lajkto-engine/cath-android-135-cxfpxyjb/badge-mock
+1: Test timeout computed to be: 10000000
+1: ********* Start testing of PqStatusProof *********
+1: Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+1: PASS   : PqStatusProof::initTestCase()
+1: PASS   : PqStatusProof::totalWaitsForFreshNativeScanAndTipRecheck()
+1: PASS   : PqStatusProof::zeroIsVerifiedAndDifferentFromUnknown()
+1: PASS   : PqStatusProof::atomicUnitArithmeticBeyondJavascriptIntegerRange()
+1: PASS   : PqStatusProof::integerOverflowHidesTotal()
+1: PASS   : PqStatusProof::invalidNativeRpcAmountCannotBeCertified()
+1: PASS   : PqStatusProof::unconfirmedNativeReceiptCannotDoubleCountProtectedInput()
+1: PASS   : PqStatusProof::sameHeightReorganizationDuringNativeScanCannotCreateTotal()
+1: PASS   : PqStatusProof::changedPolicyAfterNativeScanInvalidatesPair()
+1: PASS   : PqStatusProof::heightUpdateKeepsOnlyLabelledPreviousPqAmount()
+1: PASS   : PqStatusProof::identityChangesClearPreviousAmountAndLateReplies(wallet)
+1: PASS   : PqStatusProof::identityChangesClearPreviousAmountAndLateReplies(owner)
+1: PASS   : PqStatusProof::identityChangesClearPreviousAmountAndLateReplies(node)
+1: PASS   : PqStatusProof::identityChangesClearPreviousAmountAndLateReplies(privacy-lock)
+1: PASS   : PqStatusProof::expiredProofRetainsOnlyHistoricalDisplay()
+1: PASS   : PqStatusProof::nativeBalanceChangeInvalidatesTotalImmediately()
+1: PASS   : PqStatusProof::busyNativeWalletDefersSingleRefreshWithoutLoop()
+1: PASS   : PqStatusProof::paymentReviewOrSigningDefersNativeRefresh(migration-or-pq-payment)
+1: PASS   : PqStatusProof::paymentReviewOrSigningDefersNativeRefresh(native-payment-review)
+1: PASS   : PqStatusProof::paymentReviewOrSigningDefersNativeRefresh(pq-staking)
+1: PASS   : PqStatusProof::operationStartingDuringNativeRefreshDefersStrictBalanceRead()
+1: PASS   : PqStatusProof::operationStartingDuringStrictReadDiscardsThatRead()
+1: PASS   : PqStatusProof::cleanupTestCase()
+1: Totals: 23 passed, 0 failed, 0 skipped, 0 blacklisted, 14ms
+1: ********* Finished testing of PqStatusProof *********
+1/1 Test #1: pq_status_badge_snapshot_qt ......   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.02 sec
