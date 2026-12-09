@@ -1,0 +1,21 @@
+{
+  "schema": "cath-windows-publisher-precondition-v1",
+  "checked_utc": "2026-12-09T12:34:06.209302+00:00",
+  "stores": [
+    {
+      "store": "Cert:\\CurrentUser\\My",
+      "read_succeeded": true,
+      "code_signing_certificate_count": 0,
+      "with_private_key_count": 0
+    },
+    {
+      "store": "Cert:\\LocalMachine\\My",
+      "read_succeeded": true,
+      "code_signing_certificate_count": 0,
+      "with_private_key_count": 0
+    }
+  ],
+  "private_keys_exported": false,
+  "security_settings_changed": false,
+  "scope": "Read-only code-signing certificate metadata in the two Windows personal certificate stores; hardware tokens and external signing services were not inventoried."
+}

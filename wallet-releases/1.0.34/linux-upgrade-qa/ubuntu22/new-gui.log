@@ -1,0 +1,4 @@
+PulseAudioService: pa_context_connect() failed
+QGstreamerMediaCapture: received error from gstreamer Failed to connect: Connection refused ../ext/pulse/pulsesrc.c(1013): gst_pulsesrc_open (): /GstPipeline:mediaCapturePipeline/GstBin:audioInput/GstPulseSrc:autoaudiosrc
+QGstreamerMediaCapture: received error from gstreamer Failed to connect: Connection refused ../ext/pulse/pulsesrc.c(1013): gst_pulsesrc_open (): /GstPipeline:mediaCapturePipeline/GstBin:audioInput/GstPulseSrc:autoaudiosrc
+QGstreamerMediaCapture: received error from gstreamer Failed to connect: Connection refused ../ext/pulse/pulsesrc.c(1013): gst_pulsesrc_open (): /GstPipeline:mediaCapturePipeline/GstBin:audioInput/GstPulseSrc:autoaudiosrc

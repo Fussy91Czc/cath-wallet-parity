@@ -1,0 +1,17 @@
+[
+  {
+    "name": "old-cover.png",
+    "bytes": 408120,
+    "sha256": "edf0e2a5ca27716dfb90f59fc779c99e7053c108715062237bf87de6f04145ec"
+  },
+  {
+    "name": "update-before.png",
+    "bytes": 59336,
+    "sha256": "ca98464f6012a63a2c9034d38f5cf8125e335f92bb6c82bd260c3a6d6ccae7ef"
+  },
+  {
+    "name": "update-offer.png",
+    "bytes": 59373,
+    "sha256": "00fc1399067ec36a95bb4313f0f05a264f2a1bb0ce073f81bb941e100907cc2b"
+  }
+]

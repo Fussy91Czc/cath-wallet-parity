@@ -1,0 +1,73 @@
+{
+  "schema": "cath-linux-upgrade-134-v1",
+  "channel": "ubuntu22",
+  "old_version": "1.0.33",
+  "new_version": "1.0.34",
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "baseline": {
+    "name": "CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb",
+    "bytes": 59823256,
+    "sha256": "75c8887955ce8d10ded4bc36bb31ea41f09fc0be16551589b92898ad1b920325"
+  },
+  "candidate": {
+    "name": "CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+    "bytes": 59840464,
+    "sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a",
+    "gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7"
+  },
+  "glibc": "glibc 2.35",
+  "actual_old_gui_update_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+  "higher_other_channel_not_selected": true,
+  "complete_download_sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a",
+  "download_installed_or_replaced": true,
+  "installed_gui_sha256": "d8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7",
+  "native_rpc_sha256": "4ae474c5413f5025836d3e97a870adaca0ffdf2321984a06b339799b76ff39e5",
+  "same_key_bytes_and_inode": true,
+  "synthetic_key_sha256": "3f6f3a4257458a84b5ba8ae4bf88d2f355a93a37c9d733d8ce533747992d0ba3",
+  "same_address_and_contact": true,
+  "same_original_password": true,
+  "zero_balance": true,
+  "synthetic_address_sha256": "0a6847b44e13e5fd278967c5147bb01d68a199395de02c760bf1ec4a9af3f78a",
+  "normal_new_gui_alive_after_unlock_actions": true,
+  "screenshots": [
+    {
+      "path": "old-cover.png",
+      "bytes": 408120,
+      "sha256": "edf0e2a5ca27716dfb90f59fc779c99e7053c108715062237bf87de6f04145ec"
+    },
+    {
+      "path": "update-before.png",
+      "bytes": 59336,
+      "sha256": "ca98464f6012a63a2c9034d38f5cf8125e335f92bb6c82bd260c3a6d6ccae7ef"
+    },
+    {
+      "path": "update-offer.png",
+      "bytes": 59373,
+      "sha256": "00fc1399067ec36a95bb4313f0f05a264f2a1bb0ce073f81bb941e100907cc2b"
+    },
+    {
+      "path": "new-cover.png",
+      "bytes": 408054,
+      "sha256": "5f34312f2901dfd229e1f2a705ab0237e113903152e915884c7f8f546d3ce3a9"
+    },
+    {
+      "path": "new-locked.png",
+      "bytes": 43892,
+      "sha256": "4bb80125d79fe2bbcd37c3e8dbf8b5421e6f59812bf6a4b14582894a09c71686"
+    },
+    {
+      "path": "new-unlocked.png",
+      "bytes": 81614,
+      "sha256": "050ac8ead6a81fa241cf61d5e8c140825b76b77bd871a53e6bc6842f9f178e7f"
+    }
+  ],
+  "visual_review": "pending",
+  "real_browser_automated": false,
+  "fixture_tls": true,
+  "only_loopback_network": true,
+  "real_wallet_access": false,
+  "real_transaction_relay": false,
+  "funded_migration_test": false,
+  "appimage_fuse_test": false,
+  "publication_performed": false
+}

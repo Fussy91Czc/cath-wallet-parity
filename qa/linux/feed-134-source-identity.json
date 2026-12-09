@@ -1,0 +1,31 @@
+{
+  "schema": "cath-linux-134-feed-parser-source-identity-v1",
+  "byte_identical": true,
+  "headers": [
+    {
+      "version": "1.0.33",
+      "reference": "cath-wallet-android-v1.0.33-preview",
+      "commit": "1e224497dd4fb6abb1a717b2859053b63b8a8454",
+      "path": "wallet/android/walletrelease.h",
+      "bytes": 1778,
+      "sha256": "07d0656da3a3d287a0439b986ea35fdcd1f44de58239e6d77af4817261420984",
+      "git_blob": "f33e395ae0d8a810ce3764a8d63c5964c6d49d67"
+    },
+    {
+      "version": "1.0.34",
+      "reference": "0216ee347155699b2cfe88f0766c66857ae84d78",
+      "commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+      "path": "wallet/android/walletrelease.h",
+      "bytes": 1778,
+      "sha256": "07d0656da3a3d287a0439b986ea35fdcd1f44de58239e6d77af4817261420984",
+      "git_blob": "f33e395ae0d8a810ce3764a8d63c5964c6d49d67"
+    }
+  ],
+  "checker": {
+    "path": "scripts/cath-check-release-channels.cpp",
+    "bytes": 2755,
+    "sha256": "d08dffdf7d521db132e3411a929e88f9491167c819b4b6d5243439fad3220602",
+    "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78"
+  },
+  "wallet_or_rpc_execution": false
+}

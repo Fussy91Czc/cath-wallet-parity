@@ -1,0 +1,48 @@
+{
+  "schema": "cath-linux-134-private-transfers-v1",
+  "publicly_linked": false,
+  "transfers": [
+    {
+      "ok": true,
+      "transfer_id": "b13698ff4c8a4958bf4ce83f2be13f41",
+      "source_host": "host_787ffe59f06146d8",
+      "destination_host": "host_0a6625431e644dbf",
+      "source_path": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-digestfix/artifacts/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "destination_path": "/var/lib/sentinelx/uploads/var/lib/sentinelx/uploads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "filename": "CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "size": 59840464,
+      "bytes_transferred": 59840464,
+      "chunks": 58,
+      "sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a",
+      "verified": true
+    },
+    {
+      "ok": true,
+      "transfer_id": "e7e30f8e93fc4a0bb7e34245bcad9bed",
+      "source_host": "host_787ffe59f06146d8",
+      "destination_host": "host_0a6625431e644dbf",
+      "source_path": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-digestfix/artifacts/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "destination_path": "/var/lib/sentinelx/uploads/cath-linux-134-stage/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "filename": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "size": 88222071,
+      "bytes_transferred": 88222071,
+      "chunks": 85,
+      "sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040",
+      "verified": true
+    },
+    {
+      "ok": true,
+      "transfer_id": "75343a5f935941c29487d007a3afc6d5",
+      "source_host": "host_787ffe59f06146d8",
+      "destination_host": "host_0a6625431e644dbf",
+      "source_path": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-digestfix/artifacts/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "destination_path": "/var/lib/sentinelx/uploads/cath-linux-134-stage/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "filename": "CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "size": 87955960,
+      "bytes_transferred": 87955960,
+      "chunks": 84,
+      "sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa",
+      "verified": true
+    }
+  ]
+}

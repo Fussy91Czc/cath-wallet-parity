@@ -1,0 +1,54 @@
+{
+  "schema": "cath-appimage-md5-upstream-c-reference-v1",
+  "source_commit": "11d54c9acc7f246df1398050a4b880314ac76862",
+  "source_repository": "https://github.com/AppImage/appimagetool",
+  "source_files": {
+    "digest.c": {
+      "sha256": "272049fa8a8324bf844e37b5ce940152b5ebb8e57ec50d4d7a4e1496c6f36636",
+      "bytes": 5999
+    },
+    "md5.c": {
+      "sha256": "c3525644fe8a2430163888f094acf412e59e1cdbe540182db2eff85f592c617d",
+      "bytes": 12766
+    },
+    "md5.h": {
+      "sha256": "a40a625c0b392bf9167b45fad9c72cec4d610588308042eaa823b0ac8017fec6",
+      "bytes": 734
+    },
+    "util.h": {
+      "sha256": "83ae706d450c973d08ad62ead9097467d4b36393863d7361830080e125db89b2",
+      "bytes": 128
+    },
+    "probe.c": {
+      "sha256": "1e43b2850570461c1b5101fdba07e2a9ed43896658356faf7cc9bbb60364aea9",
+      "bytes": 712
+    }
+  },
+  "helper_note": "probe supplies independently parsed and verified fixed ELF section offsets for the exact two pinned AppImages; digest.c and md5.c are unchanged upstream sources",
+  "package_payloads_executed": false,
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": [
+    "-O2",
+    "-Wall"
+  ],
+  "cases": {
+    "original_33": {
+      "name": "CATH-Wallet-1.0.33-Linux-x86_64.AppImage",
+      "sha256": "901885f0fb50722b6e5f82f58d51fb12c827951b87e46ed194892d7cbce00e6c",
+      "expected_embedded_md5": "5c8b640af7bc694d134a019245e4d098",
+      "upstream_c_calculated_md5": "5c8b640af7bc694d134a019245e4d098",
+      "matches": true
+    },
+    "final_34": {
+      "name": "CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa",
+      "expected_embedded_md5": "68e7d78b52d901d8f2306ed93a0ef8c5",
+      "upstream_c_calculated_md5": "68e7d78b52d901d8f2306ed93a0ef8c5",
+      "matches": true
+    }
+  },
+  "observed_utc": "2026-12-09T12:50:03.869576+00:00",
+  "preparation_note": "First compile attempt with default temporary directory exited 1; compiled successfully after setting TMPDIR to a fresh directory within the QA workspace. No package bytes changed by this check.",
+  "helper_binary_sha256": "de9a03fd06c6429d4f826002aeb375004065b3ea7bb2efd4e08d372ffb7675d3",
+  "status": "passed"
+}

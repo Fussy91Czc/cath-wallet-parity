@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /work/cath134-4snc1cz3/build-migration-mock
+Test project /work/cath134-4snc1cz3/build-migration-mock
+    Start 1: public_migration_mock_qt
+1/2 Test #1: public_migration_mock_qt ............   Passed    0.50 sec
+    Start 2: public_migration_existing_journal
+2/2 Test #2: public_migration_existing_journal ...   Passed    0.81 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.31 sec

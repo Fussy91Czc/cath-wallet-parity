@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "timeout": false,
+  "elapsed_seconds": 15.01,
+  "log_sha256": "d95b73ce8ca3ee806cefa0e57ff2a2768eef17fea679cd5c0cd9a55f47f2fe13",
+  "candidate_sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040",
+  "published": false
+}

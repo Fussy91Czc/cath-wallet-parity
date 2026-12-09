@@ -1,0 +1,151 @@
+{
+  "schema": "cath-linux-134-live-feed-evidence-index-v1",
+  "status": "passed",
+  "languages": 3,
+  "channels_per_language": 7,
+  "parser_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "original_response_bytes_preserved": true,
+  "source_headers_byte_identical": true,
+  "production_mutations": false,
+  "files": [
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/README.md",
+      "bytes": 4301,
+      "sha256": "a864472729c07760efdd4ac3ee56314bbe2322d4122ad7cca744c4b8f739162f"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/build.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/build.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/cath-check-release-channels.cpp",
+      "bytes": 2755,
+      "sha256": "d08dffdf7d521db132e3411a929e88f9491167c819b4b6d5243439fad3220602"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/cs-http.json",
+      "bytes": 2152,
+      "sha256": "08243ac3b2dc1c4ba3ebc2373a1a5c09998a5e9405e2075222ce94eeca9390e7"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/cs-parser.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/cs-parser.stdout.log",
+      "bytes": 573,
+      "sha256": "f1813e44f5e6c07f5ac2515e059d23f4fdf6cf65e4b3691e5baf5087559b7901"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/cs.html",
+      "bytes": 29938,
+      "sha256": "a201c0109e108b792f1bb744350a55fc15c42b95bd6ae96c69c9fab981752943"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/de-http.json",
+      "bytes": 2152,
+      "sha256": "ac519a448a4d3831a211b71bba45af620e713a7efa32e16f13aa10d47f2567ca"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/de-parser.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/de-parser.stdout.log",
+      "bytes": 573,
+      "sha256": "f1813e44f5e6c07f5ac2515e059d23f4fdf6cf65e4b3691e5baf5087559b7901"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/de.html",
+      "bytes": 30750,
+      "sha256": "ae274fde1db983710240bf6a0d9db27e1e82591c44d602664b767ae56add3479"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/en-http.json",
+      "bytes": 2152,
+      "sha256": "2127a3b2d1a0e0b9aedc477605624bf65679f39996cc3879b84bc0fd8fb25c98"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/en-parser.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/en-parser.stdout.log",
+      "bytes": 573,
+      "sha256": "f1813e44f5e6c07f5ac2515e059d23f4fdf6cf65e4b3691e5baf5087559b7901"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/en.html",
+      "bytes": 28842,
+      "sha256": "961d842cd6808c6f2b749cc3f36b07b100756b930090848366468c03eae03ce5"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/execution.json",
+      "bytes": 772,
+      "sha256": "6b902854e2284c342e30c518751bcbd4caa9fde99fb802568cf7158d608c1c80"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/offline-cs.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/offline-cs.stdout.log",
+      "bytes": 573,
+      "sha256": "111cba35a3345d0f6c62c0f8909dd4fedafb744cb1f2bf61639ff38efc3e3314"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/offline-de.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/offline-de.stdout.log",
+      "bytes": 573,
+      "sha256": "111cba35a3345d0f6c62c0f8909dd4fedafb744cb1f2bf61639ff38efc3e3314"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/offline-en.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/offline-en.stdout.log",
+      "bytes": 573,
+      "sha256": "111cba35a3345d0f6c62c0f8909dd4fedafb744cb1f2bf61639ff38efc3e3314"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/prepare.json",
+      "bytes": 5714,
+      "sha256": "1dcd61ae53cd78f7c3ffacf918434255e56a490584e93a9ba328374d80039a6c"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/shipping-parser.json",
+      "bytes": 9392,
+      "sha256": "175d1b11638eb07bf3c633d9f3af73086c7e13175dbbd21bdce0211f80b833fc"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/source-identity.json",
+      "bytes": 1134,
+      "sha256": "0c089c64972a6465f1d300335ff808dd3b051924955b0c28c653a52c28c4857e"
+    },
+    {
+      "path": "wallet-releases/1.0.34/Linux-feed-verification/walletrelease.h",
+      "bytes": 1778,
+      "sha256": "07d0656da3a3d287a0439b986ea35fdcd1f44de58239e6d77af4817261420984"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/sentinelx/lajkto-engine/cath-linux-134-upgrade-debian11-x_ngrpq_/test.py", line 450, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/sentinelx/lajkto-engine/cath-linux-134-upgrade-debian11-x_ngrpq_/test.py", line 428, in main
+    inside(scratch)
+    ~~~~~~^^^^^^^^^
+  File "/home/sentinelx/lajkto-engine/cath-linux-134-upgrade-debian11-x_ngrpq_/test.py", line 344, in inside
+    need(browser_log.exists() and browser_log.read_text().splitlines() == [wanted], "Wrong or missing desktop update URL")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sentinelx/lajkto-engine/cath-linux-134-upgrade-debian11-x_ngrpq_/test.py", line 51, in need
+    raise RuntimeError(message)
+RuntimeError: Wrong or missing desktop update URL

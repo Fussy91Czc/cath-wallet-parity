@@ -1,0 +1,54 @@
+{
+  "schema": "cath-linux-134-visual-review-v1",
+  "status": "passed",
+  "channel": "appimage",
+  "reviewer": "release_audit",
+  "reviewed_date": "2026-12-09",
+  "runtime_receipt_sha256": "64b94c05c586386a2e1bac3527bcaae7930b71d511b317639f44812f2ecbebb6",
+  "candidate_sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa",
+  "conclusions": {
+    "old_update_offer_is_134": true,
+    "new_wallet_unlocked": true,
+    "unverified_values_not_mislabeled": true
+  },
+  "images": [
+    {
+      "name": "update-offer.png",
+      "path": "wallet-releases/1.0.34/linux-upgrade-qa/appimage/update-offer.png",
+      "bytes": 59373,
+      "sha256": "00fc1399067ec36a95bb4313f0f05a264f2a1bb0ce073f81bb941e100907cc2b",
+      "width": 1180,
+      "height": 780,
+      "reviewed": true
+    },
+    {
+      "name": "new-locked.png",
+      "path": "wallet-releases/1.0.34/linux-upgrade-qa/appimage/new-locked.png",
+      "bytes": 43892,
+      "sha256": "4bb80125d79fe2bbcd37c3e8dbf8b5421e6f59812bf6a4b14582894a09c71686",
+      "width": 1180,
+      "height": 780,
+      "reviewed": true
+    },
+    {
+      "name": "new-unlocked.png",
+      "path": "wallet-releases/1.0.34/linux-upgrade-qa/appimage/new-unlocked.png",
+      "bytes": 81614,
+      "sha256": "050ac8ead6a81fa241cf61d5e8c140825b76b77bd871a53e6bc6842f9f178e7f",
+      "width": 1180,
+      "height": 780,
+      "reviewed": true
+    }
+  ],
+  "observations": [
+    "The original 1.0.33 GUI shows the available version 1.0.34 and an enabled official download action.",
+    "The new 1.0.34 GUI first shows the existing-wallet password form, then the unlocked Overview after the original synthetic password was entered.",
+    "The offline Overview labels ordinary and post-quantum values unverified; it explicitly says an unverified post-quantum value does not mean zero.",
+    "Post-quantum protection and backup are unverified and the mainnet height is unavailable, consistent with the isolated offline test."
+  ],
+  "limits": [
+    "Review of original 1180x780 Xvfb screenshots, not a physical-desktop or GPU rendering certification.",
+    "Synthetic empty wallet only; no live mainnet access, funded migration, real user wallet or AppImage FUSE mount was tested.",
+    "The runtime receipt remains byte-for-byte unchanged with visual_review=pending; this separate review qualifies only the displayed state."
+  ]
+}

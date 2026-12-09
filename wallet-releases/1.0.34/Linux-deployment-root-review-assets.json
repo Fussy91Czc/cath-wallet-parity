@@ -1,0 +1,24 @@
+{
+  "schema": "cath-linux-134-root-deployment-review-v1",
+  "reviewer": "/root",
+  "status": "passed",
+  "local_evidence_gate": "satisfied",
+  "script_sha256": "ffc6e3208be07b2c1441e456fe4f0b0be2b02a10e4354e3f67dbc6df63876e12",
+  "manifest_sha256": "3bf57cf7fe9f3d37a6df02a4b6cd45dbae46070dff44be625fac62ace4b028e8",
+  "transfers_sha256": "15b63525a38d61bd3ae10a4d09ab502ca3a7dfb527a05b505c34f3db99bd9787",
+  "candidate_sha256": "3081379a33cff3b622e62ba03349fc506082739bb71f6be0a803a0cb7048ddd2",
+  "candidate_bytes": 53065,
+  "base_feed_sha256": "352919625d0670ab1f05a4733516d3872cb5df6743bb04626513ad4ba1f1de7e",
+  "base_feed_bytes": 48759,
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "source_tree": "c9659352cb61de7afa35e0ee51c6b4cd139de0ba",
+  "qualified_commit": "7a4c9f7b2775a7f95b0c570c4ab6b12ffdf1cd33",
+  "qualified_tree": "1155287607e05e9be8802bff9374908920533883",
+  "php_lint": "passed-on-target-host",
+  "server_identity": {
+    "hostname": "lajkto-vps",
+    "ip": "46.36.37.246",
+    "document_root": "/www"
+  },
+  "scope": "Publish three qualified Linux archives and SHA-256 file, leave update feed unchanged until GitHub publication completes"
+}

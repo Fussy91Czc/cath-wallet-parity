@@ -1,0 +1,97 @@
+{
+  "schema": "cath-debian13-retained-provenance-followup-v1",
+  "observation_started_utc": "2026-12-09T12:31:59.715841+00:00",
+  "rpc": {
+    "retained_build_output_basename": "cath-wallet-rpc-regtest",
+    "bytes": 18606728,
+    "sha256": "aefc744cd0074da9520dcf3fbb09bac5d97eb66b9c921d2a4240b17c28d48476"
+  },
+  "public_source_archive": {
+    "name": "CATH-Native-1.2.0-source.zip",
+    "bytes": 10890196,
+    "sha256": "d74fa92f937cce4743b476356c5c7527027616b83f18b3e8dd5d1c681fe3680b"
+  },
+  "source": {
+    "commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+    "clean_tracked_and_untracked_status": true,
+    "tracked_file_count": 2665
+  },
+  "comparison": {
+    "archive_file_count": 2257,
+    "byte_identical_count": 2257,
+    "differing_files": [],
+    "missing_from_retained_tree": [],
+    "archive_files_not_git_tracked": [],
+    "tracked_files_omitted_from_archive_count": 408,
+    "omitted_tests_count": 402,
+    "omitted_other_files": [
+      "external/randomx/.gitattributes",
+      "external/randomx/.gitignore",
+      "external/randomx/audits/Report-Kudelski.pdf",
+      "external/randomx/audits/Report-Quarkslab.pdf",
+      "external/randomx/audits/Report-TrailOfBits.pdf",
+      "external/randomx/audits/Report-X41.pdf"
+    ]
+  },
+  "retained_cmake_cache": {
+    "ARCH": "x86-64",
+    "BUILD_TAG": "linux-x64",
+    "BUILD_TESTS": "OFF",
+    "CATH_FOUNDER_CANDIDATE": "OFF",
+    "CATH_NETWORK": "mainnet",
+    "CATH_PQ_CHANGE_LAB": "OFF",
+    "CATH_PQ_EARLY_REHEARSAL": "OFF",
+    "CATH_PQ_LAB": "OFF",
+    "CATH_PQ_LEDGER_LAB": "OFF",
+    "CATH_PQ_MAINNET_RELEASE": "ON",
+    "CATH_PQ_MIGRATION_LAB": "OFF",
+    "CATH_PQ_PREACTIVATION": "ON",
+    "CATH_PQ_RELEASE_HEIGHT": "4657",
+    "CATH_PQ_STAKE_LAB": "OFF",
+    "CATH_STAKING_DEVNET": "OFF",
+    "CMAKE_BUILD_TYPE": "Release",
+    "MANUAL_SUBMODULES": "ON",
+    "STATIC": "OFF",
+    "USE_DEVICE_TREZOR": "OFF"
+  },
+  "observation_finished_utc": "2026-12-09T12:32:00.109748+00:00",
+  "query": {
+    "tool": "SentinelX sentinel_script_run",
+    "result_id": "script_job_cda733a2a459487cbdc20999bf08a17e",
+    "exit_code": 0,
+    "mode": "read_only"
+  },
+  "references": {
+    "public_source_manifest": "wallet-releases/1.0.27.json",
+    "public_source_archive_url": "https://lajkto.eu/cath/downloads/CATH-Native-1.2.0-source.zip",
+    "archived_rpc_evidence": "wallet-releases/1.0.33/Debian13-security-evidence.json",
+    "security_hold": "wallet-releases/1.0.33/Debian13-security-hold.md",
+    "submission_status": "wallet-releases/1.0.33/Debian13-submission-status.md"
+  },
+  "method": {
+    "rpc_identity": "Read retained build output as bytes and calculate size and SHA-256; do not execute.",
+    "source_archive_identity": "Read retained copy as bytes and compare its length/SHA-256 with the published 1.0.27 source-asset manifest; no fresh network download in this follow-up.",
+    "source_comparison": "Enumerate all non-directory ZIP entries; compare each SHA-256 with the corresponding retained source file and membership in git ls-files. Read git rev-parse HEAD and git status --porcelain.",
+    "configuration": "Read selected values from the retained build CMakeCache.txt. This is retained configuration evidence, not a fresh build attestation."
+  },
+  "assessment": {
+    "archive_to_retained_source_link_verified": true,
+    "archived_rpc_to_retained_build_bytes_link_verified": true,
+    "fresh_native_build_performed": false,
+    "source_to_binary_reproducibility_proven": false,
+    "exact_quarantined_copy_identified": false,
+    "vendor_submission_performed": false,
+    "vendor_verdict_available": false,
+    "independent_malware_scan_performed": false,
+    "suspect_rpc_executed": false,
+    "quarantine_or_security_controls_changed": false,
+    "mainnet_or_wallet_data_changed": false,
+    "debian13_security_hold_changed": false
+  },
+  "limits": [
+    "The exact quarantined extraction remains unavailable; matching the archived RPC does not identify those missing bytes.",
+    "A clean source checkout and matching retained artifacts do not establish that the retained executable was produced from those sources.",
+    "No malicious or benign classification is made by this follow-up.",
+    "Existing package identities and all release holds remain unchanged."
+  ]
+}

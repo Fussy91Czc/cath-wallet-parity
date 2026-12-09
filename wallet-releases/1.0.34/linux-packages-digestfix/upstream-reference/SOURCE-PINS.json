@@ -1,0 +1,62 @@
+{
+  "schema": "cath-appimage-reference-sources-v1",
+  "upstream_repository": "https://github.com/AppImage/appimagetool",
+  "upstream_commit": "11d54c9acc7f246df1398050a4b880314ac76862",
+  "files": [
+    {
+      "path": "digest.c",
+      "bytes": 5999,
+      "sha256": "272049fa8a8324bf844e37b5ce940152b5ebb8e57ec50d4d7a4e1496c6f36636",
+      "upstream_url": "https://github.com/AppImage/appimagetool/blob/11d54c9acc7f246df1398050a4b880314ac76862/src/digest.c"
+    },
+    {
+      "path": "md5.c",
+      "bytes": 12766,
+      "sha256": "c3525644fe8a2430163888f094acf412e59e1cdbe540182db2eff85f592c617d",
+      "upstream_url": "https://github.com/AppImage/appimagetool/blob/11d54c9acc7f246df1398050a4b880314ac76862/src/md5.c"
+    },
+    {
+      "path": "md5.h",
+      "bytes": 734,
+      "sha256": "a40a625c0b392bf9167b45fad9c72cec4d610588308042eaa823b0ac8017fec6",
+      "upstream_url": "https://github.com/AppImage/appimagetool/blob/11d54c9acc7f246df1398050a4b880314ac76862/src/md5.h"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1513,
+      "sha256": "d726eb47bb96b7e7f8971a1431575ab4fd8780b5d2efde3552c70ef71469015f",
+      "upstream_url": "https://github.com/AppImage/appimagetool/blob/11d54c9acc7f246df1398050a4b880314ac76862/LICENSE"
+    },
+    {
+      "path": "probe.c",
+      "bytes": 712,
+      "sha256": "1e43b2850570461c1b5101fdba07e2a9ed43896658356faf7cc9bbb60364aea9",
+      "origin": "local read-only reference adapter; unchanged upstream digest implementation linked separately"
+    },
+    {
+      "path": "util.h",
+      "bytes": 128,
+      "sha256": "83ae706d450c973d08ad62ead9097467d4b36393863d7361830080e125db89b2",
+      "origin": "local read-only reference adapter; unchanged upstream digest implementation linked separately"
+    }
+  ],
+  "compiler_flags": [
+    "-O2",
+    "-Wall"
+  ],
+  "section_offsets": {
+    ".digest_md5": {
+      "offset": 932096,
+      "bytes": 16
+    },
+    ".sha256_sig": {
+      "offset": 933136,
+      "bytes": 1024
+    },
+    ".sig_key": {
+      "offset": 934160,
+      "bytes": 8192
+    }
+  },
+  "scope": "Reference calculator for the two exact pinned AppImage files in upstream-c-digest-verification.json; never runs their payloads"
+}

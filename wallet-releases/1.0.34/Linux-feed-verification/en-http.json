@@ -1,0 +1,91 @@
+{
+  "language": "en",
+  "url": "https://lajkto.eu/cath/mainnet/?lang=en",
+  "requested_at_utc": "2026-12-09T13:16:53.922392+00:00",
+  "http_status": 200,
+  "response_url": "https://lajkto.eu/cath/mainnet/?lang=en",
+  "headers": [
+    [
+      "Cache-Control",
+      "no-cache, max-age=16416000"
+    ],
+    [
+      "Content-Type",
+      "text/html; charset=utf-8"
+    ],
+    [
+      "Date",
+      "Wed, 09 Dec 2026 13:16:55 GMT"
+    ],
+    [
+      "Expires",
+      "Thu, 17 Jun 2027 13:16:55 GMT"
+    ],
+    [
+      "Server",
+      "Apache/2.4.58 (Ubuntu)"
+    ],
+    [
+      "Vary",
+      "Accept-Encoding"
+    ],
+    [
+      "Via",
+      "1.1 Caddy"
+    ],
+    [
+      "X-Content-Type-Options",
+      "nosniff"
+    ],
+    [
+      "Connection",
+      "close"
+    ],
+    [
+      "Transfer-Encoding",
+      "chunked"
+    ]
+  ],
+  "bytes": 28842,
+  "sha256": "961d842cd6808c6f2b749cc3f36b07b100756b930090848366468c03eae03ce5",
+  "body_saved": true,
+  "body_capture_complete": true,
+  "parser": {
+    "exit_code": 0,
+    "selected": {
+      "Android": {
+        "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.34.apk",
+        "version": "1.0.34"
+      },
+      "AppImage": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+        "version": "1.0.34"
+      },
+      "Debian11": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+        "version": "1.0.34"
+      },
+      "Debian13": {
+        "path": "",
+        "version": null
+      },
+      "Ubuntu22": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+        "version": "1.0.34"
+      },
+      "Unsupported": {
+        "path": "",
+        "version": null
+      },
+      "Windows": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+        "version": "1.0.31"
+      }
+    },
+    "exact_versions_and_paths": true,
+    "stdout_sha256": "f1813e44f5e6c07f5ac2515e059d23f4fdf6cf65e4b3691e5baf5087559b7901",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status": "passed",
+  "finished_at_utc": "2026-12-09T13:16:54.012837+00:00"
+}

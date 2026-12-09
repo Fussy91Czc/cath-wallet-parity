@@ -1,0 +1,16 @@
+[1/74] Automatic MOC and UIC for target test-pq-migration-scan
+[2/73] Automatic MOC and UIC for target test-pq-migration-journal
+[3/72] Automatic MOC and UIC for target test-pq-policy
+[4/71] Automatic MOC and UIC for target test-pq-payment-profile
+[5/70] Automatic MOC and UIC for target test-pq-dormant-ui
+[6/69] Linking CXX executable test-walletrelease
+[7/69] Linking CXX executable test-pq-migration-journal
+[8/69] Linking CXX executable test-pq-migration-scan
+[9/69] Linking CXX executable test-pq-policy
+[10/69] Automatic MOC and UIC for target cath-address-qr
+[11/67] Automatic MOC and UIC for target cath-wallet
+[12/66] Running AUTOMOC file extraction for target cath-wallet
+[13/66] Running moc --collect-json for target cath-wallet
+[14/16] Linking CXX executable test-pq-payment-profile
+[15/16] Linking CXX executable test-pq-dormant-ui
+[16/16] Linking CXX executable cath-wallet

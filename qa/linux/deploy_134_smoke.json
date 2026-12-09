@@ -1,0 +1,45 @@
+{
+  "schema": "cath-linux-134-deployment-script-review-v1",
+  "status": "passed",
+  "script": {
+    "path": "qa/linux/deploy_134.py",
+    "bytes": 27144,
+    "sha256": "ffc6e3208be07b2c1441e456fe4f0b0be2b02a10e4354e3f67dbc6df63876e12"
+  },
+  "scope": "Local temporary-directory filesystem checks only; production deployment was not executed by the script author.",
+  "production_deployment_performed": false,
+  "network_used_in_smoke_checks": false,
+  "public_asset_or_wallet_execution": false,
+  "checks": [
+    {
+      "name": "atomic-filesystem-boundaries",
+      "status": "passed",
+      "stdout": "PASS: syntax; same-FS CAS; stale CAS rejected; uid/gid/mode/xattrs retained; fresh mtime; symlink rejection; exclusive write/copy/link no overwrite. Tempdir only.\n",
+      "stdout_sha256": "921372ceef30e537acedd6f7ca5ef98b0b98a138df38a71e5b9c3dcab0cfb11b"
+    },
+    {
+      "name": "pinned-rollback-and-later-metadata-change",
+      "status": "passed",
+      "php_runner_stubbed": true,
+      "stdout": "PASS: pinned backup rollback restores original bytes/metadata; later metadata change blocks rollback. Tempdir only; PHP runner stubbed, no VPS/deployment/network.\n",
+      "stdout_sha256": "5d13f0e0ab51f212388914dd050feff828188845a0d5733a6039a17808e2a665"
+    }
+  ],
+  "static_reviews": [
+    {
+      "reviewer": "/root/release_audit",
+      "status": "passed",
+      "resolved_finding": "Rollback refuses a later uid/gid/mode/xattrs change; the refusal was exercised by the temporary-directory smoke check."
+    },
+    {
+      "reviewer": "/root",
+      "status": "passed",
+      "scope": "Entire deployment script, including assets/promote/rollback evidence bindings."
+    }
+  ],
+  "limitations": [
+    "CAS uses an advisory lock plus comparison immediately before atomic replacement; it does not exclude a race with an uncooperative external writer.",
+    "PHP lint and origin HTTPS checks must execute on the VPS during the explicit deployment; the local rollback smoke substitutes the PHP runner.",
+    "Live shipping-parser verification and Apache-log inspection are separate recorded steps."
+  ]
+}

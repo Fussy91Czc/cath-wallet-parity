@@ -1,0 +1,34 @@
+{
+  "schema": "cath-linux-134-visual-review-v1",
+  "channel": "ubuntu22",
+  "status": "passed",
+  "reviewer": "root",
+  "runtime_receipt_sha256": "b282766ad560f7844383f916991b9cf092f3e40ad87ef13c8efae8d8fa1fa78e",
+  "candidate_sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a",
+  "conclusions": {
+    "old_update_offer_is_134": true,
+    "new_wallet_unlocked": true,
+    "unverified_values_not_mislabeled": true
+  },
+  "images": [
+    {
+      "name": "update-offer.png",
+      "path": "wallet-releases/1.0.34/linux-upgrade-qa/ubuntu22/update-offer.png",
+      "sha256": "00fc1399067ec36a95bb4313f0f05a264f2a1bb0ce073f81bb941e100907cc2b",
+      "bytes": 59373,
+      "width": 1180,
+      "height": 780,
+      "reviewed": true
+    },
+    {
+      "name": "new-unlocked.png",
+      "path": "wallet-releases/1.0.34/linux-upgrade-qa/ubuntu22/new-unlocked.png",
+      "sha256": "050ac8ead6a81fa241cf61d5e8c140825b76b77bd871a53e6bc6842f9f178e7f",
+      "bytes": 81614,
+      "width": 1180,
+      "height": 780,
+      "reviewed": true
+    }
+  ],
+  "method": "Root directly inspected these original PNG files using view_image; old GUI displays version1.0.33 and available1.0.34; final GUI displays unlocked Overview v1.0.34 with unverified balances and unavailable network height explicitly labelled."
+}

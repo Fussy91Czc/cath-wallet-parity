@@ -1,0 +1,23 @@
+{
+  "channel": "debian11",
+  "base_root": "/tmp/cath-linux-release.X24TKk/bullseye",
+  "baseline": {
+    "name": "CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz",
+    "bytes": 89472366,
+    "sha256": "bd330647d6a9c25d4664436306bbe08ef4a0e390ad2fd53932269d11fbff7b52"
+  },
+  "candidate": {
+    "name": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+    "bytes": 88222071,
+    "sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040",
+    "gui_sha256": "61bd459afdb3c9e9f8fa39eedc17c65bd96c28e0ba45183ee15e185e2e9aae1c"
+  },
+  "source_commit": "0216ee347155699b2cfe88f0766c66857ae84d78",
+  "script_sha256": "7ba23692df6f35e3cdd3cf56649c8c9921cea56e7cf549e81fcb0f7d243bbc48",
+  "host_namespaces": {
+    "user": "user:[4026531837]",
+    "mnt": "mnt:[4026532213]",
+    "pid": "pid:[4026532215]",
+    "net": "net:[4026531833]"
+  }
+}

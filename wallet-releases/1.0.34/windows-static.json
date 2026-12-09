@@ -1,0 +1,46 @@
+{
+  "schema": "cath-windows-static-comparison-v1",
+  "baseline_gui_sha256": "75ad986940c333e993072bea12171eeb9e1541c8b4ca31f2fdde1d7cd98f3fb9",
+  "candidate_gui_sha256": "556eb979df919d57e5b45b0a1fb74982e1e382667321fa0436e67d04ae67b350",
+  "baseline_imports": [
+    "ADVAPI32.dll",
+    "KERNEL32.dll",
+    "libcrypto-3-x64.dll",
+    "libgcc_s_seh-1.dll",
+    "libsodium-26.dll",
+    "libstdc++-6.dll",
+    "libwinpthread-1.dll",
+    "msvcrt.dll",
+    "Qt6Core.dll",
+    "Qt6Gui.dll",
+    "Qt6Multimedia.dll",
+    "Qt6Network.dll",
+    "Qt6Qml.dll",
+    "Qt6Quick.dll",
+    "SHELL32.dll"
+  ],
+  "candidate_imports": [
+    "ADVAPI32.dll",
+    "KERNEL32.dll",
+    "libcrypto-3-x64.dll",
+    "libgcc_s_seh-1.dll",
+    "libsodium-26.dll",
+    "libstdc++-6.dll",
+    "libwinpthread-1.dll",
+    "msvcrt.dll",
+    "Qt6Core.dll",
+    "Qt6Gui.dll",
+    "Qt6Multimedia.dll",
+    "Qt6Network.dll",
+    "Qt6Qml.dll",
+    "Qt6Quick.dll",
+    "SHELL32.dll"
+  ],
+  "direct_dll_import_names_identical": true,
+  "candidate_authenticode": {
+    "status": "NotSigned",
+    "signer_present": false,
+    "signature_type": "None"
+  },
+  "scope": "Read-only PE metadata, hashes and Windows signature status. Neither GUI was executed by this inspection; this is not normal-GUI QA or malware classification."
+}

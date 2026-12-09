@@ -1,0 +1,5 @@
+{
+  "type": "RuntimeError",
+  "message": "Wrong or missing desktop update URL",
+  "published": false
+}

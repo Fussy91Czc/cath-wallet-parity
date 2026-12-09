@@ -1,0 +1,82 @@
+{
+  "schema": "cath-linux-134-dispatch-rejections-v1",
+  "runtime_started": false,
+  "host_policy_modified": false,
+  "entries": [
+    {
+      "channel": "ubuntu22",
+      "id": "job_040a9de31e8e",
+      "type": "job_result",
+      "source": "exec@host_787ffe59f06146d8",
+      "severity": "warning",
+      "tool": "exec",
+      "host": "host_787ffe59f06146d8",
+      "status": "failed",
+      "exit_code": null,
+      "created_at": 1796820040.53552,
+      "started_at": "2026-12-09T12:40:39.344350+00:00",
+      "finished_at": "2026-12-09T12:40:39.345140+00:00",
+      "duration_s": 0,
+      "error": "`'python3'` (in \"'python3' '/home/sentinelx/lajkto-engine/cath-linux-134-upgrade-tools-bg3quxhq/upgrade_134.py' '--channel' 'ubuntu22' '--base-root' '/tmp/cath-linux-release.X24TKk/jammy-qa-root' '--baseline' '/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-final/baselines/CATH-Wallet-1.0.33-Ubuntu22.04-amd64.deb' '--candidate' '/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-final/artifacts/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb' '--bytes' '59840464' '--sha256' 'a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a' '--gui-sha256' 'd8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7' '--source-commit' '0216ee347155699b2cfe88f0766c66857ae84d78' '--output-parent' '/home/sentinelx/lajkto-engine'\") is not in allowed_commands for this host. Every command in a chain is checked: after ; && || | & or a new line, and inside $(...). If it's safe and routine, it can be added with the operator's approval, in three steps: (1) ask the operator to edit /etc/sentinelx/config.yaml on the host from a terminal, or from the dashboard's 'Edit config' if this host allows it (sentinel_edit can't write it here: it isn't under an rw file_ops path), inserting a new line '  - 'python3'' under the 'allowed_commands:' list; (2) reload the agent (sentinel_restart with service='sentinelx-cloud-core', or run 'sudo systemctl restart sentinelx-cloud-core' on a terminal); (3) confirm with the capabilities op that ''python3'' now appears in allowed_commands. For a one-off that leaves the policy unchanged, use script_run.",
+      "output_truncated": false,
+      "timeout_s": 1000,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": ""
+    },
+    {
+      "channel": "debian11",
+      "id": "job_270811cb6542",
+      "type": "job_result",
+      "source": "exec@host_787ffe59f06146d8",
+      "severity": "warning",
+      "tool": "exec",
+      "host": "host_787ffe59f06146d8",
+      "status": "failed",
+      "exit_code": null,
+      "created_at": 1796820042.8174481,
+      "started_at": "2026-12-09T12:40:41.630815+00:00",
+      "finished_at": "2026-12-09T12:40:41.631517+00:00",
+      "duration_s": 0,
+      "error": "`'python3'` (in \"'python3' '/home/sentinelx/lajkto-engine/cath-linux-134-upgrade-tools-bg3quxhq/upgrade_134.py' '--channel' 'debian11' '--base-root' '/tmp/cath-linux-release.X24TKk/bullseye' '--baseline' '/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-final/baselines/CATH-Wallet-1.0.33-Linux-Legacy-Debian11-x86_64.tar.gz' '--candidate' '/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-final/artifacts/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz' '--bytes' '88222071' '--sha256' '51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040' '--gui-sha256' '61bd459afdb3c9e9f8fa39eedc17c65bd96c28e0ba45183ee15e185e2e9aae1c' '--source-commit' '0216ee347155699b2cfe88f0766c66857ae84d78' '--output-parent' '/home/sentinelx/lajkto-engine'\") is not in allowed_commands for this host. Every command in a chain is checked: after ; && || | & or a new line, and inside $(...). If it's safe and routine, it can be added with the operator's approval, in three steps: (1) ask the operator to edit /etc/sentinelx/config.yaml on the host from a terminal, or from the dashboard's 'Edit config' if this host allows it (sentinel_edit can't write it here: it isn't under an rw file_ops path), inserting a new line '  - 'python3'' under the 'allowed_commands:' list; (2) reload the agent (sentinel_restart with service='sentinelx-cloud-core', or run 'sudo systemctl restart sentinelx-cloud-core' on a terminal); (3) confirm with the capabilities op that ''python3'' now appears in allowed_commands. For a one-off that leaves the policy unchanged, use script_run.",
+      "output_truncated": false,
+      "timeout_s": 1000,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": ""
+    },
+    {
+      "channel": "appimage",
+      "id": "job_6dbe2ac4e329",
+      "type": "job_result",
+      "source": "exec@host_787ffe59f06146d8",
+      "severity": "warning",
+      "tool": "exec",
+      "host": "host_787ffe59f06146d8",
+      "status": "failed",
+      "exit_code": null,
+      "created_at": 1796820044.8565207,
+      "started_at": "2026-12-09T12:40:43.664980+00:00",
+      "finished_at": "2026-12-09T12:40:43.665699+00:00",
+      "duration_s": 0,
+      "error": "`'python3'` (in \"'python3' '/home/sentinelx/lajkto-engine/cath-linux-134-upgrade-tools-bg3quxhq/upgrade_134.py' '--channel' 'appimage' '--base-root' '/tmp/cath-linux-release.X24TKk/jammy-qa-root' '--baseline' '/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-final/baselines/CATH-Wallet-1.0.33-Linux-x86_64.AppImage' '--candidate' '/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath134-4snc1cz3/packaging-final/artifacts/CATH-Wallet-1.0.34-Linux-x86_64.AppImage' '--bytes' '87955960' '--sha256' '2dfebfbd3f55bfcc98c84f73a537d0aae63904b8d6e4fbf4415b8f965addced8' '--gui-sha256' 'd8f1cd73288823f8c20f2f2a8cb5d2f127859d65c8391592054a50e89d422ec7' '--source-commit' '0216ee347155699b2cfe88f0766c66857ae84d78' '--output-parent' '/home/sentinelx/lajkto-engine'\") is not in allowed_commands for this host. Every command in a chain is checked: after ; && || | & or a new line, and inside $(...). If it's safe and routine, it can be added with the operator's approval, in three steps: (1) ask the operator to edit /etc/sentinelx/config.yaml on the host from a terminal, or from the dashboard's 'Edit config' if this host allows it (sentinel_edit can't write it here: it isn't under an rw file_ops path), inserting a new line '  - 'python3'' under the 'allowed_commands:' list; (2) reload the agent (sentinel_restart with service='sentinelx-cloud-core', or run 'sudo systemctl restart sentinelx-cloud-core' on a terminal); (3) confirm with the capabilities op that ''python3'' now appears in allowed_commands. For a one-off that leaves the policy unchanged, use script_run.",
+      "output_truncated": false,
+      "timeout_s": 1000,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": ""
+    }
+  ]
+}
