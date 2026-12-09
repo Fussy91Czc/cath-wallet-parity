@@ -1,0 +1,16 @@
+********* Start testing of UnifiedSendNativeParserQA *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::initTestCase()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_amount_edit_needs_new_acknowledgment()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_automatic_classic()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_automatic_pq_and_fresh_acknowledgment()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_changed_inputs_rejected()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_controller_default_off_independent_of_ui()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_default_off()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_expired_review_rejected()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_invalid_or_incompatible_no_fallback()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_review_acknowledgment_cannot_be_replayed()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::test_tampered_preview_never_shown()
+PASS   : UnifiedSendNativeParserQA::UnifiedSendCppFixture::cleanupTestCase()
+Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 17ms
+********* Finished testing of UnifiedSendNativeParserQA *********

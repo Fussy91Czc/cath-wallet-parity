@@ -1,0 +1,57 @@
+PASS native classic parser
+PASS native classic wrong network
+PASS native classic checksum
+PASS exact Qt PQ parser (no classic callback)
+PASS bad PQ checksum, no classic callback
+PASS PQ zero owner
+PASS foreign PQ genesis
+PASS PQ Lab3 wrong network
+PASS URI, casing and spaces never fallback
+PASS self PQ recipient rejected by pinned helper
+PASS 520k classic-only cannot use PQ input
+PASS 520k PQ-only cannot use classic input
+PASS 520k verified dual only as non-atomic exact quote
+PASS different authenticated payee blocked
+PASS positive PQ change mandatory
+PASS zero PQ fee refused
+PASS atomic amount overflow
+PASS sufficient classic stays classic
+PASS sufficient PQ stays PQ and parses comma
+PASS controller is independently off by default
+PASS fresh bound review is current
+PASS fresh review acknowledgment succeeds
+PASS review acknowledgment is single-use
+PASS recipient edit invalidates review
+PASS amount edit invalidates review
+PASS even amount formatting edit requires new review
+PASS wallet PQ owner change invalidates review
+PASS wallet identity change invalidates review
+PASS network change invalidates review
+PASS input snapshot change invalidates review
+PASS policy change invalidates review
+PASS classic funds change invalidates review
+PASS PQ input change invalidates review
+PASS classic fee change invalidates review
+PASS PQ fee change invalidates review
+PASS unverified state invalidates review
+PASS policy flag change invalidates review
+PASS expiry boundary rejects review
+PASS clock before quote rejects review
+PASS new preview invalidates old quote ID
+PASS cancel invalidates review
+PASS disable and re-enable cannot resurrect review
+PASS unknown balances cannot prepare review
+PASS foreign network cannot prepare review
+PASS missing input snapshot cannot prepare review
+PASS disabled PQ policy cannot silently fall back
+PASS missing PQ owner cannot prepare PQ review
+PASS zero PQ owner cannot prepare PQ review
+PASS expiry arithmetic overflow rejected
+PASS dual-address review binds both recipients and conserves all values
+PASS changed leg amount violates conservation
+PASS changed fee violates quoted snapshot
+PASS two legs cannot be labelled atomic
+PASS overflowed leg sum rejected
+PASS zero PQ change rejected by independent conservation check
+PASS route cannot be relabelled after quote
+56/56 passed; read-only no network no signer
