@@ -2,7 +2,7 @@
 
 ## Decision
 
-**Do not publish Debian 13 version 1.0.33 or describe the previous Debian 13 packages as cleared by this audit.** Microsoft Defender quarantined a `cath-wallet-rpc` file in a private Debian 13 QA extraction. Classification remains unresolved. The exact quarantined file is unavailable for independent hashing and was not restored.
+**Do not publish Debian 13 version 1.0.33 or describe the previous Debian 13 packages as cleared by this audit.** On a Windows QA workstation, Microsoft Defender quarantined a `cath-wallet-rpc` file while unpacking a CATH Wallet package intended for Debian 13. No detection was reported by Debian itself. This Windows alert is not a confirmed malware verdict; classification remains unresolved. The exact quarantined file is unavailable for independent hashing and was not restored.
 
 A fresh static comparison establishes that the RPC inside the candidate 1.0.33 package is byte-identical to the RPC inside the public 1.0.31 package and the retained 1.0.27 package. Consequently, leaving the updater on 1.0.31 does **not** by itself resolve the security question. This is a package-provenance finding, not a finding that those public packages are malware.
 
