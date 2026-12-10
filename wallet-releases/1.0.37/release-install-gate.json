@@ -1,0 +1,58 @@
+{
+  "result": "passed",
+  "checks": [
+    {
+      "id": "old36_installed",
+      "status": "pass"
+    },
+    {
+      "id": "new37_installed",
+      "status": "pass"
+    },
+    {
+      "id": "install_identity_preserved",
+      "status": "pass"
+    },
+    {
+      "id": "encrypted_wallet_preserved_before_open",
+      "status": "pass"
+    },
+    {
+      "id": "original_password_address_contact",
+      "status": "pass"
+    },
+    {
+      "id": "actual_gui_unlock",
+      "status": "pass"
+    },
+    {
+      "id": "guest_cleanup",
+      "status": "pass"
+    }
+  ],
+  "source_commit": "15ebd0f2cc4e15848db4ed60a166a5db1e70b67c",
+  "new_artifact": {
+    "sha256": "0cc5a71feda702aa5aec912577176de51092ad9ce39dd95b97f5a2a5b607301d",
+    "bytes": 47112369,
+    "package": "eu.lajkto.cathwallet",
+    "version_code": 137,
+    "version_name": "1.0.37",
+    "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "old_artifact": {
+    "sha256": "f100a44429d6e842e53f97f6b197a622130898f31d1cf49ee698c571f49f1522",
+    "bytes": 47075505,
+    "package": "eu.lajkto.cathwallet",
+    "version_code": 136,
+    "version_name": "1.0.36"
+  },
+  "scope": {
+    "empty_wallet": true,
+    "physical_device": false,
+    "user_wallet_access": false,
+    "updater_http_flow_retested": false,
+    "guest_network_egress_blocked": true
+  },
+  "controller_exit": 0,
+  "raw_receipt_sha256": "bb6bd87f5ba020312245e8b6055234e424673f849970ecd0bbe22f666489beec"
+}

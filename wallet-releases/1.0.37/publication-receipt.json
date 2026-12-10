@@ -1,0 +1,24 @@
+{
+  "published": true,
+  "version": "1.0.37",
+  "apk_sha256": "0cc5a71feda702aa5aec912577176de51092ad9ce39dd95b97f5a2a5b607301d",
+  "size": 47112369,
+  "install_checks": 7,
+  "funded_checks": 33,
+  "source_commit": "15ebd0f2cc4e15848db4ed60a166a5db1e70b67c",
+  "feed": {
+    "cs": {
+      "latest": "1.0.37",
+      "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.37.apk"
+    },
+    "en": {
+      "latest": "1.0.37",
+      "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.37.apk"
+    },
+    "de": {
+      "latest": "1.0.37",
+      "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.37.apk"
+    }
+  },
+  "live_sha256_verified": true
+}

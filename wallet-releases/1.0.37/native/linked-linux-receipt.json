@@ -1,0 +1,7 @@
+{
+  "kind": "linux",
+  "exit": 0,
+  "log": "/home/sentinelx/lajkto-engine/cath-pq-plan137-kbal_bie/linked-linux.log",
+  "artifact_sha256": "d70743f42bc8e7904de0b3454701440621134d9cac0cb5e63378a6e954d2fdcd",
+  "original_sha256": "aefc744cd0074da9520dcf3fbb09bac5d97eb66b9c921d2a4240b17c28d48476"
+}
