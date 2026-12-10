@@ -76,3 +76,11 @@ ZIP je nepodepsaný. Běžná aktualizace GUI přes prohlížeč, Mark-of-the-We
 Workflow stáhne přesný již ověřený balíček z oficiálního webu, zkontroluje jeho velikost i SHA-256, původní doklady a shodu zdrojů. Poté vytvoří nový tag a veřejné preview a ověří digest všech nahraných příloh. Nepřepisuje existující tagy ani balíčky a nemění společné stabilní vydání 1.0.27.
 
 Soukromá PQ migrace a společná platba z běžného a PQ zůstatku nejsou touto úpravou dokončené. Zdrojový `wallet/android/PATCHLOG.md` zůstává historickou součástí přesného sestavovacího snímku; konečný popis změn je v [PATCHLOG.md](PATCHLOG.md). Doklad `published: false` v záznamu sestavení označuje stav před následným zveřejněním.
+
+## Dodatečné desktopové a webové ověření, 10. 12. 2026
+
+Provozovatel potvrdil úspěšný test Androidu 1.0.38 na svém zařízení; jde o uživatelské potvrzení, nikoli nově vytvořený automatizovaný test. Windows i Linux prošly dodatečným izolovaným spuštěním rozvržení při šířkách 390, 900 a 1100 px (3/3 každá platforma). Zveřejněné šestiplatformové balíčky zůstaly bitově beze změny. Tři hlavní stránky CATH v CS/EN/DE nově rozlišují aktuální 1.0.38 preview od historické stabilní 1.0.27 a veřejný HTTPS obsah odpovídá přesným kontrolním součtům.
+
+[Úplný audit parity, odlišností a katalogů](Desktop-and-site-parity-20261210.md) · [Windows doplňkový test](windows-layout-parity-20261210.json) · [Linux doplňkový test](linux-layout-parity-20261210.json) · [Doklad publikace tří hlavních stránek](site-publication-20261210.json).
+
+**Nevydávat za totožnou instalaci:** Android umí ověřenou instalaci v aplikaci, zatímco desktop nyní otevře oficiální balíček pro ruční instalaci. Windows nemá Authenticode a běžný interaktivní upgrade v prohlížeči nebyl dotestován. Soukromá PQ migrace a společná platba z obou typů zůstatků jsou stále nedokončené.

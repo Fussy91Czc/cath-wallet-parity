@@ -36,3 +36,7 @@ Sdílený zdroj se sám o sobě nepovažuje za vydaný balíček pro každou pla
 Historický soubor `wallet/android/PATCHLOG.md` je součástí přesného zdrojového
 snímku použitých sestavení a zachovává označení kandidáta před vydáním. Tento
 přehled a dokumenty jednotlivých vydání zachycují následné dokončení a publikaci.
+
+## Kontrola dokumentace, webu a desktopů (10. 12. 2026)
+
+Česká, anglická a německá hlavní stránka CATH nyní správně zveřejňují šest balíčků 1.0.38 a archivní stabilní 1.0.27. Windows i Linux dodatečně prošly izolovaným testem rozvržení (3/3 každá platforma). Podrobnosti, kontrolní součty a rozdíly oproti Androidu jsou v [auditu](Desktop-and-site-parity-20261210.md). Jde o kontrolu a sjednocení webu/dokumentace; samotné již vydané binární balíčky 1.0.38 se tím neměnily.
