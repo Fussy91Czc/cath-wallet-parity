@@ -1,0 +1,36 @@
+{
+  "version": "1.0.38",
+  "native_base_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "native_patch": "1.0.37 native-pq-plan-step.patch",
+  "native_source_archive_sha256": "f4e8426fae34f5c31b74d7d33aa3097c333ae66c91d5d3bb1abb85a4d6e663b5",
+  "steps": [
+    {
+      "name": "configure",
+      "exit_code": 0,
+      "seconds": 22.0,
+      "log": "native-configure.log",
+      "log_sha256": "3c6a44c40c105c6a4bf1645dabbb26d71cb86b8c0acd7a5e301762b323453206"
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "seconds": 834.42,
+      "log": "native-build.log",
+      "log_sha256": "d44936e628a5f68a133dc8d27338795b3627a591676e2157b5962f6fa2e6c287"
+    },
+    {
+      "name": "version",
+      "exit_code": 0,
+      "seconds": 1.57,
+      "log": "native-version.log",
+      "log_sha256": "ca4ac72c677e255aed96e45ac507fe6ae52ef691bd22f671320e12b5dc0c69e2"
+    }
+  ],
+  "rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+  "rpc_bytes": 24783953,
+  "network": "mainnet",
+  "production_pq_height": 4657,
+  "staking_height": 10000,
+  "rehearsal": false,
+  "publication_performed": false
+}

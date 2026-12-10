@@ -1,0 +1,82 @@
+{
+  "schema": "cath-windows-138-package-v1",
+  "version": "1.0.38",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "source_tree": "345b60db15b14f27040a6012ff080c7dd81ef918",
+  "baseline_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+  "package": {
+    "name": "CATH-Wallet-1.0.38-Windows-x64.zip",
+    "bytes": 123236914,
+    "sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+    "gui_sha256": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26",
+    "native_rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+    "entries": 1757,
+    "baseline_entries": 1756,
+    "changed_paths": [
+      "CATH-Wallet/cath-wallet-rpc.exe",
+      "CATH-Wallet/cath-wallet.exe",
+      "CATH-Wallet/PATCHLOG.md"
+    ],
+    "added_paths": [
+      "CATH-Wallet/README.md"
+    ],
+    "preserved_notice_files": 178,
+    "other_payloads_identical": true
+  },
+  "packaged_versions": {
+    "cath-wallet.exe": {
+      "exit_code": 0,
+      "version": "CATH Wallet 1.0.38",
+      "sha256": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26"
+    },
+    "cath-wallet-rpc.exe": {
+      "exit_code": 0,
+      "version": "CATH Native 1.2.0 (mainnet)",
+      "sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7"
+    }
+  },
+  "imports": {
+    "cath-wallet.exe": [
+      "ADVAPI32.dll",
+      "libgcc_s_seh-1.dll",
+      "KERNEL32.dll",
+      "msvcrt.dll",
+      "libwinpthread-1.dll",
+      "SHELL32.dll",
+      "libstdc++-6.dll",
+      "libcrypto-3-x64.dll",
+      "Qt6Core.dll",
+      "Qt6Gui.dll",
+      "Qt6Multimedia.dll",
+      "Qt6Network.dll",
+      "Qt6Qml.dll",
+      "Qt6Quick.dll",
+      "libsodium-26.dll"
+    ],
+    "cath-wallet-rpc.exe": [
+      "ADVAPI32.dll",
+      "CRYPT32.dll",
+      "libgcc_s_seh-1.dll",
+      "KERNEL32.dll",
+      "msvcrt.dll",
+      "MSWSOCK.dll",
+      "libwinpthread-1.dll",
+      "SHELL32.dll",
+      "libstdc++-6.dll",
+      "USER32.dll",
+      "WS2_32.dll",
+      "libboost_chrono-mt.dll",
+      "libboost_filesystem-mt.dll",
+      "libboost_program_options-mt.dll",
+      "libboost_serialization-mt.dll",
+      "libboost_thread-mt.dll",
+      "libcrypto-3-x64.dll",
+      "libhidapi-0.dll",
+      "libsodium-26.dll",
+      "libssl-3-x64.dll",
+      "libunbound-8.dll"
+    ]
+  },
+  "normal_gui_upgrade_qualified": false,
+  "publication_performed": false
+}

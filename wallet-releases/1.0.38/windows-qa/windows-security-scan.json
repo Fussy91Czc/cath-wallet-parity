@@ -1,0 +1,37 @@
+{
+  "scan_exit": 0,
+  "seconds": 1.9,
+  "files_before": {
+    "cath-wallet.exe": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26",
+    "cath-wallet-rpc.exe": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7"
+  },
+  "protections_changed": false,
+  "before": {
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "AMServiceEnabled": true,
+    "AntivirusSignatureVersion": "1.465.30.0"
+  },
+  "after": {
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "AMServiceEnabled": true,
+    "AntivirusSignatureVersion": "1.465.30.0"
+  },
+  "detections": [],
+  "authenticode": [
+    {
+      "name": "cath-wallet.exe",
+      "status": "NotSigned"
+    },
+    {
+      "name": "cath-wallet-rpc.exe",
+      "status": "NotSigned"
+    }
+  ],
+  "files_after": {
+    "cath-wallet.exe": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26",
+    "cath-wallet-rpc.exe": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7"
+  },
+  "result": "no_detection_for_scanned_candidate_files"
+}
