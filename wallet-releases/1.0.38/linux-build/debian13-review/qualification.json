@@ -1,0 +1,87 @@
+{
+  "schema": "cath-debian13-138-qualification-v1",
+  "status": "passed",
+  "completed_utc": "2026-12-10T14:02:57.950555+00:00",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "source_gui_tree": "6be7db60695f673d9f50066cac1476d85d90c62b",
+  "artifact": {
+    "name": "CATH-Wallet-1.0.38-Debian13-amd64.deb",
+    "path": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath138-nvva2xym/debian13-review/CATH-Wallet-1.0.38-Debian13-amd64.deb",
+    "sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b",
+    "bytes": 59900892
+  },
+  "gui_sha256": "009f89e8458ea762af5c6f2970d7043abef017d7738c147408136533583a106c",
+  "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+  "current_readme_sha256": "13ce5c7bd60bcff3125efd4555370652c8447deff9b13db0bff584fdd25150ca",
+  "current_readme_bytes": 4999,
+  "all_executables_libraries_launchers_match_qualified_ubuntu22": true,
+  "target_os": "Debian GNU/Linux13, glibc2.41",
+  "baseline_scope": "Public bundled Linux1.0.34 installed on a fresh isolated Debian13 root, then actual38 Debian13 DEB update; original quarantined Debian13 RPC not used.",
+  "evidence": {
+    "package": {
+      "path": "package-receipt.json",
+      "sha256": "775a94efa605aae996b5b033db2bc226f3f86b1ab9d26568406830e9ecf4aee0"
+    },
+    "native_build": {
+      "path": "../native-build-receipt.json",
+      "sha256": "f976096a0aa8aae3c1a3a26be2dfa2586087660efa38ba657d6ab62b7c8d4d5b"
+    },
+    "gui_build": {
+      "path": "../gui-build-receipt.json",
+      "sha256": "1e5782bbbcccf937c872726e4a83f1155924a29923a4d8808181578629a969f9"
+    },
+    "payload_inventory": {
+      "path": "payload-after.json",
+      "sha256": "ef4932c11f7bd1416ce9299a6e17157d4ed32884f11a331e78780076a87d7904"
+    },
+    "root_installation": {
+      "path": "root-receipt.json",
+      "sha256": "f8cbd7835bfa1203593a3822a9a0496419e03654c1548b6b155f7fb0cb0f3e91"
+    },
+    "runtime": {
+      "path": "cath-linux-138-upgrade-debian13-4mg3288a/receipt.json",
+      "sha256": "88b3a2c306e43cbabe005fd01cc0e215e312bbd76982dbea6abca30d9268a4e5"
+    },
+    "execution": {
+      "path": "cath-linux-138-upgrade-debian13-4mg3288a/execution.json",
+      "sha256": "eb15aa6acba68bd8245b1912a86196314f6d715e3689dd7364a828763e6cdcbf"
+    },
+    "visual": {
+      "path": "visual-review.json",
+      "sha256": "a21763777008c16f5e6846c4ad990476b624be25c74e39fdf26a95fac04ba5b7"
+    },
+    "defender": {
+      "path": "defender-rpc-scan.json",
+      "sha256": "faef283c837f48a93e9837af2f7add540525be9f66fad130f801f847309d8897"
+    },
+    "clamav_rpc": {
+      "path": "clamav-rpc-scan.json",
+      "sha256": "a1fc0515d4a27c48d9365b2aeee7dcca962e558591c14aa2a831fdf2fb24300c"
+    },
+    "clamav_package": {
+      "path": "clamav-deb-scan.json",
+      "sha256": "ae30de3704e923c50b7986d1d07f578a2ef28a8ee28c40dce5b0ab2350be2f1d"
+    }
+  },
+  "checks": {
+    "normal_dpkg_installation": true,
+    "actual_gui_update_url": true,
+    "downloaded_full_candidate_exact_sha256": true,
+    "new_gui_unlock_visual_review": true,
+    "same_original_password_address_contact": true,
+    "same_key_file_bytes_and_inode": true,
+    "new_plan_endpoint_registered": true,
+    "defender_new_rpc_no_detection": true,
+    "clamav_rpc_and_package_no_detection": true,
+    "live_hold_changed": false,
+    "original_quarantined_binary_restored": false,
+    "protection_settings_changed": false,
+    "real_wallet_access": false,
+    "real_transaction_relay": false
+  },
+  "limits": [
+    "No replay of original quarantined Debian13 binary.",
+    "An empty synthetic wallet verifies compatibility; no funded migration was sent in this Debian13 test.",
+    "Scanner results describe these exact bytes and signature versions, not a universal absence-of-malware claim."
+  ]
+}

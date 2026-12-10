@@ -1,0 +1,59 @@
+{
+  "schema": "cath-linux138-final-visual-review-v1",
+  "status": "passed",
+  "reviewed_utc": "2026-12-10T13:43:05.509515+00:00",
+  "method": "Direct view_image inspection of exact identical PNG bytes; final archive upgrades regenerated matching screenshots.",
+  "prior_visual_review_sha256": "b4acb19c75ebf2f003112b89e1f8638b60cdb242e4ea4e99997cef72f6f052a6",
+  "cases": {
+    "ubuntu22": {
+      "candidate_sha256": "8fa47ab782107275f7bbfb83e3b0567de233e54129ffde341da367107be361c9",
+      "runtime_receipt_sha256": "aa0c4a90b9cc7b249be7219c833f7c2abda707765557babd26603bec5dfafea5",
+      "execution_receipt_sha256": "f836d819c220e533b37da3560e66cfa8f03e33790f433d130fca826a693a8d66",
+      "screenshots": {
+        "update-offer.png": "fb16aa6a1bfb7c0f45c1616b5ebb49b0630ca104a647a3860ab40b9fc8c2b8dc",
+        "new-unlocked.png": "00ddae4b784ca09216b5a22020eb52473bc80df4b459e590fcd295b7a5764208"
+      },
+      "passed": true,
+      "observations": [
+        "Old 1.0.34 offers 1.0.38 through official-download action.",
+        "New 1.0.38 unlocked compact overview renders completely and correctly.",
+        "Offline unverified amounts remain dashes with verifying status; grey shield does not claim whole-wallet protection."
+      ]
+    },
+    "debian11": {
+      "candidate_sha256": "bda01d3cd6ed64e71dd2becefe50470683ef71bb773d7d7ede0bf8f87677fbd0",
+      "runtime_receipt_sha256": "719cde7fe6207b726035267e20ce19e57ba276700c8eda3ad36ed8a5de3d8b35",
+      "execution_receipt_sha256": "6cf8b2f4cf281c58e1c7d49f02c45574122135684701ed141fb042d05ad23718",
+      "screenshots": {
+        "update-offer.png": "fb16aa6a1bfb7c0f45c1616b5ebb49b0630ca104a647a3860ab40b9fc8c2b8dc",
+        "new-unlocked.png": "00ddae4b784ca09216b5a22020eb52473bc80df4b459e590fcd295b7a5764208"
+      },
+      "passed": true,
+      "observations": [
+        "Old 1.0.34 offers 1.0.38 through official-download action.",
+        "New 1.0.38 unlocked compact overview renders completely and correctly.",
+        "Offline unverified amounts remain dashes with verifying status; grey shield does not claim whole-wallet protection."
+      ]
+    },
+    "appimage": {
+      "candidate_sha256": "037081dc65b0734a487c6cf6dcfdd2f5dfb09afaf54858fa4614192320355486",
+      "runtime_receipt_sha256": "e451baebc61eb7f15c39fb2892f8072d35255e8d489611f1fe8d24dc388f72c6",
+      "execution_receipt_sha256": "0e511192a21394c5de416b6383640cc07778c0ac1e7a5dcde7d6aa947f96c024",
+      "screenshots": {
+        "update-offer.png": "fb16aa6a1bfb7c0f45c1616b5ebb49b0630ca104a647a3860ab40b9fc8c2b8dc",
+        "new-unlocked.png": "00ddae4b784ca09216b5a22020eb52473bc80df4b459e590fcd295b7a5764208"
+      },
+      "passed": true,
+      "observations": [
+        "Old 1.0.34 offers 1.0.38 through official-download action.",
+        "New 1.0.38 unlocked compact overview renders completely and correctly.",
+        "Offline unverified amounts remain dashes with verifying status; grey shield does not claim whole-wallet protection."
+      ]
+    }
+  },
+  "limits": [
+    "Isolated offline synthetic wallets; values correctly remain unverified.",
+    "AppImage extract-and-run tested; FUSE mounting was not exercised.",
+    "No real wallet or transaction was used."
+  ]
+}

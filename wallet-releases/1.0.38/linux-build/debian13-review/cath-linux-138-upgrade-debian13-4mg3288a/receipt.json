@@ -1,0 +1,81 @@
+{
+  "schema": "cath-debian13-upgrade-138-v1",
+  "channel": "debian13",
+  "baseline_scope": "Public bundled Linux 1.0.34 on Debian 13; original quarantined Debian 13 binary is not used.",
+  "old_version": "1.0.34",
+  "new_version": "1.0.38",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "baseline": {
+    "name": "CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+    "bytes": 59840464,
+    "sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a"
+  },
+  "candidate": {
+    "name": "CATH-Wallet-1.0.38-Debian13-amd64.deb",
+    "bytes": 59900892,
+    "sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b",
+    "gui_sha256": "009f89e8458ea762af5c6f2970d7043abef017d7738c147408136533583a106c",
+    "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5"
+  },
+  "glibc": "glibc 2.41",
+  "actual_old_gui_update_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Debian13-amd64.deb",
+  "higher_other_channel_not_selected": true,
+  "complete_download_sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b",
+  "download_installed_or_replaced": true,
+  "installed_gui_sha256": "009f89e8458ea762af5c6f2970d7043abef017d7738c147408136533583a106c",
+  "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+  "baseline_native_rpc_sha256": "4ae474c5413f5025836d3e97a870adaca0ffdf2321984a06b339799b76ff39e5",
+  "same_key_bytes_and_inode": true,
+  "synthetic_key_sha256": "327f367192910f26caca207dc03261b7e576b215c4b53ede6d4a5bf4007e5de1",
+  "same_address_and_contact": true,
+  "same_original_password": true,
+  "zero_balance": true,
+  "synthetic_address_sha256": "f06ed61f80b3a7011461b68829d536a5021fb152a30fb36bd626137777f2b021",
+  "normal_new_gui_alive_after_unlock_actions": true,
+  "screenshots": [
+    {
+      "path": "old-cover.png",
+      "bytes": 408068,
+      "sha256": "11dde9b2edc7d3086a8870150c0b95eadd697f5f93222bd5bfe6429c45efe994"
+    },
+    {
+      "path": "update-before.png",
+      "bytes": 59306,
+      "sha256": "85ce8df6cb55556c476e3084a6e25a4a8b715145d2d696accefc7b03d26fbb11"
+    },
+    {
+      "path": "update-offer.png",
+      "bytes": 59341,
+      "sha256": "fb16aa6a1bfb7c0f45c1616b5ebb49b0630ca104a647a3860ab40b9fc8c2b8dc"
+    },
+    {
+      "path": "new-cover.png",
+      "bytes": 408129,
+      "sha256": "a2dfcff663cdbb004485e176cc544cd8fb40ff6585db9152aa69b6b2d61e5441"
+    },
+    {
+      "path": "new-locked.png",
+      "bytes": 43964,
+      "sha256": "230c4a06c0c33cbbeb7a4b4778d934ccc82ca759739270a2960f23fe8cca77f0"
+    },
+    {
+      "path": "new-unlocked.png",
+      "bytes": 52404,
+      "sha256": "00ddae4b784ca09216b5a22020eb52473bc80df4b459e590fcd295b7a5764208"
+    }
+  ],
+  "visual_review": "pending",
+  "real_browser_automated": false,
+  "fixture_tls": true,
+  "only_loopback_network": true,
+  "mount_pid_network_isolation": true,
+  "privileged_disposable_root": true,
+  "user_namespace_used": false,
+  "real_wallet_access": false,
+  "real_transaction_relay": false,
+  "whole_plan_endpoint_registered": true,
+  "invalid_empty_plan_rejected": true,
+  "funded_migration_test": false,
+  "appimage_fuse_test": false,
+  "publication_performed": false
+}

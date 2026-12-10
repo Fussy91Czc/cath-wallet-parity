@@ -1,0 +1,27 @@
+Parallel mksquashfs: Using 4 processors
+Creating 4.0 filesystem on /work/cath138-nvva2xym/packaging-release/cath138.squashfs, block size 131072.
+
+Exportable Squashfs 4.0 filesystem, gzip compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 85065.70 Kbytes (83.07 Mbytes)
+	35.40% of uncompressed filesystem size (240309.96 Kbytes)
+Inode table size 16367 bytes (15.98 Kbytes)
+	37.76% of uncompressed inode table size (43343 bytes)
+Directory table size 11387 bytes (11.12 Kbytes)
+	39.75% of uncompressed directory table size (28648 bytes)
+Number of duplicate files found 65
+Number of inodes 1120
+Number of files 1064
+Number of fragments 90
+Number of symbolic links  1
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 55
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	unknown (0)
+Number of gids 1
+	unknown (0)

@@ -1,0 +1,70 @@
+{
+  "schema": "cath-linux138-final-package-qualification-v1",
+  "status": "passed",
+  "work_directory": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath138-nvva2xym",
+  "package_directory": "packaging-release",
+  "steps": [
+    {
+      "name": "final-package",
+      "exit": 0,
+      "seconds": 77.55,
+      "log_sha256": "7f82157b7683e4e05988aeb812763368fac15522f5066f43140582aecaff8d2f"
+    },
+    {
+      "name": "final-serialized-verification",
+      "exit": 0,
+      "seconds": 13.44,
+      "log_sha256": "92ee326c2eb1626da80c59646ee6a6836282251804f3eba430cf090a3e242f7d"
+    },
+    {
+      "name": "final-upgrade-ubuntu22",
+      "exit": 0,
+      "seconds": 40.05,
+      "log_sha256": "2c7c1942ae221266459da45cf0b76e833ee26c16458ec0e4df3a0ee9232ca4e7"
+    },
+    {
+      "name": "final-upgrade-debian11",
+      "exit": 0,
+      "seconds": 29.6,
+      "log_sha256": "1cbf95fdcdfa92c305875ee53d9e6e72f456ff1443544bff1f5ff94b21c0c137"
+    },
+    {
+      "name": "final-upgrade-appimage",
+      "exit": 0,
+      "seconds": 29.25,
+      "log_sha256": "b9f5c19303dc720ec67d713a088a947605ef86bdb7810124d7393de1d328f69b"
+    }
+  ],
+  "upgrade_cases": {
+    "ubuntu22": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath138-nvva2xym/cath-linux-138-upgrade-ubuntu22-nhs44xwb",
+    "debian11": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath138-nvva2xym/cath-linux-138-upgrade-debian11-ry6ngnfq",
+    "appimage": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath138-nvva2xym/cath-linux-138-upgrade-appimage-fgt3kvfa"
+  },
+  "prior_executable_qualification": "qualification.json",
+  "documentation_update_only": true,
+  "new_readme_sha256": "9a7dab6cdeb6b8800db6292499463236e13d91e16d6fd40b406f11b99b200ca8",
+  "assets": [
+    {
+      "channel": "Ubuntu22",
+      "name": "CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb",
+      "bytes": 59896620,
+      "sha256": "8fa47ab782107275f7bbfb83e3b0567de233e54129ffde341da367107be361c9"
+    },
+    {
+      "channel": "Debian11",
+      "name": "CATH-Wallet-1.0.38-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88315118,
+      "sha256": "bda01d3cd6ed64e71dd2becefe50470683ef71bb773d7d7ede0bf8f87677fbd0"
+    },
+    {
+      "channel": "AppImage",
+      "name": "CATH-Wallet-1.0.38-Linux-x86_64.AppImage",
+      "bytes": 88054264,
+      "sha256": "037081dc65b0734a487c6cf6dcfdd2f5dfb09afaf54858fa4614192320355486"
+    }
+  ],
+  "visual_review_receipt": "visual-review-final.json",
+  "visual_review_sha256": "1b18861a344a0928bcd0f101ad62aafc0ba09991e00c543687a4e28b78b03776",
+  "serialized_verification": "packaging-release/serialized-verify-02vwh8b2/verification.json",
+  "serialized_verification_sha256": "0f35580334b0228f76e2ac616dd1e3093688c12208f8d0b24f971b7d5c19db29"
+}
