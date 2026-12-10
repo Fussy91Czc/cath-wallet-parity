@@ -1,0 +1,64 @@
+{
+  "schema": "cath-windows-138-publication-v1",
+  "published": true,
+  "version": "1.0.38",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "live_sha256_verified": true,
+  "artifact": {
+    "name": "CATH-Wallet-1.0.38-Windows-x64.zip",
+    "bytes": 123236914,
+    "sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+    "http_status": 200,
+    "full_download_verified": true,
+    "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Windows-x64.zip"
+  },
+  "artifacts": [
+    {
+      "name": "CATH-Wallet-1.0.38-Windows-x64.zip",
+      "bytes": 123236914,
+      "sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Windows-x64.zip"
+    },
+    {
+      "name": "CATH-Wallet-1.0.38-Windows-SHA256SUMS.txt",
+      "sha256": "239351f34e97943d7e3f7adfcef996559a043e770c47b7b73521d5353da5e455",
+      "bytes": 101,
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Windows-SHA256SUMS.txt"
+    },
+    {
+      "name": "Windows-1.0.38-Release-Notes.md",
+      "sha256": "7c656cbb565f5ecae637ef7cc6120c55c1a78a347ae4810b39a2588b302e5f71",
+      "bytes": 7870,
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/Windows-1.0.38-Release-Notes.md"
+    }
+  ],
+  "timestamp_utc": "20261210T140159Z",
+  "qualification_sha256": "636a0cdc78e01ccb750083261db5dbd9d1526d27e99d2ed5b9298bdf324271b9",
+  "backup": {
+    "backup": "/var/lib/sentinelx/uploads/cath-wallet-release-138/index.php.before-windows138-20261210T140159Z",
+    "before_sha256": "2d0de111e97b3b443f42a41b4a96d76c2d79d76c1cd165c7153bb219ebacc4c2",
+    "after_sha256": "32df2d1ff96421457fbb43e57fc05bc5b613e0689bbfa4916c9429952edeb5e7",
+    "index_path": "/www/cath/mainnet/index.php",
+    "restore_only_if_current_hash_matches": "32df2d1ff96421457fbb43e57fc05bc5b613e0689bbfa4916c9429952edeb5e7"
+  },
+  "protected_before": {
+    "/www/fussai/studio.php": "2a293cf577be05c878ab30258f26d63aaed24d3c3250fa36397e1ce9f58bb939",
+    "/www/fussai/assets/studio.js": "ce31a11269c10da9146714353fef78255c85fe379ad9e76bc6cf8d45e03ac4d5",
+    "/www/fussai/api/v1.php": "fc4e8a43cf7bf13c2b7e1398a80903f6e71d02cd2ef203479207204eaad8e83e",
+    "/www/fussai/api/lib.php": "599ee8bb10c6ebde34dc4eb268d2a1d0eef7454df56e451a1f86acef60446cfa"
+  },
+  "protected_after": {
+    "/www/fussai/studio.php": "2a293cf577be05c878ab30258f26d63aaed24d3c3250fa36397e1ce9f58bb939",
+    "/www/fussai/assets/studio.js": "ce31a11269c10da9146714353fef78255c85fe379ad9e76bc6cf8d45e03ac4d5",
+    "/www/fussai/api/v1.php": "fc4e8a43cf7bf13c2b7e1398a80903f6e71d02cd2ef203479207204eaad8e83e",
+    "/www/fussai/api/lib.php": "599ee8bb10c6ebde34dc4eb268d2a1d0eef7454df56e451a1f86acef60446cfa"
+  },
+  "authenticode": "NotSigned",
+  "browser_smart_screen_path_retested": false
+}

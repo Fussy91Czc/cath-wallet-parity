@@ -1,0 +1,187 @@
+{
+  "schema": "cath-windows-138-qualification-v1",
+  "version": "1.0.38",
+  "platform": "windows-x64",
+  "channel": "preview",
+  "status": "qualified_for_public_preview_with_documented_limits",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "source_tree": "345b60db15b14f27040a6012ff080c7dd81ef918",
+  "source_files": 625,
+  "source_manifest_sha256": "8db91e31933c632796eb1af527ed94932fd1f3be72df3214464102debf29592c",
+  "source_before_after_identical": true,
+  "native_base_commit": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "native_patch_sha256": "eb57edf74d27f343a3eb638ceb16aaff8e7cf335a7f3b0d49ef435bfdcf2e045",
+  "native_source_archive_sha256": "f4e8426fae34f5c31b74d7d33aa3097c333ae66c91d5d3bb1abb85a4d6e663b5",
+  "package": {
+    "name": "CATH-Wallet-1.0.38-Windows-x64.zip",
+    "bytes": 123236914,
+    "sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+    "gui_sha256": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26",
+    "native_rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+    "entries": 1757,
+    "baseline_entries": 1756,
+    "changed_paths": [
+      "CATH-Wallet/cath-wallet-rpc.exe",
+      "CATH-Wallet/cath-wallet.exe",
+      "CATH-Wallet/PATCHLOG.md"
+    ],
+    "added_paths": [
+      "CATH-Wallet/README.md"
+    ],
+    "preserved_notice_files": 178,
+    "other_payloads_identical": true
+  },
+  "packaged_versions": {
+    "cath-wallet.exe": {
+      "exit_code": 0,
+      "version": "CATH Wallet 1.0.38",
+      "sha256": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26"
+    },
+    "cath-wallet-rpc.exe": {
+      "exit_code": 0,
+      "version": "CATH Native 1.2.0 (mainnet)",
+      "sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7"
+    }
+  },
+  "build": {
+    "gui_pass": true,
+    "native_rpc_pass": true,
+    "native_network": "mainnet",
+    "pq_mainnet_release": true,
+    "production_pq_height": 4657,
+    "staking_height": 10000,
+    "rehearsal_flags": false,
+    "developer_runtime_dependency": false
+  },
+  "component_qualification": {
+    "initial_suites_passed": 5,
+    "initial_ui_budget_seconds": 20,
+    "initial_ui_timeout": true,
+    "same_ui_binary_rerun_exit_code": 0,
+    "rerun_seconds": 7.41,
+    "rerun_budget_seconds": 180,
+    "additional_suites_passed": 4,
+    "total_suites_passed_ultimately": 10,
+    "source_or_ctest_requirement_changed": false,
+    "qtest_assertion_count_claimed": false
+  },
+  "actual_package_gui": {
+    "exit_code": 0,
+    "mode": "--layout-test 1100 --capture",
+    "qpa": "offscreen",
+    "quick_backend": "software",
+    "isolated_qa_data_and_registry": true,
+    "registry_unchanged": true,
+    "no_qa_wallet_created": true,
+    "normal_wallet_access": false,
+    "auto_mining_or_node": false,
+    "package_runtime_only": true,
+    "three_screenshots_generated": true,
+    "visual_review": [
+      "open: version 1.0.38 visible, Czech send/create screen renders without clipping at width 1100",
+      "node: version 1.0.38 visible, node absent and automatic start off, normal complete controls at width 1100"
+    ],
+    "network_isolated": false,
+    "network_scope": "Built-in layout visits ConfessionalPage and may request public room catalogue. No joins, chat, wallet RPC, transaction signing, relay or real wallet data sent. No firewall/proxy changes."
+  },
+  "offline_rpc_upgrade": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "scope": "Native Windows package-level offline RPC data upgrade; no GUI upgrade claim",
+    "version": "1.0.38",
+    "old_zip_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+    "new_zip_sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+    "changed_payloads": [
+      "CATH-Wallet/cath-wallet-rpc.exe",
+      "CATH-Wallet/cath-wallet.exe",
+      "CATH-Wallet/PATCHLOG.md"
+    ],
+    "rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+    "same_key_file_sha256": true,
+    "same_key_file_identity": true,
+    "same_address": true,
+    "same_contact": true,
+    "zero_balance_before_after": true,
+    "rpc_bound_loopback": true,
+    "offline_flag": true,
+    "network_daemon": "closed loopback port reserved by test",
+    "transactions_signed_or_sent": false,
+    "public_release": false,
+    "gui_upgrade_tested": false,
+    "whole_plan_rpc_route_present": true,
+    "closed_wallet_plan_request_rejected": true
+  },
+  "security_scan": {
+    "scan_exit": 0,
+    "detections": [],
+    "signature_version": "1.465.30.0",
+    "antivirus_and_realtime_enabled_before_after": true,
+    "protections_changed": false,
+    "binary_hashes_unchanged": true,
+    "authenticode": "NotSigned",
+    "scope": "Normal Defender custom scan of final GUI and wallet RPC; no detection for these exact files with this signature set"
+  },
+  "documentation": {
+    "current_readme": "CS/EN/DE 1.0.38",
+    "current_patchlog": "Final release history outside immutable build source",
+    "older_versioned_notes_marked_historical": true
+  },
+  "limitations": [
+    "Browser download, Mark-of-the-Web and normal Shell/SmartScreen launch path were not tested.",
+    "GUI install, migration of a real wallet, unlocking and ordinary desktop upgrade were not tested.",
+    "The full GUI was exercised through built-in offscreen layout mode, not a visible interactive desktop session.",
+    "Offline RPC compatibility used an empty synthetic wallet; it did not sign or relay transactions.",
+    "Authenticode signatures are absent. Defender result is scoped to the exact scanned files and signature version.",
+    "The historical Windows 1.0.31 browser warning is not evidence of a current 1.0.38 block."
+  ],
+  "publication_performed_by_builder": false,
+  "evidence": {
+    "windows-package.json": {
+      "bytes": 2511,
+      "sha256": "e66d3507a8e394d0716f66745eb0784cbeb154332e081e30bd1189d5b85e1031"
+    },
+    "gui-build-receipt.json": {
+      "bytes": 3810,
+      "sha256": "b92680e8ff1a345d93c359ace1b444dd0b236632df5011df112f3f943baf1125"
+    },
+    "native-build-receipt.json": {
+      "bytes": 1168,
+      "sha256": "d361e210795adaa198cbe33c8f18eba7202a3f61806384a6556cce8b276be96d"
+    },
+    "windows-security-scan.json": {
+      "bytes": 1106,
+      "sha256": "759f4f2f6d1b136f40e3731611ba8b78304e80c01c08c0626322af06aebc99c4"
+    },
+    "layout-smoke-receipt.json": {
+      "bytes": 1247,
+      "sha256": "2267399fd6c31f59ef191d6e217a8178cd5e081832953aceb13a8bbd0c76925e"
+    },
+    "rpc-upgrade-receipt.json": {
+      "bytes": 1029,
+      "sha256": "2cec3e0da2c0202af527d7e9f4a4629509d2cd9eb70bbcda5ec9065ac1c8d4b9"
+    },
+    "component-test-summary.json": {
+      "bytes": 600,
+      "sha256": "c2ebf51765a6ddb9c8a80ae3420b31b48feb092fe78ccf4a4b780010d388a05c"
+    },
+    "source-manifest.json": {
+      "bytes": 154950,
+      "sha256": "8db91e31933c632796eb1af527ed94932fd1f3be72df3214464102debf29592c"
+    },
+    "README-1.0.38.md": {
+      "bytes": 5180,
+      "sha256": "447cbb3146dd574fd38b0ad03ef772be4ad1ee2a5c375d0d4e2e9db20e8fd5f1"
+    },
+    "PATCHLOG-1.0.38.md": {
+      "bytes": 2306,
+      "sha256": "fdd6f7a7e9b91a392dfc496a4250047bf2d6643fb56a631217bc14423b9427dc"
+    },
+    "layout-new-open.png": {
+      "bytes": 48684,
+      "sha256": "fee34dfaf6d153e2491eb32d04552508ad7ea3ecd528dfa8232d4888f9a36e12"
+    },
+    "layout-new-node.png": {
+      "bytes": 76504,
+      "sha256": "85a7a2178aa11f9d1b0409a5c60547463ccbd4cc9be73b58faeaa4a411b7d154"
+    }
+  }
+}

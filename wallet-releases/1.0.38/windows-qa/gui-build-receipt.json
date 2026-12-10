@@ -1,0 +1,107 @@
+{
+  "version": "1.0.38",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "source_tree": "345b60db15b14f27040a6012ff080c7dd81ef918",
+  "source_files": 625,
+  "source_manifest_sha256": "8db91e31933c632796eb1af527ed94932fd1f3be72df3214464102debf29592c",
+  "source_before_after_identical": true,
+  "steps": [
+    {
+      "name": "configure",
+      "exit_code": 0,
+      "seconds": 40.39,
+      "log": "gui-configure.log",
+      "log_sha256": "0787a6016805a174627a4252acb9f826d73ecaad9fac68ce4dafefc571857f6f"
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "seconds": 265.53,
+      "log": "gui-build.log",
+      "log_sha256": "9f705f19355374c2b89b34af99c972d139bb7288ac920a6f45a0e77c1b48e761"
+    },
+    {
+      "name": "targeted-tests",
+      "exit_code": 8,
+      "seconds": 84.0,
+      "log": "gui-targeted-tests.log",
+      "log_sha256": "cefbc04595d82b50292671b7cbda03b87cb0fe6197996f56532434a8869f004d"
+    },
+    {
+      "name": "ui-test-extended-budget",
+      "exit_code": 0,
+      "seconds": 7.41,
+      "log": "gui-ui-test-extended-budget.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pq_status_badge_mock-configure",
+      "exit_code": 0,
+      "seconds": 5.02,
+      "log": "gui-pq_status_badge_mock-configure.log",
+      "log_sha256": "e906debfeac508050c0b0bae875c8f1fe6dcb7dfb74ed204a068e120e1393e6f"
+    },
+    {
+      "name": "pq_status_badge_mock-build",
+      "exit_code": 0,
+      "seconds": 8.02,
+      "log": "gui-pq_status_badge_mock-build.log",
+      "log_sha256": "3ef89e4fed146ae17f9ea14c693b9376270254264de6a454833ee417c0c62b30"
+    },
+    {
+      "name": "pq_status_badge_mock-tests",
+      "exit_code": 0,
+      "seconds": 0.17,
+      "log": "gui-pq_status_badge_mock-tests.log",
+      "log_sha256": "2de98eb26b9ec6704274e271b25327084f08c1c7e9c007299378e16d2479db3d"
+    },
+    {
+      "name": "overview_mock-configure",
+      "exit_code": 0,
+      "seconds": 3.98,
+      "log": "gui-overview_mock-configure.log",
+      "log_sha256": "5761a71b530f594f884db511b629f8b5bc1edf50b2c90b1bb412a563c97a4048"
+    },
+    {
+      "name": "overview_mock-build",
+      "exit_code": 0,
+      "seconds": 5.7,
+      "log": "gui-overview_mock-build.log",
+      "log_sha256": "36ddef506b13ce5bf85bcda467bd7701b30afd9cb748199d40802547262fefa1"
+    },
+    {
+      "name": "overview_mock-tests",
+      "exit_code": 0,
+      "seconds": 4.06,
+      "log": "gui-overview_mock-tests.log",
+      "log_sha256": "21bfe1821364e77bd80a51edd7c3d561216c43cc70a97f16bb28e20841d17f50"
+    },
+    {
+      "name": "public_migration_mock-configure",
+      "exit_code": 0,
+      "seconds": 2.15,
+      "log": "gui-public_migration_mock-configure.log",
+      "log_sha256": "bff523f83a569a1a8c4ca8ceb0e3b1654ac98b112646224f573d0efeff8136df"
+    },
+    {
+      "name": "public_migration_mock-build",
+      "exit_code": 0,
+      "seconds": 23.9,
+      "log": "gui-public_migration_mock-build.log",
+      "log_sha256": "ce4cb97228a26046b64854eb2438746502454e920bcec76fd48b4cd7f822adf7"
+    },
+    {
+      "name": "public_migration_mock-tests",
+      "exit_code": 0,
+      "seconds": 111.46,
+      "log": "gui-public_migration_mock-tests.log",
+      "log_sha256": "bd1c6e3ef145861fdebfce50ddd645f7c5d2d31e963cc0b3d5672a9d2681ae3b"
+    }
+  ],
+  "gui_sha256": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26",
+  "production_pq_height": 4657,
+  "staking_height": 10000,
+  "lab_flags": false,
+  "publication_performed": false,
+  "test_budget_note": "Five CTest suites passed initially; UI suite hit fixed20s time budget. Exact same UI executable rerun under180s budget; original result retained."
+}

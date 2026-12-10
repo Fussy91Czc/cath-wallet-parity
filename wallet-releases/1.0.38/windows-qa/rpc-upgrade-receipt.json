@@ -1,0 +1,26 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "scope": "Native Windows package-level offline RPC data upgrade; no GUI upgrade claim",
+  "version": "1.0.38",
+  "old_zip_sha256": "bea6af574d124b32a1a2f2fc05716170587554d154c588bd8a262eb23ada166c",
+  "new_zip_sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+  "changed_payloads": [
+    "CATH-Wallet/cath-wallet-rpc.exe",
+    "CATH-Wallet/cath-wallet.exe",
+    "CATH-Wallet/PATCHLOG.md"
+  ],
+  "rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+  "same_key_file_sha256": true,
+  "same_key_file_identity": true,
+  "same_address": true,
+  "same_contact": true,
+  "zero_balance_before_after": true,
+  "rpc_bound_loopback": true,
+  "offline_flag": true,
+  "network_daemon": "closed loopback port reserved by test",
+  "transactions_signed_or_sent": false,
+  "public_release": false,
+  "gui_upgrade_tested": false,
+  "whole_plan_rpc_route_present": true,
+  "closed_wallet_plan_request_rejected": true
+}

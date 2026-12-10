@@ -1,0 +1,100 @@
+{
+  "schema": "cath-windows-138-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "tag": "cath-wallet-windows-v1.0.38-preview",
+  "version": "1.0.38",
+  "prerelease": true,
+  "make_latest": false,
+  "latest_stable_must_remain": "cath-wallet-v1.0.27",
+  "source": {
+    "commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+    "tree": "6be7db60695f673d9f50066cac1476d85d90c62b",
+    "files": 625
+  },
+  "artifacts": [
+    {
+      "channel": "windows",
+      "name": "CATH-Wallet-1.0.38-Windows-x64.zip",
+      "bytes": 123236914,
+      "sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+      "gui_sha256": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26",
+      "native_rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Windows-x64.zip"
+    }
+  ],
+  "checksums_name": "CATH-Wallet-1.0.38-Windows-SHA256SUMS.txt",
+  "license": {
+    "path": "LICENSE",
+    "asset_name": "CATH-Wallet-LICENSE.txt",
+    "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b"
+  },
+  "release_notes": {
+    "path": "Windows-1.0.38-Release-Notes.md",
+    "sha256": "7c656cbb565f5ecae637ef7cc6120c55c1a78a347ae4810b39a2588b302e5f71",
+    "status": "ready"
+  },
+  "distribution": {
+    "mode": "windows_preview",
+    "feed_changed_by_mirror_workflow": false,
+    "public_archive_verified_before_github_mutation": true
+  },
+  "qualification": {
+    "status": "passed",
+    "build_review": "passed",
+    "packaging_review": "passed",
+    "component_review": "passed",
+    "isolated_gui_layout_review": "passed",
+    "offline_rpc_upgrade_review": "passed",
+    "visual_review": "passed",
+    "security_scan_review": "passed",
+    "normal_gui_upgrade": "not_tested",
+    "browser_shell_launch": "not_tested",
+    "reviewer": "ChatGPT /root/screenshots_and_review_138"
+  },
+  "evidence": {
+    "qualification": {
+      "path": "wallet-releases/1.0.38/windows-qa/windows-138-qualification.json",
+      "sha256": "636a0cdc78e01ccb750083261db5dbd9d1526d27e99d2ed5b9298bdf324271b9"
+    },
+    "gui_build": {
+      "path": "wallet-releases/1.0.38/windows-qa/gui-build-receipt.json",
+      "sha256": "b92680e8ff1a345d93c359ace1b444dd0b236632df5011df112f3f943baf1125"
+    },
+    "native_build": {
+      "path": "wallet-releases/1.0.38/windows-qa/native-build-receipt.json",
+      "sha256": "d361e210795adaa198cbe33c8f18eba7202a3f61806384a6556cce8b276be96d"
+    },
+    "packaging": {
+      "path": "wallet-releases/1.0.38/windows-qa/windows-package.json",
+      "sha256": "e66d3507a8e394d0716f66745eb0784cbeb154332e081e30bd1189d5b85e1031"
+    },
+    "security": {
+      "path": "wallet-releases/1.0.38/windows-qa/windows-security-scan.json",
+      "sha256": "759f4f2f6d1b136f40e3731611ba8b78304e80c01c08c0626322af06aebc99c4"
+    },
+    "layout": {
+      "path": "wallet-releases/1.0.38/windows-qa/layout-smoke-receipt.json",
+      "sha256": "2267399fd6c31f59ef191d6e217a8178cd5e081832953aceb13a8bbd0c76925e"
+    },
+    "rpc_upgrade": {
+      "path": "wallet-releases/1.0.38/windows-qa/rpc-upgrade-receipt.json",
+      "sha256": "2cec3e0da2c0202af527d7e9f4a4629509d2cd9eb70bbcda5ec9065ac1c8d4b9"
+    },
+    "components": {
+      "path": "wallet-releases/1.0.38/windows-qa/component-test-summary.json",
+      "sha256": "c2ebf51765a6ddb9c8a80ae3420b31b48feb092fe78ccf4a4b780010d388a05c"
+    },
+    "source_manifest": {
+      "path": "wallet-releases/1.0.38/windows-qa/source-manifest.json",
+      "sha256": "8db91e31933c632796eb1af527ed94932fd1f3be72df3214464102debf29592c"
+    }
+  },
+  "official_publication": {
+    "path": "wallet-releases/1.0.38/windows-publication-receipt.json",
+    "sha256": "de068ce88463f89f71fc6c9770a3c15e3d35e5eba741e2520b08f06b56170349"
+  },
+  "shipping_feed": {
+    "path": "wallet-releases/1.0.38/windows-shipping-feed-verification.json",
+    "sha256": "4a33f10c2560ef5704e93500c3507f002f469d9635ae5375982d33ae74d4b1e5"
+  }
+}

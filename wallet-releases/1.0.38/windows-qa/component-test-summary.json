@@ -1,0 +1,23 @@
+[
+  {
+    "suite": "pq_status_badge_mock",
+    "qtest_totals": [],
+    "ctest_passed": 1,
+    "ctest_failed": 0,
+    "log_sha256": "193fec89d9e31a47fdb2521e56831f9e6914e1af4e65e29a3cc739431db4827d"
+  },
+  {
+    "suite": "overview_mock",
+    "qtest_totals": [],
+    "ctest_passed": 1,
+    "ctest_failed": 0,
+    "log_sha256": "809409ca9e8b0265263227a0c4184f5d3943d1bd4c174c66f1b2a2c7534ce0e5"
+  },
+  {
+    "suite": "public_migration_mock",
+    "qtest_totals": [],
+    "ctest_passed": 2,
+    "ctest_failed": 0,
+    "log_sha256": "6d1fd93fa858608e659781d23022d68210748266134fc05fdb9ecf40cc2529ad"
+  }
+]
