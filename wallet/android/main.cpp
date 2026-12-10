@@ -292,6 +292,9 @@ int main(int argc, char **argv)
     engine.rootContext()->setContextProperty(QStringLiteral("pqSetup"), &pqSetup);
 #ifdef CATH_WALLET_PQ_TRANSFER_SUPPORT
     PqMigration pqMigration(native,pqSetup,preferences);
+    QObject::connect(&app,&QGuiApplication::applicationStateChanged,&pqMigration,[&](Qt::ApplicationState s){
+        if(s!=Qt::ApplicationActive)pqMigration.cancelPlan();
+    });
     PqPayment pqPayment(native,pqSetup,preferences);
     PqStatusBadge pqStatusBadge(native,pqSetup,[&pqMigration,&pqPayment]{
         const auto migration=pqMigration.view(),payment=pqPayment.view();

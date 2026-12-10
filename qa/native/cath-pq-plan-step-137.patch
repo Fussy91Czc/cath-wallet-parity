@@ -1,0 +1,202 @@
+--- a/src/wallet/wallet2.h
++++ b/src/wallet/wallet2.h
+@@ -1784,6 +1784,12 @@
+     pending_tx prepare_pq_sweep(const crypto::hash& genesis, const crypto::hash& owner,
+                                 uint64_t max_source, uint64_t max_fee, uint32_t account,
+                                 const crypto::hash& only_source = crypto::null_hash);
++    // Construct one member of a reviewed migration plan. Excluded key images
++    // are prior planned inputs, not frozen or marked spent in the wallet.
++    // An empty selected_transfers vector means no additional eligible input.
++    pending_tx prepare_pq_plan_step(const crypto::hash&, const crypto::hash&,
++                                    uint64_t, uint64_t, uint32_t,
++                                    const std::unordered_set<crypto::key_image>&);
+     struct founder_review {
+       crypto::hash genesis_txid, normalization_txid;
+       uint64_t source, returned, fee;
+@@ -1795,6 +1801,9 @@
+   private:
+     struct founder_source { size_t index; crypto::hash txid; };
+     founder_source founder_input(const crypto::hash&);
++    pending_tx prepare_pq_sweep_excluding(const crypto::hash&, const crypto::hash&,
++        uint64_t, uint64_t, uint32_t, const crypto::hash&,
++        const std::unordered_set<crypto::key_image>&, bool);
+     void require_pq_sweep_policy(const crypto::hash&, const crypto::hash&, uint64_t, uint64_t);
+     pending_tx sign_pq_funding(pending_tx ptx, uint64_t amount, const crypto::hash& owner);
+   public:
+--- a/src/wallet/lkct_wallet_staking.cpp
++++ b/src/wallet/lkct_wallet_staking.cpp
+@@ -239,6 +239,23 @@
+ wallet2::pending_tx wallet2::prepare_pq_sweep(const crypto::hash& genesis, const crypto::hash& owner,
+     uint64_t max_source, uint64_t max_fee, uint32_t account, const crypto::hash& only_source)
+ {
++  return prepare_pq_sweep_excluding(genesis, owner, max_source, max_fee, account,
++                                    only_source, {}, false);
++}
++
++wallet2::pending_tx wallet2::prepare_pq_plan_step(const crypto::hash& genesis, const crypto::hash& owner,
++    uint64_t max_source, uint64_t max_fee, uint32_t account,
++    const std::unordered_set<crypto::key_image>& excluded)
++{
++  require_stake(excluded.size() <= 1024, "Too many planned inputs.");
++  return prepare_pq_sweep_excluding(genesis, owner, max_source, max_fee, account,
++                                    crypto::null_hash, excluded, true);
++}
++
++wallet2::pending_tx wallet2::prepare_pq_sweep_excluding(const crypto::hash& genesis, const crypto::hash& owner,
++    uint64_t max_source, uint64_t max_fee, uint32_t account, const crypto::hash& only_source,
++    const std::unordered_set<crypto::key_image>& excluded, bool allow_empty)
++{
+   using namespace cryptonote;
+   require_pq_sweep_policy(genesis, owner, max_source, max_fee);
+   std::vector<size_t> eligible;
+@@ -252,6 +269,7 @@
+     if ((only_source == crypto::null_hash || td.m_txid == only_source) &&
+         td.m_subaddr_index.major == account && td.is_rct() && td.m_key_image_known &&
+         !td.m_key_image_partial && !td.m_frozen && !is_spent(td, false) &&
++        excluded.count(td.m_key_image) == 0 &&
+         is_transfer_unlocked(td) && td.amount() && td.amount() <= max_source)
+       eligible.push_back(index);
+   }
+@@ -269,6 +287,7 @@
+       g.total += td.amount();
+     }
+   }
++  if (allow_empty && groups.empty()) return pending_tx{};
+   require_stake(!groups.empty(), "No eligible unlocked RingCT outputs fit the authorized budget.");
+   const auto best = std::max_element(groups.begin(), groups.end(), [](const auto& a, const auto& b) {
+     return a.second.total < b.second.total;
+--- a/src/wallet/wallet_rpc_server.h
++++ b/src/wallet/wallet_rpc_server.h
+@@ -95,6 +95,7 @@
+         MAP_JON_RPC_WE("cath_inspect_founder_normalization", on_cath_inspect_founder_normalization, wallet_rpc::COMMAND_RPC_CATH_FOUNDER_STEP)
+         MAP_JON_RPC_WE("cath_prepare_founder_pq_sweep", on_cath_prepare_founder_pq_sweep, wallet_rpc::COMMAND_RPC_CATH_FOUNDER_STEP)
+         MAP_JON_RPC_WE("cath_prepare_pq_sweep", on_cath_prepare_pq_sweep, wallet_rpc::COMMAND_RPC_CATH_PQ_SWEEP)
++        MAP_JON_RPC_WE("cath_prepare_pq_plan_step", on_cath_prepare_pq_plan_step, wallet_rpc::COMMAND_RPC_CATH_PQ_PLAN_STEP)
+         MAP_JON_RPC_WE("cath_inspect_pq_migration", on_cath_inspect_pq_migration, wallet_rpc::COMMAND_RPC_CATH_PQ_INSPECT)
+ #endif
+ #ifdef CATH_WITH_PQ_STAKE
+@@ -208,6 +209,7 @@
+       bool on_cath_inspect_founder_normalization(const wallet_rpc::COMMAND_RPC_CATH_FOUNDER_STEP::request&, wallet_rpc::COMMAND_RPC_CATH_FOUNDER_STEP::response&, epee::json_rpc::error&, const connection_context* = NULL);
+       bool on_cath_prepare_founder_pq_sweep(const wallet_rpc::COMMAND_RPC_CATH_FOUNDER_STEP::request&, wallet_rpc::COMMAND_RPC_CATH_FOUNDER_STEP::response&, epee::json_rpc::error&, const connection_context* = NULL);
+       bool on_cath_prepare_pq_sweep(const wallet_rpc::COMMAND_RPC_CATH_PQ_SWEEP::request&, wallet_rpc::COMMAND_RPC_CATH_PQ_SWEEP::response&, epee::json_rpc::error&, const connection_context* = NULL);
++      bool on_cath_prepare_pq_plan_step(const wallet_rpc::COMMAND_RPC_CATH_PQ_PLAN_STEP::request&, wallet_rpc::COMMAND_RPC_CATH_PQ_PLAN_STEP::response&, epee::json_rpc::error&, const connection_context* = NULL);
+       bool on_cath_inspect_pq_migration(const wallet_rpc::COMMAND_RPC_CATH_PQ_INSPECT::request&, wallet_rpc::COMMAND_RPC_CATH_PQ_INSPECT::response&, epee::json_rpc::error&, const connection_context* = NULL);
+       bool on_cath_prepare_pq_migration(const wallet_rpc::COMMAND_RPC_CATH_PREPARE_PQ_MIGRATION::request&,
+         wallet_rpc::COMMAND_RPC_CATH_PREPARE_PQ_MIGRATION::response&, epee::json_rpc::error&, const connection_context* = NULL);
+--- a/src/wallet/wallet_rpc_server_commands_defs.h
++++ b/src/wallet/wallet_rpc_server_commands_defs.h
+@@ -608,6 +608,7 @@
+ #ifdef CATH_WITH_PQ_MIGRATION
+   struct CATH_PQ_FUNDING_RESULT {
+     std::string tx_hash, tx_blob, genesis, owner, source_atoms, principal_atoms, change_atoms, fee_atoms;
++    std::vector<std::string> input_key_images;
+     BEGIN_KV_SERIALIZE_MAP()
+       KV_SERIALIZE(tx_hash)
+       KV_SERIALIZE(tx_blob)
+@@ -617,6 +618,7 @@
+       KV_SERIALIZE(principal_atoms)
+       KV_SERIALIZE(change_atoms)
+       KV_SERIALIZE(fee_atoms)
++      KV_SERIALIZE_OPT(input_key_images, std::vector<std::string>())
+     END_KV_SERIALIZE_MAP()
+   };
+   struct COMMAND_RPC_CATH_FOUNDER_STEP {
+@@ -670,6 +672,34 @@
+     };
+     using request = epee::misc_utils::struct_init<request_t>;
+     using response = epee::misc_utils::struct_init<CATH_PQ_FUNDING_RESULT>;
++  };
++  // Local wallet RPC only. Never broadcasts, freezes or commits inputs.
++  struct COMMAND_RPC_CATH_PQ_PLAN_STEP {
++    struct request_t {
++      std::string genesis, owner, max_source_atoms, max_fee_atoms;
++      std::vector<std::string> excluded_key_images;
++      uint32_t account_index;
++      BEGIN_KV_SERIALIZE_MAP()
++        KV_SERIALIZE(genesis)
++        KV_SERIALIZE(owner)
++        KV_SERIALIZE(max_source_atoms)
++        KV_SERIALIZE(max_fee_atoms)
++        KV_SERIALIZE_OPT(excluded_key_images, std::vector<std::string>())
++        KV_SERIALIZE_OPT(account_index, uint32_t(0))
++      END_KV_SERIALIZE_MAP()
++    };
++    struct response_t {
++      uint32_t plan_version;
++      bool done;
++      CATH_PQ_FUNDING_RESULT batch;
++      BEGIN_KV_SERIALIZE_MAP()
++        KV_SERIALIZE(plan_version)
++        KV_SERIALIZE(done)
++        KV_SERIALIZE(batch)
++      END_KV_SERIALIZE_MAP()
++    };
++    using request = epee::misc_utils::struct_init<request_t>;
++    using response = epee::misc_utils::struct_init<response_t>;
+   };
+   struct COMMAND_RPC_CATH_PQ_INSPECT {
+     struct request_t {
+--- a/src/wallet/wallet_rpc_server.cpp
++++ b/src/wallet/wallet_rpc_server.cpp
+@@ -1266,6 +1266,12 @@
+     result.principal_atoms = std::to_string(a.principal);
+     result.change_atoms = std::to_string(a.change);
+     result.fee_atoms = std::to_string(a.fee);
++    result.input_key_images.clear();
++    for (const auto& input : tx.vin) {
++      const auto* ring = boost::get<cryptonote::txin_to_key>(&input);
++      if (!ring) throw std::runtime_error("Invalid migration input.");
++      result.input_key_images.push_back(epee::string_tools::pod_to_hex(ring->k_image));
++    }
+   }
+   }
+ 
+@@ -1398,6 +1404,48 @@
+         throw std::runtime_error("Signed transaction did not match the authorization.");
+       pq_description(a, ptx.tx, res);
+       res.tx_blob = epee::string_tools::buff_to_hex_nodelimer(cryptonote::tx_to_blob(ptx.tx));
++      return true;
++    } catch (const std::exception&) {
++      handle_rpc_exception(std::current_exception(), er, WALLET_RPC_ERROR_CODE_GENERIC_TRANSFER_ERROR); return false;
++    }
++  }
++
++  bool wallet_rpc_server::on_cath_prepare_pq_plan_step(const wallet_rpc::COMMAND_RPC_CATH_PQ_PLAN_STEP::request& req,
++      wallet_rpc::COMMAND_RPC_CATH_PQ_PLAN_STEP::response& res, epee::json_rpc::error& er, const connection_context*)
++  {
++    if (m_restricted) { er.code = WALLET_RPC_ERROR_CODE_DENIED; er.message = "Unavailable in restricted mode."; return false; }
++    if (!m_wallet) return not_open(er);
++    CHECK_IF_BACKGROUND_SYNCING();
++    try {
++      crypto::hash genesis{}, owner{};
++      if (!epee::string_tools::hex_to_pod(req.genesis, genesis) || !epee::string_tools::hex_to_pod(req.owner, owner))
++        throw std::invalid_argument("Invalid genesis or destination.");
++      if (req.excluded_key_images.size() > 1024)
++        throw std::invalid_argument("Too many excluded migration inputs.");
++      std::unordered_set<crypto::key_image> excluded;
++      for (const auto& image : req.excluded_key_images) {
++        crypto::key_image key{};
++        if (!epee::string_tools::hex_to_pod(image, key) ||
++            epee::string_tools::pod_to_hex(key) != image || !excluded.insert(key).second)
++          throw std::invalid_argument("Invalid or repeated excluded migration input.");
++      }
++      const auto max_source = pq_budget(req.max_source_atoms);
++      const auto max_fee = pq_budget(req.max_fee_atoms);
++      const auto ptx = m_wallet->prepare_pq_plan_step(genesis, owner, max_source, max_fee, req.account_index, excluded);
++      res.plan_version = 1;
++      res.done = ptx.selected_transfers.empty();
++      if (res.done) return true;
++      const auto a = m_wallet->inspect_pq_funding(ptx.tx);
++      if (a.genesis != genesis || a.owner != owner || a.fee != ptx.fee || a.change != 0 ||
++          a.source > max_source || a.fee > max_fee)
++        throw std::runtime_error("Signed transaction did not match the plan budget.");
++      for (const auto& input : ptx.tx.vin) {
++        const auto* ring = boost::get<cryptonote::txin_to_key>(&input);
++        if (!ring || excluded.count(ring->k_image))
++          throw std::runtime_error("Plan reuses an excluded input.");
++      }
++      pq_description(a, ptx.tx, res.batch);
++      res.batch.tx_blob = epee::string_tools::buff_to_hex_nodelimer(cryptonote::tx_to_blob(ptx.tx));
+       return true;
+     } catch (const std::exception&) {
+       handle_rpc_exception(std::current_exception(), er, WALLET_RPC_ERROR_CODE_GENERIC_TRANSFER_ERROR); return false;

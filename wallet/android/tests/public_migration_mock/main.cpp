@@ -70,6 +70,117 @@ struct Fixture {
 class Tests:public QObject {
 Q_OBJECT
 private slots:
+void reviewedPlanSendsOnlyDisjointExactTransactions_data() {
+    QTest::addColumn<bool>("prior");
+    QTest::addColumn<QString>("mode");
+    QTest::newRow("fresh")<<false<<QString("complete");
+    QTest::newRow("reopened-existing-pq-wallet")<<true<<QString("complete");
+    QTest::newRow("stop-after-first")<<true<<QString("stop");
+    QTest::newRow("lock-after-first")<<true<<QString("lock");
+    QTest::newRow("spent-second-input")<<true<<QString("spent");
+    QTest::newRow("cancel-during-approval")<<true<<QString("cancel");
+    QTest::newRow("missing-second-confirmation")<<true<<QString("missing");
+}
+void reviewedPlanSendsOnlyDisjointExactTransactions() {
+    QFETCH(bool,prior);QFETCH(QString,mode);
+    Fixture f;
+    if(prior){
+        f.setup.proof=false;f.seen=Fixture::Confirmed;
+        QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
+    }
+    const auto original=f.bytes();
+    const QString SECOND(64,'f'),I1(64,'1'),I2(64,'2');
+    const QByteArray SECOND_WIRE=QByteArray::fromHex("050000000000000f");
+    QSet<QString> sent,confirmed;bool secondSpent=false,missingFirst=false;
+    const auto ordinary=f.rpc.answer;
+    const auto batch=[&](QString id,QByteArray wire,QString image){
+        return QJsonObject{{"genesis",GEN},{"owner",f.setup.owner()},{"tx_hash",id},{"tx_blob",QString::fromLatin1(wire.toHex())},
+            {"principal_atoms","90000000"},{"fee_atoms","10000000"},{"source_atoms","100000000"},{"change_atoms","0"},{"input_key_images",QJsonArray{image}}};
+    };
+    f.rpc.answer=[&](QString method,QJsonObject p)->QJsonObject {
+        if(method=="cath_prepare_pq_plan_step"){
+            auto excluded=p["excluded_key_images"].toArray();
+            if(excluded.isEmpty())return {{"plan_version",1},{"done",false},{"batch",batch(NEW,NEW_WIRE,I1)}};
+            if(excluded==QJsonArray{I1})return {{"plan_version",1},{"done",false},{"batch",batch(SECOND,SECOND_WIRE,I2)}};
+            return {{"plan_version",1},{"done",true},{"batch",QJsonObject{}}};
+        }
+        if(method=="cath_inspect_pq_migration")return p["tx_blob"].toString()==QString::fromLatin1(NEW_WIRE.toHex())?
+            batch(NEW,NEW_WIRE,I1):batch(SECOND,SECOND_WIRE,I2);
+        if(method=="is_key_image_spent"){
+            QJsonArray states;for(auto i:p["key_images"].toArray())states.append(secondSpent&&i.toString()==I2?2:0);
+            return {{"status","OK"},{"spent_status",states}};
+        }
+        if(method=="get_transactions"){
+            const auto id=p["txs_hashes"].toArray().first().toString();
+            if(id==OLD&&prior)return ordinary(method,p);
+            if(!sent.contains(id)||(missingFirst&&id==NEW))return {{"status","OK"},{"txs",QJsonArray{}},{"missed_tx",QJsonArray{id}}};
+            return {{"status","OK"},{"txs",QJsonArray{QJsonObject{{"tx_hash",id},{"in_pool",!confirmed.contains(id)},
+                {"block_height",12345},{"as_hex",QString::fromLatin1((id==NEW?NEW_WIRE:SECOND_WIRE).toHex())}}}},{"missed_tx",QJsonArray{}}};
+        }
+        if(method=="get_block")return {{"status","OK"},{"block_header",QJsonObject{{"height",12345},{"hash",BLOCK},{"orphan_status",false}}},{"tx_hashes",QJsonArray{OLD,NEW,SECOND}}};
+        if(method=="send_raw_transaction"){const auto id=p["tx_as_hex"].toString()==QString::fromLatin1(NEW_WIRE.toHex())?NEW:SECOND;
+            if(sent.contains(id))qFatal("Repeated relay");sent.insert(id);return {{"status","OK"}};}
+        return ordinary(method,p);
+    };
+    PqMigration c(f.wallet,f.setup,f.prefs);
+    if(prior){c.refreshStatus();f.rpc.drain();c.startNewBatch();f.rpc.drain();}
+    c.previewPlan("2","0.20",true);
+    for(int i=0;i<8;++i){f.rpc.drain();QCoreApplication::processEvents();}
+    QVERIFY(c.view()["planReview"].toBool());QCOMPARE(c.view()["planCount"].toInt(),2);
+    QCOMPARE(c.view()["planPrincipal"].toString(),QString("1.80000000"));
+    QCOMPARE(c.view()["planFee"].toString(),QString("0.20000000"));
+    QCOMPARE(f.bytes(),original);QVERIFY(sent.isEmpty());QVERIFY(!f.rpc.calls.contains("sign"));
+    c.approve();
+    if(mode=="cancel"){
+        c.cancelPlan();f.rpc.drain();QVERIFY(sent.isEmpty());QCOMPARE(f.bytes(),original);return;
+    }
+    f.rpc.drain();QCOMPARE(sent.size(),1);QVERIFY(sent.contains(NEW));
+    c.refreshStatus();f.rpc.drain();QCOMPARE(sent.size(),1);
+    QMetaObject::invokeMethod(&c,"advancePlan");f.rpc.drain();QCOMPARE(sent.size(),1);
+    if(mode=="stop")c.cancelPlan();
+    if(mode=="lock"){f.setup.visible=false;emit f.setup.changed();}
+    if(mode=="spent")secondSpent=true;
+    if(mode=="missing")missingFirst=true;
+    confirmed.insert(NEW);QMetaObject::invokeMethod(&c,"advancePlan");f.rpc.drain();
+    if(mode!="complete"){
+        QCOMPARE(sent.size(),1);QVERIFY(!c.view()["planActive"].toBool());
+        if(mode=="lock"){f.setup.visible=true;emit f.setup.changed();}
+        QMetaObject::invokeMethod(&c,"advancePlan");f.rpc.drain();QCOMPARE(sent.size(),1);
+        j::Snapshot disk;QCOMPARE(f.journal().read(disk),j::Result::Ok);
+        QCOMPARE(disk.entries.size(),prior?2:1);return;
+    }
+    QCOMPARE(sent.size(),2);QVERIFY(sent.contains(SECOND));
+    confirmed.insert(SECOND);QMetaObject::invokeMethod(&c,"advancePlan");f.rpc.drain();
+    QCOMPARE(c.view()["state"].toString(),QString("plan_done"));QVERIFY(!c.view()["planActive"].toBool());
+    j::Snapshot disk;QCOMPARE(f.journal().read(disk),j::Result::Ok);QCOMPARE(disk.entries.size(),prior?3:2);
+    QCOMPARE(disk.entries[prior?1:0].tx.txid,NEW);QCOMPARE(disk.entries[prior?2:1].tx.txid,SECOND);
+}
+void planRejectsDuplicateInputsAndExcessFees() {
+    cath_pq_plan::Plan p;p.cap={200000000,20000000};
+    const QString firstImage(64,'1'),secondImage(64,'2');
+    j::SignedTx a{NEW,NEW_WIRE,100000000,90000000,0,10000000};
+    auto b=a;b.txid=QString(64,'f');
+    QVERIFY(p.add(a,{firstImage}));QVERIFY(!p.add(b,{firstImage}));
+    b.fee=10000001;b.principal=b.source-b.fee;
+    QVERIFY(!p.add(b,{secondImage}));
+    b.fee=10000000;b.principal=b.source-b.fee;
+    QVERIFY(p.add(b,{secondImage}));QVERIFY(p.full());
+    QCOMPARE(p.principal,quint64(180000000));QCOMPARE(p.fee,quint64(20000000));
+}
+void planCancelBeforeApprovalCannotRelay() {
+    Fixture f;const auto ordinary=f.rpc.answer;
+    f.rpc.answer=[&](QString m,QJsonObject p)->QJsonObject{
+        if(m=="cath_prepare_pq_plan_step")return {{"plan_version",1},{"done",false},{"batch",QJsonObject{{"genesis",GEN},{"owner",f.setup.owner()},{"tx_hash",NEW},
+            {"principal_atoms","90000000"},{"fee_atoms","10000000"},{"source_atoms","100000000"},{"change_atoms","0"},{"tx_blob",QString::fromLatin1(NEW_WIRE.toHex())},{"input_key_images",QJsonArray{QString(64,'1')}}}}};
+        if(m=="cath_inspect_pq_migration"){auto r=ordinary(m,p);r["input_key_images"]=QJsonArray{QString(64,'1')};return r;}
+        return ordinary(m,p);
+    };
+    PqMigration c(f.wallet,f.setup,f.prefs);c.previewPlan("1","0.20",true);
+    for(int i=0;i<5;++i){f.rpc.drain();QCoreApplication::processEvents();}
+    QVERIFY(c.view()["planReview"].toBool());c.cancelPlan();c.approve();f.rpc.drain();
+    QMetaObject::invokeMethod(&c,"advancePlan");f.rpc.drain();
+    QVERIFY(f.bytes().isEmpty());QVERIFY(!f.rpc.calls.contains("sign"));QVERIFY(!f.rpc.calls.contains("send_raw_transaction"));
+}
 void existingStatus_data() {
     QTest::addColumn<int>("seen");QTest::addColumn<QString>("state");
     QTest::newRow("missing")<<int(Fixture::Missing)<<QString("missing");
