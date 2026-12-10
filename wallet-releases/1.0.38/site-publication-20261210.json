@@ -1,0 +1,50 @@
+{
+  "schema": "cath-home-release-138-publication-v1",
+  "result": "passed",
+  "published": true,
+  "backup_dir": "/var/lib/sentinelx/uploads/cath-wallet-site138/backup-20261210T162007Z",
+  "files": [
+    {
+      "url": "https://lajkto.eu/cath/",
+      "http": 200,
+      "bytes": 38677,
+      "contains_138": true,
+      "archive_kept": true,
+      "sha256": "7c56a8c80c9375e9a1d7170fc815891280c14d289bd90e589727b7597797f9fc",
+      "server_file_sha256": "7c56a8c80c9375e9a1d7170fc815891280c14d289bd90e589727b7597797f9fc",
+      "exact_raw_match": true
+    },
+    {
+      "url": "https://lajkto.eu/cath/en.html",
+      "http": 200,
+      "bytes": 37926,
+      "contains_138": true,
+      "archive_kept": true,
+      "sha256": "1348ffe81f504c52686f1d136a04ad70d1c1056b20d6cded008efff4149082e0",
+      "server_file_sha256": "1348ffe81f504c52686f1d136a04ad70d1c1056b20d6cded008efff4149082e0",
+      "exact_raw_match": true
+    },
+    {
+      "url": "https://lajkto.eu/cath/de.html",
+      "http": 200,
+      "bytes": 39829,
+      "contains_138": true,
+      "archive_kept": true,
+      "sha256": "f3aea006d692c228b95d5b62818eb3b47885b427f969cc2cfe8d6c5202eaf330",
+      "server_file_sha256": "f3aea006d692c228b95d5b62818eb3b47885b427f969cc2cfe8d6c5202eaf330",
+      "exact_raw_match": true
+    }
+  ],
+  "source_archive_sha256": {
+    "index.html": "232ed963542c6643546377c58be2e961d1e2ca31873fb5d2b040721703fb6c7f",
+    "en.html": "4185976f68888fd50a797db44ef5127cb3aaeac46215a8785bfc5ecd8fe6112d",
+    "de.html": "33cf6c7e4c71e23b66ba773f17767543f8d3f85c8846827b784c88f84134a701"
+  },
+  "target_sha256": {
+    "index.html": "7c56a8c80c9375e9a1d7170fc815891280c14d289bd90e589727b7597797f9fc",
+    "en.html": "1348ffe81f504c52686f1d136a04ad70d1c1056b20d6cded008efff4149082e0",
+    "de.html": "f3aea006d692c228b95d5b62818eb3b47885b427f969cc2cfe8d6c5202eaf330"
+  },
+  "all_platform_links_present": true,
+  "wallet_or_blockchain_touched": false
+}

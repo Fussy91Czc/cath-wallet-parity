@@ -1,0 +1,83 @@
+{
+  "schema": "cath-windows-138-isolated-layout-parity-v1",
+  "sha256": "96fdbb5c85256616a7cd2fdaf46744d3e820be6fe83dcb49948540e24a14fb26",
+  "cases": [
+    {
+      "width": 390,
+      "requested_language_marker": "cs",
+      "exit": 0,
+      "seconds": 6.54,
+      "pngs": [
+        {
+          "name": "windows-390-cs-closed.png",
+          "bytes": 242170,
+          "sha256": "6bed5d4b8e175f32e1020dee142954928ed5977dfc3e01b1a32ef80bfdc5a809"
+        },
+        {
+          "name": "windows-390-cs-node.png",
+          "bytes": 42108,
+          "sha256": "3b5fafcf28927f5e926c7b50c386b19075875509cede88f400734be975b5c85c"
+        },
+        {
+          "name": "windows-390-cs-open.png",
+          "bytes": 22698,
+          "sha256": "54afd42135869fe7d7487df06ede2bd19117bc9a8953e127b279c22f5e148e3a"
+        }
+      ],
+      "passed": true,
+      "log_tail": "[av1_mf @ 000001c84c3422c0] could not find any MFT for the given media type\r\n[av1_mf @ 000001c84c3422c0] could not create MFT\r\n[h264_mf @ 000001c84c3422c0] MFT name: 'H264 Encoder MFT'\r\n[hevc_mf @ 000001c84c3422c0] could not find any MFT for the given media type\r\n[hevc_mf @ 000001c84c3422c0] could not create MFT\r\n"
+    },
+    {
+      "width": 900,
+      "requested_language_marker": "en",
+      "exit": 0,
+      "seconds": 2.93,
+      "pngs": [
+        {
+          "name": "windows-900-en-closed.png",
+          "bytes": 380560,
+          "sha256": "e4d1120d64814a26bf66f6d39212f78b68ee01441280dd304384746c642078e1"
+        },
+        {
+          "name": "windows-900-en-node.png",
+          "bytes": 77701,
+          "sha256": "f6c64cf568fa642182b5f98f9538db9fe7b029d493de6840de13f19794f7523f"
+        },
+        {
+          "name": "windows-900-en-open.png",
+          "bytes": 47676,
+          "sha256": "c1aac22cb75d8fee74fc27f26c143f5dac4e3bb5697b48852e3ae5dade09afde"
+        }
+      ],
+      "passed": true,
+      "log_tail": "[av1_mf @ 000001f1e3e42300] could not find any MFT for the given media type\r\n[av1_mf @ 000001f1e3e42300] could not create MFT\r\n[h264_mf @ 000001efd19c8800] MFT name: 'H264 Encoder MFT'\r\n[hevc_mf @ 000001efd19c8800] could not find any MFT for the given media type\r\n[hevc_mf @ 000001efd19c8800] could not create MFT\r\n"
+    },
+    {
+      "width": 1100,
+      "requested_language_marker": "de",
+      "exit": 0,
+      "seconds": 3.15,
+      "pngs": [
+        {
+          "name": "windows-1100-de-closed.png",
+          "bytes": 385079,
+          "sha256": "ae41f598436b126a5aff71d814026adb96e89aacdd9087094dd941bc6ef691dd"
+        },
+        {
+          "name": "windows-1100-de-node.png",
+          "bytes": 76504,
+          "sha256": "85a7a2178aa11f9d1b0409a5c60547463ccbd4cc9be73b58faeaa4a411b7d154"
+        },
+        {
+          "name": "windows-1100-de-open.png",
+          "bytes": 48684,
+          "sha256": "fee34dfaf6d153e2491eb32d04552508ad7ea3ecd528dfa8232d4888f9a36e12"
+        }
+      ],
+      "passed": true,
+      "log_tail": "[av1_mf @ 00000230dad54980] could not find any MFT for the given media type\r\n[av1_mf @ 00000230dad54980] could not create MFT\r\n[h264_mf @ 0000022ec8a58f40] MFT name: 'H264 Encoder MFT'\r\n[hevc_mf @ 0000022ec8a58f40] could not find any MFT for the given media type\r\n[hevc_mf @ 0000022ec8a58f40] could not create MFT\r\n"
+    }
+  ],
+  "no_real_wallet_access_intended": true,
+  "mode": "--layout-test, Windows 10, isolated APPDATA/LOCALAPPDATA, software offscreen; not interactive wallet upgrade"
+}

@@ -1,0 +1,82 @@
+{
+  "version": "1.0.38",
+  "platform": "Linux build isolated smoke",
+  "cases": [
+    {
+      "width": 390,
+      "requested_locale": "cs_CZ.UTF-8",
+      "exit": 0,
+      "seconds": 1.27,
+      "pngs": [
+        {
+          "file": "layout-390-cs-closed.png",
+          "bytes": 243813,
+          "sha256": "c5923e9965475394aa4ba3884629af848a85e3ffa1ed8437864007dc35042e9e"
+        },
+        {
+          "file": "layout-390-cs-node.png",
+          "bytes": 59637,
+          "sha256": "51cf14d8f3e39946cd6ed29f06943b242d3cc1df2d003cd2d743f34e516ea4f0"
+        },
+        {
+          "file": "layout-390-cs-open.png",
+          "bytes": 29974,
+          "sha256": "fd83806c9b5fc91407bf0473f31fce363def5822211366f22855eae8baaa846f"
+        }
+      ],
+      "log_tail": "qt.multimedia.ffmpeg: Using Qt multimedia with FFmpeg version 7.1.5-0+deb13u1 GPL version 2 or later\nqt.multimedia.ffmpeg: Available HW decoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nqt.multimedia.ffmpeg: Available HW encoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nPulseAudioService: pa_context_connect() failed\nLayout 390x720  content=338  field=330  pages=single\n",
+      "passed": true
+    },
+    {
+      "width": 900,
+      "requested_locale": "en_US.UTF-8",
+      "exit": 0,
+      "seconds": 1.28,
+      "pngs": [
+        {
+          "file": "layout-900-en-closed.png",
+          "bytes": 382610,
+          "sha256": "c9d15799256b7f0946594a3d97a7ea1a55e2bd014f9e4081877888ebac9a5ee7"
+        },
+        {
+          "file": "layout-900-en-node.png",
+          "bytes": 93217,
+          "sha256": "25bf33ff96ece0d67cabc17a7908a41174688849de1a0db0f886aec73e85097d"
+        },
+        {
+          "file": "layout-900-en-open.png",
+          "bytes": 59020,
+          "sha256": "a61a3f5efa38ddeba1c6ba1dcc600bde5efdeb7a631cb396d207a163908ba86b"
+        }
+      ],
+      "log_tail": "qt.multimedia.ffmpeg: Using Qt multimedia with FFmpeg version 7.1.5-0+deb13u1 GPL version 2 or later\nqt.multimedia.ffmpeg: Available HW decoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nqt.multimedia.ffmpeg: Available HW encoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nPulseAudioService: pa_context_connect() failed\nLayout 900x780  content=531  field=523  pages=spread\n",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "requested_locale": "de_DE.UTF-8",
+      "exit": 0,
+      "seconds": 1.3,
+      "pngs": [
+        {
+          "file": "layout-1100-de-closed.png",
+          "bytes": 387011,
+          "sha256": "bfbc6dfae9de786bd5fe4c5901d69e6ba0afbc1c7c9452063cceac45606461ab"
+        },
+        {
+          "file": "layout-1100-de-node.png",
+          "bytes": 93302,
+          "sha256": "e4a02231a177d4a3be461e4c5eaf4db9ada0c4e577dfda1d5b19cc9ed98ff4d0"
+        },
+        {
+          "file": "layout-1100-de-open.png",
+          "bytes": 60059,
+          "sha256": "5f87e64a7c9f54bc770e055030ab88986fc113b8fbcb07bee6c5d881abb8a545"
+        }
+      ],
+      "log_tail": "qt.multimedia.ffmpeg: Using Qt multimedia with FFmpeg version 7.1.5-0+deb13u1 GPL version 2 or later\nqt.multimedia.ffmpeg: Available HW decoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nqt.multimedia.ffmpeg: Available HW encoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nPulseAudioService: pa_context_connect() failed\nLayout 1100x780  content=731  field=723  pages=spread\n",
+      "passed": true
+    }
+  ],
+  "scope": "offscreen layout only; synthetic XDG profile; no real user wallet or payments"
+}
