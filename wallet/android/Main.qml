@@ -608,7 +608,7 @@ ApplicationWindow {
     }
     Component {
         id: nativeChapter
-        NativePage { page: window.page; onReturnToAltar: window.turnTo(10); onRequestedTop: { pageScroll.cancelFlick(); pageScroll.contentY = 0 } }
+        NativePage { page: window.page; onSettingsRequested: window.turnTo(7); onReturnToAltar: window.turnTo(10); onRequestedTop: { pageScroll.cancelFlick(); pageScroll.contentY = 0 } }
     }
 
     function closeBook() {

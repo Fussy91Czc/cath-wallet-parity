@@ -90,6 +90,44 @@ private slots:
         QVERIFY(!f.mock.calls.contains("send_raw_transaction"));
         QVERIFY(!f.mock.calls.contains("relay_tx"));
     }
+    void previousPairIsCoherentAndNeverBecomesCurrentWithoutVerification(){
+        Fixture f;f.drain();
+        QVERIFY(f.badge.lastCombinedAmount().isEmpty());
+        QVERIFY(f.badge.lastConfirmedNativeAmount().isEmpty());
+        QVERIFY(f.badge.lastPairedPqAmount().isEmpty());
+        f.wallet.completeRefresh();f.drain();
+        QCOMPARE(f.badge.lastCombinedAmount(),QString("542 269,405 095 36"));
+        QCOMPARE(f.badge.lastConfirmedNativeAmount(),QString("273 763,738 569 97"));
+        QCOMPARE(f.badge.lastPairedPqAmount(),QString("268505.66652539"));
+        f.wallet.ready=false;++f.nodeCount;++f.wallet.m_networkBlocks;
+        f.nodeTip=f.scan.tip=QString(64,u'f');
+        f.strictBalance=qint64(100000000);f.scan.atoms=200000000;
+        emit f.wallet.syncChanged();f.drain();
+        QVERIFY(f.badge.combinedAmount().isEmpty());
+        QCOMPARE(f.badge.lastCombinedAmount(),QString("542 269,405 095 36"));
+        f.wallet.completeRefresh();f.drain();
+        // A more recent PQ observation must not change the cached pair.
+        QCOMPARE(f.badge.lastKnownAmount(),QString("2.00000000"));
+        QCOMPARE(f.badge.lastPairedPqAmount(),QString("268505.66652539"));
+        QVERIFY(f.badge.combinedAmount().isEmpty());
+        f.wallet.completeRefresh();f.drain();
+        QCOMPARE(f.badge.combinedAmount(),QString("3"));
+        QCOMPARE(f.badge.lastCombinedAmount(),QString("3"));
+        QCOMPARE(f.badge.lastConfirmedNativeAmount(),QString("1"));
+        QCOMPARE(f.badge.lastPairedPqAmount(),QString("2.00000000"));
+    }
+    void previousPairSurvivesExpiryButNotIdentityChanges(){
+        Fixture f;f.verify();
+        f.badge.checkedAt=QDateTime::currentMSecsSinceEpoch()-15001;
+        QVERIFY(f.badge.combinedAmount().isEmpty());
+        QCOMPARE(f.badge.lastCombinedAmount(),QString("542 269,405 095 36"));
+        f.setup.visible=false;emit f.setup.changed();
+        QVERIFY(f.badge.lastCombinedAmount().isEmpty());
+        QVERIFY(f.badge.lastConfirmedNativeAmount().isEmpty());
+        QVERIFY(f.badge.lastPairedPqAmount().isEmpty());
+        f.setup.visible=true;emit f.setup.changed();
+        QVERIFY(f.badge.lastCombinedAmount().isEmpty());
+    }
     void zeroIsVerifiedAndDifferentFromUnknown(){
         Fixture f;f.scan.atoms=0;f.verify();
         QVERIFY(f.badge.balanceVerified());QVERIFY(!f.badge.confirmed());
@@ -202,9 +240,13 @@ private slots:
         QVERIFY(!f.badge.confirmed());QVERIFY(f.badge.combinedAmount().isEmpty());
         QVERIFY(f.badge.confirmedNativeAmount().isEmpty());
         QVERIFY(f.badge.lastKnownAmount().isEmpty());
+        QVERIFY(f.badge.lastCombinedAmount().isEmpty());
+        QVERIFY(f.badge.lastConfirmedNativeAmount().isEmpty());
+        QVERIFY(f.badge.lastPairedPqAmount().isEmpty());
         // Do not allow the old async response to repopulate the new identity.
         auto stale=std::move(f.mock.queue.front());f.mock.queue.pop_front();stale();
         QVERIFY(f.badge.lastKnownAmount().isEmpty());
+        QVERIFY(f.badge.lastCombinedAmount().isEmpty());
     }
     void expiredProofRetainsOnlyHistoricalDisplay(){
         Fixture f;f.verify();

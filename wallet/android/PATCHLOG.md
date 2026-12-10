@@ -1,3 +1,10 @@
+## 1.0.38 · Kandidát: přehled bez technických odstavců
+
+- Společný přehled pro Android a desktop zobrazuje celkem, běžný zůstatek, běžnou částku k odeslání (je-li aktuálně ověřená) a PQ prostředky. Stav převodu je krátký.
+- Při novém bloku zůstává poslední společně ověřený součet a jeho dvě přesné složky, výslovně označené jako historické. Nikdy se nesčítají různé bloky. Změna peněženky, PQ klíče, uzlu nebo zamknutí historické hodnoty vymaže.
+- Vysvětlení PQ ochrany, záloha, detaily bloků, farnost a údržba zůstávají dostupné v Nastavení.
+- Nový přehled nemění pravidla blockchainu, podpisy, zůstatky, migraci ani odesílání. Kandidát se zatím nesmí vydávat za ověřený instalační balíček.
+
 ## 1.0.36 · Srozumitelná částka PQ převodu
 
 - Formulář odděluje částku určenou k zabezpečení od rozšířeného nastavení maximálního poplatku. Trvalé popisky a vysvětlení zůstávají viditelné i po vyplnění polí.

@@ -13,6 +13,18 @@ ColumnLayout {
     PostQuantumBadge {}
     Text {
         Layout.fillWidth: true
+        color: "#564538"
+        wrapMode: Text.Wrap
+        text: qsTr("Celkový zůstatek zahrnuje potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při aktualizaci se v Přehledu může zobrazit poslední společně ověřený stav. Běžné a PQ prostředky se zatím odesílají samostatně.")
+    }
+    Text {
+        Layout.fillWidth: true
+        color: "#564538"
+        wrapMode: Text.Wrap
+        text: qsTr("Převod pod PQ ochranu se do zabezpečeného zůstatku započítá až po potvrzení v bloku. Do té doby mohou být běžné prostředky rezervované. Skutečný poplatek se odečte po potvrzení.")
+    }
+    Text {
+        Layout.fillWidth: true
         visible: pqSetup.newWalletPending
         wrapMode: Text.Wrap
         color: "#68291f"
@@ -136,6 +148,70 @@ ColumnLayout {
             : qsTr("Odemkni peněženku jednou, aby se uložila její veřejná adresa pro těžbu.")
     }
     MobileSettings { Layout.fillWidth: true }
+    BookButton {
+        objectName: "walletMaintenanceDetails"
+        Layout.fillWidth: true
+        visible: nativeWallet.open && !mobile.locked && !mobile.screenRedacted
+        text: maintenance.expanded ? qsTr("Skrýt podrobnosti a údržbu") : qsTr("Podrobnosti a údržba")
+        onClicked: maintenance.expanded = !maintenance.expanded
+    }
+    ColumnLayout {
+        id: maintenance
+        property bool expanded: false
+        Layout.fillWidth: true
+        visible: expanded && nativeWallet.open && !mobile.locked && !mobile.screenRedacted
+        spacing: 8
+        onVisibleChanged: if (!visible) { repairDialog.close(); parishFile.close() }
+        component Detail: Text {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            color: "#564538"
+            textFormat: Text.PlainText
+        }
+        Detail { visible: nativeWallet.scannedBlocks >= 0 && nativeWallet.networkBlocks > 0
+            text: qsTranslate("NativePage", "Bloky peněženky / sítě: %1 / %2").arg(nativeWallet.scannedBlocks).arg(nativeWallet.networkBlocks) }
+        Detail { visible: nativeWallet.manaConfirmed.length > 0
+            text: qsTranslate("NativePage", "Mana · potvrzená, čeká na dozrání · %1 CATH").arg(nativeWallet.manaConfirmed) }
+        Detail { visible: nativeWallet.manaAvailable.length > 0
+            text: qsTranslate("NativePage", "Mana · dostupná · %1 CATH").arg(nativeWallet.manaAvailable) }
+        Detail { visible: Boolean(nativeWallet.parishStatus.observed)
+            text: qsTranslate("NativePage", "Farnost · %1\nČeká na potvrzení · %2 dokladů\nKarma · %3   Aura · %4/7\nStrážce brány · %5\nDostupný příděl · %6 CATH")
+                .arg(nativeWallet.parishStatus.observed || "").arg(nativeWallet.parishStatus.waiting || 0)
+                .arg(qsTranslate("Runtime", nativeWallet.parishStatus.karma || "")).arg(nativeWallet.parishStatus.aura || 0)
+                .arg(nativeWallet.parishStatus.guardians || 0).arg(nativeWallet.parishStatus.room || "—") }
+        BookButton { Layout.fillWidth: true; enabled: !nativeWallet.busy; text: qsTranslate("NativePage", "Načíst záznam farnosti"); onClicked: parishFile.open() }
+        FileDialog {
+            id: parishFile
+            title: qsTranslate("NativePage", "Záznam farnosti CATH")
+            nameFilters: ["JSON (*.json)"]
+            onAccepted: if (nativeWallet.open && !mobile.locked && !mobile.screenRedacted) nativeWallet.importParish(selectedFile)
+        }
+        BookButton { Layout.fillWidth: true; enabled: !nativeWallet.busy; text: qsTranslate("NativePage", "Synchronizovat peněženku"); onClicked: nativeWallet.refresh() }
+        BookButton {
+            Layout.fillWidth: true; enabled: !nativeWallet.busy
+            text: qsTranslate("NativePage", "Opravit historii peněženky")
+            onClicked: repairDialog.open()
+        }
+        Dialog {
+            id: repairDialog
+            parent: Overlay.overlay
+            anchors.centerIn: parent
+            width: Math.min(550, parent ? parent.width - 24 : 320)
+            margins: 12; focus: true
+            title: qsTranslate("NativePage", "Opravit historii peněženky")
+            standardButtons: Dialog.Ok | Dialog.Cancel
+            modal: true
+            contentItem: Text {
+                wrapMode: Text.Wrap
+                text: qsTranslate("NativePage", "Znovu načte historii blockchainu bez změny adresy a klíčů. Neodešle žádné mince.")
+            }
+            onAccepted: if (nativeWallet.open && !mobile.locked && !mobile.screenRedacted && !nativeWallet.busy) nativeWallet.repairHistory()
+        }
+        Detail {
+            visible: Boolean(nativeWallet.status)
+            text: qsTranslate("Runtime", nativeWallet.status)
+        }
+    }
     Loader {
         Layout.fillWidth: true
         active: mobile.android && chainSnapshot !== null
