@@ -8,6 +8,7 @@ ColumnLayout {
     required property int page
     signal requestedTop()
     signal returnToAltar()
+    signal settingsRequested()
     readonly property bool stakingReview: nativeWallet.review.kind === "stake" || nativeWallet.review.kind === "unstake"
     property bool showGenesis: false
     property bool showPool: false
@@ -100,7 +101,7 @@ ColumnLayout {
         function onClosed() {
             paymentMessageDialog.close(); sheet.messageTxId = ""; sheet.receivedMessage = ""
             addressQrDialog.close(); addressQrDialog.address = ""; historySearch.clear(); historyFilter.currentIndex = 0; sheet.historyLimit = 30
-            removeContact.close(); repairDialog.close()
+            removeContact.close()
             contactName.clear(); contactAddress.clear(); contactSearch.clear()
             sheet.showContacts = false; sheet.editContact = false; sheet.contactIndex = -1
         }
@@ -360,120 +361,45 @@ ColumnLayout {
         visible: (sheet.showBooks && sheet.showBookActions && nativeWallet.open) || sheet.page === 4 && nativeWallet.open || (!nativeWallet.exists && !nativeWallet.open && (sheet.page === 0 || sheet.page === 4))
         onFinished: { sheet.validation = ""; sheet.showBookActions = false }
     }
-    ColumnLayout {
+    WalletBalanceOverview {
         id: balanceOverview
-        objectName: "balanceOverview"
-        visible: sheet.page === 0 && nativeWallet.open
+        readonly property bool displayAllowed: nativeWallet.open && !mobile.locked && !mobile.screenRedacted
+        visible: sheet.page === 0 && displayAllowed
         Layout.fillWidth: true
+        language: preferences.language
         readonly property var pq: typeof pqStatusBadge === "undefined" ? null : pqStatusBadge
-        readonly property bool pqVerified: nativeWallet.open && nativeWallet.syncReady && pq !== null
+        readonly property bool pqVerified: displayAllowed && nativeWallet.syncReady && pq !== null
             && pq.balanceVerified && typeof pq.amount === "string" && pq.amount.length > 0
-        readonly property string combined: pq !== null && typeof pq.combinedAmount === "string" ? pq.combinedAmount : ""
-        readonly property string confirmedNative: pq !== null && typeof pq.confirmedNativeAmount === "string" ? pq.confirmedNativeAmount : ""
         readonly property var migration: typeof pqMigration === "undefined" || pqMigration === null ? null : pqMigration.view
-        readonly property bool migrationPending: migration !== null && migration.canReadStatus === true
+        currentTotal: displayAllowed && pq !== null ? pq.combinedAmount : ""
+        currentOrdinary: displayAllowed && pq !== null ? pq.confirmedNativeAmount : ""
+        currentProtected: pqVerified ? pq.amount : ""
+        previousTotal: displayAllowed && pq !== null ? pq.lastCombinedAmount : ""
+        previousOrdinary: displayAllowed && pq !== null ? pq.lastConfirmedNativeAmount : ""
+        previousProtected: displayAllowed && pq !== null ? pq.lastPairedPqAmount : ""
+        ordinaryFallback: displayAllowed && nativeWallet.syncReady ? nativeWallet.balance : ""
+        protectedFallback: pqVerified ? pq.amount : ""
+        historicalProtected: displayAllowed && pq !== null ? pq.lastKnownAmount : ""
+        sendable: displayAllowed && nativeWallet.syncReady ? nativeWallet.unlocked : ""
+        protectionConfirmed: pqVerified && pq.confirmed
+        migrationPending: migration !== null && migration.canReadStatus === true
             && typeof migration.lastTxid === "string" && migration.lastTxid.length > 0
             && (migration.state === "submitted" || migration.state === "pool")
-        Paragraph { text: qsTr("Zůstatky peněženky"); font.bold: true }
-        Paragraph {
-            objectName: "combinedBalanceLine"
-            text: balanceOverview.combined.length > 0
-                ? qsTr("Celkem v peněžence · %1 CATH").arg(balanceOverview.combined)
-                : qsTr("Celkem v peněžence · ověřuje se")
-            font.bold: true
-            font.pixelSize: 20
-            color: "#68291f"
+        syncText: {
+            if (nativeWallet.syncStatus) return nativeWallet.syncStatus
+            const scanned = nativeWallet.scannedBlocks
+            const total = nativeWallet.networkBlocks
+            if (scanned < 0 || total < 1)
+                return qsTr("Zjišťuji stav synchronizace…")
+            if (!nativeWallet.syncReady) return qsTr("Ověřuji zůstatek peněženky…")
+            const pending = Math.max(0, total - scanned)
+            const percent = pending === 0 ? 100 : Math.floor(scanned * 10000 / total) / 100
+            return qsTr("Synchronizace · %1 % · Zbývá bloků %2").arg(percent.toLocaleString(Qt.locale(), "f", 2)).arg(pending)
         }
-        Paragraph {
-            objectName: "classicBalanceLine"
-            text: balanceOverview.confirmedNative.length > 0
-                ? qsTr("Potvrzený běžný zůstatek · %1 CATH").arg(balanceOverview.confirmedNative)
-                : nativeWallet.syncReady && nativeWallet.balance
-                    ? qsTr("Běžný zůstatek · %1 CATH").arg(nativeWallet.balance)
-                    : qsTr("Běžný zůstatek · ověřuje se")
-            color: "#68291f"
-        }
-        Paragraph {
-            objectName: "classicSendableLine"
-            text: nativeWallet.syncReady && nativeWallet.unlocked
-                ? qsTr("K odeslání z běžného zůstatku · %1 CATH").arg(nativeWallet.unlocked)
-                : qsTr("K odeslání z běžného zůstatku · neověřeno")
-        }
-        Paragraph {
-            objectName: "protectedBalanceLine"
-            text: balanceOverview.pqVerified
-                ? qsTr("Postkvantové prostředky · %1 CATH ověřeno").arg(balanceOverview.pq.amount)
-                : balanceOverview.pq !== null && balanceOverview.pq.lastKnownAmount
-                    ? qsTr("Postkvantové prostředky · naposledy ověřeno %1 CATH (aktualizuji)").arg(balanceOverview.pq.lastKnownAmount)
-                    : qsTr("Postkvantové prostředky · zatím neověřeno (neznamená nulu)")
-        }
-        Paragraph {
-            objectName: "combinedBalanceHint"
-            text: qsTr("Součet tvoří potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při odesílání se oba druhy prostředků používají samostatně.")
-        }
-        Paragraph {
-            objectName: "pendingMigrationBalanceHint"
-            visible: balanceOverview.migrationPending
-            text: qsTr("Převod pod PQ ochranu čeká na potvrzení v bloku. Do té doby zůstává v potvrzeném běžném zůstatku, ale není dostupný k dalšímu odeslání. Po potvrzení se částka přesune do PQ prostředků a odečte se skutečný poplatek.")
-        }
-        PostQuantumBadge { visible: sheet.page === 0 }
-        Paragraph {
-            objectName: "syncProgress"
-            text: {
-                if (nativeWallet.syncStatus)
-                    return nativeWallet.syncStatus
-                const scanned = nativeWallet.scannedBlocks
-                const total = nativeWallet.networkBlocks
-                if (scanned < 0 || total < 1)
-                    return qsTr("Zjišťuji stav synchronizace…")
-                if (!nativeWallet.syncReady) return qsTr("Ověřuji zůstatek peněženky…")
-                const pending = Math.max(0, total - scanned)
-                const percent = pending === 0 ? 100 : Math.floor(scanned * 10000 / total) / 100
-                return qsTr("Synchronizace · %1 % · Zbývá bloků %2").arg(percent.toLocaleString(Qt.locale(), "f", 2)).arg(pending)
-            }
-        }
-        Paragraph {
-            visible: nativeWallet.scannedBlocks >= 0 && nativeWallet.networkBlocks > 0
-            text: qsTr("Bloky peněženky / sítě: %1 / %2").arg(nativeWallet.scannedBlocks).arg(nativeWallet.networkBlocks)
-        }
-        ProgressBar {
-            Layout.fillWidth: true
-            visible: nativeWallet.scannedBlocks >= 0 && nativeWallet.networkBlocks > 0
-            indeterminate: !nativeWallet.syncReady && nativeWallet.scannedBlocks >= nativeWallet.networkBlocks
-            value: visible ? Math.min(1, nativeWallet.scannedBlocks / nativeWallet.networkBlocks) : 0
-        }
-        Paragraph { visible: nativeWallet.manaConfirmed.length > 0; text: qsTr("Mana · potvrzená, čeká na dozrání · %1 CATH").arg(nativeWallet.manaConfirmed) }
-        Paragraph { visible: nativeWallet.manaAvailable.length > 0; text: qsTr("Mana · dostupná · %1 CATH").arg(nativeWallet.manaAvailable) }
-        Paragraph { visible: Boolean(nativeWallet.parishStatus.observed)
-            text: qsTr("Farnost · %1\nČeká na potvrzení · %2 dokladů\nKarma · %3   Aura · %4/7\nStrážce brány · %5\nDostupný příděl · %6 CATH")
-                .arg(nativeWallet.parishStatus.observed || "").arg(nativeWallet.parishStatus.waiting || 0)
-                .arg(qsTranslate("Runtime", nativeWallet.parishStatus.karma || "")).arg(nativeWallet.parishStatus.aura || 0)
-                .arg(nativeWallet.parishStatus.guardians || 0).arg(nativeWallet.parishStatus.room || "—") }
-        BookButton { Layout.fillWidth: true; enabled: !nativeWallet.busy; text: qsTr("Načíst záznam farnosti"); onClicked: parishFile.open() }
-        FileDialog { id: parishFile; title: qsTr("Záznam farnosti CATH"); nameFilters: ["JSON (*.json)"]
-            onAccepted: nativeWallet.importParish(selectedFile) }
-        BookButton { Layout.fillWidth: true; enabled: !nativeWallet.busy; text: qsTr("Synchronizovat peněženku"); onClicked: nativeWallet.refresh() }
-        BookButton {
-            Layout.fillWidth: true
-            enabled: !nativeWallet.busy
-            text: qsTr("Opravit historii peněženky")
-            onClicked: repairDialog.open()
-        }
-        Dialog {
-            id: repairDialog
-            parent: Overlay.overlay
-            anchors.centerIn: parent
-            width: Math.min(550, parent ? parent.width - 24 : 320)
-            margins: 12; focus: true
-            title: qsTr("Opravit historii peněženky")
-            standardButtons: Dialog.Ok | Dialog.Cancel
-            modal: true
-            contentItem: Text {
-                wrapMode: Text.Wrap
-                text: qsTr("Znovu načte historii blockchainu bez změny adresy a klíčů. Neodešle žádné mince.")
-            }
-            onAccepted: nativeWallet.repairHistory()
-        }
+        syncInProgress: !nativeWallet.syncReady || nativeWallet.scannedBlocks < nativeWallet.networkBlocks
+        syncRatio: nativeWallet.scannedBlocks >= 0 && nativeWallet.networkBlocks > 0
+            ? nativeWallet.scannedBlocks / nativeWallet.networkBlocks : 0
+        onDetailsRequested: sheet.settingsRequested()
     }
     StakingPage {
         Layout.fillWidth: true
@@ -1156,7 +1082,11 @@ ColumnLayout {
         BookButton { Layout.fillWidth: true; visible: sheet.showingWords; text: qsTr("Skrýt Boží slova"); onClicked: nativeWallet.hideWords() }
         Paragraph { visible: sheet.showingWords; text: qsTr("Slova se sama skryjí po 30 sekundách.") }
     }
-    Paragraph { visible: !(sheet.page === 2 && sheet.showGenesis && nativeWallet.open) && Boolean(sheet.validation || nativeWallet.status); text: qsTranslate("Runtime", sheet.validation || nativeWallet.status) }
+    Paragraph {
+        visible: !(sheet.page === 2 && sheet.showGenesis && nativeWallet.open)
+            && (Boolean(sheet.validation) || (sheet.page !== 0 || !nativeWallet.open) && Boolean(nativeWallet.status))
+        text: qsTranslate("Runtime", sheet.validation || nativeWallet.status)
+    }
     BookButton {
         visible: sheet.page === 0 && nativeWallet.open; Layout.fillWidth: true
         text: qsTr("Zamknout peněženku"); onClicked: { sheet.clearSecrets(); nativeWallet.lock() }

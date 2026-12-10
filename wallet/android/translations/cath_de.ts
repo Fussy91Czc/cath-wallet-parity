@@ -3754,6 +3754,22 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Oznámení jsou zobrazena v otevřené desktopové aplikaci. Po ukončení peněženky nejsou doručována.</source>
             <translation>Benachrichtigungen erscheinen in der laufenden Desktop-App. Nach dem Beenden der Wallet werden sie nicht zugestellt.</translation>
         </message>
+        <message>
+            <source>Celkový zůstatek zahrnuje potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při aktualizaci se v Přehledu může zobrazit poslední společně ověřený stav. Běžné a PQ prostředky se zatím odesílají samostatně.</source>
+            <translation>Die Summe umfasst bestätigte reguläre und PQ-Mittel, einschließlich gesperrter Mittel. Bei der Aktualisierung kann die Übersicht den zuletzt gemeinsam geprüften Stand anzeigen. Reguläre und PQ-Mittel werden derzeit getrennt gesendet.</translation>
+        </message>
+        <message>
+            <source>Převod pod PQ ochranu se do zabezpečeného zůstatku započítá až po potvrzení v bloku. Do té doby mohou být běžné prostředky rezervované. Skutečný poplatek se odečte po potvrzení.</source>
+            <translation>Eine PQ-Migration zählt erst nach Blockbestätigung zum geschützten Guthaben. Reguläre Mittel können bis dahin reserviert sein. Die tatsächliche Gebühr wird nach Bestätigung abgezogen.</translation>
+        </message>
+        <message>
+            <source>Podrobnosti a údržba</source>
+            <translation>Details und Wartung</translation>
+        </message>
+        <message>
+            <source>Skrýt podrobnosti a údržbu</source>
+            <translation>Details und Wartung ausblenden</translation>
+        </message>
     </context>
     <context>
         <name>StakingPage</name>
@@ -5312,6 +5328,45 @@ PQ-Eigentümer: %2</translation>
         <message>
             <source>Naposledy ověřeno: %1 CATH. Aktualizuji stav podle uzlu; šedý štít během ověřování neznamená ztrátu prostředků.</source>
             <translation>Zuletzt verifiziert: %1 CATH. Der Stand wird anhand des Knotens aktualisiert; ein graues Schild während der Prüfung bedeutet keinen Verlust von Mitteln.</translation>
+        </message>
+    </context>
+    <context>
+        <name>WalletBalanceOverview</name>
+        <message>
+            <source>Celkem v peněžence</source>
+            <translation>Gesamtguthaben</translation>
+        </message>
+        <message>
+            <source>Naposledy ověřeno · aktualizuji…</source>
+            <translation>Zuletzt geprüft · aktualisiere…</translation>
+        </message>
+        <message>
+            <source>Ověřuje se…</source>
+            <translation>Wird geprüft…</translation>
+        </message>
+        <message>
+            <source>Běžný zůstatek</source>
+            <translation>Reguläres Guthaben</translation>
+        </message>
+        <message>
+            <source>Běžné k odeslání: %1 CATH</source>
+            <translation>Regulär verfügbar: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Zabezpečené (PQ)</source>
+            <translation>Geschützt (PQ)</translation>
+        </message>
+        <message>
+            <source>Naposledy ověřeno</source>
+            <translation>Zuletzt geprüft</translation>
+        </message>
+        <message>
+            <source>Převod čeká na potvrzení</source>
+            <translation>Übertragung wartet auf Bestätigung</translation>
+        </message>
+        <message>
+            <source>Podrobnosti a nastavení</source>
+            <translation>Details und Einstellungen</translation>
         </message>
     </context>
 </TS>

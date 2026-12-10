@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.37 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.38 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -107,7 +107,7 @@ qt_add_qml_module(cath-wallet
     VERSION 1.0
     RESOURCE_PREFIX /qt/qml
     QML_FILES MobileSettings.qml AdsPage.qml Main.qml BookButton.qml BookField.qml NativePage.qml MiningPage.qml NodePage.qml LocalExplorerPage.qml SettingsPage.qml PostQuantumProtection.qml PostQuantumSetup.qml BiblePage.qml LanguageSwitch.qml BooksPage.qml StakingPage.qml ConfessionalPage.qml AltarPage.qml AltarSymbol.qml
-    QML_FILES PostQuantumBadge.qml PostQuantumVisibility.qml PostQuantumMigration.qml PostQuantumPayment.qml PostQuantumStake.qml
+    QML_FILES WalletBalanceOverview.qml PostQuantumBadge.qml PostQuantumVisibility.qml PostQuantumMigration.qml PostQuantumPayment.qml PostQuantumStake.qml
     RESOURCES assets/bible-cover.jpg assets/devnet-summary.json assets/payment-demo.json
 )
 if(NOT ANDROID)
@@ -147,7 +147,7 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 137
+        QT_ANDROID_VERSION_CODE 138
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )

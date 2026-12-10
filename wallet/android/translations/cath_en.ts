@@ -3754,6 +3754,22 @@ Network fee · %3 CATH</translation>
             <source>Oznámení jsou zobrazena v otevřené desktopové aplikaci. Po ukončení peněženky nejsou doručována.</source>
             <translation>Notifications appear in the running desktop app. They are not delivered after the wallet is closed.</translation>
         </message>
+        <message>
+            <source>Celkový zůstatek zahrnuje potvrzené běžné a PQ prostředky včetně dosud neuvolněných. Při aktualizaci se v Přehledu může zobrazit poslední společně ověřený stav. Běžné a PQ prostředky se zatím odesílají samostatně.</source>
+            <translation>The total includes confirmed regular and PQ funds, including locked funds. During refresh the overview may show the last jointly verified snapshot. Regular and PQ funds are currently sent separately.</translation>
+        </message>
+        <message>
+            <source>Převod pod PQ ochranu se do zabezpečeného zůstatku započítá až po potvrzení v bloku. Do té doby mohou být běžné prostředky rezervované. Skutečný poplatek se odečte po potvrzení.</source>
+            <translation>A PQ migration counts towards the protected balance only after block confirmation. Regular funds may be reserved until then. The actual fee is deducted upon confirmation.</translation>
+        </message>
+        <message>
+            <source>Podrobnosti a údržba</source>
+            <translation>Details and maintenance</translation>
+        </message>
+        <message>
+            <source>Skrýt podrobnosti a údržbu</source>
+            <translation>Hide details and maintenance</translation>
+        </message>
     </context>
     <context>
         <name>StakingPage</name>
@@ -5312,6 +5328,45 @@ PQ owner: %2</translation>
         <message>
             <source>Naposledy ověřeno: %1 CATH. Aktualizuji stav podle uzlu; šedý štít během ověřování neznamená ztrátu prostředků.</source>
             <translation>Last verified: %1 CATH. Updating from the node; a grey shield during verification does not mean funds were lost.</translation>
+        </message>
+    </context>
+    <context>
+        <name>WalletBalanceOverview</name>
+        <message>
+            <source>Celkem v peněžence</source>
+            <translation>Total balance</translation>
+        </message>
+        <message>
+            <source>Naposledy ověřeno · aktualizuji…</source>
+            <translation>Last verified · updating…</translation>
+        </message>
+        <message>
+            <source>Ověřuje se…</source>
+            <translation>Verifying…</translation>
+        </message>
+        <message>
+            <source>Běžný zůstatek</source>
+            <translation>Regular balance</translation>
+        </message>
+        <message>
+            <source>Běžné k odeslání: %1 CATH</source>
+            <translation>Regular available: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Zabezpečené (PQ)</source>
+            <translation>Protected (PQ)</translation>
+        </message>
+        <message>
+            <source>Naposledy ověřeno</source>
+            <translation>Last verified</translation>
+        </message>
+        <message>
+            <source>Převod čeká na potvrzení</source>
+            <translation>Transfer awaiting confirmation</translation>
+        </message>
+        <message>
+            <source>Podrobnosti a nastavení</source>
+            <translation>Details and settings</translation>
         </message>
     </context>
 </TS>

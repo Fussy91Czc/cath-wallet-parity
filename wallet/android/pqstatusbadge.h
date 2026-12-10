@@ -13,6 +13,9 @@ class PqStatusBadge final : public QObject {
     Q_PROPERTY(QString lastKnownAmount READ lastKnownAmount NOTIFY changed)
     Q_PROPERTY(QString combinedAmount READ combinedAmount NOTIFY changed)
     Q_PROPERTY(QString confirmedNativeAmount READ confirmedNativeAmount NOTIFY changed)
+    Q_PROPERTY(QString lastCombinedAmount READ lastCombinedAmount NOTIFY changed)
+    Q_PROPERTY(QString lastConfirmedNativeAmount READ lastConfirmedNativeAmount NOTIFY changed)
+    Q_PROPERTY(QString lastPairedPqAmount READ lastPairedPqAmount NOTIFY changed)
 public:
     PqStatusBadge(NativeWallet&,PqSetup&,std::function<bool()> operationBusy={});
     bool confirmed()const;
@@ -21,6 +24,9 @@ public:
     QString lastKnownAmount()const;
     QString combinedAmount()const;
     QString confirmedNativeAmount()const;
+    QString lastCombinedAmount()const;
+    QString lastConfirmedNativeAmount()const;
+    QString lastPairedPqAmount()const;
 signals:
     void changed();
 private:
@@ -29,11 +35,13 @@ private:
     std::function<bool()> operationBusy;
     QTimer timer;
     QString walletAddress,owner,endpoint,tip,nativeAmount,confirmedNative,combined;
+    QString lastCombined,lastConfirmedNative,lastPairedPq;
     qint64 count=-1,checkedAt=0;
     quint64 atoms=0,lastAtoms=0,generation=0;
     bool running=false,verified=false;
     bool remembered=false,paired=false,awaitingNative=false,nativeRefreshStarted=false,pairChecking=false;
     bool eligible()const;
+    bool historyIdentity()const;
     bool spendingActive()const;
     void session();
     void refresh();

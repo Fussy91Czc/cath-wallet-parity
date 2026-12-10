@@ -53,11 +53,20 @@ bool PqStatusBadge::balanceVerified()const{
 QString PqStatusBadge::amount()const{
     return balanceVerified()?display(atoms):QString();
 }
-QString PqStatusBadge::lastKnownAmount()const{
-    if(!remembered||!wallet.isOpen()||!setup.unlocked()||walletAddress!=wallet.m_address||
-       owner!=setup.owner()||endpoint!=wallet.bridge.verifiedLocalEndpoint().toString())return {};
-    return display(lastAtoms);
+bool PqStatusBadge::historyIdentity()const{
+    return wallet.isOpen()&&setup.unlocked()&&!walletAddress.isEmpty()&&hash(owner)&&
+        !endpoint.isEmpty()&&walletAddress==wallet.m_address&&owner==setup.owner()&&
+        endpoint==wallet.bridge.verifiedLocalEndpoint().toString();
 }
+QString PqStatusBadge::lastKnownAmount()const{
+    return remembered&&historyIdentity()?display(lastAtoms):QString();
+}
+// Presentation only: all three historical values were captured together after
+// a successful strict native balance and canonical tip check. No transaction
+// controller consumes these properties.
+QString PqStatusBadge::lastCombinedAmount()const{return historyIdentity()?lastCombined:QString();}
+QString PqStatusBadge::lastConfirmedNativeAmount()const{return historyIdentity()?lastConfirmedNative:QString();}
+QString PqStatusBadge::lastPairedPqAmount()const{return historyIdentity()?lastPairedPq:QString();}
 QString PqStatusBadge::combinedAmount()const{
     // Both amounts must belong to the same pinned tip. The native wallet has
     // no hash in get_height, so a fresh native scan is bracketed by tip reads.
@@ -72,7 +81,10 @@ void PqStatusBadge::invalidate(bool clearHistory){
     verified=false;atoms=0;tip.clear();checkedAt=0;
     paired=awaitingNative=nativeRefreshStarted=pairChecking=false;
     nativeAmount.clear();confirmedNative.clear();combined.clear();
-    if(clearHistory){remembered=false;lastAtoms=0;}
+    if(clearHistory){
+        remembered=false;lastAtoms=0;
+        lastCombined.clear();lastConfirmedNative.clear();lastPairedPq.clear();
+    }
     emit changed();
 }
 void PqStatusBadge::session(){
@@ -147,6 +159,11 @@ void PqStatusBadge::confirmPair(){
                 nativeAmount=wallet.m_balance;
                 confirmedNative=LkctAmount::formatCanonical(display(quint64(nativeAtoms)),true);
                 combined=checkedTotal(quint64(nativeAtoms),atoms);
+                if(!combined.isEmpty()){
+                    lastCombined=combined;
+                    lastConfirmedNative=confirmedNative;
+                    lastPairedPq=display(atoms);
+                }
                 paired=true;awaitingNative=nativeRefreshStarted=pairChecking=false;
                 checkedAt=QDateTime::currentMSecsSinceEpoch();
                 emit changed();
