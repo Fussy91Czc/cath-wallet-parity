@@ -19,7 +19,7 @@ public:
        {"owner",QString(64,'a')},{"legacy","10.00000000"},{"pqTotal",""},{"pqAvailable",""},
        {"completed",""},{"state","ready"},{"allowed",true},{"pending",false},{"reviewing",false},
        {"address",""},{"txid",""},{"minimumFee",""},{"lastTxid",""},{"hasDraft",false},{"stopFailed",false},{"canReadStatus",true},
-       {"newBatch",false},{"canStartNewBatch",false},{"entrySession","wallet-a"}};
+       {"newBatch",false},{"canStartNewBatch",false},{"entrySession","wallet-a"},{"planActive",false},{"planReview",false},{"planRunning",false},{"planning",false}};
     int refreshClicks=0, approveClicks=0, startClicks=0, previewClicks=0, discardClicks=0, stopClicks=0;
     QString requestedSource, requestedFee;
     bool requestedDisclosure=false;
@@ -31,21 +31,25 @@ public:
         v["newBatch"]=true;v["canStartNewBatch"]=false;v["canPreview"]=true;v["state"]="new_batch";
         emit changed();
     }
-    Q_INVOKABLE void preview(const QString &source,const QString &fee,bool acknowledged){
+    Q_INVOKABLE void previewPlan(const QString &source,const QString &fee,bool acknowledged){
         ++previewClicks;requestedSource=source;requestedFee=fee;requestedDisclosure=acknowledged;
         if(rejectPreview){v["state"]="waiting";emit changed();return;}
         v["hasDraft"]=true;v["canPreview"]=false;v["canApprove"]=true;v["state"]="review";
         v["principal"]="0.80000000";v["fee"]="0.10000000";v["source"]="1.00000000";v["change"]="0.10000000";
         v["maxSource"]=source;v["maxFee"]=fee;v["txid"]=QString(64,'b');
         v["debit"]="0.90000000";v["partialBatch"]=true;v["unusedAmount"]="9.10000000";
+        v["planActive"]=true;v["planReview"]=true;v["planCount"]=2;v["planRequested"]=source;
+        v["planPrincipal"]="1.80000000";v["planFee"]="0.20000000";v["planDebit"]="2.00000000";v["planUnused"]="8.00000000";
+        v["planParts"]=QVariantList{};
         emit changed();
     }
+    Q_INVOKABLE void cancelPlan(){discardPreview();}
     Q_INVOKABLE void discardPreview(){
-        ++discardClicks;v["hasDraft"]=false;v["newBatch"]=false;v["canPreview"]=false;
+        ++discardClicks;v["planActive"]=false;v["planReview"]=false;v["hasDraft"]=false;v["newBatch"]=false;v["canPreview"]=false;
         v["canApprove"]=false;v["canStartNewBatch"]=true;v["state"]="confirmed";emit changed();
     }
     Q_INVOKABLE void stop(){
-        ++stopClicks;v["hasDraft"]=false;v["newBatch"]=false;v["canPreview"]=false;
+        ++stopClicks;v["planActive"]=false;v["planReview"]=false;v["hasDraft"]=false;v["newBatch"]=false;v["canPreview"]=false;
         v["canApprove"]=false;v["canStartNewBatch"]=true;v["stopped"]=true;v["paused"]=false;v["state"]="stopped";
         emit changed();
     }
@@ -137,7 +141,7 @@ int main(int argc,char **argv){
             auto *feeOptions=find("pqMigrationFeeOptions"),*feeSummary=find("pqMigrationFeeSummary");
             auto *batchHelp=find("pqMigrationBatchHelp");
             if(!usedBalance||!source||!fee||!sourceLabel||!sourceHelp||!feeLabel||!feeHelp||!feeOptions||!feeSummary||!batchHelp)return fail(__LINE__);
-            if(content(fee)!="0.10"||fee->property("visible").toBool()||!content(feeSummary).contains("0.10"))return fail(__LINE__);
+            if(content(fee)!="5.00"||fee->property("visible").toBool()||!content(feeSummary).contains("5.00"))return fail(__LINE__);
             if(language=="cs"&&content(sourceLabel)!=QString::fromUtf8("Kolik CATH chceš zabezpečit"))return fail(__LINE__);
             if(language=="en"&&content(sourceLabel)!="How much CATH do you want to protect?")return fail(__LINE__);
             if(language=="de"&&content(sourceLabel)!=QString::fromUtf8("Wie viel CATH möchtest du schützen?"))return fail(__LINE__);
@@ -212,9 +216,9 @@ int main(int argc,char **argv){
             auto *approve=find("pqMigrationApprove"),*cancel=find("pqMigrationCancel"),*stop=find("pqMigrationStop");
             if(!start||!continuation||!approve||!cancel||!stop)return fail(__LINE__);
             const auto visible=[](QObject *o){return o->property("visible").toBool();};
-            if(language=="en"&&content(start)!="Continue with another batch")return fail(__LINE__);
-            if(language=="de"&&content(start)!=QString::fromUtf8("Mit einer weiteren Übertragung fortfahren"))return fail(__LINE__);
-            if(language=="cs"&&content(start)!=QString::fromUtf8("Pokračovat další dávkou"))return fail(__LINE__);
+            if(language=="en"&&content(start)!="Prepare another protection plan")return fail(__LINE__);
+            if(language=="de"&&content(start)!=QString::fromUtf8("Weiteren Schutzplan vorbereiten"))return fail(__LINE__);
+            if(language=="cs"&&content(start)!=QString::fromUtf8("Připravit další plán zabezpečení"))return fail(__LINE__);
 
             // Confirmed history must offer an explicit fresh preparation, even
             // when the previous consent was stopped, paused or exhausted.
@@ -242,7 +246,7 @@ int main(int argc,char **argv){
                 const int starts=model.startClicks,previews=model.previewClicks,approvals=model.approveClicks;
                 if(!QMetaObject::invokeMethod(start,"clicked"))return fail(__LINE__);
                 if(!QTest::qWaitFor([&]{return !visible(start)&&visible(source)&&!visible(fee)&&visible(migration)
-                    &&!enabled(migration)&&!visible(approve)&&visible(stop)&&content(source).isEmpty()&&content(fee)=="0.10"
+                    &&!enabled(migration)&&!visible(approve)&&visible(stop)&&content(source).isEmpty()&&content(fee)=="5.00"
                     &&!disclosure->property("checked").toBool();}))return fail(__LINE__);
                 if(model.startClicks!=starts+1||model.previewClicks!=previews||model.approveClicks!=approvals)return fail(__LINE__);
                 if(!content(last).contains(QString(64,'a'))||!visible(last))return fail(__LINE__);
@@ -256,8 +260,9 @@ int main(int argc,char **argv){
                 if(model.previewClicks!=previews+1||model.approveClicks!=approvals||model.requestedSource!="10.00000000"
                     ||model.requestedFee!="0.20"||!model.requestedDisclosure||disclosure->property("checked").toBool())return fail(__LINE__);
                 for(const auto &[name,amount]:{std::pair{"pqMigrationReviewRequested","10.00000000"},
-                    std::pair{"pqMigrationReviewPrincipal","0.80000000"},std::pair{"pqMigrationReviewFee","0.10000000"},
-                    std::pair{"pqMigrationReviewDebit","0.90000000"},std::pair{"pqMigrationReviewPartial","9.10000000"}}) {
+                    std::pair{"pqMigrationReviewPrincipal","1.80000000"},std::pair{"pqMigrationReviewFee","0.20000000"},
+                    std::pair{"pqMigrationReviewDebit","2.00000000"},std::pair{"pqMigrationReviewPartial","8.00000000"},
+                    std::pair{"pqMigrationPlanCount","2"}}) {
                     auto *row=find(name);
                     if(!row||!visible(row)||!content(row).contains(QString::fromLatin1(amount)))return fail(__LINE__);
                     if(!QTest::qWaitFor([&]{return row->property("width").toReal()<=viewportWidth
@@ -285,7 +290,7 @@ int main(int argc,char **argv){
             }
             source->setProperty("text","275479.28614923");fee->setProperty("text","275479");disclosure->setProperty("checked",true);
             model.v["entrySession"]="wallet-b";emit model.changed();
-            if(!QTest::qWaitFor([&]{return content(source).isEmpty()&&content(fee)=="0.10"
+            if(!QTest::qWaitFor([&]{return content(source).isEmpty()&&content(fee)=="5.00"
                 &&!disclosure->property("checked").toBool();}))return fail(__LINE__);
             qInfo()<<"Dormant/review, amount/fee labels, wrapped disclosure and fresh new-batch consent passed"<<language<<viewportWidth;
         }

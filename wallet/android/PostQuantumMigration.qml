@@ -9,12 +9,14 @@ ColumnLayout {
     property bool feeOptionsOpen: false
     property bool reuseCancelledEntry: false
     property bool entryReady: false
+    property bool planDetailsOpen: false
     readonly property string entrySession: info.entrySession || info.owner
     function resetEntry() {
         source.text = ""
-        fee.text = "0.10"
+        fee.text = "5.00"
         disclosure.checked = false
         feeOptionsOpen = false
+        planDetailsOpen = false
         reuseCancelledEntry = false
     }
     onEntrySessionChanged: if (entryReady) resetEntry()
@@ -26,7 +28,7 @@ ColumnLayout {
     component Action: BookButton {Layout.fillWidth: true; Accessible.name: text}
     Body {text: info.networkLab ? qsTr("Zkušební migrace CATH") : qsTr("Postkvantová migrace CATH"); font.bold: true}
     Body {objectName: "pqMigrationNetworkStatus"; visible: !info.networkLab; text: info.activationHeight > 0 ? qsTr("Navržená aktivace veřejné varianty: blok %1. Dokud vlastní uzel nepotvrdí tento plán, peněženka žádný převod neodešle. Soukromá varianta se tím neaktivuje.").arg(info.activationHeight) : qsTr("Veřejná PQ migrace v této verzi není aktivována. Mince zůstávají pod dosavadní ochranou.")}
-    Body {text: qsTr("Částka této migrace bude veřejně viditelná v blockchainu. Každá jednotlivá dávka vyžaduje nové schválení. Kontrola potvrzení nikdy nic neodesílá.")}
+    Body {text: qsTr("Částka této migrace bude veřejně viditelná v blockchainu. Celý připravený plán schválíš jednou. Kontrola potvrzení sama nic neodesílá.")}
     Body {visible: info.legacy.length>0; text: qsTr("Dostupné pod dosavadní ochranou: %1 CATH").arg(info.legacy)}
     Action {objectName:"pqMigrationScan";text:qsTr("Zjistit postkvantový zůstatek"); enabled:!info.busy && info.owner.length>0;onClicked:controller.scan()}
     Body {visible:info.pqTotal.length>0;text:qsTr("Poslední ověřený PQ zůstatek: %1 CATH celkem, %2 CATH dostupných.").arg(info.pqTotal).arg(info.pqAvailable)}
@@ -74,9 +76,9 @@ ColumnLayout {
     }
     Action {
         objectName: "pqMigrationStartNewBatch"
-        visible: info.approved && info.newBatch !== true && !info.hasDraft
+        visible: info.approved && !info.planActive && info.newBatch !== true && !info.hasDraft
         enabled: info.activationHeight > 0 && !info.busy && info.canStartNewBatch === true
-        text: qsTr("Pokračovat další dávkou")
+        text: qsTr("Připravit další plán zabezpečení")
         onClicked: {
             disclosure.checked = false
             if (!panel.reuseCancelledEntry) panel.resetEntry()
@@ -86,12 +88,12 @@ ColumnLayout {
     }
     Body {
         objectName: "pqMigrationContinuationInfo"
-        visible: info.approved && !info.hasDraft
+        visible: info.approved && !info.planActive && !info.hasDraft
         text: info.newBatch === true
-            ? qsTr("Zadej, kolik chceš zabezpečit. Před odesláním uvidíš přesnou částku této dávky a její skutečný poplatek.")
-            : qsTr("Pokračování nejprve zkontroluje předchozí převody a otevře přípravu nové dávky. Nic neodešle.")
+            ? qsTr("Zadej, kolik chceš zabezpečit. Před odesláním uvidíš přesnou částku celého připraveného plánu a skutečné poplatky.")
+            : qsTr("Pokračování nejprve zkontroluje předchozí převody a otevře přípravu nového plánu. Nic neodešle.")
     }
-    readonly property bool preparingNew: !info.hasDraft &&
+    readonly property bool preparingNew: !info.planActive && !info.hasDraft &&
         ((!info.approved && !info.stopped && !info.paused) || info.newBatch === true)
     Action {
         objectName:"pqMigrationUseBalance"
@@ -122,12 +124,12 @@ ColumnLayout {
     Body {
         objectName: "pqMigrationBatchHelp"
         visible: panel.preparingNew
-        text: qsTr("Větší částka se převádí po dávkách. Jedna dávka zpracuje nejvýše 16 vstupů a může být menší než zadaná částka. Každou dávku schválíš zvlášť.")
+        text: qsTr("Každá transakce má nejvýše 16 vstupů. Peněženka připraví více transakcí najednou; po schválení odešle další až po potvrzení předchozí. Při zavření nebo zamknutí se další odesílání zastaví.")
     }
     Body {
         objectName: "pqMigrationFeeSummary"
         visible: panel.preparingNew
-        text: qsTr("Limit síťového poplatku: %1 CATH. Skutečný poplatek se ukáže v náhledu.").arg(fee.text.trim().length > 0 ? fee.text : "—")
+        text: qsTr("Celkový limit síťových poplatků: %1 CATH. Přesný součet se ukáže v náhledu.").arg(fee.text.trim().length > 0 ? fee.text : "—")
     }
     Action {
         objectName: "pqMigrationFeeOptions"
@@ -140,12 +142,12 @@ ColumnLayout {
         objectName: "pqMigrationFeeLabel"
         visible: panel.preparingNew && panel.feeOptionsOpen
         font.bold: true
-        text: qsTr("Maximální síťový poplatek za jednu dávku (CATH)")
+        text: qsTr("Maximální součet poplatků za celý plán (CATH)")
     }
     BookField {
         id:fee;objectName:"pqMigrationFee";Layout.fillWidth:true
         visible:panel.preparingNew && panel.feeOptionsOpen
-        text:"0.10"
+        text:"5.00"
         Accessible.name: feeLabel.text
         Accessible.description: feeHelp.text
         inputMethodHints:Qt.ImhFormattedNumbersOnly
@@ -154,11 +156,11 @@ ColumnLayout {
         id: feeHelp
         objectName: "pqMigrationFeeHelp"
         visible: panel.preparingNew && panel.feeOptionsOpen
-        text: qsTr("Tohle není částka převodu. Je to ochranný limit poplatku, nikoli odhad. Pokud nestačí, dávka se nepřipraví; limit můžeš upravit.")
+        text: qsTr("Tohle není částka převodu. Jde o celkový ochranný limit, nikoli odhad. Výchozích 5 CATH není automaticky účtovaný poplatek.")
     }
     CheckBox {
         id:disclosure;objectName:"pqMigrationDisclosure";Layout.fillWidth:true;visible:panel.preparingNew
-        text:qsTr("Rozumím, že odeslaná částka této dávky bude veřejná.")
+        text:qsTr("Rozumím, že částky transakcí celého plánu budou veřejné.")
         Accessible.name: text
         implicitHeight: Math.max(44, contentItem.implicitHeight + topPadding + bottomPadding)
         contentItem: Text {
@@ -171,29 +173,51 @@ ColumnLayout {
         }
     }
     Action {
-        objectName:"pqMigrationPreview";visible:panel.preparingNew;text:qsTr("Připravit jednu dávku bez odeslání")
+        objectName:"pqMigrationPreview";visible:panel.preparingNew;text:qsTr("Připravit celý plán bez odeslání")
         enabled:info.activationHeight > 0 && info.canPreview && disclosure.checked
-        onClicked:{panel.reuseCancelledEntry=false;controller.preview(source.text,fee.text,disclosure.checked);disclosure.checked=false}
+        onClicked:{panel.reuseCancelledEntry=false;controller.previewPlan(source.text,fee.text,disclosure.checked);disclosure.checked=false}
     }
-    Body {objectName:"pqMigrationReviewRequested";visible:info.hasDraft;text:visible?qsTr("Zadaná částka včetně poplatku: %1 CATH").arg(info.maxSource):""}
-    Body {objectName:"pqMigrationReviewPrincipal";visible:info.hasDraft;font.bold:true;text:visible?qsTr("V této dávce zabezpečíš: %1 CATH").arg(info.principal):""}
-    Body {objectName:"pqMigrationReviewFee";visible:info.hasDraft;text:visible?qsTr("Skutečný síťový poplatek: %1 CATH").arg(info.fee):""}
-    Body {objectName:"pqMigrationReviewDebit";visible:info.hasDraft;font.bold:true;text:visible?qsTr("Celkem se z běžného zůstatku odečte: %1 CATH").arg(info.debit):""}
+    Body {visible:info.planning === true;text:qsTr("Připravuji plán. Zatím připravené transakce: %1").arg(info.planCount)}
+    Action {visible:info.planning === true;text:qsTr("Zrušit přípravu plánu");onClicked:controller.cancelPlan()}
+    Body {objectName:"pqMigrationPlanCount";visible:info.planReview === true;font.bold:true;text:qsTr("Počet transakcí: %1").arg(info.planCount)}
+    Body {objectName:"pqMigrationReviewRequested";visible:info.hasDraft && !info.planRunning;text:visible?qsTr("Zadaná částka včetně poplatků: %1 CATH").arg(info.planReview?info.planRequested:info.maxSource):""}
+    Body {objectName:"pqMigrationReviewPrincipal";visible:info.hasDraft && !info.planRunning;font.bold:true;text:visible?(info.planReview?qsTr("Celkem zabezpečíš: %1 CATH").arg(info.planPrincipal):qsTr("V této dávce zabezpečíš: %1 CATH").arg(info.principal)):""}
+    Body {objectName:"pqMigrationReviewFee";visible:info.hasDraft && !info.planRunning;text:visible?(info.planReview?qsTr("Celkové skutečné poplatky: %1 CATH").arg(info.planFee):qsTr("Skutečný síťový poplatek: %1 CATH").arg(info.fee)):""}
+    Body {objectName:"pqMigrationReviewDebit";visible:info.hasDraft && !info.planRunning;font.bold:true;text:visible?(info.planReview?qsTr("Celkový odečet: %1 CATH").arg(info.planDebit):qsTr("Celkem se z běžného zůstatku odečte: %1 CATH").arg(info.debit)):""}
     Body {
         objectName:"pqMigrationReviewPartial"
-        visible:info.hasDraft && info.partialBatch === true
-        text:visible?qsTr("Tato dávka převede jen část. Ze zadané částky zbývá %1 CATH pro případné další dávky. Nyní je neodesíláš.").arg(info.unusedAmount):""
+        visible:info.hasDraft && !info.planRunning && (info.planReview ? info.planUnused!=="0.00000000" : info.partialBatch === true)
+        text:visible?(info.planReview?qsTr("Nezahrnutý zbytek: %1 CATH. Tento zbytek není schválen k odeslání.").arg(info.planUnused):qsTr("Tato dávka převede jen část. Ze zadané částky zbývá %1 CATH pro případné další dávky. Nyní je neodesíláš.").arg(info.unusedAmount)):""
     }
-    Body {visible:info.hasDraft;wrapMode:Text.WrapAnywhere;text:visible?qsTr("Cílový klíč %1 · ID transakce %2").arg(info.owner).arg(info.txid):""}
-    Action {objectName:"pqMigrationApprove";visible:info.hasDraft;enabled:info.activationHeight > 0 && info.canApprove;text:qsTr("Schválit a odeslat jen tuto dávku");onClicked:controller.approve()}
-    Action {objectName:"pqMigrationCancel";visible:info.hasDraft;text:qsTr("Zrušit bez odeslání");onClicked:{panel.reuseCancelledEntry=true;disclosure.checked=false;controller.discardPreview()}}
+    Body {visible:info.planReview === true;wrapMode:Text.WrapAnywhere;text:qsTr("Cílový klíč všech transakcí: %1").arg(info.owner)}
+    Action {visible:info.planReview === true;text:panel.planDetailsOpen?qsTr("Skrýt jednotlivé transakce"):qsTr("Zobrazit jednotlivé transakce");onClicked:panel.planDetailsOpen=!panel.planDetailsOpen}
+    Repeater {
+        model:info.planReview === true && panel.planDetailsOpen ? info.planParts : []
+        Body {
+            required property var modelData
+            required property int index
+            wrapMode:Text.WrapAnywhere
+            text:qsTr("Transakce %1: ochrana %2 CATH, poplatek %3 CATH, vstupy %4. ID: %5").arg(index+1).arg(modelData.principal).arg(modelData.fee).arg(modelData.inputs).arg(modelData.txid)
+        }
+    }
+    Body {visible:info.hasDraft && !info.planActive;wrapMode:Text.WrapAnywhere;text:visible?qsTr("Cílový klíč %1 · ID transakce %2").arg(info.owner).arg(info.txid):""}
+    Action {objectName:"pqMigrationApprove";visible:info.hasDraft && !info.planRunning;enabled:info.activationHeight > 0 && info.canApprove;text:info.planReview?qsTr("Schválit celý plán a zahájit převody"):qsTr("Schválit a odeslat jen tuto dávku");onClicked:controller.approve()}
+    Action {objectName:"pqMigrationCancel";visible:info.hasDraft && !info.planRunning;text:qsTr("Zrušit bez odeslání");onClicked:{panel.reuseCancelledEntry=true;panel.planDetailsOpen=false;disclosure.checked=false;controller.discardPreview()}}
+    Body {visible:info.planRunning === true;font.bold:true;text:qsTr("Potvrzené transakce plánu: %1 / %2").arg(info.planConfirmed).arg(info.planCount)}
+    Body {visible:info.planRunning === true;text:qsTr("Schváleno k zabezpečení: %1 CATH. Celkové poplatky plánu: %2 CATH.").arg(info.planPrincipal).arg(info.planFee)}
+    Body {visible:info.planRunning === true;text:qsTr("Nezavírej ani nezamykej peněženku. Další schválená transakce se odešle až po ověření předchozí.")}
+    Action {visible:info.planRunning === true;text:qsTr("Zastavit zbývající plán");onClicked:controller.cancelPlan()}
     Body {objectName:"pqMigrationLastTxid";visible:info.lastTxid.length>0;wrapMode:Text.WrapAnywhere;text:visible?qsTr("Poslední uložené ID transakce: %1").arg(info.lastTxid):""}
-    Action {objectName:"pqMigrationRefresh";visible:info.approved;enabled:!info.busy && !info.hasDraft && info.canReadStatus;text:qsTr("Zkontrolovat potvrzení");onClicked:controller.refreshStatus()}
-    Action {objectName:"pqMigrationStop";visible:info.approved && (!info.stopped || info.stopFailed || info.newBatch === true);text:qsTr("Ukončit další odesílání");onClicked:{panel.resetEntry();controller.stop()}}
+    Action {objectName:"pqMigrationRefresh";visible:info.approved && !info.planActive;enabled:!info.busy && !info.hasDraft && info.canReadStatus;text:qsTr("Zkontrolovat potvrzení");onClicked:controller.refreshStatus()}
+    Action {objectName:"pqMigrationStop";visible:info.approved && !info.planActive && (!info.stopped || info.stopFailed || info.newBatch === true);text:qsTr("Ukončit další odesílání");onClicked:{panel.resetEntry();controller.stop()}}
     Body {visible:info.stopped && info.newBatch !== true;text:info.stopFailed ? qsTr("Odesílání bylo ihned zablokováno, ale trvalé zastavení se nepodařilo uložit. Zkus zastavení znovu.") : qsTr("Další odesílání bylo ukončeno. Již přijatou transakci síť stále může potvrdit.")}
     Body {visible:info.completed.length>0;text:qsTr("Potvrzené migrované prostředky: %1 CATH.").arg(info.completed)}
     Body {objectName:"pqMigrationStatus";text:{
         switch(info.state){
+        case "plan_waiting":return qsTr("Uzel právě přijal nový blok. Znovu ověřuji předchozí převody bez odesílání.")
+        case "plan_error":return qsTr("Plán nelze bezpečně připravit nebo dokončit. Další transakce se neodešlou.")
+        case "plan_cancelled":return qsTr("Další odesílání plánu bylo zastaveno. Již přijaté transakce může síť potvrdit.")
+        case "plan_done":return qsTr("Všechny transakce schváleného plánu jsou potvrzené.")
         case "inactive":return qsTr("Vlastní uzel nepotvrdil aktivaci správné sítě.")
         case "limits":return qsTr("Částka k zabezpečení musí být vyšší než maximální poplatek. Zkontroluj částku a nastavení poplatku.")
         case "consent":return qsTr("Původní peněženka nepotvrdila podepsaný rozpočet. Odesílání je pozastavené.")
@@ -205,8 +229,8 @@ ColumnLayout {
         case "saved":return qsTr("Schválená dávka je uložená. Po restartu se nebude automaticky odesílat.")
         case "uncertain":case "unavailable":return qsTr("Stav nelze potvrdit. Kontrola nic neodesílá.")
         case "missing":return qsTr("Dosavadní transakci uzel nevidí. Peněženka ji znovu neodeslala.");
-        case "new_batch":return qsTr("Předchozí převody jsou potvrzené. Zadej částku k zabezpečení a připrav náhled další dávky.");
-        case "confirmed":return qsTr("Dosavadní dávky jsou potvrzené. Další dávku musíš schválit samostatně.");
+        case "new_batch":return qsTr("Předchozí převody jsou potvrzené. Zadej částku k zabezpečení a připrav náhled celého plánu.");
+        case "confirmed":return qsTr("Dosavadní transakce jsou potvrzené. Pro zbývající prostředky lze připravit nový plán.");
         case "paused":return qsTr("Změna soukromí pozastavila další odesílání.")
         case "stopped":return qsTr("Další odesílání bylo ukončeno. Již přijatou transakci síť stále může potvrdit.")
         case "waiting":return qsTr("Čekám na synchronizaci nebo způsobilý výstup. Žádné automatické odesílání neproběhne.")

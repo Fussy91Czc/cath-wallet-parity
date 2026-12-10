@@ -1,5 +1,6 @@
 #pragma once
 #include "pqjournal.h"
+#include "pqplan.h"
 #include <QObject>
 #include <QJsonObject>
 #include <QTimer>
@@ -17,6 +18,8 @@ public:
     QVariantMap view() const;
     Q_INVOKABLE void startNewBatch();
     Q_INVOKABLE void preview(const QString &sourceLimit, const QString &feeLimit, bool acknowledged = false);
+    Q_INVOKABLE void previewPlan(const QString &sourceLimit,const QString &feeLimit,bool acknowledged = false);
+    Q_INVOKABLE void cancelPlan();
     Q_INVOKABLE void approve();
     Q_INVOKABLE void discardPreview();
     Q_INVOKABLE void refreshStatus();
@@ -24,6 +27,8 @@ public:
     Q_INVOKABLE void scan();
 signals:
     void changed();
+private slots:
+    void advancePlan();
 private:
     using Answer = std::function<void(QJsonObject)>;
     using Signed = cath_pq_journal::SignedTx;
@@ -33,7 +38,7 @@ private:
     void clearScan();
     bool eligible() const;
     bool canReadStatus() const;
-    enum class Intent { Status, NewBatch, Preview, Approve };
+    enum class Intent { Status, NewBatch, Preview, Approve, PlanNext };
     QString readiness() const;
     bool fresh(quint64 id) const;
     void setState(QString value);
@@ -45,6 +50,14 @@ private:
     void nodeRpc(quint64 id, const QString &method, QJsonObject params, Answer next);
     void walletRpc(quint64 id, const QString &method,QJsonObject params, Answer next);
     void authenticateContinuation(quint64 id, const Snapshot &state, std::function<void()> next);
+    void previewInternal(const QString &,const QString &,bool,bool);
+    void preparePlanStep(quint64 id,bool historicalProof);
+    void finishPlanPreview();
+    void authorizePlan(quint64 id,const Snapshot &history,bool historicalProof);
+    void checkPlanInputs(quint64 id,const QStringList &images,std::function<void()> next);
+    void clearPlan();
+    bool matchesPlanHistory(const Snapshot &history) const;
+    bool activePlan() const {return planning||planReview||planRunning;}
     void prepare(quint64 id, Budget requested, bool historicalProof = false);
     void finishApproved(quint64 id, const Signed &tx, bool historicalProof = false, Snapshot history = {});
     void inspect(quint64 id, const Signed &tx, std::function<void()> next);
@@ -68,4 +81,9 @@ private:
     cath_pq_journal::Control newBatchControl = cath_pq_journal::Control::Active;
     Budget budget{};
     std::optional<Signed> offer;
+    cath_pq_plan::Plan plan;
+    bool planning=false,planReview=false,planRunning=false;
+    qsizetype planNext=0,planBaseCount=0,planConfirmed=0;
+    int planSyncWaits=0;
+    QStringList planBaseIds;
 };

@@ -1,0 +1,120 @@
+{
+  "source_base": "d9fa18df3118c444dfcacbb0172b1df57e4e6327",
+  "files": [
+    {
+      "path": "wallet/android/CMakeLists.txt",
+      "bytes": 29175,
+      "sha256": "440cf59a3966755e3033f83fade339fb433f6fdf2f304959ad9c9216961723e0",
+      "git_sha": "414817a69dd5a058d7cdf0710b09552c1e04e454"
+    },
+    {
+      "path": "wallet/android/pqmigration.h",
+      "bytes": 4112,
+      "sha256": "7f6b6b287a15b4c8a358e8915a92cef0f07d9c0ff434a7541871f4a61dee7683",
+      "git_sha": "0b9f8d7ad18337c196765678a527f7333e5f0905"
+    },
+    {
+      "path": "wallet/android/pqmigration.cpp",
+      "bytes": 43034,
+      "sha256": "78bf7f2d87e02c43139035550e258917caba68756aebb2060fa343e9c32bd329",
+      "git_sha": "864d1d2dfd8523f45712abac32c5a90d222bb1b4"
+    },
+    {
+      "path": "wallet/android/pqplan.h",
+      "bytes": 2126,
+      "sha256": "88b4ae65a67aa5bd6a1dd57b4c37f72089c6f2dcc3990834283c11793f18f8d2",
+      "git_sha": "788120746d296f4abd7289d34fb599bdbbd4cdc3"
+    },
+    {
+      "path": "wallet/android/main.cpp",
+      "bytes": 21698,
+      "sha256": "24310d182946f63944fb66af851f6ff9bed1e967dca6815b1c43ccf09e80e482",
+      "git_sha": "ca9028b8e2064f6f6142694891718a7033df2817"
+    },
+    {
+      "path": "wallet/android/nodebridge.cpp",
+      "bytes": 15613,
+      "sha256": "ab6f0abfbd22b78d20bbd474866dd1d4d49c34acace686e51c364164e82e822c",
+      "git_sha": "f8dc63a003ffdeb2ca75917476eea7ed9c7b9dbd"
+    },
+    {
+      "path": "wallet/android/PostQuantumMigration.qml",
+      "bytes": 17609,
+      "sha256": "30ff935c9a9b74b66ad4d0c7daf3a4c57066989c063a12fdf9ef43eb0c3423c8",
+      "git_sha": "99f487773066ffc37ba85d3804b6371bc0afecf8"
+    },
+    {
+      "path": "wallet/android/tests/public_migration_mock/main.cpp",
+      "bytes": 38087,
+      "sha256": "3c547c51c4ee839a04fa5c3b8ca1344429c3cade528eaab5cda5fa3e38ba88a0",
+      "git_sha": "04ee85ab1b1d4f2b87e167733f609a342ef074f6"
+    },
+    {
+      "path": "wallet/android/tests/test_pq_dormant_ui.cpp",
+      "bytes": 22427,
+      "sha256": "204fe644bc2febe60cdf417562ad25512467fdbcda42e1b2b8bf2b534e986293",
+      "git_sha": "61dc5b0cd5ee026160be8eaad1b015417d54b2b4"
+    },
+    {
+      "path": "wallet/android/translations/cath_en.ts",
+      "bytes": 255723,
+      "sha256": "d4a9bfb7e34de579406f4ce438c94291d1ee9d9ac7063a792b52a7104d953ba1",
+      "git_sha": "94eb6272311ab9a8a2bfc71a140ada24c2aa034b"
+    },
+    {
+      "path": "wallet/android/translations/cath_de.ts",
+      "bytes": 268538,
+      "sha256": "cad7222534ad292538ec2227d103ae4a5dfb9ef92abc5c8f71aafd38fc5874e8",
+      "git_sha": "f840e97684d233ca1cfe0fef10e56c5af9e4e4c4"
+    },
+    {
+      "path": "wallet/android/translations/cath_en.qm",
+      "bytes": 223010,
+      "sha256": "3132c5278fecb151bb0918bdeece76b80f07d7b826b5d237a7646626d7cc29bf",
+      "git_sha": "f71950ec5721f84d8b9045f3ca6c937fe58a8edb"
+    },
+    {
+      "path": "wallet/android/translations/cath_de.qm",
+      "bytes": 246102,
+      "sha256": "31bf5b8cb0b83d00edc154e0c2ca7afe3ec9ccdd705531ed4bd8620cd8c6c8b5",
+      "git_sha": "7b3c49f9f3e753d406f8e0181dd1e0f98eaf4797"
+    },
+    {
+      "path": "qa/native/cath-pq-plan-step-137.patch",
+      "bytes": 11157,
+      "sha256": "eb57edf74d27f343a3eb638ceb16aaff8e7cf335a7f3b0d49ef435bfdcf2e045",
+      "git_sha": "235ee448bcf4773b625e6593472dcd71e07a2445"
+    }
+  ],
+  "qa": {
+    "migration_controller": {
+      "passed": 42,
+      "failed": 0
+    },
+    "journal": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 1
+    },
+    "qml": {
+      "languages": [
+        "cs",
+        "en",
+        "de"
+      ],
+      "widths": [
+        360,
+        390
+      ],
+      "passed": true
+    },
+    "native_patch_apply": true,
+    "native_syntax_check": {
+      "lkct_wallet_staking.cpp": 0,
+      "wallet_rpc_server.cpp": 0
+    },
+    "android_linked_build": false,
+    "native_funded_regtest": false,
+    "published": false
+  }
+}

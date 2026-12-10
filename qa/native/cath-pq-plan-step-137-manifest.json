@@ -1,0 +1,13 @@
+{
+  "source": "CATH production-era native 1.2.0, activation 4657",
+  "base_files": {
+    "src/wallet/wallet2.h": "b6ab42bc24903c0b6621544d80326ce298de1c385bb42b1d74bb95b2c7f62389",
+    "src/wallet/lkct_wallet_staking.cpp": "6a62a773966d9f4985e54689352c515ca64ef9329571308131c57bcb0884e3e1",
+    "src/wallet/wallet_rpc_server.h": "53d0da6d76ab5662289854405267ad01c15cb04917b5557c7b35f8fed8903137",
+    "src/wallet/wallet_rpc_server_commands_defs.h": "b0e7bd78942457e746f40bebd3e6f1b0c2c7f6a2ad4d77eac7775071c8bbf5ff",
+    "src/wallet/wallet_rpc_server.cpp": "87a669b64c2cf1a6532b3fc6078ab572c07ed58283a3b9be9c503fbd20dc2726"
+  },
+  "patch_sha256": "eb57edf74d27f343a3eb638ceb16aaff8e7cf335a7f3b0d49ef435bfdcf2e045",
+  "consensus_unchanged": true,
+  "qualification": "syntax-only; no linked native binary or Android release"
+}

@@ -210,7 +210,7 @@ void NodeBridge::post(const QString &route, const QByteArray &body, qsizetype li
 void NodeBridge::pqLocalPost(const QString &route,const QJsonObject &body,std::function<void(QJsonObject)> received)
 {
     const auto data=QJsonDocument(body).toJson(QJsonDocument::Compact);
-    if (localEndpoint.isEmpty() || (route!="get_transactions" && route!="send_raw_transaction" && route!="json_rpc") ||
+    if (localEndpoint.isEmpty() || (route!="get_transactions" && route!="is_key_image_spent" && route!="send_raw_transaction" && route!="json_rpc") ||
         !allowed(route.toLatin1(),data) || data.size()>maximumBody) {
         received({});return;
     }

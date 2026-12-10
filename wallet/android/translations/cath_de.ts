@@ -4832,7 +4832,139 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Předchozí převody jsou potvrzené. Zadej částku k zabezpečení a připrav náhled další dávky.</source>
             <translation>Die bisherigen Übertragungen sind bestätigt. Gib den zu schützenden Betrag ein und bereite die Vorschau der nächsten Übertragung vor.</translation>
         </message>
-    </context>
+            <message>
+            <source>Částka této migrace bude veřejně viditelná v blockchainu. Celý připravený plán schválíš jednou. Kontrola potvrzení sama nic neodesílá.</source>
+            <translation>Der Betrag dieser Migration ist öffentlich in der Blockchain sichtbar. Du bestätigst den gesamten vorbereiteten Plan einmal. Die Bestätigungsprüfung allein sendet nichts.</translation>
+        </message>
+        <message>
+            <source>Připravit další plán zabezpečení</source>
+            <translation>Weiteren Schutzplan vorbereiten</translation>
+        </message>
+        <message>
+            <source>Zadej, kolik chceš zabezpečit. Před odesláním uvidíš přesnou částku celého připraveného plánu a skutečné poplatky.</source>
+            <translation>Gib ein, wie viel du schützen möchtest. Vor dem Senden siehst du den genauen Betrag des gesamten vorbereiteten Plans und seine tatsächlichen Gebühren.</translation>
+        </message>
+        <message>
+            <source>Pokračování nejprve zkontroluje předchozí převody a otevře přípravu nového plánu. Nic neodešle.</source>
+            <translation>Beim Fortfahren werden zuerst frühere Übertragungen geprüft und ein neuer Plan vorbereitet. Nichts wird gesendet.</translation>
+        </message>
+        <message>
+            <source>Každá transakce má nejvýše 16 vstupů. Peněženka připraví více transakcí najednou; po schválení odešle další až po potvrzení předchozí. Při zavření nebo zamknutí se další odesílání zastaví.</source>
+            <translation>Jede Transaktion hat höchstens 16 Eingänge. Die Wallet bereitet mehrere Transaktionen vor; nach der Bestätigung sendet sie die nächste erst nach Bestätigung der vorherigen. Schließen oder Sperren der Wallet stoppt weiteres Senden.</translation>
+        </message>
+        <message>
+            <source>Celkový limit síťových poplatků: %1 CATH. Přesný součet se ukáže v náhledu.</source>
+            <translation>Gesamtlimit der Netzwerkgebühren: %1 CATH. Die genaue Summe wird in der Vorschau angezeigt.</translation>
+        </message>
+        <message>
+            <source>Maximální součet poplatků za celý plán (CATH)</source>
+            <translation>Maximale Gesamtgebühren des gesamten Plans (CATH)</translation>
+        </message>
+        <message>
+            <source>Tohle není částka převodu. Jde o celkový ochranný limit, nikoli odhad. Výchozích 5 CATH není automaticky účtovaný poplatek.</source>
+            <translation>Dies ist nicht der Übertragungsbetrag. Es handelt sich um ein Gesamtschutzlimit, keine Schätzung. Die voreingestellten 5 CATH werden nicht automatisch berechnet.</translation>
+        </message>
+        <message>
+            <source>Rozumím, že částky transakcí celého plánu budou veřejné.</source>
+            <translation>Ich verstehe, dass die Beträge aller Transaktionen des Plans öffentlich sind.</translation>
+        </message>
+        <message>
+            <source>Připravit celý plán bez odeslání</source>
+            <translation>Gesamten Plan ohne Senden vorbereiten</translation>
+        </message>
+        <message>
+            <source>Předchozí převody jsou potvrzené. Zadej částku k zabezpečení a připrav náhled celého plánu.</source>
+            <translation>Frühere Übertragungen sind bestätigt. Gib den zu schützenden Betrag ein und bereite den gesamten Plan zur Prüfung vor.</translation>
+        </message>
+        <message>
+            <source>Dosavadní transakce jsou potvrzené. Pro zbývající prostředky lze připravit nový plán.</source>
+            <translation>Bisherige Transaktionen sind bestätigt. Für verbleibende Mittel kann ein neuer Plan vorbereitet werden.</translation>
+        </message>
+        <message>
+            <source>Připravuji plán. Zatím připravené transakce: %1</source>
+            <translation>Plan wird vorbereitet. Bisher vorbereitete Transaktionen: %1</translation>
+        </message>
+        <message>
+            <source>Zrušit přípravu plánu</source>
+            <translation>Planvorbereitung abbrechen</translation>
+        </message>
+        <message>
+            <source>Počet transakcí: %1</source>
+            <translation>Anzahl der Transaktionen: %1</translation>
+        </message>
+        <message>
+            <source>Zadaná částka včetně poplatků: %1 CATH</source>
+            <translation>Eingegebener Betrag einschließlich Gebühren: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Celkem zabezpečíš: %1 CATH</source>
+            <translation>Insgesamt zu schützen: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Celkové skutečné poplatky: %1 CATH</source>
+            <translation>Tatsächliche Gesamtgebühren: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Celkový odečet: %1 CATH</source>
+            <translation>Gesamtabbuchung: %1 CATH</translation>
+        </message>
+        <message>
+            <source>Nezahrnutý zbytek: %1 CATH. Tento zbytek není schválen k odeslání.</source>
+            <translation>Nicht enthaltener Rest: %1 CATH. Dieser Rest ist nicht zum Senden freigegeben.</translation>
+        </message>
+        <message>
+            <source>Cílový klíč všech transakcí: %1</source>
+            <translation>Zielschlüssel aller Transaktionen: %1</translation>
+        </message>
+        <message>
+            <source>Skrýt jednotlivé transakce</source>
+            <translation>Einzelne Transaktionen ausblenden</translation>
+        </message>
+        <message>
+            <source>Zobrazit jednotlivé transakce</source>
+            <translation>Einzelne Transaktionen anzeigen</translation>
+        </message>
+        <message>
+            <source>Transakce %1: ochrana %2 CATH, poplatek %3 CATH, vstupy %4. ID: %5</source>
+            <translation>Transaktion %1: Schutz %2 CATH, Gebühr %3 CATH, Eingänge %4. ID: %5</translation>
+        </message>
+        <message>
+            <source>Schválit celý plán a zahájit převody</source>
+            <translation>Gesamten Plan bestätigen und Übertragungen starten</translation>
+        </message>
+        <message>
+            <source>Potvrzené transakce plánu: %1 / %2</source>
+            <translation>Bestätigte Plantransaktionen: %1 / %2</translation>
+        </message>
+        <message>
+            <source>Schváleno k zabezpečení: %1 CATH. Celkové poplatky plánu: %2 CATH.</source>
+            <translation>Zur Absicherung freigegeben: %1 CATH. Gesamtgebühren des Plans: %2 CATH.</translation>
+        </message>
+        <message>
+            <source>Nezavírej ani nezamykej peněženku. Další schválená transakce se odešle až po ověření předchozí.</source>
+            <translation>Wallet nicht schließen oder sperren. Die nächste genehmigte Transaktion wird erst nach Prüfung der vorherigen gesendet.</translation>
+        </message>
+        <message>
+            <source>Zastavit zbývající plán</source>
+            <translation>Verbleibenden Plan stoppen</translation>
+        </message>
+        <message>
+            <source>Plán nelze bezpečně připravit nebo dokončit. Další transakce se neodešlou.</source>
+            <translation>Der Plan kann nicht sicher vorbereitet oder abgeschlossen werden. Weitere Transaktionen werden nicht gesendet.</translation>
+        </message>
+        <message>
+            <source>Další odesílání plánu bylo zastaveno. Již přijaté transakce může síť potvrdit.</source>
+            <translation>Das weitere Senden des Plans wurde gestoppt. Bereits angenommene Transaktionen können noch bestätigt werden.</translation>
+        </message>
+        <message>
+            <source>Všechny transakce schváleného plánu jsou potvrzené.</source>
+            <translation>Alle Transaktionen des genehmigten Plans sind bestätigt.</translation>
+        </message>
+        <message>
+            <source>Uzel právě přijal nový blok. Znovu ověřuji předchozí převody bez odesílání.</source>
+            <translation>Der Knoten hat einen neuen Block empfangen. Frühere Übertragungen werden ohne Senden erneut geprüft.</translation>
+        </message>
+</context>
     <context>
         <name>PostQuantumPayment</name>
         <message>
