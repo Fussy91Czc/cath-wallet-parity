@@ -1,0 +1,115 @@
+{
+  "schema": "cath-android-138-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "version": "1.0.38",
+  "tag": "cath-wallet-android-v1.0.38-preview",
+  "prerelease": true,
+  "make_latest": false,
+  "latest_stable_must_remain": "cath-wallet-v1.0.27",
+  "artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.38.apk",
+    "bytes": 47128753,
+    "sha256": "2627b4d1300d39b70bdfdb4b4df3779b5107687aa93b0af2d2e32b8e81ef7bb2",
+    "checksums_name": "CATH-Wallet-Android-arm64-1.0.38-SHA256SUMS.txt",
+    "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.38.apk"
+  },
+  "android": {
+    "package": "eu.lajkto.cathwallet",
+    "version_name": "1.0.38",
+    "version_code": 138,
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "source": {
+    "commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+    "files": 625,
+    "manifest_sha256": "a4d1b8fd96fb2c7dee6e9eb32881abe8f5882b0a16267ddfd10d5bd92c0370ef"
+  },
+  "evidence": {
+    "build": {
+      "path": "wallet-releases/1.0.38/android-build.json",
+      "sha256": "043684a780df15b22511f858825a30efcbfd2a958ad4e2e7d9f23cf2b2bb4613"
+    },
+    "overview": {
+      "path": "wallet-releases/1.0.38/regression-tests.json",
+      "sha256": "682811f404052ab9966a148085ffb457969fd4705619da4cfdc74dca12ec6376"
+    },
+    "integration": {
+      "path": "wallet-releases/1.0.38/application-integration.json",
+      "sha256": "cd7751892438b550dc610701716668a6ce47f9a3c72efb9c62d75c67ee3b5d81"
+    },
+    "upgrade": {
+      "path": "wallet-releases/1.0.38/release-install-gate.json",
+      "sha256": "c144809f6d849c304a1ea51331578ea788be58aeb07fd5201f5c8c38624e5693"
+    },
+    "publication": {
+      "path": "wallet-releases/1.0.38/publication-receipt.json",
+      "sha256": "51d616c2ba595707628df91e7d1c8de4cb6ca75150c52d3b5ee0cad9cd8f371a"
+    },
+    "feed": {
+      "path": "wallet-releases/1.0.38/shipping-feed-verification.json",
+      "sha256": "06046fc645163c5966f964f756be34c8ccfc15b2300af33850d46d2313277195"
+    },
+    "inherited_funded": {
+      "path": "wallet-releases/1.0.37/funded-e2e-result.json",
+      "sha256": "998bdb41a62e47c033dd249e5a5f9c168da588c81ff2d9aa01abaf3159814486"
+    },
+    "visual": {
+      "path": "wallet-releases/1.0.38/installed-ui-review.json",
+      "sha256": "33c5195f6a10be24c433017861993d962280ff970ba78f1f91485ea41daa7a2b"
+    }
+  },
+  "qualification": {
+    "status": "passed",
+    "build_review": "passed",
+    "overview_review": "passed",
+    "integration_review": "passed",
+    "upgrade_review": "passed",
+    "reviewer": "ChatGPT /root",
+    "user_wallet_access": false,
+    "physical_device_test": false,
+    "updater_http_flow_retested": false
+  },
+  "license": {
+    "path": "LICENSE",
+    "asset_name": "CATH-Wallet-LICENSE.txt",
+    "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b"
+  },
+  "distribution": {
+    "mode": "android_preview",
+    "feed_changed_by_mirror_workflow": false,
+    "channels": {
+      "Android": {
+        "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.38.apk",
+        "version": "1.0.38"
+      },
+      "AppImage": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.38-Linux-x86_64.AppImage",
+        "version": "1.0.38"
+      },
+      "Debian11": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.38-Linux-Legacy-Debian11-x86_64.tar.gz",
+        "version": "1.0.38"
+      },
+      "Debian13": {
+        "path": "",
+        "version": null
+      },
+      "Ubuntu22": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb",
+        "version": "1.0.38"
+      },
+      "Unsupported": {
+        "path": "",
+        "version": null
+      },
+      "Windows": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+        "version": "1.0.31"
+      }
+    }
+  },
+  "release_notes": {
+    "path": "Android-1.0.38-Release-Notes.md",
+    "status": "ready"
+  }
+}

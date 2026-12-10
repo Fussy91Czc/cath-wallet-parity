@@ -1,0 +1,28 @@
+{
+  "schema": "cath-android-138-regression-v1",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "source_tree": "345b60db15b14f27040a6012ff080c7dd81ef918",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "balance-snapshot-controller",
+      "exit_code": 0,
+      "log_file": "release-138-balance-snapshot-controller.log",
+      "log_sha256": "9adf5abc891dfc03984555e24611c6ae61fb27e533ee4ae8f0b39653eca68310",
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "compact-overview-three-languages",
+      "exit_code": 0,
+      "log_file": "release-138-compact-overview-three-languages.log",
+      "log_sha256": "ba6a587e2496d1d0afc51381cefc7dec4d7248b2fe6ee9e15cb3fc13587ff1a5",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "scope": "production overview QML and production balance controller with isolated mock wallet responses; no real wallets",
+  "inherited_native_evidence": "Native runtime byte-identical to public1.0.37; isolated funded migration evidence remains version1.0.37 and is not claimed as a new run."
+}

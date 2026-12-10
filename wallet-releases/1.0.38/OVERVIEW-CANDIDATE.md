@@ -1,6 +1,6 @@
 # CATH Wallet 1.0.38 — compact overview candidate
 
-Status: source candidate, not a released installer. Based on the verified Android 1.0.37 shared source. All platform packaging and actual upgrades still require their own qualification.
+Historical source-candidate record. For completed platform packaging, actual upgrades and public availability, see [release status](STATUS.md) and [final patchlog](PATCHLOG.md). The focused test results below describe the source-candidate stage before installer qualification. Based on the verified Android 1.0.37 shared source.
 
 The overview shows the total, regular and protected balance, available regular amount when currently verified, a short pending-migration indicator and synchronization. A small shield describes verified PQ funds, not protection of the entire balance. All explanatory paragraphs and maintenance controls moved to Settings. The details button only navigates to Settings and cannot authorize migration or payments.
 

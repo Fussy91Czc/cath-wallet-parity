@@ -1,0 +1,33 @@
+name: Mirror verified CATH Android 1.0.38 preview
+on:
+  push:
+    branches: [android-1.0.38-release]
+    paths:
+      - .github/workflows/android-1.0.38-release.yml
+      - scripts/cath_android_138_gate.py
+      - scripts/cath_android_135_gate.py
+      - scripts/cath-android-138-release.py
+      - Android-1.0.38-Release-Notes.md
+      - wallet-releases/1.0.38/**
+permissions:
+  contents: read
+concurrency:
+  group: android-1.0.38-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Fussy91Czc/cath-wallet-parity' && github.ref == 'refs/heads/android-1.0.38-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Require exact build, compact overview and signed Android upgrade evidence
+        run: python3 scripts/cath_android_138_gate.py --repo-root "$GITHUB_WORKSPACE"
+      - name: Mirror exact Android preview without executing the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/cath-android-138-release.py --repo-root "$GITHUB_WORKSPACE" --staging "$RUNNER_TEMP/cath-android-138-mirror" --publish
