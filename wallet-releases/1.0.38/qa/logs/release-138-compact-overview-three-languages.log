@@ -1,0 +1,18 @@
+********* Start testing of OverviewProof *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : OverviewProof::initTestCase()
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(cs-260)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(cs-300)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(cs-330)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(cs-900)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(en-260)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(en-300)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(en-330)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(en-900)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(de-260)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(de-300)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(de-330)
+PASS   : OverviewProof::compactLayoutAndCoherentAmounts(de-900)
+PASS   : OverviewProof::cleanupTestCase()
+Totals: 14 passed, 0 failed, 0 skipped, 0 blacklisted, 2464ms
+********* Finished testing of OverviewProof *********

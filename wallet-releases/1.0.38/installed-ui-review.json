@@ -1,0 +1,26 @@
+{
+  "schema": "cath-android-installed-ui-review-v1",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "artifact_sha256": "2627b4d1300d39b70bdfdb4b4df3779b5107687aa93b0af2d2e32b8e81ef7bb2",
+  "reviewed": true,
+  "actual_installed_apk": true,
+  "version_label_visible": "1.0.38",
+  "unlocked_overview_visible": true,
+  "compact_overview_present": true,
+  "physical_device": false,
+  "images": [
+    {
+      "name": "old37-unlocked-overview.png",
+      "bytes": 71320,
+      "sha256": "8ba84a2f2ef01631a6568f95d3439e97ffe434972269215bc08cc51e3508b189",
+      "actual_installed_apk": true
+    },
+    {
+      "name": "new38-unlocked-overview.png",
+      "bytes": 56169,
+      "sha256": "6ec0861e7271b7c276d105d9dcae98df171c0227be662ff2aa380ddbb2f9f0c0",
+      "actual_installed_apk": true
+    }
+  ],
+  "limitation": "The Android emulator renders diagonal graphical artifacts in both the public1.0.37 baseline and1.0.38. This review confirms installed version, unlocked overview and new compact layout, not clean physical-device rendering. Exact production overview QML passed clean software-rendered geometry tests for12 width/language combinations."
+}
