@@ -1,0 +1,36 @@
+{
+  "schema": "cath-debian13-138-bundled-package-v1",
+  "status": "passed",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "baseline_qualified_package": {
+    "name": "CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb",
+    "sha256": "8fa47ab782107275f7bbfb83e3b0567de233e54129ffde341da367107be361c9",
+    "bytes": 59896620
+  },
+  "steps": [
+    {
+      "name": "deb-extract",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "deb-build",
+      "exit": 0,
+      "log_sha256": "19cc4de6f36398f1ca31b769e8b73caa04f34b33b64916ed83d5b34f5d88b4a1"
+    }
+  ],
+  "artifact": {
+    "name": "CATH-Wallet-1.0.38-Debian13-amd64.deb",
+    "path": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath138-nvva2xym/debian13-review/CATH-Wallet-1.0.38-Debian13-amd64.deb",
+    "sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b",
+    "bytes": 59900892
+  },
+  "changed_payload_paths": [
+    "opt/cath-wallet/README.md"
+  ],
+  "all_executables_libraries_launchers_identical_to_qualified_ubuntu22": true,
+  "current_readme_sha256": "13ce5c7bd60bcff3125efd4555370652c8447deff9b13db0bff584fdd25150ca",
+  "control_sha256": "9d728ea033ab5d3d50651e7bed2e2abd31e1950025523a055cab608ab9aaa6d5",
+  "max_required_glibc": "2.30",
+  "package_minimum_glibc": "2.41"
+}

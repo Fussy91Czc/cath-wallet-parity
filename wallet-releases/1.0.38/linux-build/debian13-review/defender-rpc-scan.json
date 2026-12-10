@@ -1,0 +1,38 @@
+{
+  "schema": "cath-linux138-defender-scan-v1",
+  "started_utc": "2026-12-10T13:44:57.5918516Z",
+  "finished_utc": "2026-12-10T13:44:58.6703891Z",
+  "scan_exit_code": 0,
+  "before": {
+    "AMProductVersion": "4.18.26100.4",
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "AMServiceEnabled": true,
+    "AntivirusSignatureVersion": "1.465.30.0"
+  },
+  "after": {
+    "AMProductVersion": "4.18.26100.4",
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "AMServiceEnabled": true,
+    "AntivirusSignatureVersion": "1.465.30.0"
+  },
+  "sample_preferences": {
+    "MAPSReporting": 0,
+    "SubmitSamplesConsent": 0
+  },
+  "detections": [],
+  "threats": [],
+  "copy_exists_after": true,
+  "copy_sha256_after": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+  "payload_executed": false,
+  "protection_settings_changed": false,
+  "quarantine_restored": false,
+  "artifact": {
+    "name": "cath-wallet-rpc",
+    "bytes": 24393144,
+    "sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5"
+  },
+  "status": "no-detection",
+  "log_sha256": "1af4032aeca0ce2f7b39c8376f5e8847348dedc8c95bf227870d967c1d9374f6"
+}

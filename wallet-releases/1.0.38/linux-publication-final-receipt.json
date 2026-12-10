@@ -1,0 +1,128 @@
+{
+  "published": true,
+  "version": "1.0.38",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "live_sha256_verified": true,
+  "artifacts": [
+    {
+      "channel": "Ubuntu22",
+      "name": "CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb",
+      "bytes": 59896620,
+      "sha256": "8fa47ab782107275f7bbfb83e3b0567de233e54129ffde341da367107be361c9"
+    },
+    {
+      "channel": "Debian11",
+      "name": "CATH-Wallet-1.0.38-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88315118,
+      "sha256": "bda01d3cd6ed64e71dd2becefe50470683ef71bb773d7d7ede0bf8f87677fbd0"
+    },
+    {
+      "channel": "AppImage",
+      "name": "CATH-Wallet-1.0.38-Linux-x86_64.AppImage",
+      "bytes": 88054264,
+      "sha256": "037081dc65b0734a487c6cf6dcfdd2f5dfb09afaf54858fa4614192320355486"
+    },
+    {
+      "channel": "Debian13",
+      "name": "CATH-Wallet-1.0.38-Debian13-amd64.deb",
+      "bytes": 59900892,
+      "sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b"
+    }
+  ],
+  "files": [
+    {
+      "channel": "Ubuntu22",
+      "name": "CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb",
+      "bytes": 59896620,
+      "sha256": "8fa47ab782107275f7bbfb83e3b0567de233e54129ffde341da367107be361c9",
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb"
+    },
+    {
+      "channel": "Debian11",
+      "name": "CATH-Wallet-1.0.38-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88315118,
+      "sha256": "bda01d3cd6ed64e71dd2becefe50470683ef71bb773d7d7ede0bf8f87677fbd0",
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Linux-Legacy-Debian11-x86_64.tar.gz"
+    },
+    {
+      "channel": "AppImage",
+      "name": "CATH-Wallet-1.0.38-Linux-x86_64.AppImage",
+      "bytes": 88054264,
+      "sha256": "037081dc65b0734a487c6cf6dcfdd2f5dfb09afaf54858fa4614192320355486",
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Linux-x86_64.AppImage"
+    },
+    {
+      "channel": "Debian13",
+      "name": "CATH-Wallet-1.0.38-Debian13-amd64.deb",
+      "bytes": 59900892,
+      "sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b",
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Debian13-amd64.deb"
+    },
+    {
+      "name": "CATH-Wallet-1.0.38-Linux-SHA256SUMS.txt",
+      "bytes": 439,
+      "sha256": "a336ceec9a1c5923f4b7439420775e097ec8fd7cd653f8eb260306f924e719a6",
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.38-Linux-SHA256SUMS.txt"
+    },
+    {
+      "name": "Linux-1.0.38-Release-Notes.md",
+      "bytes": 8432,
+      "sha256": "7329b16905485d4cf6513cecef1f51d0534cc41ca317c17a24db8e90adb8fea4",
+      "http_status": 200,
+      "full_download_verified": true,
+      "public_url": "https://lajkto.eu/cath/downloads/Linux-1.0.38-Release-Notes.md"
+    }
+  ],
+  "timestamp_utc": "20261210T140926Z",
+  "qualification_sha256": "2063a45eb1f0b2c6e097809dd9d2bcfd2899bc028a0e4c8b0be2dc956d7d6b49",
+  "debian13_qualification_sha256": "b63f2d4435c226011296311d9ec2c0b9044cd18dce8a9827998da492e04fb891",
+  "debian13_new_package_channel_enabled": true,
+  "old_flagged_binaries_restored": false,
+  "original_three_packages_unchanged": true,
+  "checksum_update_append_only": true,
+  "backup": {
+    "backup": "/var/lib/sentinelx/uploads/cath-wallet-release-138/index.php.before-debian138-20261210T140926Z",
+    "before_sha256": "32df2d1ff96421457fbb43e57fc05bc5b613e0689bbfa4916c9429952edeb5e7",
+    "after_sha256": "722c7b988efb180e9a71cdf599a5353f9f2cd9040de84f365deb84545a22d6b3",
+    "index_path": "/www/cath/mainnet/index.php",
+    "restore_only_if_current_hash_matches": "722c7b988efb180e9a71cdf599a5353f9f2cd9040de84f365deb84545a22d6b3",
+    "metadata_updates": [
+      {
+        "stage": "CATH-Wallet-1.0.38-Linux-All-SHA256SUMS.txt",
+        "public": "CATH-Wallet-1.0.38-Linux-SHA256SUMS.txt",
+        "before": "e5e120a81f803f920411383a8bcfbb3526b60d5ab4daf4f0bf7cf8e2c1af4af6",
+        "after": "a336ceec9a1c5923f4b7439420775e097ec8fd7cd653f8eb260306f924e719a6",
+        "backup": "/var/lib/sentinelx/uploads/cath-wallet-release-138/CATH-Wallet-1.0.38-Linux-SHA256SUMS.txt.before-debian138-20261210T140926Z"
+      },
+      {
+        "stage": "Linux-1.0.38-Release-Notes-Final.md",
+        "public": "Linux-1.0.38-Release-Notes.md",
+        "before": "4e524d0e9949e31afe744936f2728824d5d7babe7ee8e04209856abd551c23f8",
+        "after": "7329b16905485d4cf6513cecef1f51d0534cc41ca317c17a24db8e90adb8fea4",
+        "backup": "/var/lib/sentinelx/uploads/cath-wallet-release-138/Linux-1.0.38-Release-Notes.md.before-debian138-20261210T140926Z"
+      }
+    ]
+  },
+  "protected_before": {
+    "/www/fussai/studio.php": "2a293cf577be05c878ab30258f26d63aaed24d3c3250fa36397e1ce9f58bb939",
+    "/www/fussai/assets/studio.js": "ce31a11269c10da9146714353fef78255c85fe379ad9e76bc6cf8d45e03ac4d5",
+    "/www/fussai/api/v1.php": "fc4e8a43cf7bf13c2b7e1398a80903f6e71d02cd2ef203479207204eaad8e83e",
+    "/www/fussai/api/lib.php": "599ee8bb10c6ebde34dc4eb268d2a1d0eef7454df56e451a1f86acef60446cfa"
+  },
+  "protected_after": {
+    "/www/fussai/studio.php": "2a293cf577be05c878ab30258f26d63aaed24d3c3250fa36397e1ce9f58bb939",
+    "/www/fussai/assets/studio.js": "ce31a11269c10da9146714353fef78255c85fe379ad9e76bc6cf8d45e03ac4d5",
+    "/www/fussai/api/v1.php": "fc4e8a43cf7bf13c2b7e1398a80903f6e71d02cd2ef203479207204eaad8e83e",
+    "/www/fussai/api/lib.php": "599ee8bb10c6ebde34dc4eb268d2a1d0eef7454df56e451a1f86acef60446cfa"
+  }
+}

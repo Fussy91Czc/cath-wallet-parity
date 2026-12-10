@@ -1,0 +1,12 @@
+{
+  "schema": "cath-debian13-138-root-v1",
+  "exit": 0,
+  "seconds": 38.18,
+  "root": "/home/sentinelx/lajkto-engine/cath114-multiplatform/bullseye-rootfs/work/cath138-nvva2xym/debian13-review/debian13-root",
+  "log_sha256": "16f818fd68891d2abb2a30a3387b3d909d869639e8a9ac7b6f5c3dd5a137052a",
+  "host_packages_installed": false,
+  "isolated_mount_pid_namespace": true,
+  "user_namespace_gid_mapping_used": false,
+  "signature_checks_disabled": false,
+  "host_services_restarted": false
+}

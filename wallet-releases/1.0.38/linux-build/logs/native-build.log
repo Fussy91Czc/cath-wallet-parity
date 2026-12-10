@@ -1,0 +1,527 @@
+ninja: Entering directory `/work/cath126-production/native-build'
+[0/1] Re-running CMake...
+CMake Warning (dev) at CMakeLists.txt:40 (include):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Deprecation Warning at CMakeLists.txt:46 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- CMake version 3.31.6
+-- ccache NOT found! Please install it for faster rebuilds.
+CMake Deprecation Warning at /work/cath126-production/native-build/CMakeFiles/CMakeTmp/test_project/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at /work/cath126-production/native-build/CMakeFiles/CMakeTmp/test_project/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Building without build tag
+-- Could not find DEVELOPER_LOCAL_TOOLS in env (not required)
+-- BOOST_IGNORE_SYSTEM_PATHS defaults to OFF
+-- Building for a 64-bit system
+-- Building internal libraries as static
+-- Using LMDB as default DB type
+-- Stack trace on exception disabled
+-- Found OpenSSL: /work/cath122/openssl/lib/libcrypto.a (found version "3.5.10")
+-- Using OpenSSL include dir at /work/cath122/openssl/include
+-- Looking for libunbound
+-- Found libunbound include (unbound.h) in /usr/include
+-- Found libunbound library
+-- Using 64-bit LMDB from source tree
+CMake Deprecation Warning at external/easylogging++/CMakeLists.txt:29 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Backtrace_LIBRARY: 
+CMake Deprecation Warning at external/randomx/CMakeLists.txt:29 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Setting CXX flag -maes
+-- Setting C flag -maes
+-- Using HIDAPI include dir at /usr/include/hidapi
+-- Trezor support disabled by USE_DEVICE_TREZOR
+-- Building on x86_64 for x86-64
+-- AES support enabled
+-- Performing Test _Werror__fcf_protection=full_c
+-- Performing Test _Werror__fcf_protection=full_c - Success
+-- Performing Test _Werror__fcf_protection=full_cxx
+-- Performing Test _Werror__fcf_protection=full_cxx - Success
+-- Performing Test _Werror__Werror=switch_c
+-- Performing Test _Werror__Werror=switch_c - Success
+-- Performing Test _Werror__Werror=switch_cxx
+-- Performing Test _Werror__Werror=switch_cxx - Success
+-- Performing Test _Werror__Werror=return_type_c
+-- Performing Test _Werror__Werror=return_type_c - Success
+-- Performing Test _Werror__Werror=return_type_cxx
+-- Performing Test _Werror__Werror=return_type_cxx - Success
+-- Using C security hardening flags:  -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -fstack-protector -fstack-protector-strong -fcf-protection=full -fstack-clash-protection -Werror=switch -Werror=return-type
+-- Using C++ security hardening flags:  -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -fstack-protector -fstack-protector-strong -fcf-protection=full -fstack-clash-protection -Werror=switch -Werror=return-type
+-- Using linker security hardening flags:  -pie -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack
+CMake Warning (dev) at CMakeLists.txt:1222 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found Boost Version: 1.74.0
+-- Boost components: filesystem;thread;date_time;chrono;serialization;program_options;locale;regex
+CMake Warning (dev) at CMakeLists.txt:1244 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found readline library at: /usr
+-- ZMQ_LIB: /usr/lib/x86_64-linux-gnu/libzmq.so;/usr/lib/x86_64-linux-gnu/libpgm.so;/usr/lib/x86_64-linux-gnu/libnorm.so;/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so;/usr/lib/x86_64-linux-gnu/libsodium.so
+-- SODIUM_INCLUDE_PATH: /usr/include
+-- Found Git: /usr/bin/git
+fatal: detected dubious ownership in repository at '/work/cath126-production/native'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /work/cath126-production/native
+CMake Warning at cmake/GitVersion.cmake:43 (message):
+  Cannot determine current commit.  Make sure that you are building either
+  from a Git working tree or from a source archive.
+Call Stack (most recent call first):
+  cmake/Version.cmake:42 (get_version_tag_from_git)
+  src/CMakeLists.txt:81 (include)
+
+
+Wallet crypto is using amd64-64-24k backend
+-- Found OpenSSL: /work/cath122/openssl/lib/libcrypto.a (found suitable version "3.5.10", minimum required is "3.5") found components: Crypto
+-- Trezor support disabled
+CMake Warning (dev) at CMakeLists.txt:1397 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Not building tests
+-- Not building debug utilities
+CMake Warning (dev) at CMakeLists.txt:1436 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring done (1.1s)
+-- Generating done (0.4s)
+-- Build files have been written to: /work/cath126-production/native-build
+[1/226] Building C object external/randomx/CMakeFiles/randomx.dir/src/argon2_ssse3.c.o
+[2/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/aes_hash.cpp.o
+[3/226] Building C object external/randomx/CMakeFiles/randomx.dir/src/argon2_avx2.c.o
+[4/226] Building C object external/db_drivers/liblmdb/CMakeFiles/lmdb.dir/midl.c.o
+[5/226] Building C object external/db_drivers/liblmdb/CMakeFiles/lmdb.dir/mdb.c.o
+/work/cath126-production/native/external/db_drivers/liblmdb/mdb.c: In function ‘mdb_env_cwalk’:
+/work/cath126-production/native/external/db_drivers/liblmdb/mdb.c:10167:7: warning: writing 8 bytes into a region of size 1 [-Wstringop-overflow=]
+10167 |       memcpy(NODEDATA(ni), &my->mc_next_pgno, sizeof(pgno_t));
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/cath126-production/native/external/db_drivers/liblmdb/mdb.c:1084:8: note: at offset 0 to object ‘mn_data’ with size 1 declared here
+ 1084 |  char  mn_data[1];   /**< key and data are appended here */
+      |        ^~~~~~~
+/work/cath126-production/native/external/db_drivers/liblmdb/mdb.c: In function ‘mdb_node_add’:
+/work/cath126-production/native/external/db_drivers/liblmdb/mdb.c:8309:4: warning: writing 8 bytes into a region of size 1 [-Wstringop-overflow=]
+ 8309 |    memcpy(ndata, &ofp->mp_pgno, sizeof(pgno_t));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/cath126-production/native/external/db_drivers/liblmdb/mdb.c:8303:5: warning: writing 8 bytes into a region of size 1 [-Wstringop-overflow=]
+ 8303 |     memcpy(ndata, data->mv_data, sizeof(pgno_t));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[6/226] Building C object external/randomx/CMakeFiles/randomx.dir/src/argon2_ref.c.o
+[7/226] Building CXX object CMakeFiles/cath_pq_release_schedule.dir/src/cryptonote_basic/cath_pq_release_schedule.cpp.o
+[8/226] Linking CXX static library libcath_pq_release_schedule.a
+[9/226] Linking CXX static library external/db_drivers/liblmdb/liblmdb.a
+[10/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/bytecode_machine.cpp.o
+[11/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/cpu.cpp.o
+[12/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/dataset.cpp.o
+[13/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/soft_aes.cpp.o
+[14/226] Building C object external/randomx/CMakeFiles/randomx.dir/src/virtual_memory.c.o
+[15/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/vm_interpreted.cpp.o
+[16/226] Building CXX object external/easylogging++/CMakeFiles/easylogging.dir/easylogging++.cc.o
+[17/226] Linking CXX static library external/easylogging++/libeasylogging.a
+[18/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/allocator.cpp.o
+[19/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/assembly_generator_x86.cpp.o
+[20/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/instruction.cpp.o
+[21/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/randomx.cpp.o
+[22/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/vm_compiled.cpp.o
+[23/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/superscalar.cpp.o
+[24/226] Building C object external/randomx/CMakeFiles/randomx.dir/src/argon2_core.c.o
+[25/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/blake2_generator.cpp.o
+[26/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/vm_interpreted_light.cpp.o
+[27/226] Building C object external/randomx/CMakeFiles/randomx.dir/src/reciprocal.c.o
+[28/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/instructions_portable.cpp.o
+[29/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/virtual_machine.cpp.o
+[30/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/vm_compiled_light.cpp.o
+[31/226] Building C object external/randomx/CMakeFiles/randomx.dir/src/blake2/blake2b.c.o
+[32/226] Building C object external/randomx/CMakeFiles/randomx.dir/src/jit_compiler_x86_static.S.o
+[33/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/amd64-64-24k.c.o
+[34/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/amd64-64-24k-choose_tp.s.o
+[35/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/choose_t.s.o
+[36/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/consts.s.o
+[37/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_getparity.c.o
+[38/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_freeze.s.o
+[39/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_invert.c.o
+[40/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_iseq.c.o
+[41/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_mul.s.o
+[42/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_neg.c.o
+[43/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_pack.c.o
+[44/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_pow2523.c.o
+[45/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_setint.c.o
+[46/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_square.s.o
+[47/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_unpack.c.o
+[48/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_add.c.o
+[49/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_add_p1p1.s.o
+[50/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_dbl_p1p1.s.o
+[51/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_double.c.o
+[52/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_nielsadd_p1p1.s.o
+[53/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_nielsadd2.s.o
+[54/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_pack.c.o
+[55/226] Building CXX object external/randomx/CMakeFiles/randomx.dir/src/jit_compiler_x86.cpp.o
+[56/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_p1p1_to_p2.s.o
+[57/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_p1p1_to_p3.s.o
+[58/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_pnielsadd_p1p1.s.o
+[59/226] Linking CXX static library external/randomx/librandomx.a
+[60/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_scalarmult_base.c.o
+/work/cath126-production/native/external/supercop/crypto_sign/ed25519/amd64-64-24k/ge25519_scalarmult_base.c:15:22: warning: ‘ecd’ defined but not used [-Wunused-const-variable=]
+   15 | static const fe25519 ecd = {{0x75EB4DCA135978A3, 0x00700A4D4141D8AB, 0x8CC740797779E898, 0x52036CEE2B6FFE73}};
+      |                      ^~~
+[61/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/ge25519_unpackneg.c.o
+[62/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/sc25519_from32bytes.c.o
+[63/226] Building C object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/sc25519_window4.c.o
+[64/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_add.s.o
+[65/226] Building ASM object monero_crypto_src/amd64/CMakeFiles/monero-crypto-amd64-64-24k.dir/__/__/crypto_sign/ed25519/amd64-64-24k/fe25519_sub.s.o
+[66/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/byte_slice.cpp.o
+[67/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/byte_stream.cpp.o
+[68/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/hex.cpp.o
+[69/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/abstract_http_client.cpp.o
+[70/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/lkct_staking_funding.cpp.o
+[71/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/mlog.cpp.o
+[72/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/http_auth.cpp.o
+[73/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/net_utils_base.cpp.o
+[74/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/net_helper.cpp.o
+[75/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/parserse_base_utils.cpp.o
+[76/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/string_tools.cpp.o
+[77/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/wipeable_string.cpp.o
+[78/226] Building C object contrib/epee/src/CMakeFiles/obj_epee.dir/memwipe.c.o
+[79/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/levin_base.cpp.o
+[80/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/network_throttle.cpp.o
+[81/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/connection_basic.cpp.o
+[82/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/mlocker.cpp.o
+[83/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/buffer.cpp.o
+[84/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/network_throttle-detail.cpp.o
+[85/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/int-util.cpp.o
+[86/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/net_ssl.cpp.o
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp: In member function ‘void {anonymous}::openssl_rsa_free::operator()(RSA*) const’:
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp:88:19: warning: ‘void RSA_free(RSA*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   88 |       RSA_free(ptr);
+      |                   ^
+In file included from /work/cath122/openssl/include/openssl/x509.h:38,
+                 from /work/cath122/openssl/include/openssl/ssl.h:34,
+                 from /usr/include/boost/asio/ssl/detail/openssl_types.hpp:24,
+                 from /usr/include/boost/asio/ssl/context_base.hpp:19,
+                 from /usr/include/boost/asio/ssl/context.hpp:23,
+                 from /usr/include/boost/asio/ssl.hpp:18,
+                 from /work/cath126-production/native/contrib/epee/src/net_ssl.cpp:33:
+/work/cath122/openssl/include/openssl/rsa.h:303:28: note: declared here
+  303 | OSSL_DEPRECATEDIN_3_0 void RSA_free(RSA *r);
+      |                            ^~~~~~~~
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp: In member function ‘void {anonymous}::openssl_ec_key_free::operator()(EC_KEY*) const’:
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp:106:22: warning: ‘void EC_KEY_free(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  106 |       EC_KEY_free(ptr);
+      |                      ^
+In file included from /work/cath122/openssl/include/openssl/x509.h:35,
+                 from /work/cath122/openssl/include/openssl/ssl.h:34,
+                 from /usr/include/boost/asio/ssl/detail/openssl_types.hpp:24,
+                 from /usr/include/boost/asio/ssl/context_base.hpp:19,
+                 from /usr/include/boost/asio/ssl/context.hpp:23,
+                 from /usr/include/boost/asio/ssl.hpp:18,
+                 from /work/cath126-production/native/contrib/epee/src/net_ssl.cpp:33:
+/work/cath122/openssl/include/openssl/ec.h:1014:28: note: declared here
+ 1014 | OSSL_DEPRECATEDIN_3_0 void EC_KEY_free(EC_KEY *key);
+      |                            ^~~~~~~~~~~
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp: In function ‘bool epee::net_utils::create_rsa_ssl_certificate(EVP_PKEY*&, X509*&)’:
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp:154:27: warning: ‘RSA* RSA_new()’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  154 |   openssl_rsa rsa{RSA_new()};
+      |                           ^
+In file included from /work/cath122/openssl/include/openssl/x509.h:38,
+                 from /work/cath122/openssl/include/openssl/ssl.h:34,
+                 from /usr/include/boost/asio/ssl/detail/openssl_types.hpp:24,
+                 from /usr/include/boost/asio/ssl/context_base.hpp:19,
+                 from /usr/include/boost/asio/ssl/context.hpp:23,
+                 from /usr/include/boost/asio/ssl.hpp:18,
+                 from /work/cath126-production/native/contrib/epee/src/net_ssl.cpp:33:
+/work/cath122/openssl/include/openssl/rsa.h:212:28: note: declared here
+  212 | OSSL_DEPRECATEDIN_3_0 RSA *RSA_new(void);
+      |                            ^~~~~~~
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp:170:67: warning: ‘int RSA_generate_key_ex(RSA*, int, BIGNUM*, BN_GENCB*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  170 |   if (RSA_generate_key_ex(rsa.get(), 4096, exponent.get(), nullptr) != 1)
+      |                                                                   ^
+In file included from /work/cath122/openssl/include/openssl/x509.h:38,
+                 from /work/cath122/openssl/include/openssl/ssl.h:34,
+                 from /usr/include/boost/asio/ssl/detail/openssl_types.hpp:24,
+                 from /usr/include/boost/asio/ssl/context_base.hpp:19,
+                 from /usr/include/boost/asio/ssl/context.hpp:23,
+                 from /usr/include/boost/asio/ssl.hpp:18,
+                 from /work/cath126-production/native/contrib/epee/src/net_ssl.cpp:33:
+/work/cath122/openssl/include/openssl/rsa.h:270:27: note: declared here
+  270 | OSSL_DEPRECATEDIN_3_0 int RSA_generate_key_ex(RSA *rsa, int bits, BIGNUM *e,
+      |                           ^~~~~~~~~~~~~~~~~~~
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp: In function ‘bool epee::net_utils::create_ec_ssl_certificate(EVP_PKEY*&, X509*&, int)’:
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp:224:36: warning: ‘EC_KEY* EC_KEY_new()’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  224 |   openssl_ec_key ec_key{EC_KEY_new()};
+      |                                    ^
+In file included from /work/cath122/openssl/include/openssl/x509.h:35,
+                 from /work/cath122/openssl/include/openssl/ssl.h:34,
+                 from /usr/include/boost/asio/ssl/detail/openssl_types.hpp:24,
+                 from /usr/include/boost/asio/ssl/context_base.hpp:19,
+                 from /usr/include/boost/asio/ssl/context.hpp:23,
+                 from /usr/include/boost/asio/ssl.hpp:18,
+                 from /work/cath126-production/native/contrib/epee/src/net_ssl.cpp:33:
+/work/cath122/openssl/include/openssl/ec.h:979:31: note: declared here
+  979 | OSSL_DEPRECATEDIN_3_0 EC_KEY *EC_KEY_new(void);
+      |                               ^~~~~~~~~~
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp:247:43: warning: ‘int EC_KEY_set_group(EC_KEY*, const EC_GROUP*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  247 |   if (EC_KEY_set_group(ec_key.get(), group) != 1)
+      |                                           ^
+In file included from /work/cath122/openssl/include/openssl/x509.h:35,
+                 from /work/cath122/openssl/include/openssl/ssl.h:34,
+                 from /usr/include/boost/asio/ssl/detail/openssl_types.hpp:24,
+                 from /usr/include/boost/asio/ssl/context_base.hpp:19,
+                 from /usr/include/boost/asio/ssl/context.hpp:23,
+                 from /usr/include/boost/asio/ssl.hpp:18,
+                 from /work/cath126-production/native/contrib/epee/src/net_ssl.cpp:33:
+/work/cath122/openssl/include/openssl/ec.h:1053:27: note: declared here
+ 1053 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_set_group(EC_KEY *key, const EC_GROUP *group);
+      |                           ^~~~~~~~~~~~~~~~
+/work/cath126-production/native/contrib/epee/src/net_ssl.cpp:252:39: warning: ‘int EC_KEY_generate_key(EC_KEY*)’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  252 |   if (EC_KEY_generate_key(ec_key.get()) != 1)
+      |                                       ^
+In file included from /work/cath122/openssl/include/openssl/x509.h:35,
+                 from /work/cath122/openssl/include/openssl/ssl.h:34,
+                 from /usr/include/boost/asio/ssl/detail/openssl_types.hpp:24,
+                 from /usr/include/boost/asio/ssl/context_base.hpp:19,
+                 from /usr/include/boost/asio/ssl/context.hpp:23,
+                 from /usr/include/boost/asio/ssl.hpp:18,
+                 from /work/cath126-production/native/contrib/epee/src/net_ssl.cpp:33:
+/work/cath122/openssl/include/openssl/ec.h:1112:27: note: declared here
+ 1112 | OSSL_DEPRECATEDIN_3_0 int EC_KEY_generate_key(EC_KEY *key);
+      |                           ^~~~~~~~~~~~~~~~~~~
+[87/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/misc_language.cpp.o
+[88/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/file_io_utils.cpp.o
+[89/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/portable_storage.cpp.o
+[90/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/net_parse_helpers.cpp.o
+[91/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee_readline.dir/readline_buffer.cpp.o
+[92/226] Linking CXX static library contrib/epee/src/libepee_readline.a
+[93/226] Building CXX object src/CMakeFiles/obj_version.dir/__/version.cpp.o
+[94/226] Linking CXX static library src/libversion.a
+[95/226] Building CXX object src/common/CMakeFiles/obj_common.dir/base58.cpp.o
+[96/226] Building CXX object contrib/epee/src/CMakeFiles/obj_epee.dir/http_base.cpp.o
+[97/226] Linking CXX static library contrib/epee/src/libepee.a
+[98/226] Building CXX object src/common/CMakeFiles/obj_common.dir/command_line.cpp.o
+[99/226] Building CXX object src/common/CMakeFiles/obj_common.dir/dns_utils.cpp.o
+[100/226] Building CXX object src/common/CMakeFiles/obj_common.dir/error.cpp.o
+[101/226] Building CXX object src/common/CMakeFiles/obj_common.dir/expect.cpp.o
+[102/226] Building CXX object src/common/CMakeFiles/obj_common.dir/download.cpp.o
+[103/226] Building CXX object src/common/CMakeFiles/obj_common.dir/util.cpp.o
+[104/226] Building CXX object src/common/CMakeFiles/obj_common.dir/i18n.cpp.o
+[105/226] Building CXX object src/common/CMakeFiles/obj_common.dir/password.cpp.o
+[106/226] Building CXX object src/common/CMakeFiles/obj_common.dir/perf_timer.cpp.o
+[107/226] Building CXX object src/common/CMakeFiles/obj_common.dir/notify.cpp.o
+[108/226] Building CXX object src/common/CMakeFiles/obj_common.dir/pruning.cpp.o
+[109/226] Building CXX object src/common/CMakeFiles/obj_common.dir/spawn.cpp.o
+[110/226] Building CXX object src/common/CMakeFiles/obj_common.dir/threadpool.cpp.o
+[111/226] Building C object src/common/CMakeFiles/obj_common.dir/aligned.c.o
+[112/226] Building CXX object src/common/CMakeFiles/obj_common.dir/updates.cpp.o
+[113/226] Building CXX object src/common/CMakeFiles/obj_common.dir/combinator.cpp.o
+[114/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/aesb.c.o
+[115/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/blake256.c.o
+[116/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/chacha.c.o
+[117/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/crypto-ops-data.c.o
+[118/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/crypto-ops.c.o
+[119/226] Building CXX object src/common/CMakeFiles/obj_common.dir/timings.cc.o
+[120/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/groestl.c.o
+[121/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash-extra-blake.c.o
+[122/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash-extra-groestl.c.o
+[123/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash-extra-jh.c.o
+/work/cath126-production/native/src/crypto/hash-extra-jh.c: In function ‘hash_extra_jh’:
+/work/cath126-production/native/src/crypto/hash-extra-jh.c:40:7: warning: unused variable ‘r’ [-Wunused-variable]
+   40 |   int r = jh_hash(HASH_SIZE * 8, data, 8 * length, (uint8_t*)hash);
+      |       ^
+[124/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash-extra-skein.c.o
+/work/cath126-production/native/src/crypto/hash-extra-skein.c: In function ‘hash_extra_skein’:
+/work/cath126-production/native/src/crypto/hash-extra-skein.c:38:7: warning: unused variable ‘r’ [-Wunused-variable]
+   38 |   int r = skein_hash(8 * HASH_SIZE, data, 8 * length, (uint8_t*)hash);
+      |       ^
+[125/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hash.c.o
+[126/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/hmac-keccak.c.o
+[127/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/jh.c.o
+[128/226] Building CXX object src/crypto/CMakeFiles/obj_cncrypto.dir/crypto.cpp.o
+[129/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/keccak.c.o
+[130/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/random.c.o
+[131/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/oaes_lib.c.o
+/work/cath126-production/native/src/crypto/oaes_lib.c: In function ‘oaes_get_seed’:
+/work/cath126-production/native/src/crypto/oaes_lib.c:515:2: warning: ‘ftime’ is deprecated [-Wdeprecated-declarations]
+  515 |  ftime (&timer);
+      |  ^~~~~
+In file included from /work/cath126-production/native/src/crypto/oaes_lib.c:45:
+/usr/include/x86_64-linux-gnu/sys/timeb.h:39:12: note: declared here
+   39 | extern int ftime (struct timeb *__timebuf)
+      |            ^~~~~
+[132/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/skein.c.o
+[133/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/rx-slow-hash.c.o
+/work/cath126-production/native/src/crypto/rx-slow-hash.c: In function ‘rx_get_miner_thread’:
+/work/cath126-production/native/src/crypto/rx-slow-hash.c:507:10: warning: old-style function definition [-Wold-style-definition]
+  507 | uint32_t rx_get_miner_thread() {
+      |          ^~~~~~~~~~~~~~~~~~~
+/work/cath126-production/native/src/crypto/rx-slow-hash.c: In function ‘rx_slow_hash_allocate_state’:
+/work/cath126-production/native/src/crypto/rx-slow-hash.c:511:6: warning: old-style function definition [-Wold-style-definition]
+  511 | void rx_slow_hash_allocate_state() {}
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/cath126-production/native/src/crypto/rx-slow-hash.c: In function ‘rx_slow_hash_free_state’:
+/work/cath126-production/native/src/crypto/rx-slow-hash.c:520:6: warning: old-style function definition [-Wold-style-definition]
+  520 | void rx_slow_hash_free_state() {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+[134/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/CryptonightR_JIT.c.o
+[135/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/tree-hash.c.o
+[136/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/CryptonightR_template.S.o
+[137/226] Building C object src/crypto/CMakeFiles/obj_cncrypto.dir/slow-hash.c.o
+[138/226] Linking CXX static library src/crypto/libcncrypto.a
+[139/226] Linking CXX static library src/common/libcommon.a
+[140/226] Linking CXX static library src/crypto/wallet/libwallet-crypto.a
+[141/226] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/rctTypes.cpp.o
+[142/226] Building C object src/ringct/CMakeFiles/obj_ringct_basic.dir/rctCryptoOps.c.o
+[143/226] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/rctOps.cpp.o
+[144/226] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/multiexp.cc.o
+[145/226] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/bulletproofs.cc.o
+[146/226] Building CXX object src/ringct/CMakeFiles/obj_ringct_basic.dir/bulletproofs_plus.cc.o
+[147/226] Linking CXX static library src/ringct/libringct_basic.a
+[148/226] Building CXX object src/ringct/CMakeFiles/obj_ringct.dir/rctSigs.cpp.o
+[149/226] Building CXX object src/checkpoints/CMakeFiles/obj_checkpoints.dir/checkpoints.cpp.o
+[150/226] Linking CXX static library src/checkpoints/libcheckpoints.a
+[151/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_format_utils_basic.dir/cryptonote_format_utils_basic.cpp.o
+[152/226] Linking CXX static library src/cryptonote_basic/libcryptonote_format_utils_basic.a
+[153/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/account.cpp.o
+[154/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/connection_context.cpp.o
+[155/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/cryptonote_basic_impl.cpp.o
+[156/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/lkct_staking.cpp.o
+[157/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/difficulty.cpp.o
+[158/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/cryptonote_format_utils.cpp.o
+[159/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/merge_mining.cpp.o
+[160/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/hardfork.cpp.o
+[161/226] Building CXX object src/cryptonote_basic/CMakeFiles/obj_cryptonote_basic.dir/miner.cpp.o
+[162/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/cath_htp.cpp.o
+[163/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/blockchain.cpp.o
+[164/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/cryptonote_core.cpp.o
+[165/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/tx_pool.cpp.o
+[166/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/tx_sanity_check.cpp.o
+[167/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/lkct_staking_chain.cpp.o
+[168/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/cryptonote_tx_utils.cpp.o
+[169/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/lkct_native_chain_writer.cpp.o
+[170/226] Building CXX object src/cryptonote_core/CMakeFiles/obj_cryptonote_core.dir/tx_verification_utils.cpp.o
+[171/226] Building CXX object src/cryptonote_core/cath_pq_lab2/CMakeFiles/cath_pq_lab2_wire.dir/wire.cpp.o
+[172/226] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig.cpp.o
+[173/226] Building CXX object src/cryptonote_core/cath_pq_lab2/CMakeFiles/cath_pq_lab2_wire.dir/stake.cpp.o
+[174/226] Linking CXX static library src/cryptonote_core/cath_pq_lab2/libcath_pq_lab2_wire.a
+[175/226] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_account.cpp.o
+[176/226] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_clsag_context.cpp.o
+[177/226] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_account_kex_impl.cpp.o
+[178/226] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_kex_msg.cpp.o
+[179/226] Building CXX object src/net/CMakeFiles/obj_net.dir/dandelionpp.cpp.o
+[180/226] Building CXX object src/net/CMakeFiles/obj_net.dir/error.cpp.o
+[181/226] Building CXX object src/multisig/CMakeFiles/obj_multisig.dir/multisig_tx_builder_ringct.cpp.o
+[182/226] Building CXX object src/net/CMakeFiles/obj_net.dir/i2p_address.cpp.o
+[183/226] Building CXX object src/net/CMakeFiles/obj_net.dir/http.cpp.o
+[184/226] Building CXX object src/net/CMakeFiles/obj_net.dir/resolve.cpp.o
+[185/226] Building CXX object src/net/CMakeFiles/obj_net.dir/parse.cpp.o
+[186/226] Building CXX object src/net/CMakeFiles/obj_net.dir/socks.cpp.o
+[187/226] Building CXX object src/net/CMakeFiles/obj_net.dir/socks_connect.cpp.o
+[188/226] Building CXX object src/net/CMakeFiles/obj_net.dir/zmq.cpp.o
+[189/226] Building CXX object src/hardforks/CMakeFiles/obj_hardforks.dir/hardforks.cpp.o
+[190/226] Linking CXX static library src/hardforks/libhardforks.a
+[191/226] Building CXX object src/net/CMakeFiles/obj_net.dir/tor_address.cpp.o
+[192/226] Linking CXX static library src/net/libnet.a
+[193/226] Building CXX object src/blockchain_db/CMakeFiles/obj_blockchain_db.dir/blockchain_db.cpp.o
+[194/226] Building CXX object src/mnemonics/CMakeFiles/obj_mnemonics.dir/electrum-words.cpp.o
+[195/226] Linking CXX static library src/mnemonics/libmnemonics.a
+[196/226] Building CXX object src/rpc/CMakeFiles/obj_rpc_base.dir/rpc_args.cpp.o
+[197/226] Building CXX object src/rpc/CMakeFiles/obj_rpc_base.dir/rpc_payment_signature.cpp.o
+[198/226] Building CXX object src/blockchain_db/CMakeFiles/obj_blockchain_db.dir/lmdb/db_lmdb.cpp.o
+[199/226] Building CXX object src/rpc/CMakeFiles/obj_rpc_base.dir/rpc_handler.cpp.o
+[200/226] Linking CXX static library src/rpc/librpc_base.a
+[201/226] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/lkct_wallet_staking.cpp.o
+[202/226] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet_args.cpp.o
+[203/226] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/ringdb.cpp.o
+[204/226] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/node_rpc_proxy.cpp.o
+[205/226] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/message_store.cpp.o
+[206/226] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/message_transporter.cpp.o
+[207/226] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet2.cpp.o
+/work/cath126-production/native/src/wallet/wallet2.cpp: In member function ‘void tools::wallet2::expand_subaddresses(const cryptonote::subaddress_index&)’:
+/work/cath126-production/native/src/wallet/wallet2.cpp:1621:6: warning: ‘if constexpr’ only available with ‘-std=c++17’ or ‘-std=gnu++17’
+ 1621 |   if constexpr (sizeof(std::size_t) <= sizeof(std::uint32_t))
+      |      ^~~~~~~~~
+/work/cath126-production/native/src/wallet/wallet2.cpp: In member function ‘void tools::wallet2::refresh(bool, uint64_t, uint64_t&, bool&, bool, bool, uint64_t)’:
+/work/cath126-production/native/src/wallet/wallet2.cpp:4217:8: warning: unused variable ‘refreshed’ [-Wunused-variable]
+ 4217 |   bool refreshed = false;
+      |        ^~~~~~~~~
+/work/cath126-production/native/src/wallet/wallet2.cpp: In member function ‘std::vector<std::pair<long unsigned int, long unsigned int> > tools::wallet2::estimate_backlog(const std::vector<std::pair<double, double> >&)’:
+/work/cath126-production/native/src/wallet/wallet2.cpp:16042:20: warning: structured bindings only available with ‘-std=c++17’ or ‘-std=gnu++17’
+16042 |   for (const auto& [our_fee_byte_min, our_fee_byte_max] : fee_levels)
+      |                    ^
+[208/226] Building CXX object src/wallet/CMakeFiles/obj_wallet.dir/wallet_rpc_payments.cpp.o
+[209/226] Building CXX object src/daemonizer/CMakeFiles/obj_daemonizer.dir/posix_fork.cpp.o
+[210/226] Linking CXX static library src/daemonizer/libdaemonizer.a
+[211/226] Building CXX object src/device/CMakeFiles/obj_device.dir/device.cpp.o
+In file included from /work/cath126-production/native/src/device/device.cpp:33:
+/work/cath126-production/native/src/device/device_ledger.hpp:91:14: warning: ‘hw::ledger::{anonymous}::apdu_verbose’ defined but not used [-Wunused-variable]
+   91 |         bool apdu_verbose =true;
+      |              ^~~~~~~~~~~~
+[212/226] Building CXX object src/device/CMakeFiles/obj_device.dir/device_default.cpp.o
+[213/226] Building CXX object src/device/CMakeFiles/obj_device.dir/log.cpp.o
+[214/226] Building CXX object src/device/CMakeFiles/obj_device.dir/device_ledger.cpp.o
+[215/226] Building CXX object src/device/CMakeFiles/obj_device.dir/device_io_hid.cpp.o
+[216/226] Linking CXX static library src/device/libdevice.a
+[217/226] Linking CXX static library src/cryptonote_basic/libcryptonote_basic.a
+[218/226] Linking CXX static library src/ringct/libringct.a
+[219/226] Linking CXX static library src/blockchain_db/libblockchain_db.a
+[220/226] Linking CXX static library src/cryptonote_core/libcryptonote_core.a
+[221/226] Linking CXX static library src/multisig/libmultisig.a
+[222/226] Building CXX object src/device_trezor/CMakeFiles/obj_device_trezor.dir/device_trezor.cpp.o
+[223/226] Linking CXX static library src/device_trezor/libdevice_trezor.a
+[224/226] Linking CXX static library lib/libwallet.a
+[225/226] Building CXX object src/wallet/CMakeFiles/wallet_rpc_server.dir/wallet_rpc_server.cpp.o
+[226/226] Linking CXX executable bin/cath-wallet-rpc-regtest

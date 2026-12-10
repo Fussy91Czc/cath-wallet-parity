@@ -1,0 +1,61 @@
+{
+  "schema": "cath-debian13-138-clamav-scan-v1",
+  "status": "no-detection",
+  "artifact": {
+    "name": "cath-wallet-rpc-regtest",
+    "bytes": 24393144,
+    "sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5"
+  },
+  "artifact_unchanged": true,
+  "engine_version": "ClamAV 1.4.6/28206/Wed Dec  9 07:24:59 2026",
+  "scanner_sha256": "2ae0ce44826596dad84e1b7d19f856a99b742888ff31682a7739b408c4d78858",
+  "sigtool_sha256": "4276ba0c4729349b87de2dcd679344e7f684382f8c753e8902273c693331f785",
+  "databases": [
+    {
+      "name": "main.cvd",
+      "bytes": 89072577,
+      "sha256": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365",
+      "signature_verified": true,
+      "Build time": "16 Dec 2025 23:18 +0000",
+      "Version": "63",
+      "Signatures": "3287027",
+      "Functionality level": "90"
+    },
+    {
+      "name": "daily.cvd",
+      "bytes": 23445549,
+      "sha256": "3dc6b8e27db1675ab05fb7dbe8a1b4fabf66486cff365a40189a0927836a49b8",
+      "signature_verified": true,
+      "Build time": "09 Dec 2026 06:24 +0000",
+      "Version": "28206",
+      "Signatures": "355835",
+      "Functionality level": "90"
+    },
+    {
+      "name": "bytecode.cvd",
+      "bytes": 281702,
+      "sha256": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb",
+      "signature_verified": true,
+      "Build time": "11 Sep 2025 08:29 -0400",
+      "Version": "339",
+      "Signatures": "80",
+      "Functionality level": "90"
+    }
+  ],
+  "scan_options": [
+    "--allmatch=yes",
+    "--scan-elf=yes",
+    "--scan-archive=yes",
+    "--heuristic-alerts=yes",
+    "--alert-exceeds-max=yes",
+    "--max-filesize=512M",
+    "--max-scansize=1024M"
+  ],
+  "started_utc": "2026-12-10T13:52:45.980003+00:00",
+  "finished_utc": "2026-12-10T13:52:58.091894+00:00",
+  "exit_code": 0,
+  "log_sha256": "e261c3919391d00b8a0084dc489c0e127a7242c409bdb100c381e50b4de989a4",
+  "payload_executed": false,
+  "sample_submitted": false,
+  "protection_settings_changed": false
+}

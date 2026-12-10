@@ -1,0 +1,60 @@
+{
+  "schema": "cath-linux138-gui-build-v1",
+  "status": "passed",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "source_tree": "345b60db15b14f27040a6012ff080c7dd81ef918",
+  "stages": [
+    {
+      "name": "legacy-configure",
+      "exit": 0,
+      "seconds": 2.32,
+      "log_sha256": "a3609d309253d7aaec5e4a649de8c05d1124d30d05d2b6c0e3f21fe5819e8837"
+    },
+    {
+      "name": "legacy-build",
+      "exit": 0,
+      "seconds": 166.92,
+      "log_sha256": "e23a8cb8cdbdfb5181388eb114732ba4a601fd5b335c6fdb0d0acfa612dfa759"
+    },
+    {
+      "name": "legacy-tests",
+      "exit": 0,
+      "seconds": 1.69,
+      "log_sha256": "6b01b709c8c50c6750583b328e93157c7b5a78c325d38e00070507e743b4283c"
+    },
+    {
+      "name": "portable-configure",
+      "exit": 0,
+      "seconds": 2.67,
+      "log_sha256": "87d18f359ef31ab12c81a70c241987dfad0ab3c65540b38d57ce8eb79f2167c2"
+    },
+    {
+      "name": "portable-build",
+      "exit": 0,
+      "seconds": 149.99,
+      "log_sha256": "d2689ae1331db908c2eb9ec153cd98e6cabd3a649e4e37ed6a35903f02087fe1"
+    },
+    {
+      "name": "portable-tests",
+      "exit": 0,
+      "seconds": 1.35,
+      "log_sha256": "fee01536c9432d3b148a97e403ae5bc57d8b8d0887da7d819e117ee539595745"
+    }
+  ],
+  "profiles": {
+    "legacy": {
+      "path": "build-legacy/cath-wallet",
+      "sha256": "b8066c0cbafe197c4ea0aecdf62ef99493507f3606eff1620d30af076c0c1efa",
+      "bytes": 14156272,
+      "max_glibc": "2.30",
+      "legacy": true
+    },
+    "portable": {
+      "path": "build-portable/cath-wallet",
+      "sha256": "009f89e8458ea762af5c6f2970d7043abef017d7738c147408136533583a106c",
+      "bytes": 14160552,
+      "max_glibc": "2.30",
+      "legacy": false
+    }
+  }
+}

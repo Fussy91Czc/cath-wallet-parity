@@ -1,0 +1,112 @@
+Verified baseline Ubuntu22
+Verified baseline Debian11
+Verified baseline AppImage
+{
+  "schema": "cath-linux-138-packages-v1",
+  "status": "passed",
+  "source_commit": "828306a7cc193355b2cfb600d783cfec934a98b9",
+  "build_receipt_sha256": "1e5782bbbcccf937c872726e4a83f1155924a29923a4d8808181578629a969f9",
+  "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+  "baselines": {
+    "Ubuntu22": {
+      "name": "CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+      "bytes": 59840464,
+      "sha256": "a63d01f76170197a5a8dbee913086a85d94bf9edfbc8fb161b8ec7aadab3922a"
+    },
+    "Debian11": {
+      "name": "CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88222071,
+      "sha256": "51df7be16e78887746b43f8118a21f9fc507a866245dd616e920098cf0db5040"
+    },
+    "AppImage": {
+      "name": "CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+      "bytes": 87955960,
+      "sha256": "8146ceca6f49e95199c2aa3e1ec95eae43b39ed166b877b6ef1e562e69e424fa"
+    }
+  },
+  "assets": [
+    {
+      "channel": "Ubuntu22",
+      "name": "CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb",
+      "bytes": 59896620,
+      "sha256": "8fa47ab782107275f7bbfb83e3b0567de233e54129ffde341da367107be361c9"
+    },
+    {
+      "channel": "Debian11",
+      "name": "CATH-Wallet-1.0.38-Linux-Legacy-Debian11-x86_64.tar.gz",
+      "bytes": 88315118,
+      "sha256": "bda01d3cd6ed64e71dd2becefe50470683ef71bb773d7d7ede0bf8f87677fbd0"
+    },
+    {
+      "channel": "AppImage",
+      "name": "CATH-Wallet-1.0.38-Linux-x86_64.AppImage",
+      "bytes": 88054264,
+      "sha256": "037081dc65b0734a487c6cf6dcfdd2f5dfb09afaf54858fa4614192320355486"
+    }
+  ],
+  "comparisons": {
+    "Ubuntu22": {
+      "changed_paths": [
+        "opt/cath-wallet/README.md",
+        "opt/cath-wallet/bin/cath-wallet",
+        "opt/cath-wallet/bin/cath-wallet-rpc"
+      ],
+      "control_change": "Version only",
+      "entries": 1125
+    },
+    "Debian11": {
+      "changed_paths": [
+        "README.md",
+        "bin/cath-wallet",
+        "bin/cath-wallet-rpc"
+      ],
+      "entries": 1116,
+      "root_directory_renamed": true
+    },
+    "AppImage": {
+      "changed_paths": [
+        "README.md",
+        "bin/cath-wallet",
+        "bin/cath-wallet-rpc"
+      ],
+      "entries": 1119,
+      "runtime_prefix_bytes": 944632,
+      "baseline_runtime_prefix_sha256": "6473635765db996c5557b32bf744c0d1ac2e97222ca98104c363898643594148",
+      "candidate_runtime_prefix_sha256": "61151e9fc80dffe37b811d3ea16660741d217acc3d540d0f6e30a87726fc37aa",
+      "runtime_prefix_changed_only_in_digest": true,
+      "runtime_code_unchanged": true,
+      "normalized_runtime_prefix_sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
+    }
+  },
+  "package_payloads_executed": false,
+  "stages": [
+    {
+      "name": "deb-extract",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "deb-build",
+      "exit_code": 0,
+      "log_sha256": "8cbe31d1446dd3fa1a29c5aad7cebf2391f056e71e25cf2a5f725792295ec81c"
+    },
+    {
+      "name": "appimage-extract",
+      "exit_code": 0,
+      "log_sha256": "ee9689294a1c1ebb4bc5887c73dca6ccf4fb01a2f3ced6e542e49fccb19261fc"
+    },
+    {
+      "name": "appimage-owner",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "appimage-pack",
+      "exit_code": 0,
+      "log_sha256": "963f111f6117c5a852c5f2638a8be99932f461e97402b56fe1faa62c02c268f3"
+    }
+  ],
+  "native_build_receipt_sha256": "f976096a0aa8aae3c1a3a26be2dfa2586087660efa38ba657d6ab62b7c8d4d5b",
+  "current_readme_sha256": "9a7dab6cdeb6b8800db6292499463236e13d91e16d6fd40b406f11b99b200ca8",
+  "current_readme_bytes": 4913
+}

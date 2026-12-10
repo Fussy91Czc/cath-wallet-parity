@@ -2,7 +2,7 @@
 
 ## Veřejné balíčky
 
-Android 1.0.38 a Linux 1.0.38 pro Ubuntu 22.04, AppImage a Debian 11 Legacy jsou dostupné na oficiálním LAJKTO webu a v aktualizačním kanálu peněženky. GitHub zrcadlení používá samostatné workflow s kontrolou přesných zdrojů, dokladů a veřejných souborů; skutečný výsledek je vidět v [GitHub vydáních](https://github.com/Fussy91Czc/cath-wallet-parity/releases) a [bězích workflow](https://github.com/Fussy91Czc/cath-wallet-parity/actions).
+Android, Windows a Linux 1.0.38 pro Ubuntu 22.04, Debian 13, AppImage a Debian 11 Legacy jsou dostupné na oficiálním LAJKTO webu a v aktualizačním kanálu peněženky. GitHub zrcadlení používá samostatné workflow s kontrolou přesných zdrojů, dokladů a veřejných souborů; skutečný výsledek je vidět v [GitHub vydáních](https://github.com/Fussy91Czc/cath-wallet-parity/releases) a [bězích workflow](https://github.com/Fussy91Czc/cath-wallet-parity/actions).
 
 | Platforma | Veřejně nabízená verze | Doklady |
 |---|---|---|
@@ -10,8 +10,8 @@ Android 1.0.38 a Linux 1.0.38 pro Ubuntu 22.04, AppImage a Debian 11 Legacy jsou
 | Ubuntu 22.04 DEB | **1.0.38** | [Linux manifest](linux-preview-manifest.json) · [Poznámky CZ/EN/DE](../../Linux-1.0.38-Release-Notes.md) |
 | Linux AppImage | **1.0.38** | [Linux manifest](linux-preview-manifest.json) |
 | Debian 11 Legacy | **1.0.38** | [Linux manifest](linux-preview-manifest.json) |
-| Windows x64 | **1.0.31** preview | Nový balíček má samostatné ověření a publikaci |
-| Debian 13 | Aktualizační kanál dosud pozastaven | Nový balíček má samostatné bezpečnostní a provozní ověření |
+| Windows x64 | **1.0.38** preview | [Windows manifest](windows-preview-manifest.json) · [Poznámky CZ/EN/DE](../../Windows-1.0.38-Release-Notes.md) |
+| Debian 13 | **1.0.38** | [Samostatné ověření](linux-build/debian13-review/qualification.json) · [Linux manifest](linux-preview-manifest.json) |
 
 [Oficiální aktualizátor a stažení](https://lajkto.eu/cath/mainnet/) · [Konečný přehled změn](PATCHLOG.md)
 
@@ -45,15 +45,31 @@ Izolovaná migrace se dvěma uzly a 33 kontrolami patří k [předchozí 1.0.37]
 
 ## Linux — přesné archivy a aktualizace
 
-[Manifest Linux balíčků](linux-preview-manifest.json) připíná tři konečné archivy, oba profily GUI, nově sestavený odpovídající RPC a původní doklady. [Sestavení GUI](linux-build/gui-build-receipt.json) i [nativního RPC](linux-build/native-build-receipt.json) skončilo úspěšně; nejvyšší požadovaná verze GLIBC je 2.30. RPC používá stejný patch celého plánu jako 1.0.37 a zachovává mainnet i PQ výšku 4657.
+[Manifest Linux balíčků](linux-preview-manifest.json) připíná čtyři konečné archivy, oba profily GUI, nově sestavený odpovídající RPC a původní doklady. [Sestavení GUI](linux-build/gui-build-receipt.json) i [nativního RPC](linux-build/native-build-receipt.json) skončilo úspěšně; nejvyšší požadovaná verze GLIBC je 2.30. RPC používá stejný patch celého plánu jako 1.0.37 a zachovává mainnet i PQ výšku 4657.
 
-[Nezávislé ověření konečných archivů](linux-packages/serialized/verification.json) porovnalo skutečně serializované soubory s veřejnými balíčky 1.0.34. Změnily se pouze GUI, RPC a aktuální README v CS/EN/DE. Ostatní soubory, odkazy, vlastníci a oprávnění zůstaly zachované. Kód AppImage spouštěče se nezměnil; vložený kontrolní otisk byl přepočítán a nezávisle ověřen. [Aktuální přibalený popis](linux-package-README.md) nahrazuje zastaralé tvrzení, že mainnet PQ není aktivní.
+[Nezávislé ověření archivů Ubuntu 22.04, Debian 11 Legacy a AppImage](linux-packages/serialized/verification.json) porovnalo skutečně serializované soubory s veřejnými balíčky 1.0.34. Změnily se pouze GUI, RPC a aktuální README v CS/EN/DE. Ostatní soubory, odkazy, vlastníci a oprávnění zůstaly zachované. Kód AppImage spouštěče se nezměnil; vložený kontrolní otisk byl přepočítán a nezávisle ověřen. [Aktuální přibalený popis](linux-package-README.md) nahrazuje zastaralé tvrzení, že mainnet PQ není aktivní.
 
-[Konečná kvalifikace](linux-upgrade-qa/qualification-final.json) dokládá skutečné přechody z veřejné 1.0.34 na konečné archivy 1.0.38. Staré GUI vybralo správný balíček přes izolovaný TLS přípravek. Stažené bajty odpovídaly přesnému archivu, proběhla instalace nebo výměna a zůstaly zachované šifrované klíče, jejich inode, adresa, kontakt i původní heslo. Nové GUI se odemklo a zůstalo běžet. Nový RPC zaregistroval metodu celého plánu a odmítl neplatný prázdný požadavek.
+[Konečná kvalifikace těchto tří balíčků](linux-upgrade-qa/qualification-final.json) dokládá skutečné přechody z veřejné 1.0.34 na konečné archivy 1.0.38. Staré GUI vybralo správný balíček přes izolovaný TLS přípravek. Stažené bajty odpovídaly přesnému archivu, proběhla instalace nebo výměna a zůstaly zachované šifrované klíče, jejich inode, adresa, kontakt i původní heslo. Nové GUI se odemklo a zůstalo běžet. Nový RPC zaregistroval metodu celého plánu a odmítl neplatný prázdný požadavek.
 
 [Konečná vizuální kontrola](linux-upgrade-qa/visual-review-final.json) váže skutečně prohlédnuté snímky nabídky aktualizace a odemčeného přehledu na konečné archivy a doklady přechodu. Po opravě přibalené dokumentace vznikly totožné snímky, jejichž shoda je doložená hashem. Neověřené offline částky jsou správně pomlčky se stavem ověřování. Původní runtime doklady obsahují historické `visual_review: pending`; dokončení dokládá tento pozdější záznam.
 
-AppImage bylo ověřeno rozbalením a spuštěním; FUSE se nezkoušelo. Testy použily prázdné syntetické peněženky a loopback síť. Nešlo o převod skutečných prostředků ani nový financovaný test desktopové migrace. [Veřejné stažení](linux-publication-receipt.json) a [živý aktualizační kanál](linux-shipping-feed-verification.json) jsou ověřené samostatně.
+AppImage bylo ověřeno rozbalením a spuštěním; FUSE se nezkoušelo. Testy použily prázdné syntetické peněženky a loopback síť. Nešlo o převod skutečných prostředků ani nový financovaný test desktopové migrace. [Konečné veřejné stažení všech čtyř balíčků](linux-publication-final-receipt.json) a [živý aktualizační kanál všech šesti platforem](linux-shipping-feed-final-verification.json) jsou ověřené samostatně.
+
+## Debian 13 — nový balíček a obnovený kanál
+
+[Samostatná kvalifikace](linux-build/debian13-review/qualification.json) váže nový DEB o 59 900 892 bajtech se SHA-256 `d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b` na přesné sestavení a 11 původních dokladů. Používá stejné ověřené GUI, nový RPC a přibalené Qt jako Ubuntu 22.04; aktualizovaný README je v CS/EN/DE. Původní označený RPC se neobnovoval ani nespouštěl.
+
+Skutečná instalace a přechod proběhly v samostatném Debianu 13 s GLIBC 2.41. Výchozím bodem byl veřejný přibalený Linux 1.0.34 nainstalovaný do této izolované instance, nikoli dřívější pozastavený Debian13 balíček. Staré GUI vybralo přesný nový Debian13 DEB, celý jej stáhlo, instalace zachovala šifrované klíče a jejich inode, adresu, kontakt i původní heslo. Nové GUI se odemklo; skutečné snímky nabídky a odemčeného přehledu prošly přímou vizuální kontrolou. Test použil prázdnou syntetickou peněženku a uzavřenou loopback síť.
+
+[Defender](linux-build/debian13-review/defender-rpc-scan.json) prověřil přesný nový RPC bez nálezu při zapnuté běžné ochraně a signaturách 1.465.30.0. [ClamAV RPC](linux-build/debian13-review/clamav-rpc-scan.json) i [celého DEB](linux-build/debian13-review/clamav-deb-scan.json) skončil bez nálezu s ověřenými podpisy databází. Jde o výsledky pro konkrétní bajty a verze skenerů; nepředstavují univerzální záruku. Finální [doklad publikace](linux-publication-final-receipt.json) potvrzuje obnovení Debian13 kanálu, nezměněné původní tři balíčky a pouze připojený čtvrtý řádek kontrolních součtů.
+
+## Windows — veřejné preview a rozsah ověření
+
+[Veřejný ZIP a manifest](windows-preview-manifest.json) připíná 123 236 914 bajtů a SHA-256 `5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa`. Balíček obsahuje společný zdroj 1.0.38, čerstvě sestavený odpovídající RPC pro celý migrační plán, aktuální README v CS/EN/DE a aktuální přehled změn. Starší verzované texty jsou výslovně historické.
+
+[Kvalifikace](windows-qa/windows-138-qualification.json) zahrnuje deset sad komponent, skutečnou úplnou aplikaci v izolovaném režimu zachycení rozvržení s vizuální kontrolou a skutečný offline přechod RPC 1.0.31 → 1.0.38 se zachováním testovací peněženky, hesla, adresy, kontaktu a klíčů. Původní 20sekundový limit jedné UI sady vypršel; nezměněná sada prošla při opakování za 7,41 sekundy. Defender přesné nové bajty neoznačil a ochrany zůstaly zapnuté.
+
+ZIP je nepodepsaný. Běžná aktualizace GUI přes prohlížeč, Mark-of-the-Web a Shell nebyla ověřena. Test rozvržení a offline RPC přechod se nevydávají za tento celý průchod. [Poznámky CZ/EN/DE](../../Windows-1.0.38-Release-Notes.md) popisují přesné meze preview. Veřejný updater nyní nabízí 1.0.38 také Windows; [skutečný shipping parser](linux-shipping-feed-final-verification.json) ověřil všech šest podporovaných kanálů a prázdný nepodporovaný kanál v CS/EN/DE.
 
 ## GitHub a meze vydání
 

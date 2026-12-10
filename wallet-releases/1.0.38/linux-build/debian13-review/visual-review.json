@@ -1,0 +1,16 @@
+{
+  "schema": "cath-debian13-138-visual-review-v1",
+  "status": "passed",
+  "method": "Direct view_image inspection of final Debian13 update-offer and unlocked screenshots.",
+  "screenshots": {
+    "update-offer.png": "fb16aa6a1bfb7c0f45c1616b5ebb49b0630ca104a647a3860ab40b9fc8c2b8dc",
+    "new-unlocked.png": "00ddae4b784ca09216b5a22020eb52473bc80df4b459e590fcd295b7a5764208"
+  },
+  "candidate_sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b",
+  "runtime_receipt_sha256": "88b3a2c306e43cbabe005fd01cc0e215e312bbd76982dbea6abca30d9268a4e5",
+  "observations": [
+    "The running 1.0.34 GUI offers 1.0.38 and the correct Debian13 download URL.",
+    "Installed 1.0.38 GUI is unlocked, shows compact total/regular/PQ layout and correct offline verification placeholders.",
+    "Small grey shield and lock control are visible; no clipping or rendering corruption in1180x780."
+  ]
+}

@@ -1,0 +1,291 @@
+[1/284] Automatic UIC for target cath_pq_release_schedule
+[2/284] Copying MobileSettings.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/MobileSettings.qml
+[3/284] Copying AdsPage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/AdsPage.qml
+[4/284] Copying Main.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/Main.qml
+[5/284] Copying BookButton.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/BookButton.qml
+[6/284] Copying BookField.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/BookField.qml
+[7/284] Copying NativePage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/NativePage.qml
+[8/284] Copying MiningPage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/MiningPage.qml
+[9/284] Copying NodePage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/NodePage.qml
+[10/284] Copying LocalExplorerPage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/LocalExplorerPage.qml
+[11/284] Copying SettingsPage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/SettingsPage.qml
+[12/284] Copying PostQuantumProtection.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/PostQuantumProtection.qml
+[13/284] Copying PostQuantumSetup.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/PostQuantumSetup.qml
+[14/284] Copying BiblePage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/BiblePage.qml
+[15/284] Copying LanguageSwitch.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/LanguageSwitch.qml
+[16/284] Copying BooksPage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/BooksPage.qml
+[17/284] Copying StakingPage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/StakingPage.qml
+[18/284] Copying ConfessionalPage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/ConfessionalPage.qml
+[19/284] Copying AltarPage.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/AltarPage.qml
+[20/284] Copying AltarSymbol.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/AltarSymbol.qml
+[21/284] Copying WalletBalanceOverview.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/WalletBalanceOverview.qml
+[22/284] Copying PostQuantumBadge.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/PostQuantumBadge.qml
+[23/284] Copying PostQuantumVisibility.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/PostQuantumVisibility.qml
+[24/284] Copying PostQuantumMigration.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/PostQuantumMigration.qml
+[25/284] Copying PostQuantumPayment.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/PostQuantumPayment.qml
+[26/284] Copying PostQuantumStake.qml to /work/cath138-nvva2xym/build-legacy/CathWallet/PostQuantumStake.qml
+[27/284] Copying assets/bible-cover.jpg to /work/cath138-nvva2xym/build-legacy/CathWallet/assets/bible-cover.jpg
+[28/284] Copying assets/devnet-summary.json to /work/cath138-nvva2xym/build-legacy/CathWallet/assets/devnet-summary.json
+[29/284] Copying assets/payment-demo.json to /work/cath138-nvva2xym/build-legacy/CathWallet/assets/payment-demo.json
+[30/284] Automatic MOC and UIC for target test-pq-migration-journal
+[31/284] Running qmlimportscanner for test-pq-dormant-ui
+[32/284] Running qmlimportscanner for cath-wallet
+[33/284] Building CXX object CMakeFiles/cath_pq_release_schedule.dir/cath_pq_release_schedule.cpp.o
+[34/284] Linking CXX static library libcath_pq_release_schedule.a
+[35/284] Automatic MOC and UIC for target test-pq-migration-scan
+[36/284] Building CXX object CMakeFiles/test-walletrelease.dir/tests/test_walletrelease.cpp.o
+[37/284] Automatic MOC and UIC for target test-pq-policy
+[38/284] Linking CXX executable test-walletrelease
+[39/284] Automatic MOC and UIC for target test-pq-payment-profile
+[40/284] Building CXX object CMakeFiles/test-pq-migration-journal.dir/test-pq-migration-journal_autogen/mocs_compilation.cpp.o
+[41/284] Automatic MOC and UIC for target test-pq-dormant-ui
+[42/284] Building CXX object CMakeFiles/test-pq-migration-journal.dir/pqjournal.cpp.o
+[43/284] Building CXX object CMakeFiles/test-pq-migration-scan.dir/test-pq-migration-scan_autogen/mocs_compilation.cpp.o
+[44/284] Building CXX object CMakeFiles/test-pq-migration-journal.dir/tests/test_pqjournal.cpp.o
+[45/284] Linking CXX executable test-pq-migration-journal
+[46/284] Building CXX object CMakeFiles/test-pq-migration-scan.dir/tests/test_pqmigrationscan.cpp.o
+[47/284] Building CXX object CMakeFiles/test-pq-policy.dir/test-pq-policy_autogen/mocs_compilation.cpp.o
+[48/284] Building CXX object CMakeFiles/test-pq-migration-scan.dir/pqmigrationscan.cpp.o
+[49/284] Building CXX object CMakeFiles/test-pq-policy.dir/tests/test_pqpolicy.cpp.o
+[50/284] Linking CXX executable test-pq-migration-scan
+[51/284] Linking CXX executable test-pq-policy
+[52/284] Building CXX object CMakeFiles/test-pq-payment-profile.dir/test-pq-payment-profile_autogen/mocs_compilation.cpp.o
+[53/284] Building CXX object CMakeFiles/test-pq-payment-profile.dir/tests/test_pqpayment_profile.cpp.o
+[54/284] Building CXX object CMakeFiles/test-pq-payment-profile.dir/pqpaymentv6.cpp.o
+[55/284] Building CXX object CMakeFiles/test-pq-payment-profile.dir/pqsetupcrypto.cpp.o
+[56/284] Building CXX object CMakeFiles/test-pq-payment-profile.dir/pqsetup.cpp.o
+[57/284] Running rcc for resource dormant_languages
+[58/284] Building CXX object CMakeFiles/test-pq-dormant-ui.dir/test-pq-dormant-ui_autogen/mocs_compilation.cpp.o
+[59/284] Building CXX object CMakeFiles/test-pq-payment-profile.dir/pqbackup.cpp.o
+[60/284] Linking CXX executable test-pq-payment-profile
+[61/284] Building CXX object CMakeFiles/test-pq-dormant-ui.dir/.qt/rcc/qrc_dormant_languages.cpp.o
+[62/284] Automatic MOC and UIC for target randomx
+[63/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/jit_compiler_x86.cpp.o
+[64/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/randomx_autogen/mocs_compilation.cpp.o
+[65/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/aes_hash.cpp.o
+[66/284] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/argon2_ref.c.o
+[67/284] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/argon2_ssse3.c.o
+[68/284] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/argon2_avx2.c.o
+[69/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/bytecode_machine.cpp.o
+[70/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/cpu.cpp.o
+[71/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/dataset.cpp.o
+[72/284] Building CXX object CMakeFiles/test-pq-dormant-ui.dir/tests/test_pq_dormant_ui.cpp.o
+[73/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/soft_aes.cpp.o
+[74/284] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/virtual_memory.c.o
+[75/284] Linking CXX executable test-pq-dormant-ui
+[76/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/vm_interpreted.cpp.o
+[77/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/allocator.cpp.o
+[78/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/instruction.cpp.o
+[79/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/assembly_generator_x86.cpp.o
+[80/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/randomx.cpp.o
+[81/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/vm_compiled.cpp.o
+[82/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/superscalar.cpp.o
+[83/284] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/argon2_core.c.o
+[84/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/blake2_generator.cpp.o
+[85/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/vm_interpreted_light.cpp.o
+[86/284] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/reciprocal.c.o
+[87/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/instructions_portable.cpp.o
+[88/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/virtual_machine.cpp.o
+[89/284] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/blake2/blake2b.c.o
+[90/284] Building C object vendor/randomx/CMakeFiles/randomx.dir/src/jit_compiler_x86_static.S.o
+[91/284] Automatic MOC and UIC for target ZXing
+[92/284] Building CXX object vendor/randomx/CMakeFiles/randomx.dir/src/vm_compiled_light.cpp.o
+[93/284] Linking CXX static library vendor/randomx/librandomx.a
+[94/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/Barcode.cpp.o
+[95/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/cmake_pch.hxx.gch
+[96/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/BarcodeFormat.cpp.o
+[97/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFModulusGF.cpp.o
+[98/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFDetector.cpp.o
+[99/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/ZXing_autogen/mocs_compilation.cpp.o
+[100/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFModulusPoly.cpp.o
+[101/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/BitMatrix.cpp.o
+[102/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/CharacterSet.cpp.o
+[103/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/BitMatrixIO.cpp.o
+[104/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/ECI.cpp.o
+[105/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/Content.cpp.o
+[106/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/Error.cpp.o
+[107/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/GTIN.cpp.o
+[108/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/ReadBarcode.cpp.o
+[109/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/WriteBarcode.cpp.o
+[110/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/Utf.cpp.o
+[111/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/BitArray.cpp.o
+[112/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/ZXingCpp.cpp.o
+[113/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/GenericGF.cpp.o
+[114/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/TextUtfEncoding.cpp.o
+[115/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/GenericGFPoly.cpp.o
+[116/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/BitSource.cpp.o
+[117/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/BinaryBitmap.cpp.o
+[118/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/GlobalHistogramBinarizer.cpp.o
+[119/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/GridSampler.cpp.o
+[120/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/ConcentricFinder.cpp.o
+[121/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/HRI.cpp.o
+[122/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/HybridBinarizer.cpp.o
+[123/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/PerspectiveTransform.cpp.o
+[124/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/ReedSolomonDecoder.cpp.o
+[125/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/MultiFormatReader.cpp.o
+[126/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/ResultPoint.cpp.o
+[127/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/TextDecoder.cpp.o
+[128/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/WhiteRectDetector.cpp.o
+[129/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/aztec/AZDecoder.cpp.o
+[130/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/aztec/AZDetector.cpp.o
+[131/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/aztec/AZReader.cpp.o
+[132/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/datamatrix/DMVersion.cpp.o
+[133/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/datamatrix/DMBitLayout.cpp.o
+[134/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/datamatrix/DMDataBlock.cpp.o
+[135/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/datamatrix/DMDecoder.cpp.o
+[136/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/datamatrix/DMReader.cpp.o
+[137/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/maxicode/MCBitMatrixParser.cpp.o
+[138/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/datamatrix/DMDetector.cpp.o
+[139/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/maxicode/MCReader.cpp.o
+[140/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODUPCEANCommon.cpp.o
+[141/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/maxicode/MCDecoder.cpp.o
+[142/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODCode128Patterns.cpp.o
+[143/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODCodabarReader.cpp.o
+[144/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODCode39Reader.cpp.o
+[145/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODCode93Reader.cpp.o
+[146/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODCode128Reader.cpp.o
+[147/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODDataBarCommon.cpp.o
+[148/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODDataBarReader.cpp.o
+[149/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODDataBarExpandedBitDecoder.cpp.o
+[150/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODDataBarLimitedReader.cpp.o
+/work/cath138-nvva2xym/source/wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarLimitedReader.cpp: In function ‘ZXing::OneD::DataBar::Character ZXing::OneD::ReadDataCharacter(const ZXing::PatternView&)’:
+/work/cath138-nvva2xym/source/wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarLimitedReader.cpp:62:83: note: ‘#pragma message: DataBarLimited not supported without std::span<> (c++20 feature)’
+   62 | #pragma message("DataBarLimited not supported without std::span<> (c++20 feature)")
+      |                                                                                   ^
+/work/cath138-nvva2xym/source/wallet/android/vendor/zxing-cpp/core/src/oned/ODDataBarLimitedReader.cpp:60:6: warning: unused variable ‘evnWidest’ [-Wunused-variable]
+   60 |  int evnWidest = 9 - oddWidest;
+      |      ^~~~~~~~~
+[151/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODDataBarExpandedReader.cpp.o
+[152/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODDXFilmEdgeReader.cpp.o
+[153/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODITFReader.cpp.o
+[154/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODMultiUPCEANReader.cpp.o
+[155/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/ZXBigInteger.cpp.o
+[156/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/oned/ODReader.cpp.o
+[157/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFBoundingBox.cpp.o
+[158/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFBarcodeValue.cpp.o
+[159/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFCodewordDecoder.cpp.o
+[160/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFDetectionResult.cpp.o
+[161/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFDetectionResultColumn.cpp.o
+[162/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFDecoder.cpp.o
+[163/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFReader.cpp.o
+[164/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRCodecMode.cpp.o
+[165/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRErrorCorrectionLevel.cpp.o
+[166/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/pdf417/PDFScanningDecoder.cpp.o
+[167/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRVersion.cpp.o
+[168/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRBitMatrixParser.cpp.o
+[169/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRDataBlock.cpp.o
+[170/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRDecoder.cpp.o
+[171/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRFormatInformation.cpp.o
+[172/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRReader.cpp.o
+[173/284] Building C object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/libzueci/zueci.c.o
+[174/284] Building CXX object vendor/zxing-cpp/core/CMakeFiles/ZXing.dir/src/qrcode/QRDetector.cpp.o
+[175/284] Linking CXX static library vendor/zxing-cpp/core/libZXing.a
+[176/284] Automatic MOC and UIC for target cath-address-qr
+[177/284] Building CXX object CMakeFiles/cath-address-qr.dir/cath-address-qr_autogen/mocs_compilation.cpp.o
+[178/284] Building CXX object CMakeFiles/cath-address-qr.dir/vendor/qrcodegen/QrCode.cpp.o
+[179/284] Building CXX object CMakeFiles/cath-address-qr.dir/addressqr.cpp.o
+[180/284] Linking CXX static library libcath-address-qr.a
+[181/284] Automatic MOC and UIC for target cath-wallet
+[182/284] Running rcc for resource cath_desktop_sound
+[183/284] Running rcc for resource pq_brand
+[184/284] Running rcc for resource qmake_CathWallet
+[185/284] Generating .rcc/qmlcache/cath-wallet_qmlcache_loader.cpp
+[186/284] Running AUTOMOC file extraction for target cath-wallet
+[187/284] Running moc --collect-json for target cath-wallet
+[188/284] Automatic QML type registration for target cath-wallet
+[189/284] Generating .rcc/qmlcache/cath-wallet_MobileSettings_qml.cpp
+[190/284] Running rcc for resource cath_languages
+[191/284] Generating .rcc/qmlcache/cath-wallet_AdsPage_qml.cpp
+[192/284] Generating .rcc/qmlcache/cath-wallet_BookButton_qml.cpp
+[193/284] Generating .rcc/qmlcache/cath-wallet_BookField_qml.cpp
+[194/284] Generating .rcc/qmlcache/cath-wallet_Main_qml.cpp
+[195/284] Generating .rcc/qmlcache/cath-wallet_MiningPage_qml.cpp
+[196/284] Generating .rcc/qmlcache/cath-wallet_NodePage_qml.cpp
+[197/284] Generating .rcc/qmlcache/cath-wallet_NativePage_qml.cpp
+[198/284] Generating .rcc/qmlcache/cath-wallet_LocalExplorerPage_qml.cpp
+[199/284] Generating .rcc/qmlcache/cath-wallet_PostQuantumProtection_qml.cpp
+[200/284] Generating .rcc/qmlcache/cath-wallet_SettingsPage_qml.cpp
+[201/284] Generating .rcc/qmlcache/cath-wallet_PostQuantumSetup_qml.cpp
+[202/284] Generating .rcc/qmlcache/cath-wallet_BiblePage_qml.cpp
+[203/284] Generating .rcc/qmlcache/cath-wallet_LanguageSwitch_qml.cpp
+[204/284] Generating .rcc/qmlcache/cath-wallet_BooksPage_qml.cpp
+[205/284] Generating .rcc/qmlcache/cath-wallet_StakingPage_qml.cpp
+[206/284] Generating .rcc/qmlcache/cath-wallet_ConfessionalPage_qml.cpp
+[207/284] Generating .rcc/qmlcache/cath-wallet_AltarSymbol_qml.cpp
+[208/284] Generating .rcc/qmlcache/cath-wallet_AltarPage_qml.cpp
+[209/284] Generating .rcc/qmlcache/cath-wallet_PostQuantumBadge_qml.cpp
+[210/284] Generating .rcc/qmlcache/cath-wallet_WalletBalanceOverview_qml.cpp
+[211/284] Generating .rcc/qmlcache/cath-wallet_PostQuantumVisibility_qml.cpp
+[212/284] Generating .rcc/qmlcache/cath-wallet_PostQuantumMigration_qml.cpp
+[213/284] Generating .rcc/qmlcache/cath-wallet_PostQuantumPayment_qml.cpp
+[214/284] Generating .rcc/qmlcache/cath-wallet_PostQuantumStake_qml.cpp
+[215/284] Running rcc for resource cath-wallet_raw_qml_0
+[216/284] Running rcc for resource cath_bible
+[217/284] Building CXX object CMakeFiles/cath-wallet.dir/cath-wallet_autogen/mocs_compilation.cpp.o
+[218/284] Building CXX object CMakeFiles/cath-wallet.dir/main.cpp.o
+[219/284] Building CXX object CMakeFiles/cath-wallet.dir/mobiletools.cpp.o
+[220/284] Building CXX object CMakeFiles/cath-wallet.dir/wallet.cpp.o
+[221/284] Building CXX object CMakeFiles/cath-wallet.dir/devwallet.cpp.o
+[222/284] Building CXX object CMakeFiles/cath-wallet.dir/walletcontacts.cpp.o
+[223/284] Building CXX object CMakeFiles/cath-wallet.dir/nativewallet.cpp.o
+[224/284] Building CXX object CMakeFiles/cath-wallet.dir/paymentvoice.cpp.o
+[225/284] Building CXX object CMakeFiles/cath-wallet.dir/walletads.cpp.o
+[226/284] Building CXX object CMakeFiles/cath-wallet.dir/nodebridge.cpp.o
+[227/284] Building CXX object CMakeFiles/cath-wallet.dir/preferences.cpp.o
+[228/284] Building CXX object CMakeFiles/cath-wallet.dir/desktopstartup.cpp.o
+[229/284] Building CXX object CMakeFiles/cath-wallet.dir/mining.cpp.o
+[230/284] Building CXX object CMakeFiles/cath-wallet.dir/confessional.cpp.o
+[231/284] Building CXX object CMakeFiles/cath-wallet.dir/embedded_miner.cpp.o
+[232/284] Building CXX object CMakeFiles/cath-wallet.dir/randomx_mobile.cpp.o
+[233/284] Building CXX object CMakeFiles/cath-wallet.dir/biblereader.cpp.o
+[234/284] Building CXX object CMakeFiles/cath-wallet.dir/walletbooks.cpp.o
+[235/284] Building CXX object CMakeFiles/cath-wallet.dir/walletupdates.cpp.o
+[236/284] Building CXX object CMakeFiles/cath-wallet.dir/pqstakejournal.cpp.o
+[237/284] Building CXX object CMakeFiles/cath-wallet.dir/pqstake.cpp.o
+[238/284] Building CXX object CMakeFiles/cath-wallet.dir/pqstakewire.cpp.o
+[239/284] Building CXX object CMakeFiles/cath-wallet.dir/pqpaymentv6.cpp.o
+[240/284] Building CXX object CMakeFiles/cath-wallet.dir/pqstatusbadge.cpp.o
+[241/284] Building CXX object CMakeFiles/cath-wallet.dir/pqpayment.cpp.o
+[242/284] Building CXX object CMakeFiles/cath-wallet.dir/pqmigration.cpp.o
+[243/284] Building CXX object CMakeFiles/cath-wallet.dir/pqjournal.cpp.o
+[244/284] Building CXX object CMakeFiles/cath-wallet.dir/pqmigrationscan.cpp.o
+[245/284] Building CXX object CMakeFiles/cath-wallet.dir/cathnode.cpp.o
+[246/284] Building CXX object CMakeFiles/cath-wallet.dir/localexplorer.cpp.o
+[247/284] Building CXX object CMakeFiles/cath-wallet.dir/pqsetup.cpp.o
+[248/284] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_cath_desktop_sound.cpp.o
+[249/284] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_pq_brand.cpp.o
+[250/284] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_cath_languages.cpp.o
+[251/284] Building CXX object CMakeFiles/cath-wallet.dir/cathpeer.cpp.o
+[252/284] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_qmake_CathWallet.cpp.o
+[253/284] Building CXX object CMakeFiles/cath-wallet.dir/cath-wallet_qmltyperegistrations.cpp.o
+[254/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_MobileSettings_qml.cpp.o
+[255/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_qmlcache_loader.cpp.o
+[256/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_AdsPage_qml.cpp.o
+[257/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_BookButton_qml.cpp.o
+[258/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_Main_qml.cpp.o
+[259/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_BookField_qml.cpp.o
+[260/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_MiningPage_qml.cpp.o
+[261/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_NativePage_qml.cpp.o
+[262/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_NodePage_qml.cpp.o
+[263/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_LocalExplorerPage_qml.cpp.o
+[264/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_SettingsPage_qml.cpp.o
+[265/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumProtection_qml.cpp.o
+[266/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumSetup_qml.cpp.o
+[267/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_LanguageSwitch_qml.cpp.o
+[268/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_BiblePage_qml.cpp.o
+[269/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_StakingPage_qml.cpp.o
+[270/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_BooksPage_qml.cpp.o
+[271/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_ConfessionalPage_qml.cpp.o
+[272/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_AltarPage_qml.cpp.o
+[273/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_AltarSymbol_qml.cpp.o
+[274/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_WalletBalanceOverview_qml.cpp.o
+[275/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumBadge_qml.cpp.o
+[276/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumVisibility_qml.cpp.o
+[277/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumMigration_qml.cpp.o
+[278/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumPayment_qml.cpp.o
+[279/284] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_cath-wallet_raw_qml_0.cpp.o
+[280/284] Building CXX object CMakeFiles/cath-wallet.dir/.rcc/qmlcache/cath-wallet_PostQuantumStake_qml.cpp.o
+[281/284] Building CXX object CMakeFiles/cath-wallet.dir/pqsetupcrypto.cpp.o
+[282/284] Building CXX object CMakeFiles/cath-wallet.dir/.qt/rcc/qrc_cath_bible.cpp.o
+[283/284] Building CXX object CMakeFiles/cath-wallet.dir/pqbackup.cpp.o
+[284/284] Linking CXX executable cath-wallet

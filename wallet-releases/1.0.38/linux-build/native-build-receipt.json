@@ -1,0 +1,14 @@
+{
+  "schema": "cath-linux138-native-build-v1",
+  "exit": 0,
+  "seconds": 475.7,
+  "source_base": "8a1c278a2c1eea36c8dbfd45bbbcaec1c37ecc03",
+  "patch_sha256": "eb57edf74d27f343a3eb638ceb16aaff8e7cf335a7f3b0d49ef435bfdcf2e045",
+  "log_sha256": "308450a803c2a3802d1ab968d06c9687131e98a05c56108e7c1882387b7c10af",
+  "network": "mainnet",
+  "pq_release_height": 4657,
+  "original_paths_private_bind_mounts": true,
+  "sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+  "bytes": 24393144,
+  "max_glibc": "2.30"
+}
