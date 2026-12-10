@@ -20,8 +20,8 @@ from accounting import Accounting, settle
 from epiphany import confirmed_epiphany
 from cath_networks import NETWORKS
 from cath_peer import GENESIS
-from htp import ALGORITHMS, CLASSIC_ALGORITHMS, ROUND_TIMEOUT
-from timeout_rounds import TimeoutRounds, PAIRS, lanes
+from htp import ALGORITHMS, CLASSIC_ALGORITHMS
+from timeout_rounds import TimeoutRounds, PAIRS, POOL_TIMEOUT_SECONDS, lanes
 from mana import DAY, Gate, Parish
 from native_pool import NativePool, MiningPlan, Member
 from receipts import ManaJob, Receipts, bind_job, receipt_matches_address
@@ -352,12 +352,14 @@ class PublicPool(NativePool):
         now=time.monotonic()
         if now < timing.next_refresh: return False
         timing.next_refresh=now+10
-        old=timing.plan
+        old,old_mask=timing.plan,timing.mask
         try:
             if timing.anchor!=tip.block_hash:
                 parent=rpc(self.daemon_port,"get_block_header_by_hash",{"hash":tip.block_hash},timeout=5)["block_header"]
                 if parent["hash"]!=tip.block_hash: raise SyncError("Timeout anchor changed")
-                timing.eligible_at=parent["timestamp"]+ROUND_TIMEOUT
+                # Pool scheduling is separate from the historical consensus
+                # minimum, which also participates in difficulty replay.
+                timing.eligible_at=parent["timestamp"]+POOL_TIMEOUT_SECONDS
                 timing.anchor=tip.block_hash
             stamp=int(time.time())
             if stamp < timing.eligible_at: return False
@@ -371,7 +373,18 @@ class PublicPool(NativePool):
                     raise SyncError("Timeout job violates parent timing or lane target")
                 timing.mask,timing.plan=mask,fresh
         except (OSError,SyncError,ValueError,KeyError,TypeError):
-            timing.mask,timing.plan=7,None
+            # A transient template RPC failure must not throw away a validated
+            # same-anchor pair and redirect its miners to a different mask.
+            if (old is not None and old.anchor==tip.block_hash==self.plan.anchor
+                    and old.independent_lane_timing and timing.eligible_at is not None
+                    and old.timestamp>=timing.eligible_at
+                    and all(member.target==self.plan.members[name].target
+                            for name,member in old.members.items())):
+                timing.mask,timing.plan=old_mask,old
+                timing._selection_anchor,timing._selected_mask=old.anchor,old_mask
+            else:
+                timing.mask,timing.plan=7,None
+                timing._selection_anchor,timing._selected_mask=None,None
         return old!=timing.plan
 
     def refresh_lane_jobs(self, tip):
@@ -742,7 +755,11 @@ class PublicPool(NativePool):
                         save_web(feed,dict(mode=mode,network=self.network.wire_name,genesis=self.seed,observed_until=now,
                                  tip=self.plan.anchor if self.plan else None,holiday_event=self.holiday_event if self.plan else None,
                                  ready=self.plan is not None,windows=recent,algorithms=status["algorithms"],
-                                 processing_worker=self.processing_status()))
+                                 processing_worker=self.processing_status(),
+                                 htp_scheduler=dict(timeout_seconds=POOL_TIMEOUT_SECONDS,
+                                     eligible_at=self.timeout.eligible_at,
+                                     active_mask=self.timeout.mask if self.timeout.plan else 7,
+                                     active_lanes=list(self.timeout.plan.members) if self.timeout.plan else list(ALGORITHMS))))
                         if getattr(self, "dashboard", None) and self.plan:
                             self.dashboard.publish(now,self.plan.members["sha256d"].height-1,self.sessions)
                     self.book.db.execute("DELETE FROM observations WHERE minute<?",((now-31622400)//60,))
@@ -755,5 +772,3 @@ class PublicPool(NativePool):
             pending=self._proof_submission
             if pending is not None:
                 await asyncio.gather(pending[2],return_exceptions=True)
-
-
