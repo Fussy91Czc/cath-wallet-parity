@@ -1,0 +1,18 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/mnt/d/LajkTo/Dev/CATH-Android-137-QA-yosluic6/tmp-signing -XX:-UsePerfData
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=CATH Wallet Development
+Signer #1 certificate SHA-256 digest: d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb
+Signer #1 certificate SHA-1 digest: 2011c31beed6e5494f13f9e892fa37bf6a5458f7
+Signer #1 certificate MD5 digest: 6cb989d1918ca08d66dccfa8f41bedd4
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 189b29bd13293b8590201d7efbbb38def5eb388f22ca4fb00b64287f17f620fb
+Signer #1 public key SHA-1 digest: c6451d7482f4eec1e798b5cafd42cade35139818
+Signer #1 public key MD5 digest: 266facf7bad3f295b8a5f3f3f551445e

@@ -1,0 +1,115 @@
+{
+  "checked_at_utc": "2026-12-10T12:41:18.462181+00:00",
+  "source_commit": "15ebd0f2cc4e15848db4ed60a166a5db1e70b67c",
+  "selector_sha256": "d3ddf8cefaa502b77f354a6897de1fb1d9513098d0de17a6d6b9d7052cb6bc76",
+  "shipping_header_sha256": "07d0656da3a3d287a0439b986ea35fdcd1f44de58239e6d77af4817261420984",
+  "same_shipping_parser": true,
+  "channels": {
+    "cs": {
+      "http_status": 200,
+      "html_sha256": "d81c5e4739f8fada612a294cc8114c23f99d686b4eef38f7d2f924e4011e07fb",
+      "result": {
+        "Android": {
+          "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.37.apk",
+          "version": "1.0.37"
+        },
+        "AppImage": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+          "version": "1.0.34"
+        },
+        "Debian11": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "version": "1.0.34"
+        },
+        "Debian13": {
+          "path": "",
+          "version": null
+        },
+        "Ubuntu22": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+          "version": "1.0.34"
+        },
+        "Unsupported": {
+          "path": "",
+          "version": null
+        },
+        "Windows": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+          "version": "1.0.31"
+        }
+      },
+      "exit": 0
+    },
+    "en": {
+      "http_status": 200,
+      "html_sha256": "d813fa75b013743045d3f13a106c0d26e69a8e365d4e02b5ee1b54f756524f25",
+      "result": {
+        "Android": {
+          "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.37.apk",
+          "version": "1.0.37"
+        },
+        "AppImage": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+          "version": "1.0.34"
+        },
+        "Debian11": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "version": "1.0.34"
+        },
+        "Debian13": {
+          "path": "",
+          "version": null
+        },
+        "Ubuntu22": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+          "version": "1.0.34"
+        },
+        "Unsupported": {
+          "path": "",
+          "version": null
+        },
+        "Windows": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+          "version": "1.0.31"
+        }
+      },
+      "exit": 0
+    },
+    "de": {
+      "http_status": 200,
+      "html_sha256": "c642b46f4d1b74c6b62494d61e40139fc815627ebd71787c946cf7228401c465",
+      "result": {
+        "Android": {
+          "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.37.apk",
+          "version": "1.0.37"
+        },
+        "AppImage": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-x86_64.AppImage",
+          "version": "1.0.34"
+        },
+        "Debian11": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "version": "1.0.34"
+        },
+        "Debian13": {
+          "path": "",
+          "version": null
+        },
+        "Ubuntu22": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.34-Ubuntu22.04-amd64.deb",
+          "version": "1.0.34"
+        },
+        "Unsupported": {
+          "path": "",
+          "version": null
+        },
+        "Windows": {
+          "path": "/cath/downloads/CATH-Wallet-1.0.31-Windows-x64.zip",
+          "version": "1.0.31"
+        }
+      },
+      "exit": 0
+    }
+  },
+  "passed": true
+}

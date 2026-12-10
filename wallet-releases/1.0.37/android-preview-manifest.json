@@ -1,0 +1,85 @@
+{
+  "schema": "cath-android-137-preview-v1",
+  "repository": "Fussy91Czc/cath-wallet-parity",
+  "version": "1.0.37",
+  "tag": "cath-wallet-android-v1.0.37-preview",
+  "prerelease": true,
+  "make_latest": false,
+  "latest_stable_must_remain": "cath-wallet-v1.0.27",
+  "artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.37.apk",
+    "bytes": 47112369,
+    "sha256": "0cc5a71feda702aa5aec912577176de51092ad9ce39dd95b97f5a2a5b607301d",
+    "checksums_name": "CATH-Wallet-Android-arm64-1.0.37-SHA256SUMS.txt",
+    "public_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.37.apk"
+  },
+  "android": {
+    "package": "eu.lajkto.cathwallet",
+    "version_name": "1.0.37",
+    "version_code": 137,
+    "publisher_certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "source": {
+    "commit": "15ebd0f2cc4e15848db4ed60a166a5db1e70b67c",
+    "files": 622,
+    "manifest_sha256": "fc069716c8548e2d91a817d6e99523517c09a3cb4129b78a9175fd832b18aae6"
+  },
+  "evidence": {
+    "build": {
+      "path": "wallet-releases/1.0.37/android-build.json",
+      "sha256": "c0bb299c9356b1724f97b8fbbbc9966e0bcac72101d56c641b6abaf448be5985"
+    },
+    "regression": {
+      "path": "wallet-releases/1.0.37/regression-tests.json",
+      "sha256": "af863c5193f99d37fbf469e129a732385e1ee76dc66fba70bd987f3c91359c7e"
+    },
+    "upgrade": {
+      "path": "wallet-releases/1.0.37/release-install-gate.json",
+      "sha256": "4aba886406da51696e0b0d3be0396fec3f35e269d4d3b310f7039ffa93239622"
+    },
+    "funded": {
+      "path": "wallet-releases/1.0.37/funded-e2e-result.json",
+      "sha256": "998bdb41a62e47c033dd249e5a5f9c168da588c81ff2d9aa01abaf3159814486"
+    },
+    "publication": {
+      "path": "wallet-releases/1.0.37/publication-receipt.json",
+      "sha256": "b5225f6c8d818b33885111cfe51d671170cea80f042d5581b53fe4d8fe7bda74"
+    },
+    "feed": {
+      "path": "wallet-releases/1.0.37/shipping-feed-verification.json",
+      "sha256": "3a1fccd1fc2b9dfe291acd4697c569493605bfe16c1ca9c93ccce1be11c9696b"
+    }
+  },
+  "qualification": {
+    "status": "passed",
+    "build_review": "passed",
+    "regression_review": "passed",
+    "upgrade_review": "passed",
+    "funded_review": "passed",
+    "reviewer": "ChatGPT /root",
+    "physical_device_test": false,
+    "updater_http_flow_retested": false,
+    "visual_review": {
+      "reviewer": "ChatGPT /root",
+      "scope": "Version and unlocked navigation confirmed in both original screenshots; shared emulator diagonal rendering artifacts remain, so this is not physical-device rendering qualification.",
+      "old36_sha256": "15bf478b07d577a05f0940016763879897c12c6215ae4c310032165cca3077ca",
+      "new37_sha256": "19a97195e3432797ee4e46af715ebb06f4674463247c41ef597a6d158080e2b2"
+    }
+  },
+  "license": {
+    "path": "LICENSE",
+    "asset_name": "CATH-Wallet-LICENSE.txt",
+    "sha256": "b83af3a1c567ec82f50432281812897e7c6f982d4a0188cc6fbecd3e1441eb2b"
+  },
+  "distribution": {
+    "mode": "android_preview",
+    "feed_changed_by_mirror_workflow": false,
+    "windows_channel": "1.0.31",
+    "linux_channels": "1.0.34",
+    "debian13_hold_retained": true
+  },
+  "release_notes": {
+    "path": "Android-1.0.37-Release-Notes.md",
+    "status": "ready"
+  }
+}

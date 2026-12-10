@@ -1,0 +1,50 @@
+{
+  "schema": "cath-android-137-regression-v1",
+  "source_commit": "15ebd0f2cc4e15848db4ed60a166a5db1e70b67c",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "migration-controller",
+      "exit_code": 0,
+      "log_sha256": "7b4067c0bc2b074e05ad5ae6d54d85740880490faf2efea39248cae10ffd133f"
+    },
+    {
+      "name": "migration-journal",
+      "exit_code": 0,
+      "log_sha256": "ea3968c9197cf120b992640d63e4821587948b290e4fc4b2c430aaf4b04dcb2b"
+    },
+    {
+      "name": "qml-three-languages",
+      "exit_code": 0,
+      "log_sha256": "54ba50e5466470b49126cbd02d6a056411b068c73cbea7aaf94a3dd15cfe2cb7"
+    },
+    {
+      "name": "real-funded-two-node-migration",
+      "exit_code": 0,
+      "receipt_sha256": "998bdb41a62e47c033dd249e5a5f9c168da588c81ff2d9aa01abaf3159814486",
+      "checks": 33
+    },
+    {
+      "name": "linked-native-linux",
+      "exit_code": 0,
+      "receipt_sha256": "db047a51bbe40ed845674dd628051aa9ce780db8c9d30d0e60203e1480445b46",
+      "artifact_sha256": "d70743f42bc8e7904de0b3454701440621134d9cac0cb5e63378a6e954d2fdcd"
+    },
+    {
+      "name": "linked-native-android",
+      "exit_code": 0,
+      "receipt_sha256": "e8d2650e761665a058effa80c8fe69c14c5e3a078e1ebe3488bcecb37563d62d",
+      "artifact_sha256": "a525614da9ce492f5f08a8325a297958d0e4140e21d175705f2a611b8792231f"
+    },
+    {
+      "name": "linked-native-early",
+      "exit_code": 0,
+      "receipt_sha256": "f29f140b048e7c3f2a96660eb02e0b10b5954532948edd5b9a195b3006ae9eeb",
+      "artifact_sha256": "c8cff8a9b2c225c3e4dff00b1a3ee8ebdfb7873c8e2dc2d95497ddcd45e16d57"
+    }
+  ],
+  "scope": "isolated synthetic wallets and separate early-QA genesis; no real user wallet",
+  "limitations": [
+    "One existing journal disk-full test skipped. Actual Android install still required."
+  ]
+}

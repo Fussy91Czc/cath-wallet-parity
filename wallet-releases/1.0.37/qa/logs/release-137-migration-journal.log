@@ -1,0 +1,19 @@
+********* Start testing of JournalTest *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : JournalTest::initTestCase()
+PASS   : JournalTest::budgetAndApproval()
+PASS   : JournalTest::isolatedAndAtomic()
+PASS   : JournalTest::canonicalProgressAndStop()
+PASS   : JournalTest::processDeathBeforeAndDuringQueue()
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(active-exhausted)
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(paused)
+PASS   : JournalTest::separateConsentPreservesOriginalBudget(stopped)
+PASS   : JournalTest::newConsentRejectsStopRaceAndInvalidLimits()
+PASS   : JournalTest::newConsentRejectsAggregateOverflow()
+PASS   : JournalTest::replacementConsentNeverRevivesHistoricalWireOrUnusedAllowance()
+PASS   : JournalTest::malformedV2ConsentFailsClosed()
+SKIP   : JournalTest::fullFilesystemKeepsOriginal() Supply an isolated small test filesystem for the ENOSPC regression
+   Loc: [/home/sentinelx/lajkto-engine/cath-pq-plan137-kbal_bie/qt-source/wallet/android/tests/test_pqjournal.cpp(374)]
+PASS   : JournalTest::cleanupTestCase()
+Totals: 13 passed, 0 failed, 1 skipped, 0 blacklisted, 549ms
+********* Finished testing of JournalTest *********
