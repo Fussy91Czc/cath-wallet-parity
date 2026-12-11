@@ -1,0 +1,81 @@
+{
+  "schema": "cath-android-install-smoke-v1",
+  "result": "passed",
+  "checks": [
+    {
+      "id": "old39_installed",
+      "status": "pass"
+    },
+    {
+      "id": "new40_installed",
+      "status": "pass",
+      "installed_apk_sha256": "0e46b21349bd799a3876db0258a65685410121fe90f3d1beba910a325fb85293"
+    },
+    {
+      "id": "install_identity_preserved",
+      "status": "pass",
+      "fields": [
+        "uid",
+        "path",
+        "firstInstallTime"
+      ]
+    },
+    {
+      "id": "encrypted_wallet_preserved_before_open",
+      "status": "pass",
+      "keys_hash_inode_bytes_equal": true
+    },
+    {
+      "id": "original_password_address_contact",
+      "status": "pass",
+      "same_address": true,
+      "same_self_contact": true,
+      "zero_funds": true
+    },
+    {
+      "id": "actual_gui_unlock",
+      "status": "pass",
+      "foreground_activity": "eu.lajkto.cathwallet/.CathActivity",
+      "overview_tabs_visible": true
+    },
+    {
+      "id": "guest_cleanup",
+      "status": "pass",
+      "test_app_removed": true,
+      "owned_emulator_stopped": true,
+      "host_trust_changed": false,
+      "shared_sdk_changed": false
+    }
+  ],
+  "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+  "new_artifact": {
+    "name": "CATH-Wallet-Android-arm64-1.0.40.apk",
+    "bytes": 47153329,
+    "sha256": "0e46b21349bd799a3876db0258a65685410121fe90f3d1beba910a325fb85293",
+    "package": "eu.lajkto.cathwallet",
+    "version_code": 140,
+    "version_name": "1.0.40",
+    "min_sdk": 26,
+    "target_sdk": 34,
+    "abi": "arm64-v8a",
+    "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb",
+    "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+    "build_receipt_sha256": "d283089c6ae9c3cc1275d89fa5e7f6661fcffcf3a9ffe5856856cd1362b75cc3"
+  },
+  "old_artifact": {
+    "package": "eu.lajkto.cathwallet",
+    "version_name": "1.0.39",
+    "version_code": 139,
+    "sha256": "58f3d3948771ca95b57ee9cfb26daafa8c5f5e4dcc31e1d96de117ccc5b1bb9e",
+    "bytes": 47149233
+  },
+  "scope": {
+    "empty_wallet": true,
+    "physical_device": false,
+    "user_wallet_access": false,
+    "updater_http_flow_retested": false,
+    "guest_network_egress_blocked": true
+  },
+  "raw_receipt_sha256": "aad56eeeb590437548cb4290a1ff887e87f2e9770b6e2c54a21ab43650d14761",
+  "controller_exit": 0
+}
