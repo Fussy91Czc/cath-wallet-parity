@@ -1,0 +1,29 @@
+{
+  "version": "1.0.40",
+  "passed": true,
+  "tests": [
+    {
+      "width": 390,
+      "requested_locale": "cs",
+      "exit": 0,
+      "images": 3,
+      "error": null
+    },
+    {
+      "width": 900,
+      "requested_locale": "en",
+      "exit": 0,
+      "images": 3,
+      "error": null
+    },
+    {
+      "width": 1100,
+      "requested_locale": "de",
+      "exit": 0,
+      "images": 3,
+      "error": null
+    }
+  ],
+  "ui_languages_passed": true,
+  "scope": "isolated Qt app layout, no production key or funds"
+}
