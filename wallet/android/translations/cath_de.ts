@@ -4980,6 +4980,46 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Uzel právě přijal nový blok. Znovu ověřuji předchozí převody bez odesílání.</source>
             <translation>Der Knoten hat einen neuen Block empfangen. Frühere Übertragungen werden ohne Senden erneut geprüft.</translation>
         </message>
+        <message>
+            <source>Uložený migrační plán nelze bezpečně načíst. Nevytvářej nový klíč ani novou peněženku. Další převody byly zablokovány.</source>
+            <translation>Der gespeicherte Migrationsplan kann nicht sicher gelesen werden. Keine neue Wallet und keinen neuen Schlüssel anlegen. Weitere Überweisungen sind gesperrt.</translation>
+        </message>
+        <message>
+            <source>Uložený schválený plán: %1 transakcí. Před pokračováním znovu ověřím podpis, dřívější bloky a zůstatek. Nemusíš schvalovat každou dávku.</source>
+            <translation>Gespeicherter genehmigter Plan: %1 Transaktionen. Vor der Fortsetzung werden Signatur, bisherige Blöcke und Guthaben geprüft. Nicht jede Teilzahlung muss erneut genehmigt werden.</translation>
+        </message>
+        <message>
+            <source>Pokračovat ve schváleném plánu</source>
+            <translation>Genehmigten Plan fortsetzen</translation>
+        </message>
+        <message>
+            <source>Zrušit zbývající plán</source>
+            <translation>Verbleibenden Plan abbrechen</translation>
+        </message>
+        <message>
+            <source>Každá transakce má nejvýše 16 vstupů. Celý schválený plán se bezpečně ukládá. Po uspání nebo zamknutí lze navázat bez opakovaného schvalování každé dávky. Další převod následuje až po ověření předchozího.</source>
+            <translation>Jede Transaktion hat höchstens 16 Eingänge. Der gesamte genehmigte Plan wird sicher gespeichert. Nach Standby oder Sperren kann ohne erneute Bestätigung jeder Teilzahlung fortgesetzt werden. Die nächste Übertragung erfolgt erst nach Prüfung der vorherigen.</translation>
+        </message>
+        <message>
+            <source>Po potvrzení každé transakce pokračuji na další dávku. Uspání nebo zamknutí neschová schválený plán; po odemčení jej lze bezpečně obnovit.</source>
+            <translation>Nach jeder Bestätigung wird die nächste Teilzahlung fortgesetzt. Standby oder Sperren löscht den genehmigten Plan nicht; nach dem Entsperren kann er sicher fortgesetzt werden.</translation>
+        </message>
+        <message>
+            <source>Podepsaný plán byl obnoven. Znovu ověřuji bloky; nevytvářím nové převody ani poplatky.</source>
+            <translation>Der signierte Plan wurde wiederhergestellt. Blöcke werden erneut geprüft; keine neuen Übertragungen oder Gebühren werden erstellt.</translation>
+        </message>
+        <message>
+            <source>Uložený plán nejde bezpečně přečíst nebo vymazat. Další odesílání je zablokováno.</source>
+            <translation>Der gespeicherte Plan kann nicht sicher gelesen oder gelöscht werden. Weitere Übertragungen sind gesperrt.</translation>
+        </message>
+        <message>
+            <source>Všechny potvrzené transakce schváleného plánu jsou hotové, ale zbývající část zadané částky nebyla součástí plánu. Pro ni je nutné schválit nový plán.</source>
+            <translation>Alle bestätigten Transaktionen des genehmigten Plans sind abgeschlossen, aber ein Teil des angeforderten Betrags war nicht enthalten. Für den Rest ist ein neuer Plan nötig.</translation>
+        </message>
+        <message>
+            <source>Všechny transakce schváleného plánu jsou potvrzené. Uložený plán byl bezpečně uzavřen.</source>
+            <translation>Alle Transaktionen des genehmigten Plans sind bestätigt. Der gespeicherte Plan wurde sicher abgeschlossen.</translation>
+        </message>
 </context>
     <context>
         <name>PostQuantumPayment</name>

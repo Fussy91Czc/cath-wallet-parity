@@ -1,3 +1,12 @@
+## 1.0.39 — rozpracovaná oprava dokončení migračního plánu
+- Odstraněno automatické zahození schváleného plánu při přepnutí Androidu na pozadí.
+- Schválené podepsané transakce se před prvním odesláním atomicky ukládají do soukromých dat aktivní peněženky, bez seedu a privátních klíčů.
+- Po restartu nebo zamknutí lze navázat na přesně stejný plán bez nového schvalování každé dávky. Je nutné odemknout původní peněženku; podpis původního plánu a již potvrzené transakce se znovu ověří.
+- Zrušení a zastavení blokují další odesílání; nejisté odeslání se znovu automaticky neprovádí. Neúplný plán není označen za kompletní migraci.
+- Starší plány vytvořené ve verzi 1.0.38 nebyly uloženy: pro zbývající prostředky je potřeba nový schválený plán jednou.
+- Blockchain, genesis, staking i limit 16 vstupů na transakci zůstávají nedotčeny.
+- Toto je zatím zdrojový kandidát. Vydání APK a platformových balíčků vyžaduje samostatné dokončení testů, podpisu a aktualizačního kanálu.
+
 ## 1.0.38 · Kandidát: přehled bez technických odstavců
 
 - Společný přehled pro Android a desktop zobrazuje celkem, běžný zůstatek, běžnou částku k odeslání (je-li aktuálně ověřená) a PQ prostředky. Stav převodu je krátký.

@@ -5,6 +5,7 @@
 #include "cathnetwork.h"
 #include "pqpolicy.h"
 #include "pqmigrationscan.h"
+#include "pqapprovedplan.h"
 #include "vendor/amount_format.h"
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -94,6 +95,7 @@ void PqMigration::syncSession()
     ++serial; busy=false; statusOnly=false; previousConfirmed=false; newBatch=false; offer.reset();
     if (changedIdentity) { checkedBlocks.clear();pinnedTip.clear();clearScan();confirmedProgress.clear();lastTxid.clear(); }
     address=a;owner=o;visibility=v;endpoint=e;currentFresh=verified;
+    refreshSavedPlanFlag();
     Snapshot disk;
     const auto result=(a.isEmpty() || o.isEmpty()) ? j::Result::Empty : journal().read(disk);
     hasApproval=result==j::Result::Ok;
@@ -158,8 +160,8 @@ QVariantMap PqMigration::view() const
 {
     QVariantMap v{{"networkLab",cath_mainnet::pq_lab},{"activationHeight",qint64(cath_mainnet::pq_change_height)},{"state",state},{"publicChoice",visibility=="public"},{"owner",owner},{"busy",busy},
         {"eligible",eligible()},{"canReadStatus",canReadStatus()},{"hasDraft",offer.has_value()},{"checkingStatus",statusOnly},{"lastTxid",lastTxid},{"stopFailed",stopFailed},{"verifiedNow",currentFresh},
-        {"newBatch",newBatch},{"canStartNewBatch",!activePlan() && readiness().isEmpty() && hasApproval && previousConfirmed && !offer && !newBatch && !stopFailed},
-        {"readiness",readiness()},{"canPreview",!activePlan() && readiness().isEmpty() && !stopFailed && !offer &&
+        {"newBatch",newBatch},{"canStartNewBatch",!savedPlanAvailable && !savedPlanCorrupt && !activePlan() && readiness().isEmpty() && hasApproval && previousConfirmed && !offer && !newBatch && !stopFailed},
+        {"readiness",readiness()},{"canPreview",!savedPlanAvailable && !savedPlanCorrupt && !activePlan() && readiness().isEmpty() && !stopFailed && !offer &&
             ((!hasApproval && !stopped && !paused) || (hasApproval && newBatch && previousConfirmed))},
         {"canApprove",!planRunning && !planning && readiness().isEmpty() && !stopFailed && (!hasApproval || newBatch) &&
             ((!stopped && !paused) || newBatch) && offer.has_value()},{"approved",hasApproval},{"stopped",stopped},{"paused",paused},
@@ -167,6 +169,12 @@ QVariantMap PqMigration::view() const
         {"entrySession",address+u'\n'+owner+u'\n'+endpoint},
         {"pqTotal",chainTotal},{"pqAvailable",chainAvailable},{"scanTip",scanTip},{"completed",confirmedProgress},
         {"maxSource",printAmount(budget.maxSource)},{"maxFee",printAmount(budget.maxFee)}};
+    v.insert("savedPlanAvailable",savedPlanAvailable);
+    v.insert("savedPlanCorrupt",savedPlanCorrupt);
+    v.insert("savedPlanCount",savedPlanCount);
+    v.insert("canResumePlan",savedPlanAvailable && !activePlan() && !busy &&
+        !stopped && !paused && eligible() && wallet.syncReady() && !wallet.busy() &&
+        wallet.pending.isEmpty() && !wallet.pqStakeExclusive());
     v.insert("planActive",activePlan());v.insert("planReview",planReview);v.insert("planRunning",planRunning);v.insert("planning",planning);
     if(activePlan()) {
         v.insert("planCount",qint64(plan.batches.size()));v.insert("planQueued",qint64(planNext));
@@ -328,7 +336,7 @@ void PqMigration::inspect(quint64 id,const Signed &tx,std::function<void()> next
 }
 void PqMigration::startNewBatch()
 {
-    if (activePlan() || busy || offer || !hasApproval || !previousConfirmed || newBatch || stopFailed) return;
+    if (savedPlanAvailable || activePlan() || busy || offer || !hasApproval || !previousConfirmed || newBatch || stopFailed) return;
     if (!readiness().isEmpty() || !eligible()) {emit changed();return;}
     Snapshot disk;
     if (journal().read(disk)!=j::Result::Ok || disk.entries.isEmpty()) {setState("journal");return;}
@@ -348,7 +356,7 @@ void PqMigration::previewPlan(const QString &sourceLimit,const QString &feeLimit
 }
 void PqMigration::previewInternal(const QString &sourceLimit,const QString &feeLimit,bool acknowledged,bool wholePlan)
 {
-    if (activePlan() || busy || stopFailed || offer || !acknowledged ||
+    if (savedPlanAvailable || activePlan() || busy || stopFailed || offer || !acknowledged ||
         (hasApproval ? (!newBatch || !previousConfirmed) : (stopped || paused))) return;
     if (!readiness().isEmpty() || !eligible()) {emit changed();return;}
     const auto a=coins(sourceLimit), f=coins(feeLimit);
@@ -385,15 +393,121 @@ void PqMigration::prepare(quint64 id,Budget requested,bool historicalProof)
             inspect(id,tx,[this,tx]{offer=tx;busy=false;setState("review");});
         });
 }
+cath_pq_journal::Scope PqMigration::planScope()const
+{
+    return {address,genesis,owner};
+}
+void PqMigration::refreshSavedPlanFlag()
+{
+    cath_pq_approved::Saved saved;
+    const auto code = cath_pq_approved::read(wallet.dir,planScope(),saved);
+    savedPlanAvailable = code==cath_pq_approved::Result::Ok;
+    savedPlanCorrupt = !address.isEmpty() && code!=cath_pq_approved::Result::Missing &&
+        code!=cath_pq_approved::Result::Ok;
+    savedPlanCount = savedPlanAvailable ? int(saved.plan.batches.size()) : 0;
+    if(savedPlanCorrupt)state="plan_corrupt";
+}
+bool PqMigration::discardSavedPlan()
+{
+    if(!savedPlanAvailable)return true;
+    const auto code=cath_pq_approved::discard(wallet.dir,planScope());
+    if(code!=cath_pq_approved::Result::Ok)return false;
+    savedPlanAvailable=false;savedPlanCorrupt=false;savedPlanCount=0;
+    return true;
+}
 void PqMigration::clearPlan()
 {
-    planning=planReview=planRunning=false;planNext=planBaseCount=planConfirmed=0;planSyncWaits=0;planBaseIds.clear();plan={};
+    // Do not discard signed consent or unsent pre-approved transactions when
+    // Android removes the activity, privacy-locks, or kills this Qt process.
+    planning=planReview=planRunning=false;planNext=planBaseCount=planConfirmed=0;
+    planSyncWaits=0;planBaseIds.clear();plan={};
 }
 void PqMigration::cancelPlan()
 {
-    if(!activePlan())return;
+    if(!activePlan()&&!savedPlanAvailable)return;
+    const bool running=planRunning;
     clearPlan();++serial;busy=false;statusOnly=false;newBatch=false;offer.reset();
+    if(running||savedPlanAvailable) {
+        const auto result=journal().stop();
+        if(result!=j::Result::Ok && result!=j::Result::Stopped && result!=j::Result::Empty) {
+            stopFailed=true;stopped=true;setState("stop_error");return;
+        }
+        stopped=true;
+    }
+    if(!discardSavedPlan()){setState("plan_corrupt");return;}
     setState("plan_cancelled");
+}
+void PqMigration::applicationReturned()
+{
+    // An activity transition is not permission to erase a user's already
+    // signed plan. Re-evaluate the chain only when we are actively running it.
+    if(planRunning&&!busy)
+        QTimer::singleShot(0,this,&PqMigration::advancePlan);
+}
+void PqMigration::resumeApprovedPlan()
+{
+    if(activePlan()||busy||stopped||paused||!eligible()||
+       !wallet.syncReady()||wallet.busy()||!wallet.pending.isEmpty()||
+       wallet.pqStakeExclusive()||!savedPlanAvailable)return;
+    cath_pq_approved::Saved saved;
+    if(cath_pq_approved::read(wallet.dir,planScope(),saved)!=cath_pq_approved::Result::Ok){
+        setState("plan_corrupt");return;
+    }
+    Snapshot disk;
+    const auto jr=journal().read(disk);
+    if(jr!=j::Result::Ok&&jr!=j::Result::Empty){setState("journal");return;}
+    const bool first=jr==j::Result::Empty;
+    if((first&&!saved.baseIds.isEmpty()) ||
+       (!first&&(disk.control!=j::Control::Active ||
+        disk.entries.size()<saved.baseIds.size() ||
+        disk.entries.size()>saved.baseIds.size()+saved.plan.batches.size()))){
+        setState("plan_error");return;
+    }
+    for(qsizetype i=0;i<saved.baseIds.size();++i)
+        if(disk.entries[i].tx.txid!=saved.baseIds[i]){setState("plan_error");return;}
+    const qsizetype next=disk.entries.size()-saved.baseIds.size();
+    for(qsizetype i=0;i<next;++i){
+        const auto &onChain=disk.entries[saved.baseIds.size()+i].tx;
+        const auto &expected=saved.plan.batches[i].tx;
+        if(!same(onChain,expected)||onChain.blob!=expected.blob) {
+            setState("plan_error");return;
+        }
+    }
+    // A restart never relies on a stale settings flag or a bare JSON file.
+    // Reverify the original native spend signature and transaction scope.
+    statusOnly=false;busy=true;const auto id=++serial;setState("checking");
+    const auto signature=saved.signature;
+    const auto signedMessage=cath_pq_approved::planMessage(planScope(),saved);
+    checkPolicy(id,[this,id,saved,disk,next,first,signature,signedMessage]{
+        checkConsent(id,signedMessage,signature,[this,id,saved,disk,next,first]{
+            if(!fresh(id)||!busy||!wallet.syncReady()||wallet.busy()||
+               !wallet.pending.isEmpty()||wallet.pqStakeExclusive()){
+                busy=false;setState("waiting");return;
+            }
+            // No new RPC relay is authorized by loading the file. The
+            // confirmed journal prefix is independently re-read below.
+            Snapshot current;
+            const auto code=journal().read(current);
+            if(code!=(first?j::Result::Empty:j::Result::Ok)||
+               (!first && (current.control!=j::Control::Active||
+                  current.entries.size()!=disk.entries.size()))){
+                busy=false;setState("journal");return;
+            }
+            plan=saved.plan;planBaseIds=saved.baseIds;
+            planBaseCount=planBaseIds.size();planNext=next;planConfirmed=0;
+            newBatch=false;offer.reset();planReview=planning=false;planRunning=true;
+            previousConfirmed=false;
+            if(first){
+                if(!currentFresh){busy=false;setState("owner_proof");return;}
+                const auto initial=plan.batches.first().tx;
+                budget={initial.source,initial.fee};offer=initial;
+                finishApproved(id,initial,false,{});
+                return;
+            }
+            busy=false;setState("plan_resumed");
+            QTimer::singleShot(0,this,&PqMigration::advancePlan);
+        });
+    });
 }
 void PqMigration::preparePlanStep(quint64 id,bool historicalProof)
 {
@@ -481,18 +595,24 @@ void PqMigration::authorizePlan(quint64 id,const Snapshot &history,bool historic
     checkPlanInputs(id,plan.exclusions(),[this,id,history,historicalProof]{
         // A separate signed consent binds the complete reviewed set. It is
         // session-only; durable per-transaction journal consents are retained.
-        QStringList fields{QString::fromLatin1(cath_mainnet::pq_consent_domain)+"/PLAN/v1",
-            genesis,address,owner,"public","account=0",QString::number(plan.cap.maxSource),
-            QString::number(plan.cap.maxFee),QString::number(plan.batches.size())};
-        for(const auto &b:plan.batches)fields<<b.tx.txid<<QString::number(b.tx.source)<<QString::number(b.tx.fee);
-        const auto message=fields.join(u'\n');
-        walletRpc(id,"sign",{{"data",message},{"signature_type","spend"}},[this,id,history,historicalProof,message](QJsonObject r){
-            checkConsent(id,message,r.value("signature").toString(),[this,id,history,historicalProof]{
+        cath_pq_approved::Saved stored;
+        stored.plan=plan;
+        for(const auto &entry:history.entries)stored.baseIds.append(entry.tx.txid);
+        const auto message=cath_pq_approved::planMessage(planScope(),stored);
+        walletRpc(id,"sign",{{"data",message},{"signature_type","spend"}},[this,id,history,historicalProof,message,stored](QJsonObject r){
+            const auto signature=r.value("signature").toString();
+            checkConsent(id,message,signature,[this,id,history,historicalProof,stored,signature]{
                 if(!planReview||!wallet.syncReady()||wallet.busy()||!wallet.pending.isEmpty()||wallet.pqStakeExclusive()){
                     busy=false;setState("waiting");return;
                 }
+                auto signedPlan=stored;signedPlan.signature=signature;
+                if(cath_pq_approved::save(wallet.dir,planScope(),signedPlan)!=cath_pq_approved::Result::Ok){
+                    busy=false;setState("plan_error");return;
+                }
+                // Crash recovery is possible BEFORE the first ever network send.
+                savedPlanAvailable=true;savedPlanCount=plan.batches.size();
                 planReview=false;planRunning=true;planBaseCount=history.entries.size();planNext=planConfirmed=0;
-                planBaseIds.clear();for(const auto &entry:history.entries)planBaseIds.append(entry.tx.txid);
+                planBaseIds=signedPlan.baseIds;
                 const auto first=plan.batches.first().tx;budget={first.source,first.fee};
                 finishApproved(id,first,historicalProof,history);
             });
@@ -655,7 +775,13 @@ void PqMigration::observe(quint64 id,const Snapshot &snap,qsizetype index,Intent
             if(intent==Intent::PlanNext){
                 if(!planRunning||!matchesPlanHistory(snap)){busy=false;setState("plan_error");return;}
                 planConfirmed=planNext;
-                if(planNext==plan.batches.size()){clearPlan();busy=false;setState("plan_done");return;}
+                if(planNext==plan.batches.size()){
+                    const auto remainder=plan.cap.maxSource-plan.source;
+                    if(!discardSavedPlan()){busy=false;setState("plan_corrupt");return;}
+                    clearPlan();busy=false;
+                    setState(remainder ? "plan_partial" : "plan_done");
+                    return;
+                }
                 const auto batch=plan.batches.at(planNext);
                 newBatch=true;newBatchControl=snap.control;offer=batch.tx;budget={batch.tx.source,batch.tx.fee};
                 authenticateContinuation(id,snap,[this,id,snap,batch]{
@@ -742,6 +868,7 @@ void PqMigration::stop()
     // Invalidate queued continuations before disk I/O, even if a stop write fails.
     clearPlan();++serial;stopped=true;newBatch=false;statusOnly=false;busy=false;offer.reset();
     stopFailed=hasApproval && journal().stop()!=j::Result::Ok;
+    if(savedPlanAvailable && !discardSavedPlan())stopFailed=true;
     setState(stopFailed?"stop_error":"stopped");
 }
 void PqMigration::clearScan()

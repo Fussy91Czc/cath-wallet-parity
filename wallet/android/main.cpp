@@ -293,7 +293,9 @@ int main(int argc, char **argv)
 #ifdef CATH_WALLET_PQ_TRANSFER_SUPPORT
     PqMigration pqMigration(native,pqSetup,preferences);
     QObject::connect(&app,&QGuiApplication::applicationStateChanged,&pqMigration,[&](Qt::ApplicationState s){
-        if(s!=Qt::ApplicationActive)pqMigration.cancelPlan();
+        // Activity inactivity is not a user cancellation: only the privacy lock
+        // revokes spend access. The signed, bounded migration plan persists.
+        if(s==Qt::ApplicationActive)pqMigration.applicationReturned();
     });
     PqPayment pqPayment(native,pqSetup,preferences);
     PqStatusBadge pqStatusBadge(native,pqSetup,[&pqMigration,&pqPayment]{
