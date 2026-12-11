@@ -74,6 +74,32 @@ ColumnLayout {
         text:qsTr("Zkontrolovat vlastní uzel")
         onClicked:panel.nodeRequested()
     }
+    Body {
+        objectName: "pqMigrationSavedPlanCorrupt"
+        visible: info.savedPlanCorrupt === true
+        font.bold: true
+        text: qsTr("Uložený migrační plán nelze bezpečně načíst. Nevytvářej nový klíč ani novou peněženku. Další převody byly zablokovány.")
+    }
+    Body {
+        objectName: "pqMigrationSavedPlanInfo"
+        visible: info.savedPlanAvailable === true && !info.planActive
+        font.bold: true
+        text: qsTr("Uložený schválený plán: %1 transakcí. Před pokračováním znovu ověřím podpis, dřívější bloky a zůstatek. Nemusíš schvalovat každou dávku.").arg(info.savedPlanCount)
+    }
+    Action {
+        objectName: "pqMigrationResumePlan"
+        visible: info.savedPlanAvailable === true && !info.planActive
+        enabled: info.canResumePlan === true
+        text: qsTr("Pokračovat ve schváleném plánu")
+        onClicked: controller.resumeApprovedPlan()
+    }
+    Action {
+        objectName: "pqMigrationDiscardSavedPlan"
+        visible: info.savedPlanAvailable === true && !info.planActive
+        enabled: !info.busy
+        text: qsTr("Zrušit zbývající plán")
+        onClicked: controller.cancelPlan()
+    }
     Action {
         objectName: "pqMigrationStartNewBatch"
         visible: info.approved && !info.planActive && info.newBatch !== true && !info.hasDraft
@@ -124,7 +150,7 @@ ColumnLayout {
     Body {
         objectName: "pqMigrationBatchHelp"
         visible: panel.preparingNew
-        text: qsTr("Každá transakce má nejvýše 16 vstupů. Peněženka připraví více transakcí najednou; po schválení odešle další až po potvrzení předchozí. Při zavření nebo zamknutí se další odesílání zastaví.")
+        text: qsTr("Každá transakce má nejvýše 16 vstupů. Celý schválený plán se bezpečně ukládá. Po uspání nebo zamknutí lze navázat bez opakovaného schvalování každé dávky. Další převod následuje až po ověření předchozího.")
     }
     Body {
         objectName: "pqMigrationFeeSummary"
@@ -205,7 +231,7 @@ ColumnLayout {
     Action {objectName:"pqMigrationCancel";visible:info.hasDraft && !info.planRunning;text:qsTr("Zrušit bez odeslání");onClicked:{panel.reuseCancelledEntry=true;panel.planDetailsOpen=false;disclosure.checked=false;controller.discardPreview()}}
     Body {visible:info.planRunning === true;font.bold:true;text:qsTr("Potvrzené transakce plánu: %1 / %2").arg(info.planConfirmed).arg(info.planCount)}
     Body {visible:info.planRunning === true;text:qsTr("Schváleno k zabezpečení: %1 CATH. Celkové poplatky plánu: %2 CATH.").arg(info.planPrincipal).arg(info.planFee)}
-    Body {visible:info.planRunning === true;text:qsTr("Nezavírej ani nezamykej peněženku. Další schválená transakce se odešle až po ověření předchozí.")}
+    Body {visible:info.planRunning === true;text:qsTr("Po potvrzení každé transakce pokračuji na další dávku. Uspání nebo zamknutí neschová schválený plán; po odemčení jej lze bezpečně obnovit.")}
     Action {visible:info.planRunning === true;text:qsTr("Zastavit zbývající plán");onClicked:controller.cancelPlan()}
     Body {objectName:"pqMigrationLastTxid";visible:info.lastTxid.length>0;wrapMode:Text.WrapAnywhere;text:visible?qsTr("Poslední uložené ID transakce: %1").arg(info.lastTxid):""}
     Action {objectName:"pqMigrationRefresh";visible:info.approved && !info.planActive;enabled:!info.busy && !info.hasDraft && info.canReadStatus;text:qsTr("Zkontrolovat potvrzení");onClicked:controller.refreshStatus()}
@@ -215,9 +241,12 @@ ColumnLayout {
     Body {objectName:"pqMigrationStatus";text:{
         switch(info.state){
         case "plan_waiting":return qsTr("Uzel právě přijal nový blok. Znovu ověřuji předchozí převody bez odesílání.")
+        case "plan_resumed":return qsTr("Podepsaný plán byl obnoven. Znovu ověřuji bloky; nevytvářím nové převody ani poplatky.")
+        case "plan_corrupt":return qsTr("Uložený plán nejde bezpečně přečíst nebo vymazat. Další odesílání je zablokováno.")
+        case "plan_partial":return qsTr("Všechny potvrzené transakce schváleného plánu jsou hotové, ale zbývající část zadané částky nebyla součástí plánu. Pro ni je nutné schválit nový plán.")
         case "plan_error":return qsTr("Plán nelze bezpečně připravit nebo dokončit. Další transakce se neodešlou.")
         case "plan_cancelled":return qsTr("Další odesílání plánu bylo zastaveno. Již přijaté transakce může síť potvrdit.")
-        case "plan_done":return qsTr("Všechny transakce schváleného plánu jsou potvrzené.")
+        case "plan_done":return qsTr("Všechny transakce schváleného plánu jsou potvrzené. Uložený plán byl bezpečně uzavřen.")
         case "inactive":return qsTr("Vlastní uzel nepotvrdil aktivaci správné sítě.")
         case "limits":return qsTr("Částka k zabezpečení musí být vyšší než maximální poplatek. Zkontroluj částku a nastavení poplatku.")
         case "consent":return qsTr("Původní peněženka nepotvrdila podepsaný rozpočet. Odesílání je pozastavené.")

@@ -4980,6 +4980,46 @@ Network fee · %3 CATH</translation>
             <source>Uzel právě přijal nový blok. Znovu ověřuji předchozí převody bez odesílání.</source>
             <translation>The node just received a new block. Rechecking previous transfers without sending.</translation>
         </message>
+        <message>
+            <source>Uložený migrační plán nelze bezpečně načíst. Nevytvářej nový klíč ani novou peněženku. Další převody byly zablokovány.</source>
+            <translation>The saved migration plan cannot be read safely. Do not generate a new key or wallet. Further transfers are blocked.</translation>
+        </message>
+        <message>
+            <source>Uložený schválený plán: %1 transakcí. Před pokračováním znovu ověřím podpis, dřívější bloky a zůstatek. Nemusíš schvalovat každou dávku.</source>
+            <translation>Saved approved plan: %1 transactions. Before continuing, I will recheck the signature, previous blocks and balance. No new approval for each batch is needed.</translation>
+        </message>
+        <message>
+            <source>Pokračovat ve schváleném plánu</source>
+            <translation>Continue the approved plan</translation>
+        </message>
+        <message>
+            <source>Zrušit zbývající plán</source>
+            <translation>Cancel remaining plan</translation>
+        </message>
+        <message>
+            <source>Každá transakce má nejvýše 16 vstupů. Celý schválený plán se bezpečně ukládá. Po uspání nebo zamknutí lze navázat bez opakovaného schvalování každé dávky. Další převod následuje až po ověření předchozího.</source>
+            <translation>Each transaction has at most 16 inputs. The entire approved plan is saved securely. After sleep or lock, continue without approving each batch again. The next transfer waits for verification of the previous one.</translation>
+        </message>
+        <message>
+            <source>Po potvrzení každé transakce pokračuji na další dávku. Uspání nebo zamknutí neschová schválený plán; po odemčení jej lze bezpečně obnovit.</source>
+            <translation>After each confirmation, the next batch continues. Sleep or lock does not erase the approved plan; it can be resumed safely after unlocking.</translation>
+        </message>
+        <message>
+            <source>Podepsaný plán byl obnoven. Znovu ověřuji bloky; nevytvářím nové převody ani poplatky.</source>
+            <translation>The signed plan has been recovered. Rechecking blocks; no new transfers or fees are being created.</translation>
+        </message>
+        <message>
+            <source>Uložený plán nejde bezpečně přečíst nebo vymazat. Další odesílání je zablokováno.</source>
+            <translation>The saved plan cannot be read or deleted safely. Further sending is blocked.</translation>
+        </message>
+        <message>
+            <source>Všechny potvrzené transakce schváleného plánu jsou hotové, ale zbývající část zadané částky nebyla součástí plánu. Pro ni je nutné schválit nový plán.</source>
+            <translation>All confirmed transactions in the approved plan are complete, but some of the requested amount was not included. A separate new plan is required for the remainder.</translation>
+        </message>
+        <message>
+            <source>Všechny transakce schváleného plánu jsou potvrzené. Uložený plán byl bezpečně uzavřen.</source>
+            <translation>All transactions in the approved plan are confirmed. The saved plan has been safely closed.</translation>
+        </message>
 </context>
     <context>
         <name>PostQuantumPayment</name>

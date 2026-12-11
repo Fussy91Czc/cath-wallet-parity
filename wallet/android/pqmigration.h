@@ -1,6 +1,7 @@
 #pragma once
 #include "pqjournal.h"
 #include "pqplan.h"
+#include "pqapprovedplan.h"
 #include <QObject>
 #include <QJsonObject>
 #include <QTimer>
@@ -20,6 +21,8 @@ public:
     Q_INVOKABLE void preview(const QString &sourceLimit, const QString &feeLimit, bool acknowledged = false);
     Q_INVOKABLE void previewPlan(const QString &sourceLimit,const QString &feeLimit,bool acknowledged = false);
     Q_INVOKABLE void cancelPlan();
+    Q_INVOKABLE void resumeApprovedPlan();
+    void applicationReturned();
     Q_INVOKABLE void approve();
     Q_INVOKABLE void discardPreview();
     Q_INVOKABLE void refreshStatus();
@@ -56,6 +59,9 @@ private:
     void authorizePlan(quint64 id,const Snapshot &history,bool historicalProof);
     void checkPlanInputs(quint64 id,const QStringList &images,std::function<void()> next);
     void clearPlan();
+    cath_pq_journal::Scope planScope()const;
+    bool discardSavedPlan();
+    void refreshSavedPlanFlag();
     bool matchesPlanHistory(const Snapshot &history) const;
     bool activePlan() const {return planning||planReview||planRunning;}
     void prepare(quint64 id, Budget requested, bool historicalProof = false);
@@ -83,6 +89,8 @@ private:
     std::optional<Signed> offer;
     cath_pq_plan::Plan plan;
     bool planning=false,planReview=false,planRunning=false;
+    bool savedPlanAvailable=false,savedPlanCorrupt=false;
+    int savedPlanCount=0;
     qsizetype planNext=0,planBaseCount=0,planConfirmed=0;
     int planSyncWaits=0;
     QStringList planBaseIds;

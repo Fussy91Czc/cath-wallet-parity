@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CathWallet VERSION 1.0.38 LANGUAGES C CXX ASM)
+project(CathWallet VERSION 1.0.39 LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -60,7 +60,7 @@ if(CATH_WALLET_PQ_MIGRATION_LAB OR CATH_WALLET_PQ_MAINNET_CANDIDATE)
         target_sources(cath-wallet PRIVATE pqpaymentv6.cpp)
     endif()
     target_sources(cath-wallet PRIVATE pqstatusbadge.cpp pqstatusbadge.h)
-    target_sources(cath-wallet PRIVATE pqpayment.cpp pqpayment.h pqpaymentv6.h pqenvelope.h pqmigration.cpp pqmigration.h pqjournal.cpp pqjournal.h pqmigrationscan.cpp pqmigrationscan.h)
+    target_sources(cath-wallet PRIVATE pqpayment.cpp pqpayment.h pqpaymentv6.h pqenvelope.h pqmigration.cpp pqmigration.h pqjournal.cpp pqjournal.h pqplan.h pqapprovedplan.h pqmigrationscan.cpp pqmigrationscan.h)
 endif()
 add_subdirectory(vendor/randomx EXCLUDE_FROM_ALL)
 target_sources(cath-wallet PRIVATE cathnode.cpp cathnode.h cathnodemanifest.h cathpeer.cpp cathpeer.h localexplorer.cpp localexplorer.h)
@@ -147,7 +147,7 @@ if(ANDROID)
         QT_ANDROID_PACKAGE_NAME "eu.lajkto.cathwallet"
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        QT_ANDROID_VERSION_CODE 138
+        QT_ANDROID_VERSION_CODE 139
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_TARGET_SDK_VERSION 34
     )
