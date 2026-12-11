@@ -2,11 +2,11 @@
 
 ## Stav k 11. 12. 2026
 
-Zdroj opravy `1ec28b3da019fe2a5653c4b36ce132670911c026` byl sloučen do hlavní větve v [PR #31](https://github.com/Fussy91Czc/cath-wallet-parity/pull/31), merge `02cd0de7fdf87862cc436204970bda06c8303a95`. Oprava je součástí společného Qt řadiče migrace. Android ARM64 1.0.40 má ověřený podepsaný balíček a úspěšný instalační test. Veřejná publikace a výběr aktualizace se dokládají samostatným záznamem publikace. Windows a Linux nadále používají ověřené veřejné balíčky 1.0.38, dokud nové platformové balíčky neprojdou vlastní kvalifikací.
+Zdroj opravy `1ec28b3da019fe2a5653c4b36ce132670911c026` byl sloučen do hlavní větve v [PR #31](https://github.com/Fussy91Czc/cath-wallet-parity/pull/31), merge `02cd0de7fdf87862cc436204970bda06c8303a95`. Oprava je součástí společného Qt řadiče migrace. Android ARM64 **1.0.40 je veřejně vydán**, má ověřený podepsaný balíček, úspěšný instalační test a oficiální aktualizátor jej nabízí v CS, EN a DE. [Doklad publikace](publication-receipt.json). [Oficiální APK](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.40.apk) · [SHA-256](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.40-SHA256SUMS.txt). Windows a Linux nadále používají ověřené veřejné balíčky 1.0.38, dokud nové platformové balíčky neprojdou vlastní kvalifikací.
 
 | Platforma | Stav kandidáta 1.0.40 |
 |---|---|
-| Android ARM64 | 7/7 instalačních kontrol, podepsané APK |
+| Android ARM64 | veřejně vydán; 7/7 instalačních kontrol, podepsané APK |
 | Windows x64 | společný zdroj opraven, kvalifikace balíčku nutná |
 | Ubuntu 22.04 DEB | společný zdroj opraven, kvalifikace balíčku nutná |
 | Debian 13 DEB | společný zdroj opraven, kvalifikace balíčku nutná |
