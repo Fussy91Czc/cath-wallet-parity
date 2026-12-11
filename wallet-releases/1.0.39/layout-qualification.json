@@ -1,0 +1,35 @@
+{
+  "schema": "cath139-linux-full-app-layout",
+  "version": "1.0.39",
+  "tests": [
+    {
+      "width": 390,
+      "requested_language_marker": "cs",
+      "exit": 0,
+      "seconds": 1.8,
+      "screenshots": 3,
+      "qml_error": false,
+      "layout": "multimedia with FFmpeg version 7.1.5-0+deb13u1 GPL version 2 or later\nqt.multimedia.ffmpeg: Available HW decoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nqt.multimedia.ffmpeg: Available HW encoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nPulseAudioService: pa_context_connect() failed\nLayout 390x720  content=338  field=330  pages=single\n"
+    },
+    {
+      "width": 900,
+      "requested_language_marker": "en",
+      "exit": 0,
+      "seconds": 1.2,
+      "screenshots": 3,
+      "qml_error": false,
+      "layout": "multimedia with FFmpeg version 7.1.5-0+deb13u1 GPL version 2 or later\nqt.multimedia.ffmpeg: Available HW decoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nqt.multimedia.ffmpeg: Available HW encoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nPulseAudioService: pa_context_connect() failed\nLayout 900x780  content=531  field=523  pages=spread\n"
+    },
+    {
+      "width": 1100,
+      "requested_language_marker": "de",
+      "exit": 0,
+      "seconds": 1.2,
+      "screenshots": 3,
+      "qml_error": false,
+      "layout": "ultimedia with FFmpeg version 7.1.5-0+deb13u1 GPL version 2 or later\nqt.multimedia.ffmpeg: Available HW decoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nqt.multimedia.ffmpeg: Available HW encoding frameworks:\nqt.multimedia.ffmpeg:      vulkan\nPulseAudioService: pa_context_connect() failed\nLayout 1100x780  content=731  field=723  pages=spread\n"
+    }
+  ],
+  "all_pass": true,
+  "scope": "isolated offscreen layout only; no real wallets"
+}

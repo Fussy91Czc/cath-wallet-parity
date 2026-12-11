@@ -1,0 +1,32 @@
+{
+  "schema": "cath-android-139-regression-v1",
+  "source_commit": "1465df0b57cd97e79a0e8ca3217cc773fc1c9740",
+  "source_tree": "5df5e23fdd21bcbd401e3d6c3d95faea86af3be7",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "pq-migration-controller",
+      "exit_code": 0,
+      "passed_summary": "Totals: 46 passed, 0 failed, 0 skipped, 0 blacklisted, 2780ms",
+      "test_executable_sha256": "53d1e3f169566a8d85bae91188b73624b64ff93cf8e16732d02c4c5550508fc9"
+    },
+    {
+      "name": "pq-migration-journal",
+      "exit_code": 0,
+      "passed_summary": "Totals: 13 passed, 0 failed, 1 skipped, 0 blacklisted, 526ms",
+      "test_executable_sha256": "b772915b284dd08263ada337cf48468a044234e78f19cf306cecefc64574b1b7"
+    },
+    {
+      "name": "real-Qt-full-desktop-layout",
+      "exit_code": 0,
+      "cases": 3,
+      "receipt_sha256": "7f34f844d6eda8c571cc72c419d37513c17114f104b226b970e23bf32b1c491c"
+    }
+  ],
+  "scope": "isolated synthetic wallet source, no production keys; 30 batches, two restarts, no duplicates; Linux full Qt compiled and layout run",
+  "limitations": [
+    "One historic journal disk-full test intentionally skipped (no ENOSPC injection).",
+    "These mock tests alone are not Android installation or physical-device checks.",
+    "1.0.38 plans were not persisted, so after upgrading a new approved plan must be prepared for residual funds."
+  ]
+}
