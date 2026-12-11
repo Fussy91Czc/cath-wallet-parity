@@ -1,0 +1,32 @@
+{
+  "published": true,
+  "pages": [
+    {
+      "url": "https://lajkto.eu/cath/",
+      "sha256": "c0219a3e42e4963c78e842889ea9146e6834fa22d0a17e5ce08e9b6c7f16dcbb",
+      "http": 200,
+      "current_android": "1.0.39",
+      "current_desktop": "1.0.38"
+    },
+    {
+      "url": "https://lajkto.eu/cath/en.html",
+      "sha256": "f98c6689b63119d2b2eb497e206ccf03f7030ab617af8637bc916c3ce46467b0",
+      "http": 200,
+      "current_android": "1.0.39",
+      "current_desktop": "1.0.38"
+    },
+    {
+      "url": "https://lajkto.eu/cath/de.html",
+      "sha256": "c8b86effb5437517dcd43c5db303f0279bf71dbd863072a80f2177f61a43637c",
+      "http": 200,
+      "current_android": "1.0.39",
+      "current_desktop": "1.0.38"
+    }
+  ],
+  "backup_files": [
+    "/var/lib/sentinelx/uploads/cath-wallet-release-139/site/index.html.before-139",
+    "/var/lib/sentinelx/uploads/cath-wallet-release-139/site/en.html.before-139",
+    "/var/lib/sentinelx/uploads/cath-wallet-release-139/site/de.html.before-139"
+  ],
+  "wallet_or_blockchain_touched": false
+}
