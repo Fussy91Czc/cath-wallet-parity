@@ -28,4 +28,4 @@ Po návratu k dlouhému plánu se skutečný potvrzený počet a transakce čeka
 
 Testy proběhly na izolované peněžence bez skutečných prostředků; fyzický telefon, plný HTTPS instalační tok uvnitř aplikace ani nová funded migrace nebyly testovány. Genesis, konsenzus, staking od bloku 10000, klíče a skutečné prostředky nebyly změněny.
 
-EN: Shared PQ migration repair; the Android candidate passed all in-place installation checks. Desktop packaging and upgrade qualification are separate. DE: Gemeinsame PQ-Migrationskorrektur; Android-Installation geprüft, Desktop-Pakete benötigen eigene Freigabe.
+EN: Shared PQ migration repair; Android 1.0.40 is publicly available, and passed all seven isolated in-place installation checks. Desktop packaging and upgrade qualification are separate. DE: Gemeinsame PQ-Migrationskorrektur; Android 1.0.40 ist veröffentlicht, alle sieben isolierten Installationsprüfungen sind bestanden. Desktop-Pakete benötigen eine eigene Freigabe.
