@@ -76,6 +76,8 @@ void reviewedPlanSendsOnlyDisjointExactTransactions_data() {
     QTest::newRow("fresh")<<false<<QString("complete");
     QTest::newRow("reopened-existing-pq-wallet")<<true<<QString("complete");
     QTest::newRow("restart-between-confirmations")<<true<<QString("reopen");
+    QTest::newRow("reopened-with-second-in-pool")<<true<<QString("reopen_second_pool");
+    QTest::newRow("unrelated-payment-must-not-discard-signed-plan")<<true<<QString("other_payment_pause");
     QTest::newRow("stop-after-first")<<true<<QString("stop");
     QTest::newRow("lock-after-first")<<true<<QString("lock");
     QTest::newRow("spent-second-input")<<true<<QString("spent");
@@ -159,12 +161,26 @@ void reviewedPlanSendsOnlyDisjointExactTransactions() {
     }
     c->refreshStatus();f.rpc.drain();QCOMPARE(sent.size(),1);
     QMetaObject::invokeMethod(c.get(),"advancePlan");f.rpc.drain();QCOMPARE(sent.size(),1);
+    if(mode=="other_payment_pause"){
+        f.wallet.pending.append("an-unrelated-native-payment");
+        QMetaObject::invokeMethod(c.get(),"advancePlan");
+        f.rpc.drain();
+        QVERIFY2(QFile::exists(storedPath), "A transient unrelated native payment must not delete signed approval");
+        QVERIFY(!c->view()["stopped"].toBool());
+        QVERIFY(!c->view()["planActive"].toBool());
+        QVERIFY(c->view()["savedPlanAvailable"].toBool());
+        f.wallet.pending.clear();
+        c->resumeApprovedPlan();f.rpc.drain();
+        QVERIFY(c->view()["planRunning"].toBool());
+        QCOMPARE(sent.size(),1);
+        return;
+    }
     if(mode=="stop")c->cancelPlan();
     if(mode=="lock"){f.setup.visible=false;emit f.setup.changed();}
     if(mode=="spent")secondSpent=true;
     if(mode=="missing")missingFirst=true;
     confirmed.insert(NEW);QMetaObject::invokeMethod(c.get(),"advancePlan");f.rpc.drain();
-    if(mode!="complete"&&mode!="reopen"){
+    if(mode!="complete"&&mode!="reopen"&&mode!="reopen_second_pool"){
         QCOMPARE(sent.size(),1);QVERIFY(!c->view()["planActive"].toBool());
         if(mode=="lock"){f.setup.visible=true;emit f.setup.changed();}
         QMetaObject::invokeMethod(c.get(),"advancePlan");f.rpc.drain();QCOMPARE(sent.size(),1);
@@ -172,17 +188,35 @@ void reviewedPlanSendsOnlyDisjointExactTransactions() {
         QCOMPARE(disk.entries.size(),prior?2:1);return;
     }
     QCOMPARE(sent.size(),2);QVERIFY(sent.contains(SECOND));
+    if(mode=="reopen_second_pool"){
+        // Recreate the 11 December user scenario: first planned TX confirmed,
+        // second exact TX is still in the pool and the wallet gets restarted.
+        c.reset();
+        c=std::make_unique<PqMigration>(f.wallet,f.setup,f.prefs);
+        c->refreshStatus();f.rpc.drain();
+        QVERIFY(c->view()["savedPlanAvailable"].toBool());
+        c->resumeApprovedPlan();
+        for(int i=0;i<5;++i){f.rpc.drain();QCoreApplication::processEvents();}
+        QCOMPARE(c->view()["state"].toString(),QString("pool"));
+        QCOMPARE(c->view()["planConfirmed"].toLongLong(),qint64(1));
+        QCOMPARE(c->view()["planPending"].toLongLong(),qint64(2));
+        QCOMPARE(sent.size(),2);
+        // Rechecking a pool entry must never send another copy of the exact signed blob.
+        QMetaObject::invokeMethod(c.get(),"advancePlan");f.rpc.drain();
+        QCOMPARE(sent.size(),2);
+        return;
+    }
     confirmed.insert(SECOND);QMetaObject::invokeMethod(c.get(),"advancePlan");f.rpc.drain();
     QCOMPARE(c->view()["state"].toString(),QString("plan_done"));
     QVERIFY(!QFile::exists(storedPath));QVERIFY(!c->view()["planActive"].toBool());
     j::Snapshot disk;QCOMPARE(f.journal().read(disk),j::Result::Ok);QCOMPARE(disk.entries.size(),prior?3:2);
     QCOMPARE(disk.entries[prior?1:0].tx.txid,NEW);QCOMPARE(disk.entries[prior?2:1].tx.txid,SECOND);
 }
-void thirtyApprovedBatchesContinueThroughTwoRestarts() {
+void thirtyEightApprovedBatchesContinueThroughTwoRestarts() {
     Fixture f;f.seen=Fixture::Confirmed;
     QCOMPARE(f.journal().approve({100000000,10000000},old),j::Result::Ok);
     const auto ordinary=f.rpc.answer;
-    constexpr int n=30;
+    constexpr int n=38;
     QStringList ids,images;
     QList<QByteArray> wires;
     for(int i=0;i<n;++i){
@@ -255,10 +289,10 @@ void thirtyApprovedBatchesContinueThroughTwoRestarts() {
     };
     auto controller=std::make_unique<PqMigration>(f.wallet,f.setup,f.prefs);
     controller->refreshStatus();drain();controller->startNewBatch();drain();
-    controller->previewPlan("30","3",true);drain();
+    controller->previewPlan("38","3.8",true);drain();
     QCOMPARE(controller->view()["planCount"].toInt(),n);
-    QCOMPARE(controller->view()["planPrincipal"].toString(),QString("27.00000000"));
-    QCOMPARE(controller->view()["planFee"].toString(),QString("3.00000000"));
+    QCOMPARE(controller->view()["planPrincipal"].toString(),QString("34.20000000"));
+    QCOMPARE(controller->view()["planFee"].toString(),QString("3.80000000"));
     controller->approve();drain();
     QCOMPARE(sent.size(),1);
     const auto path=QDir(f.tmp.path()).filePath(QLatin1String(cath_pq_approved::fileName));

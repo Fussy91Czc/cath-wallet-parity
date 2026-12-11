@@ -91,7 +91,7 @@ private:
     bool planning=false,planReview=false,planRunning=false;
     bool savedPlanAvailable=false,savedPlanCorrupt=false;
     int savedPlanCount=0;
-    qsizetype planNext=0,planBaseCount=0,planConfirmed=0;
+    qsizetype planNext=0,planBaseCount=0,planConfirmed=0,planPending=0;
     int planSyncWaits=0;
     QStringList planBaseIds;
 };
