@@ -52,7 +52,7 @@ ColumnLayout {
             default: return info.eligible && info.verifiedNow && !info.approved ? qsTr("Připraveno k převodu pod PQ ochranu.") : ""
             }
         }
-        visible: text.length>0
+        visible: text.length>0 && info.planRunning !== true
     }
     Action {
         objectName:"pqMigrationVerifyBackup"
@@ -229,7 +229,23 @@ ColumnLayout {
     Body {visible:info.hasDraft && !info.planActive;wrapMode:Text.WrapAnywhere;text:visible?qsTr("Cílový klíč %1 · ID transakce %2").arg(info.owner).arg(info.txid):""}
     Action {objectName:"pqMigrationApprove";visible:info.hasDraft && !info.planRunning;enabled:info.activationHeight > 0 && info.canApprove;text:info.planReview?qsTr("Schválit celý plán a zahájit převody"):qsTr("Schválit a odeslat jen tuto dávku");onClicked:controller.approve()}
     Action {objectName:"pqMigrationCancel";visible:info.hasDraft && !info.planRunning;text:qsTr("Zrušit bez odeslání");onClicked:{panel.reuseCancelledEntry=true;panel.planDetailsOpen=false;disclosure.checked=false;controller.discardPreview()}}
-    Body {visible:info.planRunning === true;font.bold:true;text:qsTr("Potvrzené transakce plánu: %1 / %2").arg(info.planConfirmed).arg(info.planCount)}
+    Body {
+        objectName: "pqMigrationPlanProgress"
+        visible: info.planRunning === true && info.planProgressKnown === true
+        font.bold: true
+        text: qsTr("Potvrzené transakce plánu: %1 / %2").arg(info.planConfirmed).arg(info.planCount)
+    }
+    Body {
+        objectName: "pqMigrationPlanChecking"
+        visible: info.planRunning === true && info.planProgressKnown !== true
+        text: qsTr("Ověřuji skutečný počet potvrzených transakcí. Při kontrole se počítadlo nenuluje.")
+    }
+    Body {
+        objectName: "pqMigrationPendingIndex"
+        visible: info.planRunning === true && info.planPending > 0 &&
+                 (info.state === "submitted" || info.state === "pool")
+        text: qsTr("Transakce %1 z %2 čeká na potvrzení v bloku.").arg(info.planPending).arg(info.planCount)
+    }
     Body {visible:info.planRunning === true;text:qsTr("Schváleno k zabezpečení: %1 CATH. Celkové poplatky plánu: %2 CATH.").arg(info.planPrincipal).arg(info.planFee)}
     Body {visible:info.planRunning === true;text:qsTr("Po potvrzení každé transakce pokračuji na další dávku. Uspání nebo zamknutí neschová schválený plán; po odemčení jej lze bezpečně obnovit.")}
     Action {visible:info.planRunning === true;text:qsTr("Zastavit zbývající plán");onClicked:controller.cancelPlan()}
@@ -242,6 +258,7 @@ ColumnLayout {
         switch(info.state){
         case "plan_waiting":return qsTr("Uzel právě přijal nový blok. Znovu ověřuji předchozí převody bez odesílání.")
         case "plan_resumed":return qsTr("Podepsaný plán byl obnoven. Znovu ověřuji bloky; nevytvářím nové převody ani poplatky.")
+        case "plan_paused":return qsTr("Plán je bezpečně pozastavený kvůli jiné operaci. Schválené dávky zůstávají uložené. Po dokončení jiné operace použij Pokračovat ve schváleném plánu.")
         case "plan_corrupt":return qsTr("Uložený plán nejde bezpečně přečíst nebo vymazat. Další odesílání je zablokováno.")
         case "plan_partial":return qsTr("Všechny potvrzené transakce schváleného plánu jsou hotové, ale zbývající část zadané částky nebyla součástí plánu. Pro ni je nutné schválit nový plán.")
         case "plan_error":return qsTr("Plán nelze bezpečně připravit nebo dokončit. Další transakce se neodešlou.")

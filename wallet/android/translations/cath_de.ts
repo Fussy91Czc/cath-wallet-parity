@@ -5020,6 +5020,18 @@ Netzwerkgebühr · %3 CATH</translation>
             <source>Všechny transakce schváleného plánu jsou potvrzené. Uložený plán byl bezpečně uzavřen.</source>
             <translation>Alle Transaktionen des genehmigten Plans sind bestätigt. Der gespeicherte Plan wurde sicher abgeschlossen.</translation>
         </message>
+        <message>
+            <source>Ověřuji skutečný počet potvrzených transakcí. Při kontrole se počítadlo nenuluje.</source>
+            <translation>Die tatsächliche Anzahl bestätigter Transaktionen wird geprüft. Der Zähler wird bei der Prüfung nicht zurückgesetzt.</translation>
+        </message>
+        <message>
+            <source>Transakce %1 z %2 čeká na potvrzení v bloku.</source>
+            <translation>Transaktion %1 von %2 wartet auf Blockbestätigung.</translation>
+        </message>
+        <message>
+            <source>Plán je bezpečně pozastavený kvůli jiné operaci. Schválené dávky zůstávají uložené. Po dokončení jiné operace použij Pokračovat ve schváleném plánu.</source>
+            <translation>Der Plan wurde wegen eines anderen Wallet-Vorgangs sicher angehalten. Genehmigte Teilzahlungen bleiben gespeichert. Danach Genehmigten Plan fortsetzen wählen.</translation>
+        </message>
 </context>
     <context>
         <name>PostQuantumPayment</name>

@@ -176,6 +176,11 @@ QVariantMap PqMigration::view() const
         !stopped && !paused && eligible() && wallet.syncReady() && !wallet.busy() &&
         wallet.pending.isEmpty() && !wallet.pqStakeExclusive());
     v.insert("planActive",activePlan());v.insert("planReview",planReview);v.insert("planRunning",planRunning);v.insert("planning",planning);
+    // Progress is derived only from individually observed canonical confirmations.
+    v.insert("planPending",qint64(planPending));
+    v.insert("planChecking",planRunning && state=="checking");
+    v.insert("planProgressKnown",planRunning && state!="checking" &&
+        state!="plan_waiting" && state!="plan_resumed");
     if(activePlan()) {
         v.insert("planCount",qint64(plan.batches.size()));v.insert("planQueued",qint64(planNext));
         v.insert("planConfirmed",qint64(planConfirmed));
@@ -419,7 +424,7 @@ void PqMigration::clearPlan()
 {
     // Do not discard signed consent or unsent pre-approved transactions when
     // Android removes the activity, privacy-locks, or kills this Qt process.
-    planning=planReview=planRunning=false;planNext=planBaseCount=planConfirmed=0;
+    planning=planReview=planRunning=false;planNext=planBaseCount=planConfirmed=planPending=0;
     planSyncWaits=0;planBaseIds.clear();plan={};
 }
 void PqMigration::cancelPlan()
@@ -494,7 +499,7 @@ void PqMigration::resumeApprovedPlan()
                 busy=false;setState("journal");return;
             }
             plan=saved.plan;planBaseIds=saved.baseIds;
-            planBaseCount=planBaseIds.size();planNext=next;planConfirmed=0;
+            planBaseCount=planBaseIds.size();planNext=next;planConfirmed=planPending=0;
             newBatch=false;offer.reset();planReview=planning=false;planRunning=true;
             previousConfirmed=false;
             if(first){
@@ -611,7 +616,7 @@ void PqMigration::authorizePlan(quint64 id,const Snapshot &history,bool historic
                 }
                 // Crash recovery is possible BEFORE the first ever network send.
                 savedPlanAvailable=true;savedPlanCount=plan.batches.size();
-                planReview=false;planRunning=true;planBaseCount=history.entries.size();planNext=planConfirmed=0;
+                planReview=false;planRunning=true;planBaseCount=history.entries.size();planNext=planConfirmed=planPending=0;
                 planBaseIds=signedPlan.baseIds;
                 const auto first=plan.batches.first().tx;budget={first.source,first.fee};
                 finishApproved(id,first,historicalProof,history);
@@ -623,7 +628,15 @@ void PqMigration::advancePlan()
 {
     if(!planRunning||busy||offer)return;
     if(!eligible()||stopFailed||stopped||paused||!wallet.pending.isEmpty()||wallet.pqStakeExclusive()){
-        cancelPlan();return;
+        // An unrelated wallet operation, transient privacy curtain or a route
+        // change MUST NOT invoke the explicit user "cancel" path. In 1.0.39
+        // this deleted the entire durable signed plan without the user's
+        // approval, making long 30+ batch migrations impossible to finish.
+        // Leave the signed exact-wire file and the per-TX journal intact.
+        // No further transaction is sent until the user can safely resume.
+        clearPlan();++serial;busy=false;statusOnly=false;newBatch=false;offer.reset();
+        setState("plan_paused");
+        return;
     }
     if(!wallet.syncReady()||wallet.busy())return;
     Snapshot history;
@@ -742,6 +755,7 @@ void PqMigration::beginObservation(quint64 id,const Snapshot &disk,Intent intent
     nodeRpc(id,"get_last_block_header",{},[this,id,disk,intent](QJsonObject head){
         pinnedTip=head.value("block_header").toObject().value("hash").toString();checkedBlocks.clear();
         confirmedProgress.clear();previousConfirmed=false;
+        if(intent==Intent::PlanNext)planPending=0;
         if(!goodNode(head)||!hex(pinnedTip,64)){busy=false;setState("unavailable");return;}
         if(!scanTip.isEmpty() && scanTip!=pinnedTip){clearScan();emit changed();}
         observe(id,disk,0,intent);
@@ -774,7 +788,7 @@ void PqMigration::observe(quint64 id,const Snapshot &snap,qsizetype index,Intent
             }
             if(intent==Intent::PlanNext){
                 if(!planRunning||!matchesPlanHistory(snap)){busy=false;setState("plan_error");return;}
-                planConfirmed=planNext;
+                planConfirmed=planNext;planPending=0;
                 if(planNext==plan.batches.size()){
                     const auto remainder=plan.cap.maxSource-plan.source;
                     if(!discardSavedPlan()){busy=false;setState("plan_corrupt");return;}
@@ -814,7 +828,31 @@ void PqMigration::observe(quint64 id,const Snapshot &snap,qsizetype index,Intent
             if(wire.isEmpty())wire=row.value("pruned_as_hex").toString()+row.value("prunable_as_hex").toString();
             if(row.value("tx_hash").toString()!=tx.txid || !row.value("in_pool").isBool() ||
                wire!=QString::fromLatin1(tx.blob.toHex())) {busy=false;setState("unavailable");return;}
-            if(row.value("in_pool").toBool()) {busy=false;setState("pool");return;}
+            if(row.value("in_pool").toBool()) {
+                if(intent==Intent::PlanNext && planRunning){
+                    // The journal includes the last not-yet-confirmed entry.
+                    // Validate the already scanned confirmed prefix against
+                    // the still pinned canonical tip before showing progress.
+                    nodeRpc(id,"get_last_block_header",{},[this,index](QJsonObject head){
+                        if(!goodNode(head)||
+                           head.value("block_header").toObject().value("hash").toString()!=pinnedTip){
+                            busy=false;setState("plan_waiting");return;
+                        }
+                        if(index<planBaseCount){
+                            busy=false;setState("plan_error");return;
+                        }
+                        const auto confirmed=index-planBaseCount;
+                        if(confirmed>=planNext||confirmed>=plan.batches.size()){
+                            busy=false;setState("plan_error");return;
+                        }
+                        planConfirmed=confirmed;
+                        planPending=confirmed+1;
+                        busy=false;setState("pool");
+                    });
+                    return;
+                }
+                busy=false;setState("pool");return;
+            }
             const auto h=row.value("block_height").toInteger(-1);
             if(h<1){busy=false;setState("unavailable");return;}
             nodeRpc(id,"get_block",{{"height",h}},[this,id,snap,index,intent,tx,h](QJsonObject b){
@@ -846,7 +884,10 @@ void PqMigration::relay(quint64 id,const Signed &tx)
                         [this,id,&tx](const Signed &saved) {
                             if(saved.blob!=tx.blob || !same(saved,tx) || !fresh(id) || statusOnly || stopped || paused) return false;
                             localNode(id,"send_raw_transaction",{{"tx_as_hex",QString::fromLatin1(saved.blob.toHex())},{"do_not_relay",false}},
-                                [this](QJsonObject r){busy=false;setState(goodNode(r)?"submitted":"uncertain");});
+                                [this](QJsonObject r){
+                                    if(goodNode(r) && planRunning)planPending=planNext;
+                                    busy=false;setState(goodNode(r)?"submitted":"uncertain");
+                                });
                             return true;
                         });
                     if(queued!=j::Result::Ok){busy=false;setState("waiting");}

@@ -1,3 +1,12 @@
+## 1.0.40 – oprava skutečného počítadla PQ migrace a ochrana uloženého plánu
+
+- Po restartu a ověření dřívějších bloků peněženka správně ukáže např. **1/38 potvrzených, 2. transakce čeká v poolu**. Dříve v této situaci chybně zobrazovala 0/38.
+- Po dobu opětovného ověřování se místo nepravdivé nuly zobrazuje stav kontroly.
+- Pokud se do migrace vloží jiná platba, staking nebo dočasně zmizí možnost pokračovat, plán se bezpečně pozastaví. **Nemaže se uložené schválení ani již podepsané transakce.** Původní verze 1.0.39 mohla v tomto případě celý plán zrušit.
+- Schválený plán po uspání/zamknutí zůstává uložený a po odemčení se znovu ověří; nejasný převod se neopakuje.
+- Nový plán ani výplata se neodešle bez ověření, podpisu a předchozího souhlasu. Konsenzus CATH, Genesis, klíče, staking, limit 16 vstupů a poplatky se nemění.
+- To **není** změna v automatickou nepřetržitou těžbu nebo odesílání na zamčeném telefonu. Po uspání/uzamčení Androidu může být nutné klepnout na „Pokračovat ve schváleném plánu“.
+
 ## 1.0.39 — rozpracovaná oprava dokončení migračního plánu
 - Odstraněno automatické zahození schváleného plánu při přepnutí Androidu na pozadí.
 - Schválené podepsané transakce se před prvním odesláním atomicky ukládají do soukromých dat aktivní peněženky, bez seedu a privátních klíčů.
