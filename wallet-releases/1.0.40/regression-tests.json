@@ -1,0 +1,32 @@
+{
+  "schema": "cath-android-140-regression-v1",
+  "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+  "source_tree": "eb360fcb07b1fc269f4722de2a9d28289e2c94d9",
+  "status": "passed",
+  "tests": [
+    {
+      "name": "pq-migration-controller",
+      "exit_code": 0,
+      "passed_summary": "Totals: 48 passed, 0 failed, 0 skipped, 0 blacklisted, 2960ms",
+      "test_executable_sha256": "cb54b31b41b3c2151d88ffe204150d73f8fc0dd9f490690598b0c0d3505ca068"
+    },
+    {
+      "name": "pq-migration-journal",
+      "exit_code": 0,
+      "passed_summary": "Totals: 13 passed, 0 failed, 1 skipped, 0 blacklisted, 422ms",
+      "test_executable_sha256": "43d2c914caaa8e42edb09b03f5b43088166d16a0c072f8fa18e788f0fe6ca9a2"
+    },
+    {
+      "name": "real-Qt-full-desktop-layout",
+      "exit_code": 0,
+      "cases": 3,
+      "receipt_sha256": "4dc3ad4fbc51aa6bdef3bd39d37a12813bb916d33242d59d88ce53d071caa26a"
+    }
+  ],
+  "scope": "isolated synthetic wallet source, no production keys; 38 batches, two restarts, confirmed prefix in pool, no duplicates, safe pause on other operation",
+  "limitations": [
+    "One historic journal disk-full test intentionally skipped (no ENOSPC injection).",
+    "These mock tests alone are not Android installation or physical-device checks.",
+    "1.0.39 signed-plan journal and all native crypto payloads remain unchanged."
+  ]
+}
