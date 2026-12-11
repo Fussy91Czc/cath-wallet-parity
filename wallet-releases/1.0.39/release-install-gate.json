@@ -1,0 +1,59 @@
+{
+  "schema": "cath-android-139-install-gate-v1",
+  "result": "passed",
+  "checks": [
+    {
+      "id": "old38_installed",
+      "status": "pass"
+    },
+    {
+      "id": "new39_installed",
+      "status": "pass"
+    },
+    {
+      "id": "install_identity_preserved",
+      "status": "pass"
+    },
+    {
+      "id": "encrypted_wallet_preserved_before_open",
+      "status": "pass"
+    },
+    {
+      "id": "original_password_address_contact",
+      "status": "pass"
+    },
+    {
+      "id": "actual_gui_unlock",
+      "status": "pass"
+    },
+    {
+      "id": "guest_cleanup",
+      "status": "pass"
+    }
+  ],
+  "source_commit": "1465df0b57cd97e79a0e8ca3217cc773fc1c9740",
+  "new_artifact": {
+    "sha256": "58f3d3948771ca95b57ee9cfb26daafa8c5f5e4dcc31e1d96de117ccc5b1bb9e",
+    "bytes": 47149233,
+    "package": "eu.lajkto.cathwallet",
+    "version_code": 139,
+    "version_name": "1.0.39",
+    "certificate_sha256": "d5c0d2bde9b49696bd193b530dea325313074a521ecc519f2ed396da34b350fb"
+  },
+  "old_artifact": {
+    "sha256": "2627b4d1300d39b70bdfdb4b4df3779b5107687aa93b0af2d2e32b8e81ef7bb2",
+    "bytes": 47128753,
+    "package": "eu.lajkto.cathwallet",
+    "version_code": 138,
+    "version_name": "1.0.38"
+  },
+  "scope": {
+    "empty_wallet": true,
+    "physical_device": false,
+    "user_wallet_access": false,
+    "updater_http_flow_retested": false,
+    "guest_network_egress_blocked": true
+  },
+  "controller_exit": 0,
+  "raw_receipt_sha256": "fe76b8540a2050303475df2246498dfda4938beb33f427dd844d2f67d117298b"
+}

@@ -1,0 +1,27 @@
+{
+  "published": true,
+  "version": "1.0.39",
+  "source_commit": "1465df0b57cd97e79a0e8ca3217cc773fc1c9740",
+  "apk_sha256": "58f3d3948771ca95b57ee9cfb26daafa8c5f5e4dcc31e1d96de117ccc5b1bb9e",
+  "size": 47149233,
+  "install_checks": 7,
+  "migration_controller_checks": 46,
+  "funded_network_migration_retested": false,
+  "feed": {
+    "cs": {
+      "latest": "1.0.39",
+      "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.39.apk"
+    },
+    "en": {
+      "latest": "1.0.39",
+      "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.39.apk"
+    },
+    "de": {
+      "latest": "1.0.39",
+      "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.39.apk"
+    }
+  },
+  "backup": "/var/lib/sentinelx/uploads/cath-wallet-release-139/index.php.before-139",
+  "live_sha256_verified": true,
+  "scope": "Signed APK, no production wallet action; isolated Android 15 upgrade"
+}
