@@ -1,0 +1,106 @@
+{
+  "published": true,
+  "version": "1.0.40",
+  "windows_package": {
+    "name": "CATH-Wallet-1.0.40-Windows-x64.zip",
+    "bytes": 119752736,
+    "sha256": "cdb2237b52b49c33afc2b036bada13eb94e74647e48d19f67ad63922f77ede12",
+    "native_rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+    "gui_sha256": "74ece429c4f618706d9454390b0462b3080143f966ab2a03c5db86daeae711f1",
+    "changed_paths": [
+      "CATH-Wallet/cath-wallet.exe",
+      "CATH-Wallet/PATCHLOG.md",
+      "CATH-Wallet/README.md"
+    ]
+  },
+  "all_six_channels_verified": true,
+  "full_windows_https_download_verified": true,
+  "feed": {
+    "cs": {
+      "Android": {
+        "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.40.apk",
+        "version": "1.0.40"
+      },
+      "Windows": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Windows-x64.zip",
+        "version": "1.0.40"
+      },
+      "Ubuntu22": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Ubuntu22.04-amd64.deb",
+        "version": "1.0.40"
+      },
+      "Debian13": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Debian13-amd64.deb",
+        "version": "1.0.40"
+      },
+      "Debian11": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Linux-Legacy-Debian11-x86_64.tar.gz",
+        "version": "1.0.40"
+      },
+      "AppImage": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Linux-x86_64.AppImage",
+        "version": "1.0.40"
+      }
+    },
+    "en": {
+      "Android": {
+        "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.40.apk",
+        "version": "1.0.40"
+      },
+      "Windows": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Windows-x64.zip",
+        "version": "1.0.40"
+      },
+      "Ubuntu22": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Ubuntu22.04-amd64.deb",
+        "version": "1.0.40"
+      },
+      "Debian13": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Debian13-amd64.deb",
+        "version": "1.0.40"
+      },
+      "Debian11": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Linux-Legacy-Debian11-x86_64.tar.gz",
+        "version": "1.0.40"
+      },
+      "AppImage": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Linux-x86_64.AppImage",
+        "version": "1.0.40"
+      }
+    },
+    "de": {
+      "Android": {
+        "path": "/cath/downloads/CATH-Wallet-Android-arm64-1.0.40.apk",
+        "version": "1.0.40"
+      },
+      "Windows": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Windows-x64.zip",
+        "version": "1.0.40"
+      },
+      "Ubuntu22": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Ubuntu22.04-amd64.deb",
+        "version": "1.0.40"
+      },
+      "Debian13": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Debian13-amd64.deb",
+        "version": "1.0.40"
+      },
+      "Debian11": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Linux-Legacy-Debian11-x86_64.tar.gz",
+        "version": "1.0.40"
+      },
+      "AppImage": {
+        "path": "/cath/downloads/CATH-Wallet-1.0.40-Linux-x86_64.AppImage",
+        "version": "1.0.40"
+      }
+    }
+  },
+  "catalogues": [
+    "cs",
+    "en",
+    "de"
+  ],
+  "release_notes_sha256": "e99d92ab20bdb9a37c51e767819c5e5494b1c2e57711b0096c44b04b375c25cd",
+  "utc": "2026-12-12T03:54:01.366861+00:00",
+  "scope": "Windows 48/48 controller and NTFS DACL checks; offline RPC upgrade and GUI layout; Defender no detection; full normal interactive Windows upgrade not tested."
+}
