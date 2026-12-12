@@ -8,6 +8,9 @@ Projekt Jiřího Holého (FussyCraft / LAJKTO). Holy Trinity Protocol určuje st
 
 ## Stažení pro hlavní síť
 
+**GitHub Releases 1.0.40:** [Všech šest balíčků / all six packages / alle sechs Pakete](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-v1.0.40-preview) · ověřená shoda SHA-256 s oficiálním LAJKTO / verified against official downloads / SHA-256-Abgleich mit LAJKTO. Vydání je označeno jako prerelease; historický stable tag 1.0.27 nebyl přepsán.
+
+
 | Součást | Stažení | Návod nebo zdroj |
 |---|---|---|
 | **Biblia Catholica 0.4.2** | [Česky · 205 stran](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-cs.pdf) · [English · 219 pages](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-en.pdf) · [Deutsch · 228 Seiten](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-de.pdf) | [Číst Druhý břeh online](https://lajkto.eu/cath/biblia/#chapter-067-8) · [Kompletní vydání CZ/EN/DE](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.2-CZ-EN-DE.zip) |
