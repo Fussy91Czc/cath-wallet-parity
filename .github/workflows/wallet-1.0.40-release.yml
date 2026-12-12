@@ -37,8 +37,8 @@ jobs:
               'CATH-Wallet-1.0.40-Linux-Legacy-Debian11-x86_64.tar.gz': (89580098, '5d494634b9b9bd5913fe04f2127ada8dc83f7701b539d3145db92d8bc2da1ac6'),
               'CATH-Wallet-1.0.40-Linux-x86_64.AppImage': (79915512, 'd18918f7c2105c0a60f2d00dc364905c0b967e95376cf2973ad39f5f35059886')
           }
-          def api(path, missing=False):
-              request = urllib.request.Request('https://api.github.com/repos/'+repo+'/'+path, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'CATH-release-140'})
+          def api(path, missing=False, method='GET', body=None):
+              request = urllib.request.Request('https://api.github.com/repos/'+repo+'/'+path, data=json.dumps(body).encode() if body is not None else None, method=method, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'CATH-release-140'})
               try:
                   with urllib.request.urlopen(request,timeout=30) as r:return json.load(r)
               except urllib.error.HTTPError as e:
@@ -46,11 +46,30 @@ jobs:
                   raise
           def gh(*args):
               subprocess.run(['gh',*args],check=True)
+          def releases():
+              found=[]
+              for page in range(1,101):
+                  items=api('releases?per_page=100&page='+str(page))
+                  assert isinstance(items,list)
+                  found.extend(items)
+                  if len(items)<100:return found
+              raise RuntimeError('Release inventory exceeded safe bound')
           assert os.environ['GITHUB_REPOSITORY']==repo and os.environ['GITHUB_REF']=='refs/heads/wallet-1.0.40-release'
           assert api('releases/latest')['tag_name']==stable
-          assert api('releases/tags/'+tag,missing=True) is None
-          assert api('git/ref/tags/'+tag,missing=True) is None
           assert api('git/commits/'+source)['sha']==source
+          existing=api('releases/tags/'+tag,missing=True)
+          ref=api('git/ref/tags/'+tag,missing=True)
+          if ref is not None:assert ref['object']['type']=='commit' and ref['object']['sha']==source
+          if existing is not None:assert existing['prerelease'] and existing['target_commitish']==source
+          # GitHub's tag lookup does not necessarily return a draft. Resume only
+          # the exact draft created by run 48928117056, never a lookalike.
+          draft_url='https://github.com/'+repo+'/releases/tag/untagged-3ec8de1388c1677120fd'
+          candidates=[r for r in releases() if r['draft'] and r['prerelease'] and r['name']=='CATH Wallet 1.0.40 | Android, Windows, Linux' and r['target_commitish']==source and (r['html_url']==draft_url or r['tag_name']==tag)]
+          if existing and existing['draft']:
+              assert any(r['id']==existing['id'] for r in candidates)
+          assert len(candidates)<=1
+          if existing and not existing['draft']:assert not candidates
+          elif not candidates:raise RuntimeError('Exact previous draft not found; refusing duplicate creation')
           d=pathlib.Path(os.environ['RUNNER_TEMP'])/'cath-wallet-140-mirror'
           d.mkdir()
           for name,(size,expected) in assets.items():
@@ -78,18 +97,23 @@ jobs:
 
           [Official update channel](https://lajkto.eu/cath/mainnet/) · [Release evidence and exact limits](https://github.com/Fussy91Czc/cath-wallet-parity/blob/main/wallet-releases/1.0.40/STATUS.md) · [Android notes](https://lajkto.eu/cath/downloads/Android-1.0.40-Release-Notes.md) · [Linux notes](https://lajkto.eu/cath/downloads/Linux-1.0.40-Release-Notes.md) · [Windows notes](https://lajkto.eu/cath/downloads/Windows-1.0.40-Release-Notes.md)
           """)
-          gh('release','create',tag,'--repo',repo,'--target',source,'--draft','--prerelease','--latest=false','--title','CATH Wallet 1.0.40 | Android, Windows, Linux','--notes-file',str(d/'release-notes.md'))
-          for name in assets:gh('release','upload',tag,str(d/name),'--repo',repo)
-          release=api('releases/tags/'+tag)
-          assert release['draft'] and release['prerelease']
-          assert api('git/ref/tags/'+tag)['object']['sha']==source
-          uploaded=api('releases/'+str(release['id'])+'/assets?per_page=100')
+          release=existing if existing and not existing['draft'] else candidates[0]
+          rid=release['id']
+          assert release['name']=='CATH Wallet 1.0.40 | Android, Windows, Linux'
+          assert release['target_commitish']==source and release['prerelease']
+          uploaded=api('releases/'+str(rid)+'/assets?per_page=100')
           assert len(uploaded)==len(assets) and {a['name'] for a in uploaded}==set(assets)
-          for a in uploaded:
-              size,digest=assets[a['name']]
-              assert a['state']=='uploaded' and a['size']==size and a['digest']=='sha256:'+digest,a['name']
-          gh('release','edit',tag,'--repo',repo,'--draft=false','--prerelease','--latest=false')
-          release=api('releases/tags/'+tag)
-          assert not release['draft'] and release['prerelease'] and api('releases/latest')['tag_name']==stable
-          print('PUBLISHED',release['html_url'])
+          for asset in uploaded:
+              size,digest=assets[asset['name']]
+              assert asset['state']=='uploaded' and asset['size']==size and asset['digest']=='sha256:'+digest,asset['name']
+          if release['draft']:
+              print('Verified existing draft',rid,'with all',len(assets),'assets',flush=True)
+              release=api('releases/'+str(rid),method='PATCH',body={'tag_name':tag,'target_commitish':source,'draft':False,'prerelease':True,'make_latest':'false'})
+          assert release['id']==rid and not release['draft'] and release['prerelease'] and release['tag_name']==tag
+          ref=api('git/ref/tags/'+tag)
+          assert ref['object']['type']=='commit' and ref['object']['sha']==source
+          published=api('releases/tags/'+tag)
+          assert published['id']==rid and not published['draft'] and published['prerelease']
+          assert api('releases/latest')['tag_name']==stable
+          print('PUBLISHED',published['html_url'])
           PY
