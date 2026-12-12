@@ -1,0 +1,77 @@
+--- a/wallet/android/tests/public_migration_mock/main.cpp
++++ b/wallet/android/tests/public_migration_mock/main.cpp
+@@ -7,6 +7,49 @@
+ #include <QCryptographicHash>
+ #include <QJsonDocument>
+ #include <QtTest>
++
++#ifdef Q_OS_WIN
++#define WIN32_LEAN_AND_MEAN
++#include <windows.h>
++#include <aclapi.h>
++static bool privateWindowsFile(const QString &path) {
++    HANDLE token=nullptr;
++    if(!OpenProcessToken(GetCurrentProcess(),TOKEN_QUERY,&token)) return false;
++    DWORD size=0; GetTokenInformation(token,TokenUser,nullptr,0,&size);
++    QByteArray data(int(size),0);
++    const bool got=GetTokenInformation(token,TokenUser,data.data(),size,&size)!=0;
++    CloseHandle(token);
++    if(!got) return false;
++    auto user=reinterpret_cast<TOKEN_USER*>(data.data())->User.Sid;
++    PSECURITY_DESCRIPTOR descriptor=nullptr; PACL dacl=nullptr;
++    const auto native=QDir::toNativeSeparators(path);
++    auto result=GetNamedSecurityInfoW(const_cast<LPWSTR>(reinterpret_cast<LPCWSTR>(native.utf16())),
++        SE_FILE_OBJECT,DACL_SECURITY_INFORMATION,nullptr,nullptr,&dacl,nullptr,&descriptor);
++    bool okay=result==ERROR_SUCCESS && dacl!=nullptr;
++    bool userAccess=false;
++    if(okay) for(DWORD i=0;i<dacl->AceCount;++i) {
++        void* raw=nullptr;
++        if(!GetAce(dacl,i,&raw)){okay=false;break;}
++        auto* header=reinterpret_cast<ACE_HEADER*>(raw);
++        if(header->AceFlags&INHERIT_ONLY_ACE)continue;
++        if(header->AceType==ACCESS_DENIED_ACE_TYPE)continue;
++        if(header->AceType!=ACCESS_ALLOWED_ACE_TYPE){okay=false;break;}
++        auto* ace=reinterpret_cast<ACCESS_ALLOWED_ACE*>(raw);
++        auto sid=reinterpret_cast<PSID>(&ace->SidStart);
++        if(EqualSid(sid,user)) {userAccess=true;continue;}
++        if(!IsWellKnownSid(sid,WinLocalSystemSid) && !IsWellKnownSid(sid,WinBuiltinAdministratorsSid)
++           && !IsWellKnownSid(sid,WinCreatorOwnerSid)) {
++            // NTFS inherited ACEs can permit reading metadata without permitting
++            // access to signed transaction bytes or altering the file/DACL.
++            constexpr DWORD metadataOnly = READ_CONTROL | SYNCHRONIZE | FILE_READ_ATTRIBUTES;
++            if(ace->Mask & ~metadataOnly){okay=false;break;}
++        }
++    }
++    if(descriptor)LocalFree(descriptor);
++    return okay && userAccess;
++}
++#endif
++
+ namespace j=cath_pq_journal;
+ const QString GEN=cath_mainnet::genesis, OLD(64,'a'), NEW(64,'c'), BLOCK(64,'d'), TIP(64,'e');
+ const QByteArray OLD_WIRE=QByteArray::fromHex("050000000000000a"), NEW_WIRE=QByteArray::fromHex("050000000000000c");
+@@ -145,8 +188,12 @@
+              cath_pq_approved::Result::Ok);
+     QCOMPARE(stored.plan.batches.size(),2);
+     QCOMPARE(stored.baseIds.size(),prior?1:0);
++#ifdef Q_OS_WIN
++    QVERIFY2(privateWindowsFile(storedPath), "The saved signed-plan file must inherit a private Windows DACL");
++#else
+     QVERIFY((QFileInfo(storedPath).permissions()&
+          (QFile::ReadGroup|QFile::WriteGroup|QFile::ReadOther|QFile::WriteOther))==QFile::Permissions());
++#endif
+     if(mode=="reopen"){
+         c.reset();
+         c=std::make_unique<PqMigration>(f.wallet,f.setup,f.prefs);
+--- a/wallet/android/tests/public_migration_mock/CMakeLists.txt
++++ b/wallet/android/tests/public_migration_mock/CMakeLists.txt
+@@ -12,6 +12,9 @@
+ target_include_directories(cath_public_migration_mock PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_LIST_DIR}" "${wallet}")
+ target_compile_definitions(cath_public_migration_mock PRIVATE CATH_WALLET_PQ_MAINNET_CANDIDATE CATH_PQ_MAINNET_RELEASE=1 CATH_PQ_LINK_HEIGHT=4657ULL)
+ target_link_libraries(cath_public_migration_mock PRIVATE Qt6::Core Qt6::Test)
++if(WIN32)
++    target_link_libraries(cath_public_migration_mock PRIVATE advapi32)
++endif()
+ add_test(NAME public_migration_mock_qt COMMAND cath_public_migration_mock)
+ add_executable(cath_public_migration_journal "${wallet}/tests/test_pqjournal.cpp" "${wallet}/pqjournal.cpp")
+ target_link_libraries(cath_public_migration_journal PRIVATE Qt6::Core Qt6::Test)
