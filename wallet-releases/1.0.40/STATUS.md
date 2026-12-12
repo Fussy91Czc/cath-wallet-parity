@@ -2,6 +2,9 @@
 
 **Veřejný stav k 12. 12. 2026: 6/6.** [Oficiální stažení a aktualizace](https://lajkto.eu/cath/mainnet/) nabízí Android, Windows, Ubuntu 22.04, Debian 13, Debian 11 Legacy a Linux AppImage ve verzi **1.0.40**. Výběr každého kanálu byl ověřen v češtině, angličtině a němčině a přesné veřejné balíčky byly celé staženy a porovnány se SHA-256.
 
+**GitHub Releases 1.0.40:** [Všech šest balíčků / all six packages / alle sechs Pakete](https://github.com/Fussy91Czc/cath-wallet-parity/releases/tag/cath-wallet-v1.0.40-preview) · ověřená shoda SHA-256 s oficiálním LAJKTO / verified against official downloads / SHA-256-Abgleich mit LAJKTO. Vydání je označeno jako prerelease; historický stable tag 1.0.27 nebyl přepsán.
+
+
 | Platforma | Veřejná verze | Ověření přechodu |
 |---|---|---|
 | Android ARM64 | 1.0.40 | 1.0.39 → 1.0.40, 7/7 izolovaných instalačních kontrol |
