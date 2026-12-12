@@ -1,0 +1,137 @@
+{
+  "package": {
+    "version": "1.0.40",
+    "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+    "package": {
+      "name": "CATH-Wallet-1.0.40-Windows-x64.zip",
+      "bytes": 119752736,
+      "sha256": "cdb2237b52b49c33afc2b036bada13eb94e74647e48d19f67ad63922f77ede12",
+      "native_rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+      "gui_sha256": "74ece429c4f618706d9454390b0462b3080143f966ab2a03c5db86daeae711f1",
+      "changed_paths": [
+        "CATH-Wallet/cath-wallet.exe",
+        "CATH-Wallet/PATCHLOG.md",
+        "CATH-Wallet/README.md"
+      ]
+    },
+    "baseline_sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+    "published": false,
+    "native_rpc_unchanged": true
+  },
+  "rpc_upgrade": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "scope": "Native Windows package-level offline RPC data upgrade; no GUI upgrade claim",
+    "version": "1.0.40",
+    "old_zip_sha256": "5c24c4e3ab934a63705917aefc70647656771e6ed95517c12340f099abb6d8fa",
+    "new_zip_sha256": "cdb2237b52b49c33afc2b036bada13eb94e74647e48d19f67ad63922f77ede12",
+    "changed_payloads": [
+      "CATH-Wallet/cath-wallet.exe",
+      "CATH-Wallet/PATCHLOG.md",
+      "CATH-Wallet/README.md"
+    ],
+    "rpc_sha256": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7",
+    "same_key_file_sha256": true,
+    "same_key_file_identity": true,
+    "same_address": true,
+    "same_contact": true,
+    "zero_balance_before_after": true,
+    "rpc_bound_loopback": true,
+    "offline_flag": true,
+    "network_daemon": "closed loopback port reserved by test",
+    "transactions_signed_or_sent": false,
+    "public_release": false,
+    "gui_upgrade_tested": false,
+    "whole_plan_rpc_route_present": true,
+    "closed_wallet_plan_request_rejected": true
+  },
+  "gui_layout": {
+    "scope": "Exact Windows package GUI layout smoke; offscreen QPA, no normal-mode install or unlock claim",
+    "qpa_platform": "offscreen",
+    "quick_backend": "software",
+    "qt_version": "6.11.2",
+    "data_and_registry_distinct_from_normal_mode": true,
+    "qa_registry_unchanged": true,
+    "no_qa_wallet_data_created": true,
+    "no_real_wallet_access_intended": true,
+    "mining_or_node_auto_started": false,
+    "network_isolated": false,
+    "network_scope": "Built-in layout visits ConfessionalPage and may request public room catalogue. No joins, chat, wallet RPC, transaction signing, relay or real wallet data sent. No firewall/proxy changes.",
+    "results": {
+      "new": {
+        "version": "1.0.40",
+        "exit_code": 0,
+        "images": {
+          "closed": {
+            "bytes": 384794,
+            "sha256": "60416918361dacf31d2aad1704858b8b39cddcca7889e8e6de2fd2590bba900d"
+          },
+          "open": {
+            "bytes": 48416,
+            "sha256": "bc506f6f66c9fffc9feaa27e703810fe3900fb0a7915bd2a7485bfc9d2a7d34d"
+          },
+          "node": {
+            "bytes": 76253,
+            "sha256": "87112b6bcf82adbd87acdb7cf46f4af6e73445716a1ad7cb7743f62f4e68ae28"
+          }
+        }
+      }
+    },
+    "public_release": false
+  },
+  "security_scan": {
+    "scan_exit": 0,
+    "seconds": 1.69,
+    "files_before": {
+      "cath-wallet.exe": "74ece429c4f618706d9454390b0462b3080143f966ab2a03c5db86daeae711f1",
+      "cath-wallet-rpc.exe": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7"
+    },
+    "protections_changed": false,
+    "before": {
+      "AntivirusEnabled": true,
+      "RealTimeProtectionEnabled": true,
+      "AMServiceEnabled": true,
+      "AntivirusSignatureVersion": "1.465.50.0"
+    },
+    "after": {
+      "AntivirusEnabled": true,
+      "RealTimeProtectionEnabled": true,
+      "AMServiceEnabled": true,
+      "AntivirusSignatureVersion": "1.465.50.0"
+    },
+    "detections": [],
+    "authenticode": [
+      {
+        "name": "cath-wallet.exe",
+        "status": "NotSigned"
+      },
+      {
+        "name": "cath-wallet-rpc.exe",
+        "status": "NotSigned"
+      }
+    ],
+    "files_after": {
+      "cath-wallet.exe": "74ece429c4f618706d9454390b0462b3080143f966ab2a03c5db86daeae711f1",
+      "cath-wallet-rpc.exe": "c83c2a2f1273ea4ea5e729dd3fa7fde9495a113afb7eda0073889c3cf15917d7"
+    },
+    "result": "no_detection_for_scanned_candidate_files"
+  },
+  "windows_controller_regression": {
+    "initial": "39 passed, 9 failed on POSIX permission assertion",
+    "final": "48 passed, 0 failed, 0 skipped",
+    "actual_ntfs_dacl_checked": true,
+    "unprivileged_principals_may_only_read_metadata": true,
+    "production_source_and_artifacts_unchanged": true,
+    "test_source_sha256": "fe2fecb18a6ab09ea0937795768eba7233f90285d3b4dca3dfa1a999de0ebcab",
+    "result_log_sha256": "de0d1d77f620aacfccd2078e7a24548ce06ba05a188ef5ecaad2f1ed5091ae29",
+    "scope": "Same production controller source; Windows-only actual DACL assertion in synthetic private profile temp directory. No production files or packages changed."
+  },
+  "other_tests": {
+    "targeted_ctest": "5/5 passed",
+    "dormant_ui_exit": 0,
+    "overview_mock_exit": 0,
+    "pq_status_badge_mock_exit": 0,
+    "existing_journal_exit": 0
+  },
+  "full_normal_windows_gui_upgrade": false,
+  "funded_migration": false
+}
