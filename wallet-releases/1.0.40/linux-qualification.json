@@ -1,0 +1,411 @@
+{
+  "packages": {
+    "version": "1.0.40",
+    "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+    "channels": {
+      "ubuntu22": {
+        "baseline": {
+          "name": "CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb",
+          "sha256": "8fa47ab782107275f7bbfb83e3b0567de233e54129ffde341da367107be361c9",
+          "bytes": 59896620
+        },
+        "candidate": {
+          "name": "CATH-Wallet-1.0.40-Ubuntu22.04-amd64.deb",
+          "sha256": "a4d56ae12aa10b4711021c50906525413a148c75ab636a72f28af9dd24a5561f",
+          "bytes": 71266420,
+          "gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5",
+          "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5"
+        },
+        "serialized_verified": true,
+        "native_rpc_unchanged": true
+      },
+      "debian13": {
+        "baseline": {
+          "name": "CATH-Wallet-1.0.38-Debian13-amd64.deb",
+          "sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b",
+          "bytes": 59900892
+        },
+        "candidate": {
+          "name": "CATH-Wallet-1.0.40-Debian13-amd64.deb",
+          "sha256": "d31f2985934ae3f3a51a7a109edb396968401f1e5a6a01ef6fe8f4a5c6e6711a",
+          "bytes": 71266468,
+          "gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5",
+          "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5"
+        },
+        "serialized_verified": true,
+        "native_rpc_unchanged": true
+      },
+      "debian11": {
+        "baseline": {
+          "name": "CATH-Wallet-1.0.38-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "sha256": "bda01d3cd6ed64e71dd2becefe50470683ef71bb773d7d7ede0bf8f87677fbd0",
+          "bytes": 88315118
+        },
+        "candidate": {
+          "name": "CATH-Wallet-1.0.40-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "sha256": "5d494634b9b9bd5913fe04f2127ada8dc83f7701b539d3145db92d8bc2da1ac6",
+          "bytes": 89580098,
+          "gui_sha256": "c7200174d2c630c96b0b54abcdf7c7ca9025e873c34c6e84c4a98b48d7951413",
+          "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5"
+        },
+        "serialized_verified": true,
+        "native_rpc_unchanged": true
+      },
+      "appimage": {
+        "baseline": {
+          "name": "CATH-Wallet-1.0.38-Linux-x86_64.AppImage",
+          "sha256": "037081dc65b0734a487c6cf6dcfdd2f5dfb09afaf54858fa4614192320355486",
+          "bytes": 88054264
+        },
+        "candidate": {
+          "name": "CATH-Wallet-1.0.40-Linux-x86_64.AppImage",
+          "sha256": "d18918f7c2105c0a60f2d00dc364905c0b967e95376cf2973ad39f5f35059886",
+          "bytes": 79915512,
+          "gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5",
+          "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5"
+        },
+        "serialized_verified": true,
+        "native_rpc_unchanged": true,
+        "verification_scope": "All extracted file bytes, executable modes and symlinks match staged package. Runtime extraction makes 54 dirs 0700 in old and new; staging normalized dirs to 0755 for packaging. FUSE not yet tested.",
+        "runtime_extraction_directory_mode_differences": 54
+      }
+    },
+    "published": false
+  },
+  "qualifications": {
+    "ubuntu22": {
+      "runtime": {
+        "schema": "cath-linux-upgrade-140-v1",
+        "channel": "ubuntu22",
+        "old_version": "1.0.38",
+        "new_version": "1.0.40",
+        "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+        "baseline": {
+          "name": "CATH-Wallet-1.0.38-Ubuntu22.04-amd64.deb",
+          "sha256": "8fa47ab782107275f7bbfb83e3b0567de233e54129ffde341da367107be361c9",
+          "bytes": 59896620
+        },
+        "candidate": {
+          "name": "CATH-Wallet-1.0.40-Ubuntu22.04-amd64.deb",
+          "bytes": 71266420,
+          "sha256": "a4d56ae12aa10b4711021c50906525413a148c75ab636a72f28af9dd24a5561f",
+          "gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5"
+        },
+        "glibc": "glibc 2.35",
+        "actual_old_gui_update_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.40-Ubuntu22.04-amd64.deb",
+        "higher_other_channel_not_selected": true,
+        "complete_download_sha256": "a4d56ae12aa10b4711021c50906525413a148c75ab636a72f28af9dd24a5561f",
+        "download_installed_or_replaced": true,
+        "installed_gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5",
+        "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+        "same_key_bytes_and_inode": true,
+        "same_address_and_contact": true,
+        "same_original_password": true,
+        "zero_balance": true,
+        "normal_new_gui_alive_after_unlock_actions": true,
+        "screenshots": [
+          {
+            "path": "old-cover.png",
+            "bytes": 408141,
+            "sha256": "a3fec0c17c69234ffe3ea607afc57e0796cb445406bef23da330223672e155ea"
+          },
+          {
+            "path": "update-before.png",
+            "bytes": 73887,
+            "sha256": "6d131d9e7dffd9b95e6614bdb53248e9661e7810fdba18bd3a84d68f3282361c"
+          },
+          {
+            "path": "update-offer.png",
+            "bytes": 58892,
+            "sha256": "4f509982c1ff52c5a4c7b5134e13b99ad3ae3bf2b759033ed8c08ac00750d7c5"
+          },
+          {
+            "path": "new-cover.png",
+            "bytes": 407999,
+            "sha256": "a228f143ce1e58e354820a421a4b78227317507e4d966bab1576d9debe49a0cc"
+          },
+          {
+            "path": "new-locked.png",
+            "bytes": 43799,
+            "sha256": "fdade0ab5affa1f911bda7b0399e83fc7f63e1ced17024fe84081327ae2189ad"
+          },
+          {
+            "path": "new-unlocked.png",
+            "bytes": 52228,
+            "sha256": "a1fe606c3e4d20b90550acba08b2a6585084e4732a9d10b7a647a8741520a8e1"
+          }
+        ],
+        "visual_review": "passed; compared exact matching update-offer and unlocked screenshots across channels",
+        "real_browser_automated": false,
+        "fixture_tls": true,
+        "only_loopback_network": true,
+        "real_wallet_access": false,
+        "real_transaction_relay": false,
+        "funded_migration_test": false,
+        "appimage_fuse_test": false,
+        "publication_performed": false
+      },
+      "execution": {
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 37.597,
+        "log_sha256": "4f4ba0d1b748a1bcb28bc524837e92283fa2b555486f35479e9cbf067bde77f8",
+        "candidate_sha256": "a4d56ae12aa10b4711021c50906525413a148c75ab636a72f28af9dd24a5561f",
+        "published": false
+      }
+    },
+    "debian11": {
+      "runtime": {
+        "schema": "cath-linux-upgrade-140-v1",
+        "channel": "debian11",
+        "old_version": "1.0.38",
+        "new_version": "1.0.40",
+        "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+        "baseline": {
+          "name": "CATH-Wallet-1.0.38-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "sha256": "bda01d3cd6ed64e71dd2becefe50470683ef71bb773d7d7ede0bf8f87677fbd0",
+          "bytes": 88315118
+        },
+        "candidate": {
+          "name": "CATH-Wallet-1.0.40-Linux-Legacy-Debian11-x86_64.tar.gz",
+          "bytes": 89580098,
+          "sha256": "5d494634b9b9bd5913fe04f2127ada8dc83f7701b539d3145db92d8bc2da1ac6",
+          "gui_sha256": "c7200174d2c630c96b0b54abcdf7c7ca9025e873c34c6e84c4a98b48d7951413"
+        },
+        "glibc": "glibc 2.31",
+        "actual_old_gui_update_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.40-Linux-Legacy-Debian11-x86_64.tar.gz",
+        "higher_other_channel_not_selected": true,
+        "complete_download_sha256": "5d494634b9b9bd5913fe04f2127ada8dc83f7701b539d3145db92d8bc2da1ac6",
+        "download_installed_or_replaced": true,
+        "installed_gui_sha256": "c7200174d2c630c96b0b54abcdf7c7ca9025e873c34c6e84c4a98b48d7951413",
+        "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+        "same_key_bytes_and_inode": true,
+        "same_address_and_contact": true,
+        "same_original_password": true,
+        "zero_balance": true,
+        "normal_new_gui_alive_after_unlock_actions": true,
+        "screenshots": [
+          {
+            "path": "old-cover.png",
+            "bytes": 408141,
+            "sha256": "a3fec0c17c69234ffe3ea607afc57e0796cb445406bef23da330223672e155ea"
+          },
+          {
+            "path": "update-before.png",
+            "bytes": 73887,
+            "sha256": "6d131d9e7dffd9b95e6614bdb53248e9661e7810fdba18bd3a84d68f3282361c"
+          },
+          {
+            "path": "update-offer.png",
+            "bytes": 58892,
+            "sha256": "4f509982c1ff52c5a4c7b5134e13b99ad3ae3bf2b759033ed8c08ac00750d7c5"
+          },
+          {
+            "path": "new-cover.png",
+            "bytes": 407999,
+            "sha256": "a228f143ce1e58e354820a421a4b78227317507e4d966bab1576d9debe49a0cc"
+          },
+          {
+            "path": "new-locked.png",
+            "bytes": 43799,
+            "sha256": "fdade0ab5affa1f911bda7b0399e83fc7f63e1ced17024fe84081327ae2189ad"
+          },
+          {
+            "path": "new-unlocked.png",
+            "bytes": 52228,
+            "sha256": "a1fe606c3e4d20b90550acba08b2a6585084e4732a9d10b7a647a8741520a8e1"
+          }
+        ],
+        "visual_review": "passed; compared exact matching update-offer and unlocked screenshots across channels",
+        "real_browser_automated": false,
+        "fixture_tls": true,
+        "only_loopback_network": true,
+        "real_wallet_access": false,
+        "real_transaction_relay": false,
+        "funded_migration_test": false,
+        "appimage_fuse_test": false,
+        "publication_performed": false
+      },
+      "execution": {
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 27.926,
+        "log_sha256": "67adeb7d449e0a1a776bf573d5700c47742050728617e8d988dc74ac365da88d",
+        "candidate_sha256": "5d494634b9b9bd5913fe04f2127ada8dc83f7701b539d3145db92d8bc2da1ac6",
+        "published": false
+      }
+    },
+    "appimage": {
+      "runtime": {
+        "schema": "cath-linux-upgrade-140-v1",
+        "channel": "appimage",
+        "old_version": "1.0.38",
+        "new_version": "1.0.40",
+        "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+        "baseline": {
+          "name": "CATH-Wallet-1.0.38-Linux-x86_64.AppImage",
+          "sha256": "037081dc65b0734a487c6cf6dcfdd2f5dfb09afaf54858fa4614192320355486",
+          "bytes": 88054264
+        },
+        "candidate": {
+          "name": "CATH-Wallet-1.0.40-Linux-x86_64.AppImage",
+          "bytes": 79915512,
+          "sha256": "d18918f7c2105c0a60f2d00dc364905c0b967e95376cf2973ad39f5f35059886",
+          "gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5"
+        },
+        "glibc": "glibc 2.35",
+        "actual_old_gui_update_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.40-Linux-x86_64.AppImage",
+        "higher_other_channel_not_selected": true,
+        "complete_download_sha256": "d18918f7c2105c0a60f2d00dc364905c0b967e95376cf2973ad39f5f35059886",
+        "download_installed_or_replaced": true,
+        "installed_gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5",
+        "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+        "same_key_bytes_and_inode": true,
+        "same_address_and_contact": true,
+        "same_original_password": true,
+        "zero_balance": true,
+        "normal_new_gui_alive_after_unlock_actions": true,
+        "screenshots": [
+          {
+            "path": "old-cover.png",
+            "bytes": 408141,
+            "sha256": "a3fec0c17c69234ffe3ea607afc57e0796cb445406bef23da330223672e155ea"
+          },
+          {
+            "path": "update-before.png",
+            "bytes": 73887,
+            "sha256": "6d131d9e7dffd9b95e6614bdb53248e9661e7810fdba18bd3a84d68f3282361c"
+          },
+          {
+            "path": "update-offer.png",
+            "bytes": 58892,
+            "sha256": "4f509982c1ff52c5a4c7b5134e13b99ad3ae3bf2b759033ed8c08ac00750d7c5"
+          },
+          {
+            "path": "new-cover.png",
+            "bytes": 407999,
+            "sha256": "a228f143ce1e58e354820a421a4b78227317507e4d966bab1576d9debe49a0cc"
+          },
+          {
+            "path": "new-locked.png",
+            "bytes": 43799,
+            "sha256": "fdade0ab5affa1f911bda7b0399e83fc7f63e1ced17024fe84081327ae2189ad"
+          },
+          {
+            "path": "new-unlocked.png",
+            "bytes": 52228,
+            "sha256": "a1fe606c3e4d20b90550acba08b2a6585084e4732a9d10b7a647a8741520a8e1"
+          }
+        ],
+        "visual_review": "passed; compared exact matching update-offer and unlocked screenshots across channels",
+        "real_browser_automated": false,
+        "fixture_tls": true,
+        "only_loopback_network": true,
+        "real_wallet_access": false,
+        "real_transaction_relay": false,
+        "funded_migration_test": false,
+        "appimage_fuse_test": false,
+        "publication_performed": false
+      },
+      "execution": {
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 31.383,
+        "log_sha256": "f0702b29636990e5d52e0da3782a2d5bf6cec76969402b836b6db8958f4cdf80",
+        "candidate_sha256": "d18918f7c2105c0a60f2d00dc364905c0b967e95376cf2973ad39f5f35059886",
+        "published": false
+      }
+    },
+    "debian13": {
+      "runtime": {
+        "schema": "cath-debian13-upgrade-140-v1",
+        "channel": "debian13",
+        "baseline_scope": "Public Debian 13 1.0.38 installed in the existing disposable Debian 13 base; exact .40 candidate.",
+        "old_version": "1.0.38",
+        "new_version": "1.0.40",
+        "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+        "baseline": {
+          "name": "CATH-Wallet-1.0.38-Debian13-amd64.deb",
+          "sha256": "d8ae9423b03325290e2bb748941993c84f628041880623a05f8643233dbb604b",
+          "bytes": 59900892
+        },
+        "candidate": {
+          "name": "CATH-Wallet-1.0.40-Debian13-amd64.deb",
+          "bytes": 71266468,
+          "sha256": "d31f2985934ae3f3a51a7a109edb396968401f1e5a6a01ef6fe8f4a5c6e6711a",
+          "gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5",
+          "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5"
+        },
+        "glibc": "glibc 2.41",
+        "actual_old_gui_update_url": "https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.40-Debian13-amd64.deb",
+        "higher_other_channel_not_selected": true,
+        "complete_download_sha256": "d31f2985934ae3f3a51a7a109edb396968401f1e5a6a01ef6fe8f4a5c6e6711a",
+        "download_installed_or_replaced": true,
+        "installed_gui_sha256": "2660070c0e576ed338e4f285bf1959fc63dcf191e0daaa10006e61c48c81dff5",
+        "native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+        "baseline_native_rpc_sha256": "57940035c7388eb24704cc2fa132739f4c9cfdb0138f8b3a468f2126ba32aca5",
+        "same_key_bytes_and_inode": true,
+        "same_address_and_contact": true,
+        "same_original_password": true,
+        "zero_balance": true,
+        "normal_new_gui_alive_after_unlock_actions": true,
+        "screenshots": [
+          {
+            "path": "old-cover.png",
+            "bytes": 408141,
+            "sha256": "a3fec0c17c69234ffe3ea607afc57e0796cb445406bef23da330223672e155ea"
+          },
+          {
+            "path": "update-before.png",
+            "bytes": 73887,
+            "sha256": "6d131d9e7dffd9b95e6614bdb53248e9661e7810fdba18bd3a84d68f3282361c"
+          },
+          {
+            "path": "update-offer.png",
+            "bytes": 58892,
+            "sha256": "4f509982c1ff52c5a4c7b5134e13b99ad3ae3bf2b759033ed8c08ac00750d7c5"
+          },
+          {
+            "path": "new-cover.png",
+            "bytes": 407999,
+            "sha256": "a228f143ce1e58e354820a421a4b78227317507e4d966bab1576d9debe49a0cc"
+          },
+          {
+            "path": "new-locked.png",
+            "bytes": 43799,
+            "sha256": "fdade0ab5affa1f911bda7b0399e83fc7f63e1ced17024fe84081327ae2189ad"
+          },
+          {
+            "path": "new-unlocked.png",
+            "bytes": 52228,
+            "sha256": "a1fe606c3e4d20b90550acba08b2a6585084e4732a9d10b7a647a8741520a8e1"
+          }
+        ],
+        "visual_review": "passed; compared exact matching update-offer and unlocked screenshots across channels",
+        "real_browser_automated": false,
+        "fixture_tls": true,
+        "only_loopback_network": true,
+        "mount_pid_network_isolation": true,
+        "privileged_disposable_root": true,
+        "user_namespace_used": false,
+        "real_wallet_access": false,
+        "real_transaction_relay": false,
+        "whole_plan_endpoint_registered": true,
+        "invalid_empty_plan_rejected": true,
+        "funded_migration_test": false,
+        "appimage_fuse_test": false,
+        "publication_performed": false
+      },
+      "execution": {
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 28.726,
+        "log_sha256": "edcc3ec22c2dac7a6c2b0bc0db93e5b6e18c82546ff50c510d7f6a572cf25416",
+        "candidate_sha256": "d31f2985934ae3f3a51a7a109edb396968401f1e5a6a01ef6fe8f4a5c6e6711a",
+        "published": false
+      }
+    }
+  },
+  "source_commit": "1ec28b3da019fe2a5653c4b36ce132670911c026",
+  "scope": "isolated synthetic wallets; no funded migration"
+}
